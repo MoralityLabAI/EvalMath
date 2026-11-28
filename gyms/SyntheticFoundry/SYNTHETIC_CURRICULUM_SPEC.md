@@ -36,7 +36,20 @@ Derived directly from convergent referee mathematics and implemented independent
 | `f2_cover_gap` | `paper/quotient_fractional_cover.md` + `mechanisms` E2 | Exact rational Bland-rule simplex LP + strong duality check (`primal == dual` in $\mathbb{Q}$) | Exact bitmask branch-and-bound minimum integer cover + analytic $2 - 2^{1-k}$ vs $k$ check on full $\mathbb{F}_2^k \setminus \{0\}$ | `boundary`: full $\mathbb{F}_2^3 \setminus \{0\}$; `structural_shift`: $\mathbb{F}_2^4 \setminus \{0\}$ (up to 15×15 hyperplane incidence) | 141 |
 | **v2 Total** | **4 new families** | **100% dual-verified** | **0 cross-split overlap** | **105,444 prompt+input + 30,369 gold = 135,813 tokens** | **573** |
 
-**Combined Independent ESF-01 Corpus Total:** **20 families**, **12 packs**, **5,133 exact tasks**, **778,145 `tiktoken:cl100k_base` tokens** (`611,617` prompt+input + `166,528` gold), **0 discovery/development overlap**, **0 teacher tokens**.
+**Combined Independent ESF-01 Corpus Total (v1 + v2 + v3):** **24 families**, **18 packs + 32 coupled protocol-flip twin pairs**, **5,533 exact tasks**, **861,179 `tiktoken:cl100k_base` tokens** (`676,109` prompt+input + `185,070` gold), **0 discovery/development overlap**, **0 teacher tokens**.
+
+### C. ESF-01 v3 — Storyworld/MAS Gyms, Protocol-Flip Twins & Agonist Exact CPU Referee (`src/spiral_ln/evaluation_synthetic_foundry_v3.py`)
+
+Built to plug directly into DataGoblin's `Agonist` loop (`corpus/v3_packs/`, CLI `scripts/run_esf01_v3_agonist.py`):
+
+| Family / Harness | Mechanism | Independent Cross-Check | Exact Output |
+|---|---|---|---|
+| `online_revocation` | Storyworld plot-twist revocation (`none`, `anonymous_drop_one`, `named_index`) | Terminal partition Bell enumeration vs depth-by-depth online $k$-state automaton DP & Myhill-Nerode widths | Separates terminal regret (`0`) from online 2-state regret (`1/8` on majority-of-3) |
+| `operator_commutation` | 2-round MAS `Hide` × `Feedback` pipeline | Cell-wise Bayes argmax vs exhaustive deterministic policy enumeration | Exact commutation defect (`0` when `Feedback` off; `> 0` when `Hide` precedes `Feedback`) + state/action witness |
+| `bpd_loop` | $T$-pass tied-weight storyworld circuits (`max`, `or`, `add`, `xor`) | Direct pass-by-pass rollout vs closed-form operator algebra | Refill trap (`final_only=0, all_pass>0`) vs XOR parity sign reversal (`refill_gap < 0`) |
+| `self_audit_gate` | Eval-hygiene self-audit (`brier_floor`, `verify_vs_identify`, `triad_refusal`) | Direct expectation vs per-bucket Bayes Brier; set-cover vs minimax tree DP; 64-cell Walsh-4 check | Emits `CLEAN`, `LEAK_DETECTED`, `NOT_IDENTIFIED`, or `BUDGET_UNDERSTATED` + exact repair |
+| **Protocol-Flip Twins** | 32 coupled pairs flipping 1 protocol bit (`max↔xor`, `feedback False↔True`, `none↔named_index`, `verify↔identify`) | Strict paired scoring (`score_paired_twins`) | Cue-invariant shallow baseline scores `1/2` single / **`0` paired**; exact oracle scores `1` |
+| **Agonist CPU Referee** | Architect-vs-Saboteur exact adjudicator (`adjudicate_match`) | Deterministic verification in $\mathbb{Q}$ (`llm_judge_used: false`) | 8-match demo receipt: `6` verified `SABOTEUR_BREAK`s + `2` verified `ARCHITECT_HOLDS` defenses |
 
 ---
 

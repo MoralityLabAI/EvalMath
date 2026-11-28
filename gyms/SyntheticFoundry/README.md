@@ -80,8 +80,9 @@ ESF-01 campaign execution completed on branch `research/evalmath-synthetic-found
 - **Synthetic Curriculum Specification:** [SYNTHETIC_CURRICULUM_SPEC.md](SYNTHETIC_CURRICULUM_SPEC.md)
 - **Experimental Receipts:** [receipts/esf01_experimental_receipts.json](receipts/esf01_experimental_receipts.json)
 - **DataGoblin Corpus Admission Manifest:** [corpus/datagoblin_corpus_admission_manifest.json](corpus/datagoblin_corpus_admission_manifest.json)
-- **Independent Exact Generators:**
+- **Independent Exact Generators (24 total families, zero teacher data):**
   - 16 baseline families: `src/spiral_ln/evaluation_synthetic_foundry.py` (`4,560` tasks, `642,332` `tiktoken:cl100k_base` tokens under `corpus/baseline_packs/`)
-  - 4 newly implemented dual-verified v2 families (`cpf_moment`, `triad_confound`, `faw_parity`, `f2_cover_gap`): `src/spiral_ln/evaluation_synthetic_foundry_v2.py` (`573` tasks, `135,813` `tiktoken:cl100k_base` tokens under `corpus/v2_packs/`)
+  - 4 dual-verified v2 families (`cpf_moment`, `triad_confound`, `faw_parity`, `f2_cover_gap`): `src/spiral_ln/evaluation_synthetic_foundry_v2.py` (`573` tasks, `135,813` `tiktoken:cl100k_base` tokens under `corpus/v2_packs/`)
+  - 4 dual-verified v3 storyworld/MAS/eval-hygiene families (`online_revocation`, `operator_commutation`, `bpd_loop`, `self_audit_gate`) + 32 coupled one-bit protocol-flip twin pairs + Architect-vs-Saboteur exact CPU referee harness: `src/spiral_ln/evaluation_synthetic_foundry_v3.py` (`400` tasks, `83,034` tokens + `32` twin pairs + `8`-match Agonist referee receipt under `corpus/v3_packs/`)
 - **Custody boundary:** Raw paid Fable packets and provider results remain strictly in local research custody (`runs/esf01/`, gitignored) and are excluded from all training/evaluation task packs.
-- **Verification:** `python -m pytest tests/test_evaluation_synthetic_foundry.py tests/test_evaluation_synthetic_foundry_v2.py -q` — **67/67 passing**.
+- **Verification:** `python -m pytest tests/test_evaluation_synthetic_foundry.py tests/test_evaluation_synthetic_foundry_v2.py tests/test_evaluation_synthetic_foundry_v3.py -q` — **83/83 passing**.

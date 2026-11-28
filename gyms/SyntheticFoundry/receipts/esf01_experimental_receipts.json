@@ -207,6 +207,8 @@
   "generator_source_hashes": {
     "evaluation_synthetic_foundry.py": "09ea19e1e2f47f9a66d4b8edf2a68b071c41a09f24bf5b9d180d8e18765a7514",
     "evaluation_synthetic_foundry_v2.py": "f69bc589e4d31eddf4dff495daf318654ddc6fd6f1d30af99c765a0c8035bc49",
+    "evaluation_synthetic_foundry_v3.py": "9eea14a2acb7873775138cf4ba86bb2f18bfc361cda82cd63e1d2bde7db2e1ec",
+    "run_esf01_v3_agonist.py": "3ac5033a3ec0552e7b183c7e82202c1abd34c89b6cf472a110109ef64e7ee503",
     "run_evalmath_synthetic_foundry.py": "50c7a70d1ac88494be72a27e615de3e6a766b4a4e48e62232a69927e652195a6"
   },
   "independent_corpus_summary": {
@@ -225,10 +227,11 @@
       "unique_discovery_ids": 2936
     },
     "combined_totals": {
+      "protocol_flip_twin_pairs": 32,
       "teacher_data_included": false,
-      "total_families": 20,
-      "total_tasks": 5133,
-      "total_tokens_combined": 778145
+      "total_families": 24,
+      "total_tasks": 5533,
+      "total_tokens_combined": 861179
     },
     "v2_4_new_families": {
       "audit_sha256": "7e4f7b9db00b81716aa3b3bbc028f3b404be526f9268e120ce12a36b1fe7966f",
@@ -249,6 +252,34 @@
       "total_tasks": 573,
       "unique_development_ids": 182,
       "unique_discovery_ids": 378
+    },
+    "v3_4_storyworld_mas_families": {
+      "agonist_referee_demo": {
+        "architect_holds": 2,
+        "llm_judge_used": false,
+        "saboteur_breaks": 6,
+        "total_matches": 8
+      },
+      "audit_sha256": "18a21653398037d2e43916ff0173e41c290d5ce4b82356256ca28cc997895366",
+      "discovery_development_overlap": 0,
+      "families": [
+        "online_revocation",
+        "operator_commutation",
+        "bpd_loop",
+        "self_audit_gate"
+      ],
+      "global_tokens": {
+        "combined": 83034,
+        "gold": 18542,
+        "prompt_input": 64492,
+        "tasks": 400
+      },
+      "protocol_flip_twin_pairs": 32,
+      "shallow_cue_baseline_paired_accuracy": "0",
+      "tokenizer": "tiktoken:cl100k_base",
+      "total_tasks": 400,
+      "unique_development_ids": 128,
+      "unique_discovery_ids": 268
     }
   },
   "independent_cpu_verification_probes": {
