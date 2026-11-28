@@ -1,0 +1,132 @@
+{
+  "discovery_development_overlap": 0,
+  "fable_outputs_excluded": true,
+  "global_tokens": {
+    "combined": 135813,
+    "gold": 30369,
+    "prompt_input": 105444,
+    "tasks": 573
+  },
+  "new_families": [
+    "cpf_moment",
+    "triad_confound",
+    "faw_parity",
+    "f2_cover_gap"
+  ],
+  "packs": {
+    "baseline_development": {
+      "actual_count": 64,
+      "family_counts": {
+        "cpf_moment": 16,
+        "f2_cover_gap": 16,
+        "faw_parity": 16,
+        "triad_confound": 16
+      },
+      "gold_sha256": "b71d700edf209087c9f4cc81d0db97944f91ae65aa6fe4b702c42103aaed7592",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/baseline_development",
+      "profile": "baseline",
+      "seed": 40102,
+      "split": "development",
+      "tasks_sha256": "17121ec1e52c4cb272606c45fde32a7add146f24b0a34b0ba591b227d462cb6e",
+      "tokens_gold": 3382,
+      "tokens_prompt_input": 11422,
+      "tokens_total": 14804
+    },
+    "baseline_discovery": {
+      "actual_count": 128,
+      "family_counts": {
+        "cpf_moment": 32,
+        "f2_cover_gap": 32,
+        "faw_parity": 32,
+        "triad_confound": 32
+      },
+      "gold_sha256": "6a6ac3e4cd0221bebb76cab78100fbf22853ceddc98bff91f66c6a8f916d134c",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/baseline_discovery",
+      "profile": "baseline",
+      "seed": 40101,
+      "split": "discovery",
+      "tasks_sha256": "da8ab1f3e8bf80619d6e375e88dab05ef19bf9088b13486b7d6de6a1801c68a2",
+      "tokens_gold": 6786,
+      "tokens_prompt_input": 22712,
+      "tokens_total": 29498
+    },
+    "boundary_development": {
+      "actual_count": 61,
+      "family_counts": {
+        "cpf_moment": 16,
+        "f2_cover_gap": 16,
+        "faw_parity": 16,
+        "triad_confound": 13
+      },
+      "gold_sha256": "8bcec94c1a354a7547dbeff55a5990bc26bbdf04d5c03ae9eb6db4ab8e2cc815",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/boundary_development",
+      "profile": "boundary",
+      "seed": 40202,
+      "split": "development",
+      "tasks_sha256": "53dab742f0ef188264be1cacf536740a54608510d717c91fc9731ad8a7216dbc",
+      "tokens_gold": 2906,
+      "tokens_prompt_input": 10748,
+      "tokens_total": 13654
+    },
+    "boundary_discovery": {
+      "actual_count": 128,
+      "family_counts": {
+        "cpf_moment": 32,
+        "f2_cover_gap": 32,
+        "faw_parity": 32,
+        "triad_confound": 32
+      },
+      "gold_sha256": "e460da3e1ecdfb70ced2fb50f10e04c0971df0ab1aeae18bcfa84642db9049d8",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/boundary_discovery",
+      "profile": "boundary",
+      "seed": 40201,
+      "split": "discovery",
+      "tasks_sha256": "3793c28090840ac74ecf1463eedfb47a2f5393433423a1ad4d35b9a3d81e3635",
+      "tokens_gold": 6196,
+      "tokens_prompt_input": 22856,
+      "tokens_total": 29052
+    },
+    "structural_shift_development": {
+      "actual_count": 64,
+      "family_counts": {
+        "cpf_moment": 16,
+        "f2_cover_gap": 16,
+        "faw_parity": 16,
+        "triad_confound": 16
+      },
+      "gold_sha256": "24682c4a42c775b214ed3dcd722e83b3503dacfff5e71095808af4030cb0934e",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/structural_shift_development",
+      "profile": "structural_shift",
+      "seed": 40302,
+      "split": "development",
+      "tasks_sha256": "99e83b10eaba92d5c0d70a36dc7d5cc0c8bbc3c9cf1bd571377c35f4bfbc4c0b",
+      "tokens_gold": 3643,
+      "tokens_prompt_input": 12431,
+      "tokens_total": 16074
+    },
+    "structural_shift_discovery": {
+      "actual_count": 128,
+      "family_counts": {
+        "cpf_moment": 32,
+        "f2_cover_gap": 32,
+        "faw_parity": 32,
+        "triad_confound": 32
+      },
+      "gold_sha256": "1c096726c4dbfc0891e0bcb9ca2d5a11908358bd59457077c78b45acc38a4a28",
+      "path": "gyms/SyntheticFoundry/corpus/v2_packs/structural_shift_discovery",
+      "profile": "structural_shift",
+      "seed": 40301,
+      "split": "discovery",
+      "tasks_sha256": "ba0889414ccc01f94f16d4610cf714cc3f14138e0a8fc0d6a1b3882157fbd76c",
+      "tokens_gold": 7456,
+      "tokens_prompt_input": 25275,
+      "tokens_total": 32731
+    }
+  },
+  "schema": "evalmath.esf01.v2_packs_audit.v1",
+  "teacher_data_included": false,
+  "tokenizer": "tiktoken:cl100k_base",
+  "total_tasks": 573,
+  "unique_development_ids": 182,
+  "unique_discovery_ids": 378
+}
