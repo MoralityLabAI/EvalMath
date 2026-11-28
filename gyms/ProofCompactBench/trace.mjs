@@ -1,7 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import {T} from "./trace_core.mjs";
+import {T as T2} from "./trace_core.mjs";
+import {T21} from "./trace_v21_core.mjs";
+const traceVersion=process.env.PCB_TRACE_VERSION??"v2";
+if(!["v2","v2.1"].includes(traceVersion))throw Error("invalid PCB_TRACE_VERSION");
+const T=traceVersion==="v2.1"?T21:T2;
 const [mode,input,preds,out,extra]=process.argv.slice(2);
 const read=f=>fs.readFileSync(f,"utf8").split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const write=(f,rows)=>fs.writeFileSync(f,rows.map(r=>JSON.stringify(r)).join("\n")+"\n",{flag:"wx"});

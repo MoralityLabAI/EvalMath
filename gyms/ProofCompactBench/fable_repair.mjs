@@ -4,6 +4,9 @@ import {createHash} from "node:crypto";
 
 const PRICE={"claude-fable-5-2":{input:8,output:40},"claude-fable-5-1":{input:10,output:50}};
 const VERSION="2026-10-21";
+const traceVersion=process.env.PCB_TRACE_VERSION??"v2";
+if(!["v2","v2.1"].includes(traceVersion))throw Error("invalid PCB_TRACE_VERSION");
+const PACKET_SCHEMA="proofcompactbench-decision-"+traceVersion;
 const REPAIR_SYSTEM=[
  "You are revising a mathematical research decision record for ProofCompactBench after receiving independent verifier feedback on your initial proposal.",
  "Return one JSON object and nothing else, with exactly id, answer, evidence, alternative, explanation, claimed_optimal, confidence.",
@@ -20,7 +23,7 @@ const append=(file,obj)=>{const fd=fs.openSync(file,"a",0o600);try{fs.writeSync(
 
 const publicKeys=["id","root","split","family","task","input","claim_type","trace_schema","decision_task","evidence_fields","response_contract"].sort();
 function packetCheck(p){
- need(p&&Object.keys(p).sort().join(",")===publicKeys.join(",")&&p.trace_schema==="proofcompactbench-decision-v2"&&p.claim_type==="exact_synthetic"&&["factoring","scheduling","retention","uniform","continuation","repair"].includes(p.family)&&["train","calibration","dev_test","private"].includes(p.split),"requires explanation-enabled public packet; never send gold");
+ need(p&&Object.keys(p).sort().join(",")===publicKeys.join(",")&&p.trace_schema===PACKET_SCHEMA&&p.claim_type==="exact_synthetic"&&["factoring","scheduling","retention","uniform","continuation","repair"].includes(p.family)&&["train","calibration","dev_test","private"].includes(p.split),"requires explanation-enabled public packet; never send gold");
  function inspect(x){if(!x||typeof x!=="object")return;for(const [k,v] of Object.entries(x)){need(!["gold","optimum","gold_answer","teacher_answer","solution"].includes(k),"possible gold leakage");if(k==="answer"){need(typeof v==="string","nested answer must be contract description")}inspect(v)}}
  inspect(p);
  return p;
