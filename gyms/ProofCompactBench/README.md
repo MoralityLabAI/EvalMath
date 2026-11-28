@@ -45,3 +45,30 @@ For Aleph post-training: compare fixed recurrent depth, learned stopping, matche
 ## Evidence
 
 The core self-test executed in the session JS engine: 576/576 public reference certificates, 192/192 additional stress certificates; 9 rejection/relabel/missing-answer controls. Native menu receipt validator passed 8 synthetic controls, including a smaller parent with larger closure. Hosted CI separately replays actual CLI operations. See receipt.json.
+
+## Fable API decision-trace lane (v2)
+
+This is the explanation-required teacher path. The legacy bench.mjs certificate-only interface remains for regression compatibility. The trace grader requires six distinct explanatory sections with at least 270 words combined (target 450–850), a final typed certificate, exact task-specific evidence, a distinct alternative certificate and its checked feasibility/cost, an optimality claim and confidence. Explanations should be reader-facing mathematical research records: decisions, derivation, alternatives, reproducible checks, limitations and falsifiable next experiments. No private thinking transcripts are collected. Numerical evidence and the alternative are independently recomputed; prose completeness is checked mechanically but mathematical truth and usefulness of prose require independent review. Padding cannot establish proof quality. Only optimal, fully accepted train-root records can be exported as candidates. Never supervise unreviewed prose as truth.
+
+Run from the EvalMath root:
+
+    cd gyms/ProofCompactBench
+    node trace.mjs self-test
+    node fable.mjs self-test
+    node bench.mjs build-public ./dataset
+    node trace.mjs packets ./dataset/train.gold.jsonl ./train.trace.public.jsonl
+    node fable.mjs preview ./train.trace.public.jsonl ./preview --limit 24 --effort high --max-tokens 12000
+
+Preview is offline and costs zero. It writes exactly the public request payloads, for inspection before a paid run. For the actual Anthropic API, set ANTHROPIC_API_KEY through your shell or secret manager; never store it in Git or the output files. The runner defaults to claude-fable-5-2 and supports claude-fable-5-1 as an explicit alternative. Uses Anthropic Messages SSE, API version 2026-10-21, adaptive effort, no sampling overrides or tools. Check account model access and pricing before running. Model information: https://platform.claude.com/docs/en/models/fable-5-2/overview . Pricing assumptions as of 2026-11-29: Fable 5.2 $8/$40 per million input/output tokens; 5.1 $10/$50. Adaptive thinking can consume the output cap; only final visible text is retained. Review provider retention and terms, especially permission for downstream model training, before using any outputs in DataGoblin.
+
+    node fable.mjs plan ./train.trace.public.jsonl ./plan --limit 24 --effort high --max-tokens 12000
+    node fable.mjs run ./train.trace.public.jsonl ./fable-run --model claude-fable-5-2 --effort high --limit 24 --max-tokens 12000 --max-usd 15 --execute
+
+Plan uses the provider token-count endpoint, no generation. Run requires explicit --execute and a local dollar ceiling. Before each generation, count input, reserve estimated input + margin and maximum output cost, and durably log the reservation. The local estimate is not a hard provider billing guarantee; set your account/workspace spending cap separately. Sequential calls, no automatic retries, no unbounded continuation. Ambiguous API failure stops the run and retains its full reservation; malformed or truncated output is logged separately and receives no trace credit. New output directories are required; use --offset for additional batches and reconcile previous IDs before resuming. Each batch writes a manifest, ledger, final visible responses, parsed predictions and summary. Keep all run artifacts outside public Git. Use --effort xhigh or max only as a deliberate comparison with budget. The API path is for the six exact synthetic task families; arbitrary native Lean rewrites and native receipt choice are separate lanes, not sent to Fable by this runner.
+
+For partial batches, grade against the full train set (unattempted tasks count as missing), or a locally selected matching gold slice. No gold goes to the API.
+
+    node trace.mjs grade ./dataset/train.gold.jsonl ./fable-run/predictions.jsonl ./trace-score.json
+    node trace.mjs export-train ./dataset/train.gold.jsonl ./fable-run/predictions.jsonl ./teacher-candidates.jsonl
+
+The export contains only optimal accepted train certificates, structured facts, alternative and unreviewed attributed teacher explanations. Retain native and finite evidence boundaries. Before admitting text into Aleph, check provider rights, manually or independently review prose, retain model provenance and API usage from the ledger, deduplicate, tokenize and admit against the existing mixture. Zero tokens are admitted by the gym. A Fable run is not itself an independent verifier.
