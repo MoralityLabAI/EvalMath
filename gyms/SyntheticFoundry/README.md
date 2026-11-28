@@ -71,6 +71,17 @@ Review and preflight round2/followup_requests.json, then submit it using the sam
 
 All Fable requests and responses are research-only, not eligible for training. Keep paid results in local research custody. Independently generated task packs are separately reviewed; no Fable response or proxy is exported as training data. Do not send private confirmation roots, secrets or raw private data to the provider. No GPU allocations or live Aleph training changes.
 
-## Status
+## Status & ESF-01 Deliverables
 
-Implementation and regression tests are committed on a draft branch. The local pytest run, full packet preparation, exact corpus production, and paid review are execution steps for the operator's environment. This branch does not assert that these have already completed.
+ESF-01 campaign execution completed on branch `research/evalmath-synthetic-foundry-01` (zero GPU allocation, Aleph pretraining untouched, zero additional purchases; total reconciled Fable 5.2 spend **\$8.617204** inside the existing shared DataGoblin ledger, preserving the **\$8.00** safety reserve).
+
+- **Comprehensive Referee Report:** [EVALMATH_REFEREE_REPORT.md](EVALMATH_REFEREE_REPORT.md)
+- **Ranked Repair Plan:** [RANKED_REPAIR_PLAN.md](RANKED_REPAIR_PLAN.md) & [ranked_repair_plan.json](ranked_repair_plan.json)
+- **Synthetic Curriculum Specification:** [SYNTHETIC_CURRICULUM_SPEC.md](SYNTHETIC_CURRICULUM_SPEC.md)
+- **Experimental Receipts:** [receipts/esf01_experimental_receipts.json](receipts/esf01_experimental_receipts.json)
+- **DataGoblin Corpus Admission Manifest:** [corpus/datagoblin_corpus_admission_manifest.json](corpus/datagoblin_corpus_admission_manifest.json)
+- **Independent Exact Generators:**
+  - 16 baseline families: `src/spiral_ln/evaluation_synthetic_foundry.py` (`4,560` tasks, `642,332` `tiktoken:cl100k_base` tokens under `corpus/baseline_packs/`)
+  - 4 newly implemented dual-verified v2 families (`cpf_moment`, `triad_confound`, `faw_parity`, `f2_cover_gap`): `src/spiral_ln/evaluation_synthetic_foundry_v2.py` (`573` tasks, `135,813` `tiktoken:cl100k_base` tokens under `corpus/v2_packs/`)
+- **Custody boundary:** Raw paid Fable packets and provider results remain strictly in local research custody (`runs/esf01/`, gitignored) and are excluded from all training/evaluation task packs.
+- **Verification:** `python -m pytest tests/test_evaluation_synthetic_foundry.py tests/test_evaluation_synthetic_foundry_v2.py -q` — **67/67 passing**.

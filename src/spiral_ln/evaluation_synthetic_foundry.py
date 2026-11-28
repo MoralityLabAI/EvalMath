@@ -241,8 +241,9 @@ def solve(family, x):
         from spiral_ln.evaluation_leak_capacity import collision_counts_direct, collision_counts_lattice
         s=tuple(map(tuple,x["support"])); f=tuple(map(tuple,x["faces"])); cap=tuple(x["sizes"])
         a=collision_counts_direct(s,f,cap); b=collision_counts_lattice(s,f,cap)
-        assert a==b
+        assert a==(b["joint_record_pairs"],b["observed_record_pairs"])
         joint,separate=a
+        assert b["strict"]==(separate>joint) and b["collision_ratio"]==F(separate,joint)
         return serial({"joint_pairs":joint,"margin_pairs":separate,
                        "collision_exists":separate>joint,"collision_ratio":F(separate,joint)})
     if family == "patch":

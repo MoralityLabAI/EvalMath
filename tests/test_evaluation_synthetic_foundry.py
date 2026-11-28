@@ -5,7 +5,7 @@ from random import Random
 import pytest
 
 from spiral_ln.evaluation_synthetic_foundry import (
-    FAMILIES, PROFILES, digest, generate, make_case, solve, task, write_pack,
+    FAMILIES, PROFILES, digest, generate, make_case, score_pack, solve, task, write_pack,
 )
 
 
@@ -75,3 +75,26 @@ def test_regret_and_risk_invariants():
                 assert F(r["risk_before"])>=F(r["risk_after"])
             else:
                 assert F(r["minimum_regret"])+F(r["optimal_success"])==1
+
+
+def test_score_pack_exact_and_missing():
+    pub, gold = generate(["judge", "capacity"], "baseline", 4, 99, "development")
+    preds = [{"task_id": g["task_id"], "answer": g["answer"]} for g in gold[:-1]]
+    s = score_pack(pub, gold, preds)
+    assert s["total"] == len(pub)
+    assert s["correct"] == len(pub) - 1
+    assert s["accuracy"] == str(F(len(pub) - 1, len(pub)))
+    assert sum(v["missing"] for v in s["families"].values()) == 1
+    with pytest.raises(ValueError):
+        score_pack(pub, gold, preds + [{"task_id": "unknown", "answer": {}}])
+
+
+def test_judge_discriminating_predicates_f1_f2_f3():
+    # Wave 2 / Synthesis discriminating fixtures separating Predicate A (d>=c, observed>=1-err)
+    # from Predicate B (d>=b, observed>=true_accuracy).
+    f1 = solve("judge", {"joint_counts": [4, 0, 3, 1]})
+    assert f1["observed_accuracy"] == "5/8" and f1["ceiling_reached"] is False
+    f2 = solve("judge", {"joint_counts": [6, 6, 1, 3]})
+    assert f2["observed_accuracy"] == "9/16" and f2["ceiling_reached"] is True
+    f3 = solve("judge", {"joint_counts": [9, 3, 2, 2]})
+    assert f3["observed_accuracy"] == "11/16" and f3["ceiling_reached"] is True
