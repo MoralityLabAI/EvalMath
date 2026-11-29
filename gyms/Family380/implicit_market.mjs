@@ -80,6 +80,42 @@ const implicitMarket380=function implicitMarket380(solve){
  let R=10n**30n,g=groups[0],c=fresh(g,R)[0],y=[1,-2],z=[-1,1],opts=options(g,y,[]);
  let v=utility(c,opts,g,y,[],R),p=update(c,opts,z,4,R);
  check(p.reduce((a,b)=>a+b.mom[0],0n)===c.mom[0],"wide mass");
- return {summaries,per_expert_wealth_checks:parity,max_cells:maxcells,large_range:R.toString(),wide:{experts:c.mom[0].toString(),cells:p.length,value2:v.val.toString(),subgradient2:v.slope.map(String)},scope:"exact utility, lex-first subgradient, worst-tie wealth update for selected structural groups and specified probe history; market optimization and recursive investment not implemented"};
+
+ // Recursive split/recombine primitive: two internal nodes, one probe each,
+ // fixed proposals and labels, a leaf returns its investment unchanged.
+ // Paper constants c=1/16384, eta=1/16. This is a primitive check, not a
+ // shortened version of the theorem's certified schedule.
+ const B=16384n,investment=[];
+ for(const R of [1,2]){
+   const baseHistory=[[1,-1]],parentProbe={y:[-3,1],hist:baseHistory,z:[1,-1]},childProbe={y:[2,3],hist:baseHistory.concat([[-3,1]]),z:[1,1]};
+   let cases=0,regions=0,den=16n*B*B,wealth=0n,explicitWealth=0n;
+   for(const group of groups){
+     const d=group.pivot?5:4,base=fresh(group,R)[0],po=options(group,parentProbe.y,parentProbe.hist),co=options(group,childProbe.y,childProbe.hist);
+     const parent=update(base,po,parentProbe.z,d,R),child=update(base,co,childProbe.z,d,R);
+     const combined=[];
+     for(const p of parent)for(const c of child){
+       const rows=p.rows.concat(c.rows),mom=solve(R,d,rows).moments.map(BigInt);
+       if(!mom[0])continue;
+       // Retained parent market: (B-1)/B * (16+gp)/16.
+       // Child returned share: 1/B * [(B-1)/B*(16+gc)/16 + 1/B].
+       const w=(B-1n)*B*p.w+(B-1n)*c.w+16n*base.w;
+       combined.push({rows,mom,w});wealth+=w*mom[0];
+     }
+     check(combined.reduce((s,c)=>s+c.mom[0],0n)===base.mom[0],"recursive partition coverage");
+     for(const e of enumerate(group,R)){
+       const pg=Math.min(...active(e,po).active.map(o=>payoff(o,parentProbe.z)));
+       const cg=Math.min(...active(e,co).active.map(o=>payoff(o,childProbe.z)));
+       const expected=(B-1n)*B*BigInt(16+pg)+(B-1n)*BigInt(16+cg)+16n;
+       const matches=combined.filter(c=>c.rows.every(([i,j,k])=>BigInt(e.a[i]-e.a[j])<=k));
+       check(matches.length===1&&matches[0].w===expected,"recursive exact per-expert parity");
+       explicitWealth+=expected;cases++;
+     }
+     regions+=combined.length;
+   }
+   check(wealth===explicitWealth,"recursive total parity");
+   investment.push({R,experts:cases,cells:regions,common_denominator:String(den),wealth_numerator:String(wealth)});
+ }
+
+ return {investment,summaries,per_expert_wealth_checks:parity,max_cells:maxcells,large_range:R.toString(),wide:{experts:c.mom[0].toString(),cells:p.length,value2:v.val.toString(),subgradient2:v.slope.map(String)},scope:"exact utility, lex-first subgradient, worst-tie wealth update for selected structural groups and specified probe history; market optimization and recursive investment not implemented"};
 };
 console.log(JSON.stringify(implicitMarket380(solve),null,2));
