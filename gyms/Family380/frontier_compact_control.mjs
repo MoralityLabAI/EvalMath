@@ -17,9 +17,9 @@ const compactControl380=function compactControl380(G,S,C,K){
  const stateKey=(i,s)=>ser([i,s.payload===null?null:typeof s.payload==="string"?s.payload:Array.from(s.payload),s.lastFallback]);
  const payloadSize=s=>s.payload?.length??0;
  const sum=(x,k)=>x.reduce((s,r)=>s+(r[k]??0),0);
- function execute(root,epoch,state,a,format,cap,{audit=null,live=false}={}){
+ function execute(root,epoch,state,a,format,cap,{audit=null,live=false,precheck=false}={}){
   const {N,R}=root,{history,batch}=epoch,scope=modal(batch);let payload=state.payload,cache=null,priorDecode=null;
-  let w={work:0,nodes:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,comparison_checks:0,suffix_checks:0,prefix_checks:0,lookup_checks:0,serialization_units:0,cache_bytes:0,peak_candidate_bytes:0,builds:0,repairs:0,build_failures:0,over_cap:0,incomplete:0,evictions:0,cache_uses:0,unknowns:0,fallbacks:0,point_calls:0,correct:0,requests:batch.length,encoded_bytes:0,decoded_bytes:0,measured_ints:0,written_ints:0,read_ints:0,copied_bytes:0,history_hits:0,record_hits:0,validated_records:0,validated_history:0,decoded_records:0,decoded_history:0,avoided_encode_bytes:0};
+  let w={work:0,nodes:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,comparison_checks:0,suffix_checks:0,prefix_checks:0,lookup_checks:0,serialization_units:0,cache_bytes:0,peak_candidate_bytes:0,builds:0,repairs:0,build_failures:0,over_cap:0,incomplete:0,evictions:0,cache_uses:0,unknowns:0,fallbacks:0,point_calls:0,correct:0,requests:batch.length,encoded_bytes:0,decoded_bytes:0,measured_ints:0,written_ints:0,read_ints:0,copied_bytes:0,history_hits:0,record_hits:0,validated_records:0,validated_history:0,decoded_records:0,decoded_history:0,avoided_encode_bytes:0,precheck_calls:0,precheck_label_tests:0,precheck_vetoes:0,precheck_lower_bytes:0};
   function charge(s){for(let k of ["nodes","relaxations","propagation_checks","anchor_relaxations","comparison_checks","suffix_checks"])w[k]+=s[k]??0}
   function point(r,fallback=false){
    if(fallback)w.fallbacks++;w.point_calls++;
@@ -34,6 +34,17 @@ const compactControl380=function compactControl380(G,S,C,K){
   else if(payload!==null)cache=read(payload);
   if(a==="U"||a==="S"){
    let focus=a==="U"?null:scope,prior=cache&&((focus===null&&cache.focus===null)||(focus!==null&&cache.focus!==null&&scopeKey(focus)===scopeKey(cache.focus)))?cache:null;
+   let veto=false;
+   if(precheck&&format==="binary"){
+    const possible=new Set();
+    function legal(h){for(let q of history){w.precheck_label_tests++;if(!S.compatible(h,q,q.label))return false}return true}
+    for(let j=0;j<2*N;j++){let h=Array(2*N).fill(null);h[j]=-R;if(legal(h))possible.add(j)}
+    if(cache)for(let r of cache.records)if(legal(r.witness))for(let j=0;j<2*N;j++)if(r.witness[j]!==null)possible.add(j);
+    w.precheck_calls++;w.precheck_lower_bytes=K.minBytes(N,R,history,focus,[...possible]);
+    veto=w.precheck_lower_bytes>cap;
+   }
+   if(veto){w.precheck_vetoes++}
+   else{
    if(prior){w.repairs++;w.prefix_checks+=prior.history.length*N}else w.builds++;
    let f=G.anchorFrontier(N,R,history,{focus,prior,nodeCap:3000});charge(f.stats);
    if(audit)audit(f,root,epoch);
@@ -55,6 +66,7 @@ const compactControl380=function compactControl380(G,S,C,K){
     // epoch must decode the sole retained serialized payload.
     cache=receipt(f)
    }else{w.build_failures++;if(f.status!=="complete")w.incomplete++;else w.over_cap++}
+   }
   }
   w.cache_bytes=payload?.length??0;ck(w.cache_bytes<=cap,"retained cap");
   for(let r of batch){
@@ -85,7 +97,7 @@ const compactControl380=function compactControl380(G,S,C,K){
   enumerate(top.id,0);ck(leaves===4**root.epochs.length&&best===top.value,"DP enumeration");
   return {top,states,transitions,work,leaves}
  }
- function policy(root,format,cap,arm,teacherGraph=null,{live=false,audit=null}={}){
+ function policy(root,format,cap,arm,teacherGraph=null,{live=false,audit=null,precheck=false}={}){
   let state=init(),rows=[],actions={P:0,T:0,U:0,S:0},id=teacherGraph?.top.id??-1;
   for(let i=0;i<root.epochs.length;i++){
    let a;
@@ -96,7 +108,7 @@ const compactControl380=function compactControl380(G,S,C,K){
    else if(arm==="cap_band")a=cap<=512?"P":cap<=1024?"S":state.payload===null?"U":"T";
    else if(arm==="DP"){let row=teacherGraph.states[id];ck(stateKey(i,state)===stateKey(i,row.s),"DP state");a=row.edges[row.best].a}
    else throw Error("unknown policy");
-   let o=execute(root,root.epochs[i],state,a,format,cap,{live,audit});
+   let o=execute(root,root.epochs[i],state,a,format,cap,{live,audit,precheck});
    if(teacherGraph){let r=teacherGraph.states[id],e=r.edges.find(x=>x.a===a);ck(e.cost===o.work.work,"policy DP replay");id=e.next}
    state=o.next;rows.push(o.work);actions[a]++
   }
