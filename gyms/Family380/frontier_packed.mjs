@@ -14,7 +14,7 @@ export const packedFrontier380=function packedFrontier380(){
   ck(byte()===0x46&&byte()===0x33&&byte()===1,"magic/version");let status=statusCode(),N=count(u(),MAX_N,"dimension");ck(N>0,"dimension");
   let R=u(),tag=byte();ck(tag===0||tag===1,"scope tag");let scope=tag===1?mask(N):null;
   const focus=scope===null?null:Array.from({length:N},(_,i)=>i).filter(i=>bit(scope,i));
-  const n=count(u(),payload.length,"history");ck(trace===null||Array.isArray(trace)&&trace.length>=n,"history truncated");
+  const n=count(u(),payload.length,"history"),historySpans=[];ck(trace===null||Array.isArray(trace)&&trace.length>=n,"history truncated");
   const stats={open_bytes:0,open_ints:0,indexed_records:0,prefix_checks:0,lookup_calls:0,lookup_bytes:0,lookup_ints:0,focus_slot_tests:0,suffix_slot_tests:0,materializations:0,number_calls:0,bigint_calls:0,number_suffix_scans:0,bigint_suffix_scans:0};
   const abs=x=>x<0n?-x:x;
   function query(q,labels=false){
@@ -27,19 +27,20 @@ export const packedFrontier380=function packedFrontier380(){
    return {D:fast?Number(D):D,signed,fast,label:labels?q.label:null,rawD:D,rawNum:num}
   }
   for(let k=0;k<n;k++){
-   const D=u();ck(D>0n,"history denominator");
-   let q=trace===null?null:query(trace[k],true);
-   for(let i=0;i<N;i++){let x=unzig(u());if(q){stats.prefix_checks++;ck(x*q.rawD===q.rawNum[i]*D,"history prefix price mismatch")}}
+   let hStart=p,identical=true;const D=u();ck(D>0n,"history denominator");
+   let q=trace===null?null:query(trace[k],true);if(q&&q.rawD!==D)identical=false;
+   for(let i=0;i<N;i++){let x=unzig(u());if(q){stats.prefix_checks++;ck(x*q.rawD===q.rawNum[i]*D,"history prefix price mismatch");if(x!==q.rawNum[i])identical=false}}
    let at=mask(N);
    if(q)for(let i=0;i<N;i++)ck((bit(at,i)?1:-1)===q.label[i],"history prefix label mismatch");
+   historySpans.push(q&&identical?[hStart,p]:null);
   }
   const m=count(u(),payload.length,"records"),index=[];
   for(let k=0;k<m;k++){
-   let slot=count(u(),2*N-1,"anchor"),support=mask(2*N);
+   let rowStart=p,slot=count(u(),2*N-1,"anchor"),support=mask(2*N);
    ck((scope===null||!bit(scope,slot>>1))&&bit(support,slot),"anchor domain");
    let start=p,anchor=null;
    for(let j=0;j<2*N;j++)if(bit(support,j)){let v=u();ck(v<=2n*R,"demand range");if(j===slot)anchor=v-R}
-   index.push({slot,support,start,end:p,anchor});
+   index.push({slot,support,rowStart,start,end:p,anchor});
   }
   ck(p===payload.length,"trailing bytes");
   stats.open_bytes=p;stats.open_ints=ints;stats.indexed_records=index.length;
@@ -87,7 +88,30 @@ export const packedFrontier380=function packedFrontier380(){
    }
    return result({status:status==="complete"&&stale===0?"certified":"unknown"})
   }
-  return {N,R,focus,status,historyLength:n,recordCount:m,matches,lookup,stats};
+  // Same-scope repair: old complete anchor groups remain complete if
+  // every retained witness passes the suffix. Preserve their raw rows.
+  // Only surviving witnesses in dirty groups become graph seed objects.
+  function repairPlan(target){
+   ck(trace!==null&&status==="complete","repair requires complete prefix-bound prior");
+   ck((target===null&&focus===null)||(target!==null&&focus!==null&&matches(target)),"repair scope mismatch");
+   let dirty=new Set(),valid=[],suffixChecks=0,staleRecords=0,cleanRows=[],seeds=[],seedSpans=new Map(),materialized=0;
+   const before={...stats};
+   for(let row of index){
+    let ok=true;for(let q of suffix){suffixChecks++;if(!suffixValid(row,q)){ok=false;break}}
+    if(ok)valid.push(row);else{dirty.add(row.slot);staleRecords++}
+   }
+   for(let row of valid){
+    const raw=payload.subarray(row.rowStart,row.end);
+    if(!dirty.has(row.slot)){cleanRows.push({slot:row.slot,raw});continue}
+    let witness=Array(2*N).fill(null);scan(row,false,(j,v)=>{witness[j]=v});materialized++;
+    const relative=[];for(let i=0;i<2*N;i++)if((i>>1)!==(row.slot>>1)&&(target===null||target.includes(i>>1)))relative.push([i,witness[i]===null?null:witness[i]-row.anchor]);
+    const r={slot:row.slot,demand:row.anchor,relative,witness};seeds.push(r);seedSpans.set(r,raw);
+   }
+   const anchors=[...dirty].sort((a,b)=>a-b),eligible=target===null?2*N:2*(N-target.length);
+   return {subsetPlan:{anchors,seeds,cleanCount:cleanRows.length},cleanRows,seedSpans,stats:{prior_records:index.length,retained_records:valid.length,stale_records:staleRecords,suffix_checks:suffixChecks,clean_anchors:eligible-anchors.length,dirty_anchors:anchors.length,repair_materializations:materialized,repair_read_bytes:stats.lookup_bytes-before.lookup_bytes,repair_read_ints:stats.lookup_ints-before.lookup_ints,repair_suffix_slot_tests:stats.suffix_slot_tests-before.suffix_slot_tests}};
+  }
+  function historyRows(){return historySpans.map(span=>span===null?null:payload.subarray(span[0],span[1]))}
+  return {N,R,focus,status,historyLength:n,recordCount:m,matches,lookup,repairPlan,historyRows,stats};
  }
  return {open}
 };
