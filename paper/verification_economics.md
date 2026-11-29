@@ -29,6 +29,8 @@ Routing squared Bayes risk: 1/4 with no probe or flag only, 3/16 with A only, ze
 
 ## Independent audit and next gates
 
+See [VESC-06/08B independent evidence acquisition](vesc_independent_evidence.md) for the exact common-mode fault and adaptive diagnostic control extension.
+
 The oracle enumerates feasible adaptive tree outcome pairs without Bellman maximization, and compares accuracy and expected spend at all ten world-budget cells. Fixed schedules enumerate probe subsets. The receipt asserts the explicit frontiers and squared risks. Reproduce from repo root:
 
     python src/spiral_ln/evaluation_vesc.py
