@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "vesc_utility": ("scripts/verify_vesc_utility.py", "output/evaluation_vesc/vesc_14.json", [], False),
     "vesc_columns": ("scripts/verify_vesc_columns.py", "output/evaluation_vesc/vesc_13.json", [], False),
     "vesc_asymmetric": ("scripts/verify_vesc_asymmetric.py", "output/evaluation_vesc/vesc_12.json", [], False),
     "vesc_frontier": ("scripts/verify_vesc_frontier.py", "output/evaluation_vesc/vesc_11.json", [], False),
