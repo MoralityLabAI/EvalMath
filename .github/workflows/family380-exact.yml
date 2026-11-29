@@ -21,7 +21,7 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy frontier_packed_repair_audit frontier_packed_repair_policy; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
@@ -32,6 +32,8 @@ jobs:
           node -e 'const r=require("/tmp/family380/frontier_compact_bench.json"); console.log("FAMILY380_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed}))}));'
           node --expose-gc gyms/Family380/frontier_packed_bench.mjs > /tmp/family380/frontier_packed_bench.json
           node -e 'const r=require("/tmp/family380/frontier_packed_bench.json"); console.log("FAMILY380_PACKED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix}))}));'
+          node --expose-gc gyms/Family380/frontier_packed_repair_bench.mjs > /tmp/family380/frontier_packed_repair_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_packed_repair_bench.json"); console.log("FAMILY380_REPAIR_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})),repair:r.repair.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes}))}));'
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -117,6 +119,21 @@ jobs:
             const pb=JSON.parse(fs.readFileSync(p+"frontier_packed_bench.json","utf8"));
             assert.ok(pb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===pb.reps));
             assert.ok(pb.lookup.every(r=>r.lookups===pb.lookup[0].lookups&&r.checksum===pb.lookup[0].checksum&&r.samples.length===pb.reps));
+            const ra=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_audit.json","utf8"));
+            assert.equal(ra.counts.repairs,771);
+            assert.equal(ra.counts.payload_checks,771);
+            assert.equal(ra.counts.work_field_checks,6168);
+            assert.equal(ra.counts.duplicate_zero_graph,96);
+            assert.equal(ra.counts.scaled_history,96);
+            const rp=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_policy.json","utf8"));
+            assert.equal(rp.audit.epochs,576);
+            assert.equal(rp.audit.exact_classifications,25344);
+            assert.equal(rp.audit.payload_checks,1728);
+            assert.equal(rp.rows.length,12);
+            assert.ok(rp.rows.every(r=>r.expanded.work===r.packed.work&&r.expanded.work===r.repair.work&&r.expanded.work===r.repair_bigint.work&&r.repair.decoded_records===0&&r.repair_bigint.decoded_records===0));
+            const rb=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_bench.json","utf8"));
+            assert.ok(rb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===rb.reps));
+            assert.ok(rb.repair.every(r=>r.repairs===rb.repair[0].repairs&&r.nodes===rb.repair[0].nodes&&r.bytes===rb.repair[0].bytes&&r.samples.length===rb.reps));
           '
       - uses: actions/upload-artifact@v4
         with:
