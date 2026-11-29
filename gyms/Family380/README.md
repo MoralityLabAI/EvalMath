@@ -445,3 +445,42 @@ Both myopic and DP are privileged diagnostics; reported costs exclude finding th
 Post-exposure diagnosis: all 12 teacher costs are identical at 2048 and 4096. Three of 12 roots change fitted horizon action sequence as cap increases. Seed 38017103 (shifting focus) accounts for 41492 of the 43137 aggregate high-cap increase: SSS costs 5285 at 2048, UTT costs 46777 at 4096, exact optimum SSU costs 4935 at either cap. This localizes a cap-sensitive learned decision failure, not proof that cap conditioning itself is the causal mechanism. Both fitted policies have substantial regret; myopic is a strong oracle comparator. Future work: train direct normalized action advantage/regret rather than raw Q magnitude, use the same training states and cap-aware admission, separate construction-cost tails from repeated lookup costs, and prospectively check invariance under nonbinding caps on new roots. No post-exposure fit selection performed here.
 
 V8 source tests and export uniqueness checks completed after fixing an initial JavaScript constant reassignment in regression normalization. Native Node CLI and hosted CI remain to be verified; workflow extended with teacher and training-export assertions. This is public symbolic/fitted-policy engineering evidence; no native neural mechanism, measured runtime, process-memory guarantee or scientific confirmation. No protected roots or paid inference.
+
+
+## EXTREMAL-17: advantage-centered targets and nonbinding-cap invariance
+
+Frozen design: [FRONTIER_ADVANTAGE_REGISTRATION.md](FRONTIER_ADVANTAGE_REGISTRATION.md). Reproduce:
+
+```sh
+node gyms/Family380/frontier_advantage.mjs --summary
+node gyms/Family380/frontier_advantage.mjs --jsonl > frontier-advantage-public.jsonl
+```
+
+Same exact P/T/U/S transition semantics, three epochs and four retained JSON-byte caps as EXTREMAL-16, cross-scope off. New public training roots 38018000..38018023 and development roots 38018100..38018115. All reachable teacher states used; all fits fixed before scoring. 936 training states from 96 root/cap configurations, 3744 immediate/Q action-cost pairs, 6144 enumerated action sequences on executed DAGs, 44572/44572 exact transition classifications, 346 failed build candidates charged, 87 states with strictly costlier immediate action preferred by the clairvoyant optimal continuation. Offline teacher work 4744808 proxy units/92502 graph nodes; development teacher search costs 6912003 proxy units (excluding separate optimal-path replay). The teacher sees realized future requests, students do not.
+
+Matched 25-feature ridge regressions with lambda 2. Four-head fits have 104 coefficients; six pairwise heads 156. Let V=min_a Q_a. Targets: log1p immediate, log1p Q, centered log1p Q minus log1p V, asinh((Q-V)/(1+V)), sqrt(Q-V), and signed pairwise asinh((Q_i-Q_j)/(1+V)). Pairwise heads sum signed scores by action. Centered log is an algebraic null: since all heads share the same regularized linear fitting operator, subtracting a common target subtracts the same predicted score from all actions. Also log1p((Q-V)/(1+V)) equals centered log1p Q exactly, which is why the nonlinear relative transform uses asinh. Numerical null verification: 4662 score-gap comparisons, maximum error 1.327e-13, zero sequence mismatches over all 64 root/cap development configurations.
+
+Two predeclared heuristic cap-saturation arms use min(cap,2048) in the cache-byte ratio and log2-cap feature both at training and inference. The actual environment always uses the true cap. This is not a general certified nonbinding threshold. Comparing full reachable transition signatures (state receipt including record order, immediate cost, failed flag, retained bytes, successor) at 2048 and 4096 shows equality for all 16 development roots. When the graphs and starting state coincide, identical transformed features imply identical deterministic decisions by induction over the three epochs. Both saturated fits satisfy this exactly. Unsaturated immediate/raw-Q/centered/relative/absolute/pairwise fits change action sequences on 7/4/4/4/12/7 roots respectively. Saturation removes this measured high-cap sensitivity, without assuming equivalence when the cap changes actual admissibility.
+
+Selected-trajectory work proxy, 16 paired roots and 528 classifications per arm/cap:
+
+| arm | 512 | 1024 | 2048 | 4096 | all |
+|---|---:|---:|---:|---:|---:|
+| point |121391|121391|121391|121391|485564|
+| transport |187719|79491|60618|60618|388446|
+| scoped |140295|54478|54478|54478|303729|
+| cap-band |121391|54478|60618|60618|297105|
+| exact myopic |118081|44001|40911|40911|243904|
+| clairvoyant DP |117870|43029|37718|37718|236335|
+| immediate |129886|54728|54704|53147|292465|
+| raw Q |132377|50898|48471|49980|281726|
+| centered log |132377|50898|48471|49980|281726|
+| relative |132377|51793|48471|49980|282621|
+| absolute |127137|52107|60943|59061|299248|
+| pairwise |132377|51760|48471|52566|285174|
+| relative saturated |131872|51793|48858|48858|281381|
+| pairwise saturated |131872|51760|48997|48997|281626|
+
+All 29568 selected decisions correct, retained receipt bytes within cap, telescoping action regret equals total cost minus DP on every root. Raw horizon fit saves 3.67% proxy vs matched immediate on these new roots, unlike EXTREMAL-16. No substantive advantage-target gain relative to raw Q: relative saturated differs by only 345 proxy units (~0.12%), unsaturated relative and pairwise lose, absolute sqrt loses considerably. Saturation is useful for invariance, not evidence of superior net speed. Relative saturated improves 5.29% vs the fixed cap-band policy overall, but incurs 26 failed builds at 512 and one at 1024. At 512 pointwise wins over every learned arm. A four-head policy uses 19968 MACs across all 192 decisions; pairwise uses 29952 MACs and 2304 score additions. Feature extraction and controller work are reported separately, not charged to the reference graph/serialization work proxy; no wall-clock claim. Myopic and DP are privileged diagnostics whose search costs are not included in selected work. No significance, neural efficacy, or causal mechanism claim; all roots public and correlated across arms/caps. No model selection on new development roots. The 936 training-only packets have unique observable inputs and exact action costs, regret, integer relative-regret denominator, pairwise gaps and cap/verification checks. No generated JSONL committed. Native Family380 and general CI passed for EXTREMAL-16 head eea8647; new EXTREMAL-17 code replayed in V8 and native workflow extended. No protected roots or paid inference.
+
+Next: combine the previous sound preconstruction admission bound with the saturated horizon policy, fit size prediction from training states, and test matched gated/ungated arms prospectively. The 512-byte rejection tail remains the main engineering failure. If improving runtime is the goal, measure end-to-end wall clock and process memory rather than only the graph proxy.
