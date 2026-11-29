@@ -1,0 +1,17 @@
+name: EVALSA-09 scaling reference
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa09/**'
+      - '.github/workflows/evalsa09.yml'
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa09/run.mjs --check
