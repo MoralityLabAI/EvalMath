@@ -70,7 +70,7 @@ const admission380=function admission380(G,S,C){
    else{
     ck(["cost_only","hard_gate","size_gate"].includes(arm),"arm");
     f=features(c,cap,root,e,state);stats.precheck_labels+=f.bound.checks;
-    pred=fit.predict(f.x);stats.macs+=(arm==="size_gate"?6:4)*(fit.model.features+1);
+    pred=fit.predict(f.x);stats.macs+=6*(fit.model.features+1); // predict computes all six heads in every fitted arm
     let valid=[0,1];for(let i of [2,3]){
      let a=A[i];if(arm!=="cost_only"&&f.bound[a].bound>cap){stats.hard_skips++;continue}
      if(arm==="size_gate"&&Math.expm1(pred[i+2])>cap){stats.size_skips++;continue}valid.push(i)
