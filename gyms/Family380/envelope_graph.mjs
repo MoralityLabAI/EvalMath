@@ -159,5 +159,75 @@ export const fastEnvelope380=function fastEnvelope380(){
   return {a,exact:qs.every(q=>!violated(a,q)),stats}
  }
 
- return {solve,fullWitnesses,findWitness,dominance,capSweeps,serialize,eq,le,join};
+
+ // Within one witness graph, maximize nuisance anchor j, then find the
+ // least support/demands necessary to keep j present at its maximal value.
+ // This anchored vector maximizes a_j-a_i for every required focus slot
+ // simultaneously. Absent focus slots impose no restriction.
+ function anchoredMinimum(N,R,es,upper,j,stats){
+  const S=2*N,root=S;check(upper[j]!==null,"absent anchor");
+  const a=Array(S).fill(null);a[j]=upper[j];
+  for(let pass=0;pass<=S;pass++){
+   let changed=false;
+   for(const [u,v,w] of es){stats.anchor_relaxations++;
+    if(a[v]===null)continue;
+    const need=a[v]-w;
+    if(u===root){check(need<=0n,"root lower bound");continue}
+    const b=need>-R?need:-R;
+    if(a[u]===null||a[u]<b){check(upper[u]!==null&&b<=upper[u],"anchor exceeds upper");a[u]=b;changed=true}
+   }
+   if(!changed){check(a[j]===upper[j],"anchor changed");return a}
+  }
+  throw Error("anchored minimum failed to converge");
+ }
+ // Exact SAFE/UNSAFE partition of an integer numerator interval at a
+ // single varying focus coordinate. Every other numerator and the common
+ // positive denominator stay fixed. Returns UNKNOWN on incomplete search;
+ // only a completed result may authorize caching.
+ function sliceIntervals(N,R,trace,q,focus,lo,hi,{nodeCap=10000,envelope=null}={}){
+  R=BigInt(R);lo=BigInt(lo);hi=BigInt(hi);
+  const D=BigInt(q.denominator??2),y=(q.numerators??q.price2).map(BigInt),S=2*N,qs=queryRows(N,trace);
+  check(Number.isInteger(N)&&N>=1&&R>=0n&&D>0n&&y.length===N&&Number.isInteger(focus)&&focus>=0&&focus<N&&lo<=hi,"interval input");
+  const stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,anchors:0,leaves:0,pruned:0,skips:0},pieces=[];
+  let exhausted=false;
+  function covered(l,u){
+   const intervals=pieces.map(p=>[p.lo,p.hi]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+   let k=l;for(const [a,b] of intervals){if(b<k)continue;if(a>k)return false;if(b>=u)return true;k=b+1n}return false
+  }
+  function visit(j,es,chosen){
+   if(exhausted)return;
+   if(stats.nodes>=nodeCap){exhausted=true;return}
+   stats.nodes++;
+   const upper=solveDiff(N,R,es,stats);
+   if(upper[j]===null||D*upper[j]-signed(j,y)<=0n){stats.pruned++;return}
+   const a=anchoredMinimum(N,R,es,upper,j,stats);stats.anchors++;
+   const M=D*a[j]-signed(j,y);
+   let l=lo,u=hi,p=a[2*focus+1],m=a[2*focus];
+   if(p!==null){const b=D*p-M+1n;if(b>l)l=b}
+   if(m!==null){const b=M-D*m-1n;if(b<u)u=b}
+   if(l>u||covered(l,u)){stats.pruned++;return}
+   const t=qs.findIndex(q=>violated(a,q));
+   if(t<0){
+    pieces.push({lo:l,hi:u,slot:j,witness:a});stats.leaves++;return
+   }
+   check(!chosen.has(t),"selected constraint violated");
+   const row=qs[t],choices=row.good.filter(k=>upper[k]!==null).map(k=>({k,t:upper[k]===null?0n:row.D*upper[k]-signed(k,row.y)}));
+   choices.push({k:S,t:0n});choices.sort((x,y)=>x.t>y.t?-1:x.t<y.t?1:x.k-y.k);
+   const next=new Set(chosen);next.add(t);
+   for(const {k} of choices){visit(j,es.concat(edges(row,k,S)),next);if(exhausted||covered(l,u))break}
+  }
+  for(let j=0;j<S;j++){
+   if((j>>1)===focus)continue;
+   if(D*R-signed(j,y)<=0n||envelope&&(envelope[j]===null||D*envelope[j]-signed(j,y)<=0n)){stats.skips++;continue}
+   visit(j,[],new Set());
+   if(exhausted||covered(lo,hi))break;
+  }
+  if(exhausted)return {status:"unknown",safe:[],unsafe:[],witnesses:pieces,stats};
+  const sorted=pieces.map(p=>[p.lo,p.hi]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),unsafe=[];
+  for(const [l,u] of sorted){let last=unsafe.at(-1);if(last&&l<=last[1]+1n){if(u>last[1])last[1]=u}else unsafe.push([l,u])}
+  let safe=[],k=lo;for(const [l,u] of unsafe){if(k<l)safe.push([k,l-1n]);k=u+1n}if(k<=hi)safe.push([k,hi]);
+  return {status:"complete",safe,unsafe,witnesses:pieces,stats};
+ }
+
+ return {solve,fullWitnesses,findWitness,dominance,capSweeps,sliceIntervals,serialize,eq,le,join};
 };
