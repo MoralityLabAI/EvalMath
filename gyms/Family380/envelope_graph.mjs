@@ -54,7 +54,7 @@ export const fastEnvelope380=function fastEnvelope380(){
    R=BigInt(R);check(Number.isInteger(N)&&N>=1&&R>=0n,"domain");
    let qs=queryRows(N,trace),S=2*N,stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,pruned:0,leaves:0,branches:0,max_depth:0},best=Array(S).fill(null);
    function visit(es,chosen,depth){
-    if(++stats.nodes>nodeCap)throw Error("branch cap exceeded");
+    if(stats.nodes>=nodeCap){const err=Error("branch cap exceeded");err.stats={...stats};throw err}stats.nodes++;
     stats.max_depth=Math.max(stats.max_depth,depth);
     let a=solveDiff(N,R,es,stats);
     if(prune&&le(a,best)){stats.pruned++;return}
@@ -136,5 +136,28 @@ export const fastEnvelope380=function fastEnvelope380(){
   return {status:"certified",stats}
  }
 
- return {solve,fullWitnesses,findWitness,dominance,serialize,eq,le,join};
+
+ // A bounded number of monotone cap sweeps. Starting cap must dominate
+ // every consistent assignment (e.g. all-R or a prior verified upper cap).
+ // If the resulting cap is consistent, it is exactly the greatest envelope.
+ // Otherwise it remains a sound upper bound, never a terminal certificate
+ // of consistency or an assertion that the search is complete.
+ function capSweeps(N,R,trace,start=null,{passes=4}={}){
+  R=BigInt(R);check(Number.isInteger(N)&&N>=1&&R>=0n&&Number.isInteger(passes)&&passes>=0,"domain");
+  const qs=queryRows(N,trace),S=2*N;let a=start?start.slice():Array(S).fill(R);
+  check(a.length===S&&a.every(v=>v===null||typeof v==="bigint"&&v>=-R&&v<=R),"cap");
+  let stats={passes:0,row_checks:0,changes:0};
+  for(let k=0;k<passes;k++){
+   let b=a.slice();
+   for(const q of qs){
+    let t=0n;for(const j of q.good)if(a[j]!==null)t=max(t,q.D*a[j]-signed(j,q.y));
+    for(const i of q.bad)if(a[i]!==null){stats.row_checks++;let bound=floor(t+signed(i,q.y)-1n,q.D);
+      if(bound<-R)b[i]=null;else if(b[i]!==null&&bound<b[i])b[i]=bound}
+   }
+   stats.passes++;let n=b.filter((v,i)=>v!==a[i]).length;stats.changes+=n;a=b;if(n===0)break
+  }
+  return {a,exact:qs.every(q=>!violated(a,q)),stats}
+ }
+
+ return {solve,fullWitnesses,findWitness,dominance,capSweeps,serialize,eq,le,join};
 };
