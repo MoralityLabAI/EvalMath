@@ -5,9 +5,9 @@ export const reuse380=function reuse380(G,S){
  const normalize=(p,D)=>{let g=p.reduce((a,b)=>gcd(a,b),D);return {numerators:p.map(x=>x/g),denominator:D/g}};
  const qkey=q=>q.denominator+"|"+q.numerators.join(",");
  function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[],sweeps=4,intervalCache=false}={}){
-  R=BigInt(R);check(Number.isInteger(N)&&N>0&&R>=0n,"domain");
-  let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[],cache=new Map(),proofs=[],cacheUses=[];
-  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,envelope_capped_nodes:0,envelope_graph_calls:0,envelope_sweep_exact:0,cap_passes:0,cap_row_checks:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,interval_calls:0,interval_nodes:0,interval_unknown:0,interval_anchor_relaxations:0,interval_cache_hits:0,interval_cap_hits:0,interval_direct_hits:0,interval_proofs:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
+  R=BigInt(R);check(Number.isInteger(N)&&N>0&&R>=0n,"domain");check([false,true,'lazy'].includes(intervalCache),"interval cache mode");
+  let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[],cache=new Map(),proofs=[],cacheUses=[],promotion=new Map();
+  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,envelope_capped_nodes:0,envelope_graph_calls:0,envelope_sweep_exact:0,cap_passes:0,cap_row_checks:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,interval_calls:0,interval_nodes:0,interval_unknown:0,interval_anchor_relaxations:0,interval_cache_hits:0,interval_cap_hits:0,interval_direct_hits:0,interval_proofs:0,interval_promotions:0,interval_promotion_budget:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
   function ask(p,D){check(++stats.queries<=queryCap,"query cap");let q=normalize(p,D),z=oracle(q);check(z.length===N&&z.every(x=>x===1||x===-1),"label");
    let obs={...q,label:z.slice()};trace.push(obs);unique.set(qkey(q)+"|"+z.join(","),obs);return z
   }
@@ -59,9 +59,16 @@ export const reuse380=function reuse380(G,S){
    // nuisance surpluses are nonpositive, ALL focus prices are safe.
    let good=true;for(let i=0;i<N;i++)if(i!==focus)for(let h of [-1,1]){let v=a[2*i+(h===1?1:0)];if(v!==null&&q.denominator*v>BigInt(h)*q.numerators[i])good=false}
    if(good){if(intervalCache)store([[-2n*R,2n*R]],"upper_cap",{upper:a.slice()});return true}
-   if(intervalCache){
-    stats.interval_calls++;stats.graph_node_upper_budget+=nodeCap;
-    let r=G.sliceIntervals(N,R,history(),q,focus,-2n*R,2n*R,{nodeCap,envelope:a});addwork(r.stats,"interval_nodes");stats.interval_anchor_relaxations+=r.stats.anchor_relaxations;
+   // Lazy promotion amortizes interval construction: first collect two
+   // successful point certificates at distinct focus prices, then spend
+   // at most their cumulative graph-node cost on ONE full interval attempt.
+   let promote=promotion.get(key);
+   const lazyReady=intervalCache==="lazy"&&promote&&promote.points.size>=2&&!promote.attempted&&promote.nodes>0;
+   if(intervalCache===true||lazyReady){
+    let budget=nodeCap;
+    if(lazyReady){promote.attempted=true;budget=Math.min(nodeCap,promote.nodes);stats.interval_promotions++;stats.interval_promotion_budget+=budget}
+    stats.interval_calls++;stats.graph_node_upper_budget+=budget;
+    let r=G.sliceIntervals(N,R,history(),q,focus,-2n*R,2n*R,{nodeCap:budget,envelope:a});addwork(r.stats,"interval_nodes");stats.interval_anchor_relaxations+=r.stats.anchor_relaxations;
     if(r.status==="complete"){
      store(r.safe,"interval_search",{upper:a.slice(),unsafe:r.unsafe,witnesses:r.witnesses,stats:r.stats});
      if(contains(r.safe,k)){stats.interval_direct_hits++;return true}
@@ -72,7 +79,10 @@ export const reuse380=function reuse380(G,S){
    stats.dominance_calls++;stats.graph_node_upper_budget+=nodeCap;
    let r=G.dominance(N,R,history(),q,[focus],{nodeCap,envelope:a});addwork(r.stats,"dominance_nodes");
    if(r.status==="unknown")stats.dominance_unknown++;
-   if(intervalCache&&r.status==="certified")store([[k,k]],"point_search",{upper:a.slice(),stats:r.stats});
+   if(intervalCache&&r.status==="certified"){
+    store([[k,k]],"point_search",{upper:a.slice(),stats:r.stats});
+    if(intervalCache==="lazy"){if(!promote){promote={points:new Set(),nodes:0,attempted:false};promotion.set(key,promote)}promote.points.add(String(k));promote.nodes+=r.stats.nodes}
+   }
    return r.status==="certified";
   }
   for(const q of initialTrace){check(q.numerators.length===N&&q.label.length===N&&q.label.every(v=>v===1||v===-1)&&BigInt(q.denominator)>0n,"initial history");let obs={...normalize(q.numerators.map(BigInt),BigInt(q.denominator)),label:q.label.slice()};trace.push(obs);unique.set(qkey(obs)+"|"+obs.label.join(","),obs)}
