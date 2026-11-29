@@ -1,9 +1,10 @@
 // EXTREMAL-14 public exact frontier-management pilot. Node >=18.
 import {fastEnvelope380} from './envelope_graph.mjs';
 import {sliceBisection380} from './slice_bisection.mjs';
-const frontierControl380=function frontierControl380(G,S){
+const frontierControl380=function frontierControl380(G,S,{cacheCap=4096,crossScope=false}={}){
  const ck=(v,m)=>{if(!v)throw Error(m)},max=(a,b)=>a>b?a:b,abs=x=>x<0n?-x:x;
- const ACTIONS=["P","T","U","S"],CAP=4096,NODE_CAP=3000,LAMBDA=2;
+ const ACTIONS=["P","T","U","S"],CAP=cacheCap,NODE_CAP=3000,LAMBDA=2;
+ ck(Number.isInteger(CAP)&&CAP>0,"cache cap");
  const key=F=>F.join(","),matches=(f,F)=>f.focus===null||key(f.focus)===key(F);
  const textBytes=x=>JSON.stringify(x,(_,v)=>typeof v==="bigint"?v.toString():v).length; // ASCII-only payload
  function receipt(f){return {status:f.status,N:f.N,R:f.R,focus:f.focus,history:f.history,records:f.records}}
@@ -52,14 +53,15 @@ const frontierControl380=function frontierControl380(G,S){
  function execute(root,epoch,state,action){
   const {N,R}=root,{history,batch}=epoch,scope=modalScope(batch).F;
   let cache=state.cache;
-  let w={nodes:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,comparison_checks:0,suffix_checks:0,prefix_checks:0,lookup_checks:0,serialization_units:0,cache_bytes:0,peak_candidate_bytes:0,builds:0,repairs:0,build_failures:0,evictions:0,cache_uses:0,unknowns:0,fallbacks:0,point_calls:0,correct:0,requests:batch.length};
+  let w={scope_changes:0,nodes:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,comparison_checks:0,suffix_checks:0,prefix_checks:0,lookup_checks:0,serialization_units:0,cache_bytes:0,peak_candidate_bytes:0,builds:0,repairs:0,build_failures:0,evictions:0,cache_uses:0,unknowns:0,fallbacks:0,point_calls:0,correct:0,requests:batch.length};
   function charge(s){for(let k of ["nodes","relaxations","propagation_checks","anchor_relaxations","comparison_checks","suffix_checks"])w[k]+=s[k]??0}
   function point(r,fallback=false){if(fallback)w.fallbacks++;w.point_calls++;charge(r.point);return r.truth}
   if(action==="P"){if(cache)w.evictions++;cache=null}
   if(action==="U"||action==="S"){
-   const F=action==="U"?null:scope,prior=cache&&((F===null&&cache.focus===null)||(F!==null&&cache.focus!==null&&key(F)===key(cache.focus)))?cache:null;
+   const F=action==="U"?null:scope,same=cache&&((F===null&&cache.focus===null)||(F!==null&&cache.focus!==null&&key(F)===key(cache.focus))),prior=cache&&(same||crossScope)?cache:null;
+   if(prior&&!same)w.scope_changes++;
    if(prior){w.repairs++;w.prefix_checks+=prior.history.length*N}else w.builds++;
-   let f=G.anchorFrontier(N,R,history,{focus:F,prior,nodeCap:NODE_CAP});
+   let f=G.anchorFrontier(N,R,history,{focus:F,prior,nodeCap:NODE_CAP,allowScopeChange:crossScope});
    charge(f.stats);let bytes=textBytes(receipt(f));w.serialization_units+=Math.ceil(bytes/32);w.peak_candidate_bytes=bytes;
    if(f.status==="complete"&&bytes<=CAP){if(cache&&cache!==prior)w.evictions++;cache=f}
    else w.build_failures++;
@@ -82,16 +84,20 @@ const frontierControl380=function frontierControl380(G,S){
   return {next:{cache,lastFallback:w.fallbacks/batch.length},work:w}
  }
  function aggregate(work){
-  const a={};for(const w of work)for(const k of Object.keys(w)){if(k==="cache_bytes"||k==="peak_candidate_bytes")a[k]=Math.max(a[k]??0,w[k]);else a[k]=(a[k]??0)+w[k]}
+  const a={};for(const w of work)for(const k of Object.keys(w)){if(typeof w[k]!=="number")continue;if(k==="cache_bytes"||k==="peak_candidate_bytes")a[k]=Math.max(a[k]??0,w[k]);else a[k]=(a[k]??0)+w[k]}
   return a
  }
- function train(roots){
-  let rows=[],labelCosts=[];
+ function train(roots,{exportPackets=false}={}){
+  let rows=[],labelCosts=[],packets=[];
   for(let root of roots){
    let state=init(),r=rng(root.seed^0x73b4a89);
    for(let e of root.epochs){
     let x=features(root,e,state),outs=ACTIONS.map(a=>execute(root,e,state,a));
     rows.push({seed:root.seed,x,y:outs.map(o=>Math.log1p(o.work.work))});labelCosts.push(...outs.map(o=>o.work));
+    if(exportPackets){
+     const costs=outs.map(o=>o.work.work),best=costs.reduce((b,v,i)=>v<costs[b]?i:b,0);
+     packets.push({schema:"family380.frontier_control.public.v1",split:"public_training",family:"EXTREMAL-14",world_id:"frontier-control-"+root.seed,epoch:e.history.length,task:"Choose the cheapest current-batch resource action under the specified work proxy and retained serialized-byte cap.",input:{N:root.N,R:root.R,history:e.history,requests:e.batch.map(r=>({query:r.q,focus:r.F})),cache:state.cache?receipt(state.cache):null,cache_cap_bytes:CAP,graph_node_cap:NODE_CAP,actions:ACTIONS,observable_features:x},answer:{action:ACTIONS[best],current_batch_costs:Object.fromEntries(ACTIONS.map((a,i)=>[a,costs[i]])),ties:ACTIONS.filter((a,i)=>costs[i]===costs[best])},verification:{all_actions_exact:outs.every(o=>o.work.correct===e.batch.length),action_receipts:Object.fromEntries(ACTIONS.map((a,i)=>[a,outs[i].work]))},explanation:"Compare exact reference costs of pointwise eviction, old-frontier transport with fallback, universal construction or repair, and modal-scope construction or repair. Select the least current-batch cost; this label does not assert globally optimal future resource management."})
+    }
     state=outs[r(4)].next
    }
   }
@@ -110,7 +116,7 @@ const frontierControl380=function frontierControl380(G,S){
   const weights=rhs.map(solve);
   const predict=x=>{let v=vec(x);return weights.map(w=>w.reduce((a,b,i)=>a+b*v[i],0))};
   const err=rows.reduce((s,r)=>s+predict(r.x).reduce((a,v,i)=>a+(v-r.y[i])**2,0),0)/(rows.length*4);
-  return {model:{weights,mu,sd,lambda:LAMBDA,features:d,fit_parameters:4*m,normalization_values:2*d,train_log_rmse:Math.sqrt(err)},predict,rows:rows.length,labels:rows.length*4,labelCost:aggregate(labelCosts)}
+  return {model:{weights,mu,sd,lambda:LAMBDA,features:d,fit_parameters:4*m,normalization_values:2*d,train_log_rmse:Math.sqrt(err)},predict,rows:rows.length,labels:rows.length*4,labelCost:aggregate(labelCosts),packets}
  }
  function run(root,arm,fit){
   let state=init(),rows=[],actions={P:0,T:0,U:0,S:0},controllerPredictions=0,controllerMACs=0;
@@ -143,9 +149,20 @@ const frontierControl380=function frontierControl380(G,S){
    let point=results.filter(r=>r.arm==="point"),wins=rows.filter(r=>r.work<point.find(p=>p.seed===r.seed).work).length,ties=rows.filter(r=>r.work===point.find(p=>p.seed===r.seed).work).length;
    return {arm,...a,actions,roots:rows.length,wins_vs_point:wins,ties_vs_point:ties,controllerPredictions:rows.reduce((a,r)=>a+r.controllerPredictions,0),controllerMACs:rows.reduce((a,r)=>a+r.controllerMACs,0),byKind}
   });
-  return {scope:"public development-only learned controller; exact decisions, deterministic operation proxy and serialized payload bytes; no resident memory, timing, or mechanism claim",settings:{ACTIONS,CAP,NODE_CAP,LAMBDA,trainSeeds:[38014000,38014023],devSeeds:[38014100,38014111]},training:{model:fit.model,rows:fit.rows,labels:fit.labels,labelCost:fit.labelCost},summary,results}
+  return {scope:"public development-only learned controller; exact decisions, deterministic operation proxy and serialized payload bytes; no resident memory, timing, or mechanism claim",settings:{ACTIONS,CAP,NODE_CAP,LAMBDA,crossScope,trainSeeds:[38014000,38014023],devSeeds:[38014100,38014111]},training:{model:fit.model,rows:fit.rows,labels:fit.labels,labelCost:fit.labelCost},summary,results}
  }
  return {campaign,makeRoot,execute,features,train,run};
 };
-const r=frontierControl380(fastEnvelope380(),sliceBisection380()).campaign();
-console.log(JSON.stringify(process.argv.includes('--summary')?{scope:r.scope,settings:r.settings,training:r.training,summary:r.summary}:r,null,2));
+export {frontierControl380};
+import {pathToFileURL} from 'node:url';
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const c=frontierControl380(fastEnvelope380(),sliceBisection380());
+ if(process.argv.includes('--jsonl')){
+  const roots=Array.from({length:24},(_,i)=>c.makeRoot(38014000+i));
+  const packets=c.train(roots,{exportPackets:true}).packets;
+  for(const packet of packets)console.log(JSON.stringify(packet,(_,v)=>typeof v==="bigint"?v.toString():v));
+ }else{
+  const r=c.campaign();
+  console.log(JSON.stringify(process.argv.includes('--summary')?{scope:r.scope,settings:r.settings,training:r.training,summary:r.summary}:r,null,2));
+ }
+}
