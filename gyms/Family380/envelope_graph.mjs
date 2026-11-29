@@ -235,12 +235,12 @@ export const fastEnvelope380=function fastEnvelope380(){
  // its anchor demand, and relative demands on every relevant focus slot.
  // A record with larger anchor and smaller relative demands covers every
  // violation covered by a dominated record, for ALL rational price vectors.
- function anchorFrontier(N,R,trace,{focus=null,nodeCap=10000,recordCap=10000,prior=null}={}){
+ function anchorFrontier(N,R,trace,{focus=null,nodeCap=10000,recordCap=10000,prior=null,allowScopeChange=false}={}){
   R=BigInt(R);const S=2*N,qs=queryRows(N,trace);
   check(Number.isInteger(N)&&N>=1&&R>=0n&&Number.isInteger(nodeCap)&&nodeCap>=1&&Number.isInteger(recordCap)&&recordCap>=1,"frontier domain");
   check(focus===null||Array.isArray(focus)&&new Set(focus).size===focus.length&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N),"focus");
   const F=focus===null?null:new Set(focus),rows=Array.from({length:S},()=>[]);
-  const stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,anchors:0,leaves:0,pruned:0,absent:0,comparison_checks:0,peak_records:0,removed:0,prior_records:0,retained_records:0,stale_records:0,clean_anchors:0,dirty_anchors:0,suffix_checks:0};
+  const stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,anchors:0,leaves:0,pruned:0,absent:0,comparison_checks:0,peak_records:0,removed:0,prior_records:0,retained_records:0,stale_records:0,clean_anchors:0,dirty_anchors:0,suffix_checks:0,scope_covered_anchors:0,scope_incompatible_anchors:0,scope_dropped_records:0,projected_records:0};
   let exhausted=false,reason=null,count=0,clean=new Set();
   // A complete, trusted prior frontier is reusable after append-only
   // refinement. If every record for an anchor survives, the old cover
@@ -249,16 +249,40 @@ export const fastEnvelope380=function fastEnvelope380(){
   // an impossible anchor cannot become possible under refinement.
   if(prior!==null){
    check(prior.status==="complete"&&prior.N===N&&BigInt(prior.R)===R&&Array.isArray(prior.history),"prior frontier scope");
-   check((prior.focus===null&&focus===null)||(prior.focus!==null&&focus!==null&&prior.focus.length===focus.length&&focus.every(i=>prior.focus.includes(i))),"prior focus mismatch");
+   const sameScope=(prior.focus===null&&focus===null)||(prior.focus!==null&&focus!==null&&prior.focus.length===focus.length&&focus.every(i=>prior.focus.includes(i)));
+   check(sameScope||allowScopeChange,"prior focus mismatch");
    const old=queryRows(N,prior.history);check(qs.length>=old.length,"prior history truncated");
    for(let k=0;k<old.length;k++){let a=old[k],b=qs[k];check(a.y.every((v,i)=>v*b.D===b.y[i]*a.D)&&a.good.every((v,i)=>v===b.good[i]),"prior history prefix mismatch")}
-   let dirty=new Set();
+   let dirty=new Set(),oldF=prior.focus===null?null:new Set(prior.focus);
+   function oldCoversAnchor(j){
+    if(oldF===null)return true;
+    if(oldF.has(j>>1))return false;
+    // For this anchor, a universal target needs all OTHER coordinates;
+    // a scoped target needs just the specified focus coordinates.
+    let target=F===null?Array.from({length:N},(_,i)=>i).filter(i=>i!==(j>>1)):focus;
+    return target.every(i=>oldF.has(i))
+   }
    for(const r of prior.records){
     stats.prior_records++;
+    if(F!==null&&F.has(r.slot>>1)){stats.scope_dropped_records++;continue}
     let valid=true;for(let k=old.length;k<qs.length;k++){stats.suffix_checks++;if(violated(r.witness,qs[k])){valid=false;break}}
-    if(valid){rows[r.slot].push(r);count++;stats.retained_records++}else{dirty.add(r.slot);stats.stale_records++}
+    if(valid){
+     stats.retained_records++;
+     if(sameScope){rows[r.slot].push(r);count++}
+     else{
+      const projected=signature(r.slot,r.witness);stats.projected_records++;
+      let row=rows[r.slot];
+      if(row.some(x=>covers(x,projected)))continue;
+      const kept=row.filter(x=>!covers(projected,x));stats.removed+=row.length-kept.length;count-=row.length-kept.length;
+      kept.push(projected);count++;rows[r.slot]=kept
+     }
+    }else{dirty.add(r.slot);stats.stale_records++}
    }
-   for(let j=0;j<S;j++)if(F===null||!F.has(j>>1)){if(dirty.has(j))stats.dirty_anchors++;else{clean.add(j);stats.clean_anchors++}}
+   for(let j=0;j<S;j++)if(F===null||!F.has(j>>1)){
+    const covered=oldCoversAnchor(j);
+    if(covered)stats.scope_covered_anchors++;else stats.scope_incompatible_anchors++;
+    if(!covered||dirty.has(j))stats.dirty_anchors++;else{clean.add(j);stats.clean_anchors++}
+   }
    stats.peak_records=count;if(count>recordCap){exhausted=true;reason="record_cap"}
   }
   function signature(j,a){
