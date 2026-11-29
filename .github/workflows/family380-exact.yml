@@ -21,11 +21,12 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
           node gyms/Family380/frontier_horizon.mjs --jsonl > /tmp/family380/frontier-horizon-public.jsonl
+          node gyms/Family380/frontier_advantage.mjs --jsonl > /tmp/family380/frontier-advantage-public.jsonl
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -54,6 +55,21 @@ jobs:
             assert.ok(hrows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
             const audit=JSON.parse(fs.readFileSync(p+"frontier_horizon_audit.json","utf8"));
             assert.equal(audit.brute.action_sequences,512);
+            const adv=JSON.parse(fs.readFileSync(p+"frontier_advantage.json","utf8"));
+            assert.equal(adv.training.states,936);
+            assert.equal(adv.training.transitions,3744);
+            assert.equal(adv.summary.length,56);
+            assert.ok(adv.summary.every(r=>r.correct===r.requests&&r.peak_bytes<=r.cap));
+            assert.equal(adv.nullControl.actionSequenceMismatches,0);
+            assert.ok(adv.nullControl.maxScoreDifferenceError<1e-8);
+            for(const v of adv.invariance.filter(v=>v.equal_graphs)) {
+              assert.ok(v.pair.relative_sat.same_sequence&&v.pair.relative_sat.delta===0);
+              assert.ok(v.pair.pairwise_sat.same_sequence&&v.pair.pairwise_sat.delta===0);
+            }
+            const arows=fs.readFileSync(p+"frontier-advantage-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(arows.length,adv.training.states);
+            assert.equal(new Set(arows.map(x=>JSON.stringify(x.input))).size,arows.length);
+            assert.ok(arows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
           '
       - uses: actions/upload-artifact@v4
         with:
