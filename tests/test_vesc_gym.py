@@ -1,4 +1,3 @@
-from fractions import Fraction as F
 from itertools import combinations
 import pytest
 from spiral_ln.evaluation_vesc_gym import Gym, World, explicit_release, receipt, roots
