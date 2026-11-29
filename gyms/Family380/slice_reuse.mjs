@@ -4,7 +4,7 @@ export const reuse380=function reuse380(G,S){
  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};
  const normalize=(p,D)=>{let g=p.reduce((a,b)=>gcd(a,b),D);return {numerators:p.map(x=>x/g),denominator:D/g}};
  const qkey=q=>q.denominator+"|"+q.numerators.join(",");
- function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000}={}){
+ function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[]}={}){
   R=BigInt(R);check(Number.isInteger(N)&&N>0&&R>=0n,"domain");
   let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[];
   let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
@@ -42,15 +42,13 @@ export const reuse380=function reuse380(G,S){
    if(r.status==="unknown")stats.dominance_unknown++;
    return r.status==="certified";
   }
+  for(const q of initialTrace){check(q.numerators.length===N&&q.label.length===N&&q.label.every(v=>v===1||v===-1)&&BigInt(q.denominator)>0n,"initial history");let obs={...normalize(q.numerators.map(BigInt),BigInt(q.denominator)),label:q.label.slice()};trace.push(obs);unique.set(qkey(obs)+"|"+obs.label.join(","),obs)}
+  if(initialTrace.length)refresh();
   freezeBlocks();
   while(active().length){
    let focus=select(active());focusOrder.push(focus);
-   // Use verified envelope to tighten initial virtual endpoints.
-   // A lower endpoint need only be <= every admissible upper bound
-   // from the negative slot; similarly for the upper endpoint. The
-   // virtual sentinel remains outside a possible integer threshold.
+   // For fair ablation keep the same virtual bracket as unmodified slice.
    let lo=-2n*R-1n,hi=2n*R+1n;
-   // For fair ablation keep the same initial bracket as unmodified slice.
    while(hi-lo>1n&&fixed[focus]===null){
     let k=lo+(hi-lo)/2n,rest=active().filter(i=>i!==focus),chosen=null;
     if(reuse){
@@ -76,7 +74,7 @@ export const reuse380=function reuse380(G,S){
    }
    if(fixed[focus]===null){let x=floor(hi,2n);check(2n*x>=lo&&2n*x<=hi&&abs(x)<=R,"bracket");fixed[focus]=x;stats.bracket_fixed++}
   }
-  stats.unique_observations=unique.size;stats.distinct_prices=new Set(trace.map(qkey)).size;
+  stats.initial_observations=initialTrace.length;stats.unique_observations=unique.size;stats.distinct_prices=new Set(trace.map(qkey)).size;
   // The inductive slice proof, exact dominance tests and verified upper
   // envelope freezes guarantee this output even if a graph cap was hit.
   return {price:fixed,stats,focusOrder,trace,settings:{reuse,blocks,order,nodeCap}}
@@ -90,6 +88,8 @@ export const reuse380=function reuse380(G,S){
     else throw Error("adversary");
     M=opts[0].rem;return opts[0].z
   };
+  const prior=arm.initialTrace??[];
+  for(const q of prior){M=M.filter(h=>S.compatible(h,q,q.label));check(M.length,"inconsistent initial history")}
   const r=arm.name==="slice"?S.solve(N,R,ask):solve(N,R,ask,arm);
   check(M.length>0&&M.every(h=>S.valid(h,r.price)),"invalid certificate "+arm.name);
   return {N,R,adversary,arm:arm.name,survivors:M.length,valid:true,price:r.price,stats:r.stats,focusOrder:r.focusOrder??[]}
