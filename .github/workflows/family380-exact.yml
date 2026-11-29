@@ -21,7 +21,7 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
@@ -30,6 +30,8 @@ jobs:
           node gyms/Family380/frontier_gated_horizon.mjs --jsonl > /tmp/family380/frontier-gated-horizon-public.jsonl
           node --expose-gc gyms/Family380/frontier_compact_bench.mjs > /tmp/family380/frontier_compact_bench.json
           node -e 'const r=require("/tmp/family380/frontier_compact_bench.json"); console.log("FAMILY380_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed}))}));'
+          node --expose-gc gyms/Family380/frontier_packed_bench.mjs > /tmp/family380/frontier_packed_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_packed_bench.json"); console.log("FAMILY380_PACKED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix}))}));'
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -102,6 +104,19 @@ jobs:
             assert.ok(cs.rows.every(r=>r.exact&&r.peak_bytes<=r.cap&&r.cold_failures===r.gated_failures+r.avoided));
             const bench=JSON.parse(fs.readFileSync(p+"frontier_compact_bench.json","utf8"));
             assert.ok(bench.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=r.cap&&r.samples.length===bench.reps));
+            const pa=JSON.parse(fs.readFileSync(p+"frontier_packed_audit.json","utf8"));
+            assert.equal(pa.counts.receipts,144);
+            assert.equal(pa.counts.point+pa.counts.transport,3527);
+            assert.equal(pa.counts.forced_bigint,1798);
+            assert.equal(pa.counts.prefix_reject,144);
+            const pp=JSON.parse(fs.readFileSync(p+"frontier_packed_policy.json","utf8"));
+            assert.equal(pp.audit.epochs,768);
+            assert.equal(pp.audit.exact_classifications,25344);
+            assert.equal(pp.rows.length,16);
+            assert.ok(pp.rows.every(r=>r.expanded.work===r.packed.work&&r.expanded.work===r.bigint.work&&r.packed.packed_materializations===0&&r.bigint.packed_materializations===0));
+            const pb=JSON.parse(fs.readFileSync(p+"frontier_packed_bench.json","utf8"));
+            assert.ok(pb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===pb.reps));
+            assert.ok(pb.lookup.every(r=>r.lookups===pb.lookup[0].lookups&&r.checksum===pb.lookup[0].checksum&&r.samples.length===pb.reps));
           '
       - uses: actions/upload-artifact@v4
         with:
