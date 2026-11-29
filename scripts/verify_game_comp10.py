@@ -22,6 +22,7 @@ def distances(k,o):
                 p=tuple(sorted((inv[a][x],inv[a][y])))
                 if p not in d:d[p]=d[x,y]+1;q.append(p)
     return d
+
 def hyp_color(d):
     adj=[set() for _ in range(N)]
     for x,y in d:adj[x].add(y);adj[y].add(x)
@@ -29,6 +30,7 @@ def hyp_color(d):
     for x in sorted(range(N),key=lambda x:(-len(adj[x]),x)):
         occupied={p[y] for y in adj[x] if y in p};p[x]=next(c for c in range(N) if c not in occupied)
     return p
+
 def check(path):
     receipt=json.loads(path.read_text());checks=0;root_count=0;records=0
     for r in receipt['roots']:
