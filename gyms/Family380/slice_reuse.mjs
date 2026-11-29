@@ -4,10 +4,10 @@ export const reuse380=function reuse380(G,S){
  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};
  const normalize=(p,D)=>{let g=p.reduce((a,b)=>gcd(a,b),D);return {numerators:p.map(x=>x/g),denominator:D/g}};
  const qkey=q=>q.denominator+"|"+q.numerators.join(",");
- function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[],sweeps=4}={}){
+ function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[],sweeps=4,intervalCache=false}={}){
   R=BigInt(R);check(Number.isInteger(N)&&N>0&&R>=0n,"domain");
-  let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[];
-  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,envelope_capped_nodes:0,envelope_graph_calls:0,envelope_sweep_exact:0,cap_passes:0,cap_row_checks:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
+  let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[],cache=new Map(),proofs=[],cacheUses=[];
+  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,envelope_capped_nodes:0,envelope_graph_calls:0,envelope_sweep_exact:0,cap_passes:0,cap_row_checks:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,interval_calls:0,interval_nodes:0,interval_unknown:0,interval_anchor_relaxations:0,interval_cache_hits:0,interval_cap_hits:0,interval_direct_hits:0,interval_proofs:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
   function ask(p,D){check(++stats.queries<=queryCap,"query cap");let q=normalize(p,D),z=oracle(q);check(z.length===N&&z.every(x=>x===1||x===-1),"label");
    let obs={...q,label:z.slice()};trace.push(obs);unique.set(qkey(q)+"|"+z.join(","),obs);return z
   }
@@ -39,13 +39,40 @@ export const reuse380=function reuse380(G,S){
   }
   function lift(rest,focus,k,p,D){let q=fixed.map(x=>x===null?0n:2n*D*x);for(let j=0;j<rest.length;j++)q[rest[j]]=p[j];q[focus]=k*D;return q}
   function certify(q,focus){
-   // No graph call when the upper envelope itself gives a global
-   // nuisance certificate. Otherwise use exact counterexample search.
+   // All cache proposals are expressed on the doubled integer grid.
+   check(q.denominator===2n,"doubled grid");
+   const k=q.numerators[focus],key=focus+"|"+q.numerators.filter((_,i)=>i!==focus).join(",");
+   const contains=(intervals,x)=>intervals.some(([l,u])=>l<=x&&x<=u);
+   function store(safe,kind,receipt){
+    if(!safe.length)return null;
+    const id=proofs.length,record={id,kind,focus,query:{numerators:q.numerators.slice(),denominator:2n},prefix:trace.length,safe:safe.map(x=>x.slice()),receipt};
+    proofs.push(record);if(!cache.has(key))cache.set(key,[]);cache.get(key).push(record);stats.interval_proofs++;
+    return record
+   }
+   if(intervalCache){
+    for(let record of cache.get(key)??[])if(contains(record.safe,k)){
+     stats.interval_cache_hits++;if(record.kind==="upper_cap")stats.interval_cap_hits++;
+     cacheUses.push({proof:record.id,prefix:trace.length,k});return true
+    }
+   }
+   // Cheap independent certificate from a sound upper bound. When
+   // nuisance surpluses are nonpositive, ALL focus prices are safe.
    let good=true;for(let i=0;i<N;i++)if(i!==focus)for(let h of [-1,1]){let v=a[2*i+(h===1?1:0)];if(v!==null&&q.denominator*v>BigInt(h)*q.numerators[i])good=false}
-   if(good)return true;
+   if(good){if(intervalCache)store([[-2n*R,2n*R]],"upper_cap",{upper:a.slice()});return true}
+   if(intervalCache){
+    stats.interval_calls++;stats.graph_node_upper_budget+=nodeCap;
+    let r=G.sliceIntervals(N,R,history(),q,focus,-2n*R,2n*R,{nodeCap,envelope:a});addwork(r.stats,"interval_nodes");stats.interval_anchor_relaxations+=r.stats.anchor_relaxations;
+    if(r.status==="complete"){
+     store(r.safe,"interval_search",{upper:a.slice(),unsafe:r.unsafe,witnesses:r.witnesses,stats:r.stats});
+     if(contains(r.safe,k)){stats.interval_direct_hits++;return true}
+     return false
+    }
+    stats.interval_unknown++;
+   }
    stats.dominance_calls++;stats.graph_node_upper_budget+=nodeCap;
    let r=G.dominance(N,R,history(),q,[focus],{nodeCap,envelope:a});addwork(r.stats,"dominance_nodes");
    if(r.status==="unknown")stats.dominance_unknown++;
+   if(intervalCache&&r.status==="certified")store([[k,k]],"point_search",{upper:a.slice(),stats:r.stats});
    return r.status==="certified";
   }
   for(const q of initialTrace){check(q.numerators.length===N&&q.label.length===N&&q.label.every(v=>v===1||v===-1)&&BigInt(q.denominator)>0n,"initial history");let obs={...normalize(q.numerators.map(BigInt),BigInt(q.denominator)),label:q.label.slice()};trace.push(obs);unique.set(qkey(obs)+"|"+obs.label.join(","),obs)}
@@ -62,7 +89,7 @@ export const reuse380=function reuse380(G,S){
      if(lastSlice.has(focus))candidates.push(rest.map(i=>lastSlice.get(focus)[i]));
      candidates.push(rest.map(midpoint2),rest.map(()=>0n));
      const seen=new Set();
-     for(let p of candidates){const key=p.join(",");if(seen.has(key))continue;seen.add(key);let q=normalize(lift(rest,focus,k,p,1n),2n);
+     for(let p of candidates){const key=p.join(",");if(seen.has(key))continue;seen.add(key);let q={numerators:lift(rest,focus,k,p,1n),denominator:2n};
       if(certify(q,focus)){chosen=p;stats.reused_slices++;break}
      }
     }
@@ -83,7 +110,7 @@ export const reuse380=function reuse380(G,S){
   stats.initial_observations=initialTrace.length;stats.unique_observations=unique.size;stats.distinct_prices=new Set(trace.map(qkey)).size;
   // The inductive slice proof, exact dominance tests and verified upper
   // envelope freezes guarantee this output even if a graph cap was hit.
-  return {price:fixed,stats,focusOrder,trace,settings:{reuse,blocks,order,nodeCap,sweeps}}
+  return {price:fixed,stats,focusOrder,trace,proofs,cacheUses,settings:{reuse,blocks,order,nodeCap,sweeps,intervalCache}}
  }
  function replay(N,R,adversary,arm,seed=38009){
   let H=S.hs(N,R),M=H,Z=S.labels(N);
@@ -98,7 +125,7 @@ export const reuse380=function reuse380(G,S){
   for(const q of prior){M=M.filter(h=>S.compatible(h,q,q.label));check(M.length,"inconsistent initial history")}
   const r=arm.name==="slice"?S.solve(N,R,ask):solve(N,R,ask,arm);
   check(M.length>0&&M.every(h=>S.valid(h,r.price)),"invalid certificate "+arm.name);
-  return {N,R,adversary,arm:arm.name,survivors:M.length,valid:true,price:r.price,stats:r.stats,focusOrder:r.focusOrder??[]}
+  return {N,R,adversary,arm:arm.name,survivors:M.length,valid:true,price:r.price,stats:r.stats,focusOrder:r.focusOrder??[],...(arm.returnTrace?{trace:r.trace,proofs:r.proofs,cacheUses:r.cacheUses}:{})}
  }
  return {solve,replay}
 };
