@@ -135,7 +135,7 @@ const gatedHorizon380=function gatedHorizon380(G,S,C,Hf,Mf){
   const base=C(G,S),trainRoots=Array.from({length:24},(_,i)=>base.makeRoot(38019000+i)),fit=train(trainRoots,{packets:exportPackets});
   const result={scope:"public exact gated-horizon pilot; augmented proxy charges counted overhead units by convention, not measured runtime",training:fit.stats,models:{q:fit.q.model,size:fit.size.model},...(exportPackets?{packets:fit.packets}:{})};
   if(onlyTrain)return result;
-  const dev=Array.from({length:16},(_,i)=>base.makeRoot(38019100+i)),arms=["point","transport","scoped","cap_band","myopic","DP","ungated","hard","size","guarded"],rows=[],audits=[],invariance=[],teacherWork=0;
+  const dev=Array.from({length:16},(_,i)=>base.makeRoot(38019100+i)),arms=["point","transport","scoped","cap_band","myopic","DP","ungated","hard","size","guarded"],rows=[],audits=[],invariance=[];let teacherWork=0;
   for(let root of dev){
    let graphs=new Map();
    for(let cap of caps){let c=C(G,S,{cacheCap:cap}),d=H.teacher(c,root,cap);graphs.set(cap,d);teacherWork+=d.stats.work;audits.push({seed:root.seed,cap,...gateAudit(c,root,cap,fit,d)});for(let arm of arms)rows.push(run(c,root,cap,arm,fit,d))}
