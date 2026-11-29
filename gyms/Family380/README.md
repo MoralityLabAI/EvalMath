@@ -45,3 +45,15 @@ STOCH: DAG Bellman equalities and action inequalities are independent exact cert
 ## Prospective model experiment contract (not run)
 
 Independent unit: fresh generator world (and distinct model training seed where trained-model causality is claimed). Repeated queries, loop depths, alternative doses and tokens are clustered. Primary: certificate-valid success under fixed oracle-call and token/compute budgets. Separate secondary endpoints: number of calls, bit cost, verifier work, wall time. BPD physical intervention: same actual activation displacement and source-safe first-pass information; compare analytical selector, ordinary recurrent policy, shuffled matched-dose sham, equal-time fixed-depth, and version-space structural ceiling. Meaningful minimum: proposed +8 percentage points root-level success at equal budget, subject to calibration and prospective freeze. Planned comparisons: primary adaptive-vs-strongest matched baseline plus predefined controls; familywise Holm. Require 59 independent sham roots for 95/95 sample-max floor, then run EvalMath strict preflight on independent development effects; compute required confirmation n only after calibration. Current n_units=0 neural roots, n_cases=0 neural cases; dose/sham/power unavailable; no confirmation roots generated or opened; all finite fixtures selection-exposed. Verdict EXACT_FINITE_DOMAIN / MODEL_CONFIRMATION_BLOCKED. No neural mechanism claim; no paid rollouts authorized by this protocol.
+
+
+## Exact rational extension and public-only export
+
+```sh
+node gyms/Family380/extended.mjs
+node gyms/Family380/extremal_public.mjs
+node gyms/Family380/extended.mjs --jsonl > family380-public.jsonl
+node gyms/Family380/extremal_public.mjs --jsonl >> family380-public.jsonl
+```
+
+The extension evaluates 1,024 exact policy systems over 32 public five-vertex cyclic discounted stochastic games. All 32 have verified Bellman value/action certificates and reject the forged value. This is exponential policy enumeration, not the general polynomial-time solver. It also checks 32 coupled rational three-dimensional affine contractions: 864 posterior residual bounds, 946 correct maximal-error-coordinate signs, and 364 misleading non-maximal-error-coordinate signs. Some coordinates are tied for maximum error, explaining the count. All exact computations use reduced BigInt fractions. The public export contains 82 packets after removing six duplicate single-coordinate prompts; the two-coordinate R=3 generator contributes 19 distinct transcript-prefix packets (11 minimax queries, eight terminal certificates) across 36 hidden worlds, maximum four queries against the specified one-step adversary. Total: 101 public packets. The two-coordinate maximum is not a complete all-adversaries proof. No confirmation partition is generated. The final deduplication is a source-level edit after the initial V8 run; replay both CLI commands before ingestion. Treat the synthetic exact teachers as environment verifiers, not independent model results.
