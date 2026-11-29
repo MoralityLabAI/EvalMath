@@ -216,3 +216,42 @@ The code computes the recurrence as an upper bound and checks actual queries aga
 Exact audit: all admissible answer transcripts for N=1,R=1,2,4,8 terminate with verified certificates, worst 3,4,5,6 queries respectively. Twelve further deterministic sampled oracle trials (N,R)=(1,16),(2,1),(2,2),(3,1) all satisfy every explicitly enumerated survivor, with respective worst sampled counts 7,21,32,174. Quarter/eighth-price queries are supported. Large all-positive oracle fixtures have a nonempty fixed positive-slot hypothesis and include the all-R corner query, which independently suffices to certify the returned all-R vector: N=1,R=1024,10^30,10^100 use 13,102,335 queries; N=2,R=1024,10^30 use 221,10914 queries. The graph solver verifies the corner observation; these large trials do not exhaust all answer paths.
 
 Hybrid dispatcher chooses the smaller of 2R (midpoint) and the slice recurrence. Ten small explicit tests pass. Its first tested power-of-two R preferring slice is 4,64,4096,262144,33554432 for N=1..5 respectively. This is a certified-query-bound selection, not measured speed selection. Midpoint uses the original capped synchronous descent and is still subject to its work cap. All algorithms preserve original oracle semantics; no model/paid calls or protected test roots. V8 source tests passed; hosted Node replay pending.
+
+
+## Ninth pass: EXTREMAL-09 certified slice reuse and coordinate-block elimination
+
+Run `node gyms/Family380/slice_reuse_campaign.mjs all` (or `dominance`, `small`, `warm`, `wide`). Uses the exact graph envelope and slice-bisection components. V8-executed source tests pass; hosted Node replay is pending.
+
+### Dominance certificate
+
+For full rational query q, focus coordinates F, and public transcript T, test whether every T-consistent hypothesis has every nuisance (outside F) surplus <= max(0, focus surpluses). A counterexample exists iff some present nuisance slot j has strictly positive surplus and strictly dominates all present focus slots. With scaled prices p and denominator D this requires a_j >= floor(signed_p_j/D)+1 and, for each focus slot i that is present, a_i <= a_j + floor((signed_p_i-signed_p_j-1)/D). Add these directed difference constraints to the witness-search graph. For each fixed graph its greatest upper solution satisfies the required positive lower bound iff any assignment does; prune otherwise, search until a valid witness or proof of absence. A node cap produces UNKNOWN, never a positive certification. A supplied sound envelope may skip impossible nuisance witnesses. Exhaustive parity: 192 cases (70 certified, 122 genuine counterexamples), max 21 witness-search nodes; with node cap 1, 69 UNKNOWN, all definite answers agree. This supports arbitrary focus subsets, including empty focus for global certification.
+
+### Safe caps and reuse
+
+Four synchronous rational cap sweeps from a sound upper vector either produce a consistent greatest envelope or a still-sound (possibly inconsistent) upper bound. If not exact, attempt graph search with cap; on cap, keep the sound upper vector and count all work. A coordinate whose upper bounds are jointly satisfied by an integer price can be frozen permanently, because future observations only shrink the consistent family. Freeze all such coordinates at once. Their surpluses are nonpositive, so the remaining-coordinate oracle inherits the extremal rule. In a slice, try the previous certified prefix, current upper-envelope midpoint and zero in that order (deduplicate candidates). Recheck dominance against the *current* public transcript and proposed full price; only a definite certificate permits skipping the lower-dimensional subsolver. If all candidates fail or are unknown, use the original inductive shifted-demand solver. Fix a focus coordinate by its reliable bisection bracket or a verified upper bound. Order unresolved coordinates by reverse index, greatest opposing demand conflict or least conflict. Initial virtual brackets are unchanged for fair ablation. Exactness follows from the dominance lemma and prior slice argument, not from any learned heuristic. A graph timeout/cap cannot authorize reuse. The terminal certificate may be valid even if the upper vector is not exact. Worst-case oracle savings are unproved; fixed-dimensional original slice recurrence is a reference bound and graph work can remain exponential in transcript length.
+
+### Public finite ablation
+
+54 runs: 3 dimension/range pairs (2,1),(2,2),(3,1), 3 oracle response rules (max-survivor, positive preference, seeded legal seed 38009), 6 policy arms. Explicit hypotheses are used only by the external response environment and verifier. All 54 outputs satisfy all remaining hypotheses. Default four sweeps, graph cap 5000. Counts across nine fixtures per arm:
+
+| arm | queries | graph nodes | cap row checks |
+|---|---:|---:|---:|
+| original slice | 587 | 0 | 0 |
+| reuse only | 296 | 366 | 4435 |
+| block only | 312 | 0 | 2577 |
+| joint reverse | 250 | 366 | 2130 |
+| joint max conflict | 242 | 362 | 2118 |
+| joint min conflict | 242 | 362 | 2118 |
+
+All exact envelopes from bounded sweeps checked against explicit reference: 768 comparisons across sweep counts 0,1,2,4; 595 exact, all sound. No envelope graph caps in the 54-run small campaign. Joint max saves 345/587 oracle calls (58.77%) relative to slice, not to the much cheaper 2R midpoint bound at these small ranges. Graph nodes and row checks are separate computational units, not measured wall time. Ordering from empty history is initially symmetric. To exercise ordering, three *selected* asymmetric one-observation histories are frozen in the campaign; two response rules each, 18 runs, all valid. Subsequent query sums by order: reverse 409, max conflict 326, min conflict 399. Largest-conflict ordering improves these selected aggregates, but seeded legal cases favor min conflict. No universal ordering claim.
+
+### Large-range stress and cap ablation
+
+All-positive 2D oracle retains a fixed hypothesis with two positive slots at R. Independent fresh cap propagation on the entire transcript verifies both returned prices R, with no dependence on a final all-R query. At cap 1000, compare zero sweeps vs four:
+
+| R | original slice queries | zero-sweep adapted queries | zero-sweep graph nodes incl caps | four-sweep adapted queries | four-sweep graph nodes | four-sweep row checks |
+|---|---:|---:|---:|---:|---:|---:|
+| 1024 | 221 | 28 | 7622 | 27 | 1 | 507 |
+| 10^30 | 10914 | 207 | 96622 | 206 | 1 | 31415 |
+
+Zero-sweep graph envelope caps: 6 and 95, fully counted (6000 and 95000 visited nodes). Four sweeps eliminate these caps on this fixture, with one dominance node and no envelope graph solves. Query reduction at 10^30 is ~98.11%, 53x fewer calls. This favorable all-positive trace is not a worst-case complexity result. One-node cap fallback in the small max-survivor case yields a valid certificate at 21 calls, seven unknown dominance checks, six capped envelope searches. No protected roots, model inference, or paid calls. Next: reuse via proof-carrying interval cuts and test cross-focus block dominance on heterogeneous ranges; compare all policies to midpoint/hybrid rather than only slice, record total compute and memory.
