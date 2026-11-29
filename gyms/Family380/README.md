@@ -552,3 +552,57 @@ Same public dev roots, 16/32/64/128 bytes. Matched no-gate and exact preconstruc
 48 actual append-history/cross-scope encoding transitions match cold bytes exactly (1941 total bytes in each); 48 history hits, 228 copied bytes, no record identity hits on this scope-changing fixture; 1126 vs 1306 integer encodes in measurement and writing passes. Additional exact empty-history universal singleton frontiers: N=9,R=0 JSON/binary 5285/99 bytes; N=65,R=1 259924/2482; N=65,R=10^100 286024/8639. Multi-byte support masks and arbitrary BigInt values verified. All stress uses selection-exposed public worlds.
 
 Native microbenchmark harness runs real pointwise fallback, verifies expected results and logical parity, warms each configuration, then measures five rotated CPU repetitions per configuration with explicit GC outside timings. Reports elapsed and process CPU time, RSS/heap/array-buffer before/after snapshots, not peak or cache-only resident allocation. The dedicated Node workflow now runs the main, stress and timing harnesses and uploads receipts; no timing value claimed until native result retrieved. Prior EXTREMAL-18 native general and dedicated workflow succeeded on 0919b4d. This pass's exact source campaign and stress were replayed in V8. No new learned training model, no generated new training corpus, no protected roots, no neural causal claim, no paid inference. Next investigate packed direct lookup (avoid reconstructing expanded relative arrays) and native runtime results before further fitted control. The compact encoding changes the actual admission boundary, so previous learned byte heads are not calibrated for this format.
+
+
+## EXTREMAL-20: direct packed witness execution
+
+Frozen design: [FRONTIER_PACKED_REGISTRATION.md](FRONTIER_PACKED_REGISTRATION.md). Reproduce:
+
+```sh
+node gyms/Family380/frontier_packed_audit.mjs
+node gyms/Family380/frontier_packed_policy.mjs
+node --expose-gc gyms/Family380/frontier_packed_bench.mjs
+```
+
+### Previous native codec timing receipt
+
+Dedicated Family380 exact replay succeeded on EXTREMAL-19 head b28d5f05d20f1ff8b1e3d72ec2210cfe10f1d0fb. [Actions run 46321974021](https://github.com/MoralityLabAI/EvalMath/actions/runs/46321974021), job 141531923806, emitted FAMILY380_TIMING. Node v22.23.5/Linux x64, AMD EPYC 9V74, four available parallelism, explicit GC outside timing. Five rotated repetitions on the 16 public roots, real pointwise fallback, generation/validation outside timings. Times in milliseconds for all 528 classifications per repetition:
+
+| policy | median wall | min | max | median process CPU | max retained bytes |
+|---|---:|---:|---:|---:|---:|
+|point|8.764|7.284|11.421|26.969|0|
+|JSON transport cap128|17.806|16.533|20.405|59.031|0|
+|JSON transport cap1024|8.876|7.726|11.495|31.968|936|
+|JSON transport cap4096|6.960|6.122|15.503|22.755|1158|
+|binary transport cap128|7.715|6.301|10.859|28.925|47|
+|binary scoped cap128|11.068|10.501|12.318|39.218|47|
+|binary universal cap128|12.351|9.793|12.752|38.055|83|
+
+Binary transport's median wall time improves over pointwise by about 12%, while its process CPU time is higher. Unrestricted JSON transport is faster in median wall/CPU time than expanded binary transport. This single hosted-run microbenchmark has overlapping time ranges, no independent system-level replication, and does not establish a robust speedup. Storage bytes are exact; process snapshots in the artifact are not peak cache memory. General verify was in progress when this old head was queried. No local hardware throughput inference.
+
+### Direct packed lookup proof
+
+F3/v1 representation unchanged. Open once: parse canonical unsigned and zigzag integers, validate full byte payload, scope/label/support padding and demand ranges, verify every prefix rational price by cross multiplication and labels exactly against current public history, including same-length history, and prepare suffix query signed prices. Keep a transient index of record anchor slots, support-mask byte offsets, demand span offsets and anchor demand. No expanded witness or relative-demand arrays are built by the packed reader. The view and encoded bytes must be immutable trusted solver products; structure checks cannot establish completeness of an arbitrary forged receipt. The index and suffix preparation are transient workspace outside the retained-byte cap.
+
+For an applicable nuisance anchor j with positive surplus M = D*a_j - h_j*p_j, stream the support-mask present demands. Reject the record if any present focus-slot surplus is >= M; absence imposes no condition. This is algebraically equivalent to the original relative-demand inequalities. A surviving record under an extended transcript must satisfy every appended observation. Scan only present slots at each suffix observation, track maximal surplus and whether any maximizer has an incorrect label. The record is invalid exactly when that maximum is nonnegative and a tied maximizer has wrong label. Thus the stale-witness test is equivalent to the reference graph's wrong-surplus >= max(0,good surplus) predicate. Preserve ordered record checks, stale count, suffix-check short-circuit, and optional full counterexample witness. Status-only path materializes zero witnesses. If no valid covering witness remains, complete frontier with no stale covering records certifies safety; otherwise UNKNOWN and exact pointwise fallback. Incomplete frontier never certifies safety by absence of a witness.
+
+BigInt is exact. The optional Number path is used only when 2R <= MAX_SAFE_INTEGER, D <= MAX_SAFE_INTEGER, every abs(p_i) <= MAX_SAFE_INTEGER, and D*R+abs(p_i) <= MAX_SAFE_INTEGER. All varint demand offsets, decoded demands, products and final signed surpluses are then exactly representable integers. Comparisons require no subtraction of two surplus values, so no additional overflow. Query and suffix scans choose this gate independently. Otherwise use BigInt. These guards do not depend on observed answer or hidden demands.
+
+### Exact audit and matched execution
+
+16 fresh public roots 38021100..38021115. 144 constructed receipts; 1799 point and 1728 transport lookups exactly match the full expanded reference including returned slot/witness, checks and stale/suffix counts. 3527 corresponding status-only calls match; 1798 forced-BigInt comparisons; 1564 definite transported results checked independently against explicit hypotheses; 628 stale-witness encounters and 165 unknown outcomes. 144 altered prefixes rejected, 144 rationally equivalent rescaled prefixes accepted. 17 malformed-input/truncation tests rejected. Additional unknown receipt and empty-history singleton fixtures N=9/65, R=0, R=2^51/2^52/10^100, multi-byte masks and near-safe-integer prices, force both arithmetic paths. No expanded vector is needed unless optional counterexample materialization is requested.
+
+Matched policy audit: 256 trajectories (16 roots x four caps 32/64/128/1024 x four policies point/transport/scoped/universal), 768 epochs, three implementations expanded/packed-auto/packed-forced-BigInt. 25344 exact selected classifications, 47616 matched work/receipt field comparisons, 1536 exact next-payload and fallback-state comparisons; 192 epochs use actual live graph fallback rather than shared logical receipts. All correct, identical serialized cache and legacy verification work; no materialized witnesses in either packed policy. Compact policy opt-in packed mode expands only when U/S needs prior solver state for repair; T opens the packed payload, and newly encoded receipts also use packed direct lookup. Legacy proxy still charges previous per-query prefix work for matched comparisons. Report actual once-per-open prefix checks separately; packed mode additionally validates same-length prefixes, which expanded same-history lookup assumes bound to its trusted state.
+
+At cap128 on these fresh roots:
+
+| arm | legacy work | max retained bytes | expanded record decodes | packed repair record decodes | direct lookup calls |
+|---|---:|---:|---:|---:|---:|
+|point|68604|0|0|0|0|
+|transport|30082|47|190|0|528|
+|scoped|38158|52|111|111|362|
+|universal|44462|80|207|207|528|
+
+Transport has 1172 legacy prefix-price checks charged vs 132 actual packed open checks (including same-history validation), 1913 streamed demand integer reads during direct lookups and 528 Number-path calls; zero full witness materializations. Scoped and universal repair still expand their prior receipts and may incur additional validation; not claimed faster. At cap64 transport already fits and has same work, while universal rejects two candidates; cap32 all policies remain exact with rejections. These are operation counters, not wall-clock equivalence.
+
+Native benchmark added: real fallback, 5 rotated repetitions per policy (point, expanded/packed/forced BigInt for transport/scoped/universal at cap128), identical exact logical receipts and outcomes. Separate high-reuse workload repeats 528 public queries 64 times on 16 fixed immutable transported frontiers, includes packed view opening once per repetition; reference expanded transport repeats prefix verification. Reports CPU/wall and before/after process memory snapshots, not peak allocations. It measures combined direct streaming, prefix reuse and numeric fast path, with forced BigInt comparator, not a causal separation of all low-level changes. New native workflow assertions and benchmark committed; V8 exact audits passed, native timing remains pending until a completed job receipt is retrieved. No new training corpus, protected data, paid inference or neural efficacy claim. Next use native timing to decide whether to optimize per-record scans/indexing or change repair representation; retain strongest fixed exact controls.
