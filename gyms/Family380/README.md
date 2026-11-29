@@ -57,3 +57,30 @@ node gyms/Family380/extremal_public.mjs --jsonl >> family380-public.jsonl
 ```
 
 The extension evaluates 1,024 exact policy systems over 32 public five-vertex cyclic discounted stochastic games. All 32 have verified Bellman value/action certificates and reject the forged value. This is exponential policy enumeration, not the general polynomial-time solver. It also checks 32 coupled rational three-dimensional affine contractions: 864 posterior residual bounds, 946 correct maximal-error-coordinate signs, and 364 misleading non-maximal-error-coordinate signs. Some coordinates are tied for maximum error, explaining the count. All exact computations use reduced BigInt fractions. The public export contains 82 packets after removing six duplicate single-coordinate prompts; the two-coordinate R=3 generator contributes 19 distinct transcript-prefix packets (11 minimax queries, eight terminal certificates) across 36 hidden worlds, maximum four queries against the specified one-step adversary. Total: 101 public packets. The two-coordinate maximum is not a complete all-adversaries proof. No confirmation partition is generated. The final deduplication is a source-level edit after the initial V8 run; replay both CLI commands before ingestion. Treat the synthetic exact teachers as environment verifiers, not independent model results.
+
+
+## Second pass: upstream construction primitives and source replay
+
+On 2026-11-29 we executed the committed source blobs directly in an isolated V8 runtime, including both exporters with their CLI argument values. All six source files passed the checked assertions; 101 distinct public inputs and 101 distinct IDs were emitted after deduplication. This is source replay with simulated Node argument/output objects, not a hosted Node job.
+
+```sh
+node gyms/Family380/hirsch_tracer.mjs
+node gyms/Family380/extremal_market.mjs
+```
+
+**HIRSCH-02.** Reproduces the tracer in [recursion.tex](https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/build/sections/recursion.tex), on the trivial signature: x in [0,s+1], J+1 fresh coordinates z_i >= f(x), f(x)=sum_{k=1}^s max(0,x-k). Each floor is the maximum of k*x-k(k+1)/2 for k=0..s. Every vertex must have every z_i at its floor; away from a mark and endpoints the active rows have rank at most J+1 < J+2. Thus the vertex list is complete. For a pair of distinct vertices, the smallest common face is determined by the intersection of their tight rows; its dimension is ambient dimension minus their exact rank. Consecutive vertices share one independent floor row per coordinate and a one-dimensional face. Nonconsecutive vertices share no tight rows. All 35 tested configurations (J=1,2,3,4,8; s=1,2,4,8,16,32,64) have endpoint graph distance s+1 even with face jumps of dimension <= J. Largest: dimension 10, 587 inequalities, 66 vertices, 65 moves, 2080 nonadjacent pairs with common-face dimension 10. These polyhedra are unbounded and degenerate at internal marks; no superpolynomial diameter claim. The full recursive scheduler, numerical layers and bounded simple transfer are pending.
+
+**EXTREMAL-02.** Replays the one-expert-per-hypothesis market from [prices.tex](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/build/prices.tex). Enumerates every nonempty subset of signed slots and integer demand assignment in [-R,R]. Includes tied extrema, absent slots, zero and negative demands, both signs of a coordinate. Minimize the weighted sum of max surplus/outside-option utilities. Clipping each price to [-R,R] cannot increase any expert utility. In dimensions 1 and 2 the arrangement separating active options consists of coordinate lines and lines y_i +/- y_j = integer. The clipped arrangement vertices have half-integral coordinates; enumeration of the doubled integer grid is an exact minimizer search. With eta=1/2, wealth update is integer multiplication by 1,2,3 with an omitted common denominator 2. Assert the wealth inequality simultaneously for every label at each selected price. Run 2m+1 rounds with (3/2)^m > number of hypotheses, then verify coordinate medians against every surviving hypothesis. Results: (N,R)=(1,1): 15 hypotheses, 15 rounds, 19 certified completed trials, 6 incompatible hidden-condition stops, 582 wealth checks; (2,1): 255 hypotheses, 29 rounds, 20 certificates, 6 stops, 2352 checks; (2,2): 1295 hypotheses, 37 rounds, 16 certificates, 10 stops, 2412 checks. All 30 unrestricted label-policy trials had nonempty surviving sets and valid certificates. A stipulated hypothesis can become inconsistent when both signs are required at a tied extremum. Such stops are recorded, not discarded as successful trials. This is a finite, exponential expert implementation and sampled transcript replay. Initial larger enumeration exceeded the execution time limit; final sample uses all 15 hypotheses for N=1 and 16 evenly spaced hypothesis indices per N=2 configuration. The four-slot polynomial algorithm remains unimplemented.
+
+### Exact source replay provenance (Git blob SHA)
+
+| file | blob |
+|---|---|
+| run.mjs | e424e12baff9327b3d968f2497b851ea951a980b |
+| static_baseline.mjs | fc4084303f18f15121e15cb9b08e47db0137bb21 |
+| extended.mjs | 21f004264fe3c747f1695bd193c1bb5a0d2b2f9d |
+| extremal_public.mjs | dd8a7e466376b0e831258b088b1bd4646e75387d |
+| hirsch_tracer.mjs | c3cd141eb93bd088df459886239a9ea7edca1c76 |
+| extremal_market.mjs | 8407f032a46f4cad533be1daeb29a837b8a8c6ac |
+
+No native model experiment, protected evaluation access, or paid API calls. Hosted generic CI was green on the previous EvalMath head, but does not alone demonstrate these new standalone scripts were replayed. All current results retain exact finite-domain evidence class.
