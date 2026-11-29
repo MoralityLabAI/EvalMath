@@ -4,19 +4,25 @@ export const reuse380=function reuse380(G,S){
  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};
  const normalize=(p,D)=>{let g=p.reduce((a,b)=>gcd(a,b),D);return {numerators:p.map(x=>x/g),denominator:D/g}};
  const qkey=q=>q.denominator+"|"+q.numerators.join(",");
- function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[]}={}){
+ function solve(N,R,oracle,{reuse=true,blocks=true,order="max_conflict",queryCap=1000000,nodeCap=5000,initialTrace=[],sweeps=4}={}){
   R=BigInt(R);check(Number.isInteger(N)&&N>0&&R>=0n,"domain");
   let trace=[],unique=new Map(),a=Array(2*N).fill(R),fixed=Array(N).fill(null),lastSlice=new Map(),focusOrder=[];
-  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
+  let stats={queries:0,unique_observations:0,distinct_prices:0,envelope_calls:0,envelope_caps:0,envelope_nodes:0,envelope_capped_nodes:0,envelope_graph_calls:0,envelope_sweep_exact:0,cap_passes:0,cap_row_checks:0,dominance_calls:0,dominance_unknown:0,dominance_nodes:0,graph_relaxations:0,graph_propagation_checks:0,graph_node_upper_budget:0,reused_slices:0,slice_fallbacks:0,slice_subqueries:0,block_fixed:0,bracket_fixed:0,root_bisections:0};
   function ask(p,D){check(++stats.queries<=queryCap,"query cap");let q=normalize(p,D),z=oracle(q);check(z.length===N&&z.every(x=>x===1||x===-1),"label");
    let obs={...q,label:z.slice()};trace.push(obs);unique.set(qkey(q)+"|"+z.join(","),obs);return z
   }
   const history=()=>[...unique.values()];
   function addwork(s,kind){stats[kind]+=s.nodes;stats.graph_relaxations+=s.relaxations;stats.graph_propagation_checks+=s.propagation_checks}
   function refresh(){
-   stats.envelope_calls++;stats.graph_node_upper_budget+=nodeCap;
+   stats.envelope_calls++;
+   if(sweeps>0){
+    let q=G.capSweeps(N,R,history(),a,{passes:sweeps});check(G.le(q.a,a),"cap grew");a=q.a;
+    stats.cap_passes+=q.stats.passes;stats.cap_row_checks+=q.stats.row_checks;
+    if(q.exact){stats.envelope_sweep_exact++;return}
+   }
+   stats.envelope_graph_calls++;stats.graph_node_upper_budget+=nodeCap;
    try{let r=G.solve(N,R,history(),{nodeCap});check(G.le(r.a,a),"envelope grew");a=r.a;addwork(r.stats,"envelope_nodes")}
-   catch(err){if(!String(err).includes("branch cap exceeded"))throw err;stats.envelope_caps++}
+   catch(err){if(!String(err).includes("branch cap exceeded"))throw err;stats.envelope_caps++;check(err.stats,"missing capped work receipt");addwork(err.stats,"envelope_nodes");stats.envelope_capped_nodes+=err.stats.nodes}
   }
   function coordConflict(i){let m=a[2*i],p=a[2*i+1];return m===null||p===null?0n:m+p}
   function coordCert(i){let m=a[2*i],p=a[2*i+1];if(m!==null&&p!==null&&m+p>0n)return null;
@@ -77,7 +83,7 @@ export const reuse380=function reuse380(G,S){
   stats.initial_observations=initialTrace.length;stats.unique_observations=unique.size;stats.distinct_prices=new Set(trace.map(qkey)).size;
   // The inductive slice proof, exact dominance tests and verified upper
   // envelope freezes guarantee this output even if a graph cap was hit.
-  return {price:fixed,stats,focusOrder,trace,settings:{reuse,blocks,order,nodeCap}}
+  return {price:fixed,stats,focusOrder,trace,settings:{reuse,blocks,order,nodeCap,sweeps}}
  }
  function replay(N,R,adversary,arm,seed=38009){
   let H=S.hs(N,R),M=H,Z=S.labels(N);
