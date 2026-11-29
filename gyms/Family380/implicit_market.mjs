@@ -35,17 +35,6 @@ const implicitMarket380=function implicitMarket380(solve){
    check(total===cell.mom[0],"partition lost/duplicated guesses");return pieces;
  }
  const payoff=(opt,z)=>opt.paySlot?opt.paySlot.h*z[opt.paySlot.i]:0;
- function affine(p,group){
-  const o=p.winner,d=group.pivot?5:4,C=p.mom[0];
-  const M=i=>i===d?0n:p.mom[i+1];
-  let slope=Array(2).fill(0n),intercept=0n;
-  if(o.paySlot){
-   slope[o.paySlot.i]=-BigInt(o.paySlot.h)*C;
-   intercept=2n*(M(o.i)-M(o.j));
-   if(group.pivot)intercept+=C*o.pivotHistory2;
-  }
-  return {slope,intercept};
- }
  function utility(cell,opts,group,y,history,R){
    const d=group.pivot?5:4,order=opts.map((_,i)=>i);let val=0n,intercept=0n,slope=Array(y.length).fill(0n);
    for(const p of partition(cell,opts,order,d,R)){
