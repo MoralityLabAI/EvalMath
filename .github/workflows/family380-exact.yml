@@ -21,13 +21,15 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
           node gyms/Family380/frontier_horizon.mjs --jsonl > /tmp/family380/frontier-horizon-public.jsonl
           node gyms/Family380/frontier_advantage.mjs --jsonl > /tmp/family380/frontier-advantage-public.jsonl
           node gyms/Family380/frontier_gated_horizon.mjs --jsonl > /tmp/family380/frontier-gated-horizon-public.jsonl
+          node --expose-gc gyms/Family380/frontier_compact_bench.mjs > /tmp/family380/frontier_compact_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_compact_bench.json"); console.log("FAMILY380_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed}))}));'
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -85,6 +87,21 @@ jobs:
             assert.equal(grows.length,gh.training.states);
             assert.equal(new Set(grows.map(x=>JSON.stringify(x.input))).size,grows.length);
             assert.ok(grows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
+            const co=JSON.parse(fs.readFileSync(p+"frontier_compact_control.json","utf8"));
+            assert.equal(co.codec.receipts,98);
+            assert.equal(co.codec.json_bytes,73424);
+            assert.equal(co.codec.binary_bytes,3749);
+            assert.equal(co.codec.malformed_rejects,23);
+            assert.equal(co.reference.epochs,192);
+            assert.equal(co.summary.length,48);
+            assert.ok(co.summary.every(r=>r.correct===r.requests&&r.cache_bytes<=r.cap));
+            assert.ok(co.summary.filter(r=>r.format==="binary").every(r=>r.build_failures===0));
+            const cs=JSON.parse(fs.readFileSync(p+"frontier_compact_stress.json","utf8"));
+            assert.equal(cs.incremental.transitions,48);
+            assert.equal(cs.incremental.cold_bytes,cs.incremental.incremental_bytes);
+            assert.ok(cs.rows.every(r=>r.exact&&r.peak_bytes<=r.cap&&r.cold_failures===r.gated_failures+r.avoided));
+            const bench=JSON.parse(fs.readFileSync(p+"frontier_compact_bench.json","utf8"));
+            assert.ok(bench.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=r.cap&&r.samples.length===bench.reps));
           '
       - uses: actions/upload-artifact@v4
         with:
