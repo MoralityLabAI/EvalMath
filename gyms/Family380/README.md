@@ -105,3 +105,34 @@ node gyms/Family380/market_1d.mjs
 **Specialized optimizer.** The two one-coordinate groups each repeat one sign four times, with group-uniform wealth. All six small exact minimizers agree with full grid enumeration, including the leftmost optimum and worst-tie wealth inequality for both labels. R=10^30 with relative wealth 3:1 requires 102 binary-search iterations / 201 objective evaluations. Doubled optimum 1614447011914422945963366869540. Search uses convexity of the discretized one-dimensional objective; per-evaluation work uses the exact cell moments. This is not a general implicit LP solver.
 
 **Theorem boundary.** The paper's complete algorithm uses all structural groups, history-based threshold estimates, recursive investments and a separation-oracle bit-polynomial LP optimizer. Its internal branching constant is r=2^19+1; even tiny N makes the literal schedule impractical. The current code supplies exact component tests and a narrow optimizer, not a run of the full theorem algorithm, nor a new complexity improvement over the paper. Future work: affine separation oracle with an exact multidimensional optimization backend, independent certification of chosen optimal vertices, full recursive feedback/median plumbing, practical schedules with explicit empirical status, matched compute comparators, and only then a learned selector. No native-model or neural causal result. All development inputs are public, no held-out roots, no paid rollouts.
+
+
+## Fourth pass: EXTREMAL-04 fixed-dimensional market minimization and recursive pilot
+
+```sh
+node gyms/Family380/market_solver.mjs
+node gyms/Family380/recursive_pilot.mjs
+```
+
+The reusable market_engine.mjs implements compressed counts, affine epigraph cuts, exact least-payoff directional gains, and fixed-dimensional nested convex search on doubled-integer prices. With a half-integral history, all utility comparison hyperplanes are coordinate pins or signed coordinate differences with integer offsets. Fixing a prefix of half-integral prices and restricting the remaining coordinates to a half-integral box preserves half-integral arrangement vertices: a connected signed-equation component is either pinned or contains an inconsistent-sign cycle that pins twice a coordinate. Thus the continuous partial minimum over each remaining box is attained on the half-integral grid. Partial minimization is convex, and binary search of adjacent samples recursively gives the lexicographically first box optimum. At fixed N this uses O((log(B+1))^N) objective evaluations, not polynomial dependence on variable dimension. All search points have doubled-integer coordinates; no arbitrary rational ellipsoid oracle is implemented.
+
+An independent global optimality check evaluates directional derivatives for every v in {-1,0,1}^N. The directional derivative is minus the weighted least active payoff. Within a cone ordering signed absolute coordinates, all active option slopes (0 and signed coordinate vectors) retain their order. Each direction is a nonnegative combination of nested signed indicator rays of this cone, so the derivative is linear on the cone and nonnegativity on its rays proves global optimality. The exponential 3^N direction check is intended for small fixed-dimensional markets. For these experiments, repeated-sign positive-wealth zero-threshold groups ensure coercivity. A directional certificate establishes global optimality of the returned point, while lexicographic priority is proven within the searched box only.
+
+All four explicit comparator markets match exactly: asymmetric 2D (11 compressed evaluations /25 explicit grid points), pivot and wealth history 2D (16/81), larger R=2 2D (20/81), coupled 3D (36/125). Independent explicit expert calculations agree for all 54 ternary directional gains, each nonpositive. These counts are objective calls versus grid points, not time or memory measurements.
+
+**Reduced recursive pilot.** Seven selected groups at N=2,R=1 (891 explicit experts; four zero-threshold repeated-sign groups, one mixed group, two threshold groups), with all 255 full-slot hypotheses in the external verifier. Compressed cell intersections implement the paper's c=1/16384, eta=1/16 investment and return formula exactly. The child receives wealth proportional to the parent (normalizing its common denominator leaves market choices unchanged). Parent feedback is sign(child return - proposal), or the actual queried label at equality. Leaf return is the coordinatewise median of the three proposals; an internal node returns the median of its odd number of children. Recombination uses a common exact dyadic denominator and checks nonincrease of total wealth at every probe. The deterministic oracle picks a label maximizing the number of consistent hypotheses. Compare schedule [3,1,1] with flat 9 probes, with matched actual query counts and the same group pool. This is one selection-exposed deterministic comparison, not a statistical sample.
+
+| Metric | recursive | flat |
+|---|---:|---:|
+| queries | 9 | 9 |
+| exact market certificates / wealth checks | 9/9 / 9/9 | 9/9 / 9/9 |
+| objective evaluations | 150 | 121 |
+| peak cells | 35 | 31 |
+| returned doubled prices | (0,0) | (-1,-1) |
+| surviving hypotheses | 98 | 35 |
+| violated survivors | 63 | 0 |
+| max doubled surplus | 2 | 0 |
+| joint certificate feasible | false | true |
+| final nonempty certificate valid | false | true |
+
+All nine recursive queries remain at the origin. The flat market finds informative prices and a valid final median. This is a negative result for this reduced schedule and selected groups. The theorem's prescribed depth/branching/full expert pool are not used, so this result neither contradicts nor reproduces the theorem. No causal model claim, paid rollouts, or protected roots. Next steps: compare predeclared budget allocations with more lower-level probes, measure actual computation and state size, and add certificate-aware fallback/early-stop controls without exposing hidden hypotheses to the policy. New code was run in a V8 isolate; native Node CI not yet confirmed.
