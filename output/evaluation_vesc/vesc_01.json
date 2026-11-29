@@ -1,5 +1,7 @@
 {
-  "checks": 26,
+  "checks": {
+    "exact_oracle_assertions_passed": true
+  },
   "evidence": "exact finite synthetic worlds; no learned or scale-transfer result",
   "panels": {
     "reversal": [
@@ -77,5 +79,8 @@
       }
     ]
   },
-  "source_sha256": "7a1aaf304948edbcbaa7fe418b07043e2f5b08b72fbcd09a87eaa25c9ca9b905"
+  "source_sha256": {
+    "src/spiral_ln/evaluation_vesc.py": "7a1aaf304948edbcbaa7fe418b07043e2f5b08b72fbcd09a87eaa25c9ca9b905"
+  },
+  "oracle_check_count": 26
 }
