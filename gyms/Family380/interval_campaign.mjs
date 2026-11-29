@@ -3,7 +3,8 @@ import {fastEnvelope380} from './envelope_graph.mjs';
 import {sliceBisection380} from './slice_bisection.mjs';
 import {reuse380} from './slice_reuse.mjs';
 import {intervalAudit} from './interval_audit.mjs';
-const intervalCampaign=function intervalCampaign(GF,SF,UF,A,mode="all"){
+import {denseReuse} from './interval_amortization.mjs';
+const intervalCampaign=function intervalCampaign(GF,SF,UF,A,Dense,mode="all"){
  const G=GF(),S=SF(),U=UF(G,S),ck=(v,m)=>{if(!v)throw Error(m)};
  const out={scope:"public exact interval dominance and proof-carrying cache; no model or statistical generalization claim"};
  function unsafe(h,q,f,k){
@@ -55,23 +56,26 @@ const intervalCampaign=function intervalCampaign(GF,SF,UF,A,mode="all"){
   const configs=[[2,1n],[2,2n],[3,1n]],adversaries=["max_survivors","positive_preference","seeded_legal"];
   for(let [N,R] of configs)for(let adv of adversaries){
    let H=S.hs(N,R),point=U.replay(N,R,adv,{name:"point",returnTrace:true}),cached=U.replay(N,R,adv,{name:"interval",intervalCache:true,returnTrace:true});
-   const verified=verifyProofs(N,R,cached,H);
-   ck(point.stats.queries===cached.stats.queries&&JSON.stringify(G.serialize(point.trace))===JSON.stringify(G.serialize(cached.trace)),"point/interval trace parity");
-   rows.push({N,R,adv,queries:point.stats.queries,point:point.stats,interval:cached.stats,verified});
+   let lazy=U.replay(N,R,adv,{name:"lazy",intervalCache:"lazy",returnTrace:true});
+   const verified=verifyProofs(N,R,cached,H),lazyVerified=verifyProofs(N,R,lazy,H);
+   for(const z of [cached,lazy])ck(point.stats.queries===z.stats.queries&&JSON.stringify(G.serialize(point.trace))===JSON.stringify(G.serialize(z.trace)),"point/interval trace parity");
+   rows.push({N,R,adv,queries:point.stats.queries,point:point.stats,interval:cached.stats,lazy:lazy.stats,verified,lazyVerified});
   }
+  const empty=()=>({graph_nodes:0,dominance_calls:0,interval_calls:0,anchor_relaxations:0,cache_hits:0,relaxations:0,cap_row_checks:0,unknown:0,promotions:0});
+  const verification=()=>({points:0,uses:0,proofs:0,interval_proofs:0});
   const summary=rows.reduce((s,r)=>{s.runs++;s.queries+=r.queries;
-   for(let [name,stats] of [["point",r.point],["interval",r.interval]]){
+   for(let name of ["point","interval","lazy"]){let stats=r[name];
     s[name].graph_nodes+=stats.dominance_nodes+stats.envelope_nodes+stats.interval_nodes;
     s[name].dominance_calls+=stats.dominance_calls;s[name].interval_calls+=stats.interval_calls;s[name].anchor_relaxations+=stats.interval_anchor_relaxations;
-    s[name].cache_hits+=stats.interval_cache_hits;s[name].relaxations+=stats.graph_relaxations;s[name].cap_row_checks+=stats.cap_row_checks;s[name].unknown+=stats.dominance_unknown+stats.interval_unknown;
+    s[name].cache_hits+=stats.interval_cache_hits;s[name].relaxations+=stats.graph_relaxations;s[name].cap_row_checks+=stats.cap_row_checks;s[name].unknown+=stats.dominance_unknown+stats.interval_unknown;s[name].promotions+=stats.interval_promotions;
    }
-   for(let k of Object.keys(r.verified))s.verified[k]+=r.verified[k];return s
-  },{runs:0,queries:0,point:{graph_nodes:0,dominance_calls:0,interval_calls:0,anchor_relaxations:0,cache_hits:0,relaxations:0,cap_row_checks:0,unknown:0},interval:{graph_nodes:0,dominance_calls:0,interval_calls:0,anchor_relaxations:0,cache_hits:0,relaxations:0,cap_row_checks:0,unknown:0},verified:{points:0,uses:0,proofs:0,interval_proofs:0}});
+   for(let k of Object.keys(r.verified)){s.verified[k]+=r.verified[k];s.lazyVerified[k]+=r.lazyVerified[k]}return s
+  },{runs:0,queries:0,point:empty(),interval:empty(),lazy:empty(),verified:verification(),lazyVerified:verification()});
   out.small={summary,rows};
  }
  if(mode==="wide"||mode==="all"){
   let rows=[];
-  for(let R of [1024n,10n**30n])for(let intervalCache of [false,true]){
+  for(let R of [1024n,10n**30n])for(let intervalCache of [false,true,"lazy"]){
    const r=U.solve(2,R,()=>[1,1],{intervalCache,nodeCap:1000});
    const h=[null,R,null,R],a=G.capSweeps(2,R,r.trace,null,{passes:4});
    ck(r.price.every(v=>v===R)&&r.trace.every(q=>S.compatible(h,q,q.label))&&a.a.every((v,j)=>v===null||v<=BigInt(j&1?1:-1)*r.price[j>>1]),"wide certificate");
@@ -90,7 +94,8 @@ const intervalCampaign=function intervalCampaign(GF,SF,UF,A,mode="all"){
   }
   out.wide=rows;
  }
+ if(mode==="dense"||mode==="all")out.dense=Dense(G,S);
  return G.serialize(out)
 };
-const mode=process.argv[2]??'all'; if(!['all','audit','small','wide'].includes(mode))throw Error('unknown mode');
-console.log(JSON.stringify(intervalCampaign(fastEnvelope380,sliceBisection380,reuse380,intervalAudit,mode),null,2));
+const mode=process.argv[2]??'all'; if(!['all','audit','small','wide','dense'].includes(mode))throw Error('unknown mode');
+console.log(JSON.stringify(intervalCampaign(fastEnvelope380,sliceBisection380,reuse380,intervalAudit,denseReuse,mode),null,2));
