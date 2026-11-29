@@ -229,5 +229,112 @@ export const fastEnvelope380=function fastEnvelope380(){
   return {status:"complete",safe,unsafe,witnesses:pieces,stats};
  }
 
- return {solve,fullWitnesses,findWitness,dominance,capSweeps,sliceIntervals,serialize,eq,le,join};
+
+ // Universal (or focus-specific) anchor frontier for a fixed transcript.
+ // For a nuisance slot j, its record retains a feasible maximizing witness,
+ // its anchor demand, and relative demands on every relevant focus slot.
+ // A record with larger anchor and smaller relative demands covers every
+ // violation covered by a dominated record, for ALL rational price vectors.
+ function anchorFrontier(N,R,trace,{focus=null,nodeCap=10000,recordCap=10000}={}){
+  R=BigInt(R);const S=2*N,qs=queryRows(N,trace);
+  check(Number.isInteger(N)&&N>=1&&R>=0n&&Number.isInteger(nodeCap)&&nodeCap>=1&&Number.isInteger(recordCap)&&recordCap>=1,"frontier domain");
+  check(focus===null||Array.isArray(focus)&&new Set(focus).size===focus.length&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N),"focus");
+  const F=focus===null?null:new Set(focus),rows=Array.from({length:S},()=>[]);
+  const stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,anchor_relaxations:0,anchors:0,leaves:0,pruned:0,absent:0,comparison_checks:0,peak_records:0,removed:0};
+  let exhausted=false,reason=null,count=0;
+  function signature(j,a){
+   const relevant=Array.from({length:S},(_,i)=>i).filter(i=>(i>>1)!==(j>>1)&&(F===null||F.has(i>>1)));
+   return {slot:j,demand:a[j],relative:relevant.map(i=>[i,a[i]===null?null:a[i]-a[j]]),witness:a}
+  }
+  function covers(a,b){
+   stats.comparison_checks++;
+   return a.demand>=b.demand&&a.relative.every(([i,x],k)=>i===b.relative[k][0]&&(x===null||(b.relative[k][1]!==null&&x<=b.relative[k][1])))
+  }
+  function visit(j,es,chosen){
+   if(exhausted)return;
+   if(stats.nodes>=nodeCap){exhausted=true;reason="node_cap";return}stats.nodes++;
+   let upper=solveDiff(N,R,es,stats);
+   if(upper[j]===null){stats.absent++;return}
+   const a=anchoredMinimum(N,R,es,upper,j,stats);stats.anchors++;
+   const r=signature(j,a);
+   if(rows[j].some(x=>covers(x,r))){stats.pruned++;return}
+   const t=qs.findIndex(q=>violated(a,q));
+   if(t<0){
+    const before=rows[j].length;rows[j]=rows[j].filter(x=>!covers(r,x));stats.removed+=before-rows[j].length;count-=before-rows[j].length;
+    rows[j].push(r);count++;stats.leaves++;stats.peak_records=Math.max(stats.peak_records,count);
+    if(count>recordCap){exhausted=true;reason="record_cap"}return
+   }
+   check(!chosen.has(t),"selected constraint violated");
+   const q=qs[t],choices=q.good.filter(k=>upper[k]!==null).map(k=>({k,t:q.D*upper[k]-signed(k,q.y)}));
+   choices.push({k:S,t:0n});choices.sort((x,y)=>x.t>y.t?-1:x.t<y.t?1:x.k-y.k);
+   const next=new Set(chosen);next.add(t);
+   for(const {k} of choices){visit(j,es.concat(edges(q,k,S)),next);if(exhausted)break;if(rows[j].some(x=>covers(x,r))){stats.pruned++;break}}
+  }
+  for(let j=0;j<S;j++)if(F===null||!F.has(j>>1)){visit(j,[],new Set());if(exhausted)break}
+  const records=rows.flat();
+  return {status:exhausted?"unknown":"complete",reason,N,R,focus:focus===null?null:focus.slice(),records,stats}
+ }
+ // A complete frontier is bound to its original transcript by the caller.
+ // A narrower history must never use a frontier from a more restrictive
+ // history. Under extension, complete frontiers can still certify positive
+ // safety, but old counterexamples need revalidation.
+ function frontierPoint(frontier,q,focus){
+  const {N}=frontier,D=BigInt(q.denominator??2),y=(q.numerators??q.price2).map(BigInt);
+  check(D>0n&&y.length===N&&Array.isArray(focus)&&new Set(focus).size===focus.length&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N),"point");
+  const F=new Set(focus);
+  check(frontier.focus===null||frontier.focus.every(i=>F.has(i))&&focus.every(i=>frontier.focus.includes(i)),"focus mismatch");
+  let checks=0;
+  for(const r of frontier.records){
+   if(F.has(r.slot>>1))continue;
+   checks++;
+   const M=D*r.demand-signed(r.slot,y);
+   if(M<=0n)continue;
+   if(r.relative.every(([i,v])=>!F.has(i>>1)||v===null||D*v<signed(i,y)-signed(r.slot,y)))return {status:"counterexample",slot:r.slot,witness:r.witness,checks}
+  }
+  return {status:frontier.status==="complete"?"certified":"unknown",checks}
+ }
+ // Fixed nuisance prices: each anchor witness generates an integer box
+ // across the focus numerators. Subtract its intersection from the current
+ // disjoint safe boxes by slicing around it, at most 2d pieces per box.
+ // No grid-point enumeration. A cap discards incomplete positive output.
+ function frontierBoxes(frontier,q,focus,lo,hi,{boxCap=10000}={}){
+  const {N}=frontier,D=BigInt(q.denominator??2),y=(q.numerators??q.price2).map(BigInt),F=new Set(focus),d=focus.length;
+  lo=lo.map(BigInt);hi=hi.map(BigInt);
+  check(D>0n&&y.length===N&&d>0&&F.size===d&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N)&&lo.length===d&&hi.length===d&&lo.every((v,i)=>v<=hi[i])&&Number.isInteger(boxCap)&&boxCap>=1,"box domain");
+  check(frontier.focus===null||frontier.focus.length===d&&focus.every(i=>frontier.focus.includes(i)),"focus mismatch");
+  const pos=new Map(focus.map((i,k)=>[i,k])),unsafe=[],stats={records:0,intersections:0,splits:0,peak_boxes:1};
+  let safe=[{lo:lo.slice(),hi:hi.slice()}];
+  function cut(A,B){
+   stats.intersections++;
+   const l=A.lo.map((x,k)=>x>B.lo[k]?x:B.lo[k]),u=A.hi.map((x,k)=>x<B.hi[k]?x:B.hi[k]);
+   if(l.some((v,k)=>v>u[k]))return [A];
+   let cur={lo:A.lo.slice(),hi:A.hi.slice()},out=[];
+   for(let k=0;k<d;k++){
+    if(cur.lo[k]<l[k]){let b={lo:cur.lo.slice(),hi:cur.hi.slice()};b.hi[k]=l[k]-1n;out.push(b);cur.lo[k]=l[k]}
+    if(cur.hi[k]>u[k]){let b={lo:cur.lo.slice(),hi:cur.hi.slice()};b.lo[k]=u[k]+1n;out.push(b);cur.hi[k]=u[k]}
+   }
+   stats.splits+=out.length;return out
+  }
+  for(const r of frontier.records){
+   if(F.has(r.slot>>1))continue;stats.records++;
+   const M=D*r.demand-signed(r.slot,y);if(M<=0n)continue;
+   let B={lo:lo.slice(),hi:hi.slice()};
+   for(const [i,v] of r.relative){
+    if(v===null||!F.has(i>>1))continue;const k=pos.get(i>>1);
+    // D*(a_i-a_j) < signed_i - signed_j. Integer strict bound.
+    const t=D*v+signed(r.slot,y)+1n;
+    if(i&1){if(t>B.lo[k])B.lo[k]=t}else if(-t<B.hi[k])B.hi[k]=-t;
+   }
+   if(B.lo.some((v,k)=>v>B.hi[k]))continue;
+   unsafe.push({...B,slot:r.slot,witness:r.witness});
+   let next=[];
+   for(const a of safe){next.push(...cut(a,B));if(next.length>boxCap)return {status:"unknown",reason:"box_cap",safe:[],unsafe,stats}}
+   safe=next;stats.peak_boxes=Math.max(stats.peak_boxes,safe.length);
+   if(!safe.length)break;
+  }
+  if(frontier.status!=="complete"&&safe.length)return {status:"unknown",reason:"frontier_incomplete",safe:[],unsafe,stats};
+  return {status:"complete",safe,unsafe,stats};
+ }
+
+ return {solve,fullWitnesses,findWitness,dominance,capSweeps,sliceIntervals,anchorFrontier,frontierPoint,frontierBoxes,serialize,eq,le,join};
 };
