@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "exact_oracle_assertions_passed": true
+  },
+  "evidence": "synthetic exact finite belief-control model; utility costs, no agent experiment",
+  "oracle_check_count": 329,
+  "panels": [
+    {
+      "adaptive_signal": {
+        "first": "act",
+        "loss": "1/5",
+        "spend": "0",
+        "total": "1/5"
+      },
+      "blind_source": {
+        "first": "act",
+        "loss": "1/5",
+        "spend": "0",
+        "total": "1/5"
+      },
+      "horizon": 1,
+      "local_only": {
+        "first": "act",
+        "loss": "1/5",
+        "spend": "0",
+        "total": "1/5"
+      }
+    },
+    {
+      "adaptive_signal": {
+        "first": "diagnose",
+        "loss": "59/250",
+        "spend": "9/50",
+        "total": "52/125"
+      },
+      "blind_source": {
+        "first": "act",
+        "loss": "14/25",
+        "spend": "0",
+        "total": "14/25"
+      },
+      "horizon": 2,
+      "local_only": {
+        "first": "act",
+        "loss": "14/25",
+        "spend": "0",
+        "total": "14/25"
+      }
+    },
+    {
+      "adaptive_signal": {
+        "first": "diagnose",
+        "loss": "59/125",
+        "spend": "43/100",
+        "total": "451/500"
+      },
+      "blind_source": {
+        "first": "+source",
+        "loss": "2/5",
+        "spend": "3/4",
+        "total": "23/20"
+      },
+      "horizon": 4,
+      "local_only": {
+        "first": "act",
+        "loss": "28/25",
+        "spend": "1/4",
+        "total": "137/100"
+      }
+    },
+    {
+      "adaptive_signal": {
+        "first": "diagnose",
+        "loss": "1064089/1250000",
+        "spend": "246997/250000",
+        "total": "1149537/625000"
+      },
+      "blind_source": {
+        "first": "+source",
+        "loss": "4/5",
+        "spend": "5/4",
+        "total": "41/20"
+      },
+      "horizon": 8,
+      "local_only": {
+        "first": "act",
+        "loss": "56/25",
+        "spend": "3/4",
+        "total": "299/100"
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/spiral_ln/evaluation_vesc_audit.py": "60f3c2f52f9c6684201edfa31e133eb6987c254a08c6b1cefdf9dae992ab122e"
+  }
+}
