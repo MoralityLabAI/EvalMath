@@ -255,3 +255,53 @@ All-positive 2D oracle retains a fixed hypothesis with two positive slots at R. 
 | 10^30 | 10914 | 207 | 96622 | 206 | 1 | 31415 |
 
 Zero-sweep graph envelope caps: 6 and 95, fully counted (6000 and 95000 visited nodes). Four sweeps eliminate these caps on this fixture, with one dominance node and no envelope graph solves. Query reduction at 10^30 is ~98.11%, 53x fewer calls. This favorable all-positive trace is not a worst-case complexity result. One-node cap fallback in the small max-survivor case yields a valid certificate at 21 calls, seven unknown dominance checks, six capped envelope searches. No protected roots, model inference, or paid calls. Next: reuse via proof-carrying interval cuts and test cross-focus block dominance on heterogeneous ranges; compare all policies to midpoint/hybrid rather than only slice, record total compute and memory.
+
+
+## Tenth/eleventh pass: exact interval dominance and amortized slice caching
+
+Run `node gyms/Family380/interval_campaign.mjs all` (modes audit/small/wide/dense). All committed source functions were replayed in V8; the native Node import/CLI and hosted CI are not verified here. Cache policies are opt-in (`intervalCache:true` eager or `intervalCache:"lazy"`); the previous pointwise default is unchanged.
+
+### Interval theorem and witness compression
+
+Fix all nuisance prices and one focus coordinate f. Prices have a positive common denominator D; vary only the integer numerator k of f over an inclusive integer interval [L,U]. For a present nuisance anchor slot j, let M=D*a_j-signed_p_j. It dominates the focus strictly and positively iff M>0, k>=D*a_plus-M+1 whenever the positive focus slot is present, and k<=M-D*a_minus-1 whenever the negative focus slot is present. Thus each consistent hypothesis and nuisance anchor determines one (possibly empty) integer unsafe interval. The union over hypotheses and anchors is exactly the unsafe region. A disconnected safe region is possible; testing endpoints cannot certify the interior.
+
+For one fixed transcript-witness graph let A be its greatest upper solution as in EXTREMAL-07. If A_j is absent or M<=0, this anchor is impossible. Otherwise set a_j=A_j and all other slots initially absent. Propagate backwards along every selected edge u->v of weight w: a present v requires present u and a_u>=max(-R,a_v-w); the root remains zero. A_j is feasible by construction. Every newly required slot is an ancestor of j; shortest-path closure on this set yields the least anchored assignment in at most 2N+1 sweeps. This assignment is below A and satisfies the selected graph. To see that it maximizes the unsafe interval, take any graph-feasible h with h_j present, let delta=A_j-h_j, and on h's support form b_i=min(A_i,h_i+delta). The directed difference inequalities are preserved by common translation and componentwise min (the upper-root bounds are enforced by A). Then b_j=A_j. The least anchored assignment is <=b, and any present focus slot in it has a_i-A_j<=h_i-h_j; absent focus slots impose no restriction. So its nuisance-positive unsafe interval contains every graph-feasible unsafe interval for this j.
+
+At each search node compute this anchor and its interval. Prune empty intervals or intervals already covered by previously verified unsafe witnesses. If the anchored hypothesis satisfies all public observations, add its interval with that witness. Otherwise branch on one violated query, choosing outside or each feasible good slot as the dominating witness. Completeness follows from the same disjunction as the envelope graph. Combine all unsafe intervals, return their complement as the safe region. Range-dependent enumeration of focus prices is unnecessary. Branching can still be exponential in transcript length; the node cap returns UNKNOWN and no authorized safe interval. The stored receipt records the public prefix, nuisance vector, denominator, focus, safe/unsafe intervals, witnesses, and operation counts. It is replayable evidence, not a standalone succinct formal proof.
+
+240 public exact audit cases: 2220 enumerated price points, 1858 unsafe /362 safe, 13 mixed regions, 2020 individual unsafe-witness point checks. Compare against explicit hypotheses and pointwise graph dominance at every point. Common upper envelope computation is outside the two compared verifier counts. Separate pointwise checks use 6101 graph nodes; one interval partition per case uses 619 nodes and 1419 anchor relaxations. Max 38 interval nodes. Under a one-node cap, 83 cases return UNKNOWN with no safe intervals; all completed cases match full results.
+
+Fixed interior-hole fixture: N=2,R=1, focus 0, nuisance price 0. Four observations at (x,y) with x in {-4,4}, y in {-2,2}, label (-sign(x),sign(y)). 115 consistent hypotheses. Safe doubled-price regions [-4,-2] and [2,4], unsafe [-1,1]. The witness (negative focus demand 0, positive focus demand 0, negative nuisance demand 1, positive nuisance absent) shows the interior failure. Boundary ties are safe under the strict nuisance-dominance rule.
+
+### Cache, online overhead, and lazy promotion
+
+A cache is keyed by focus and all fixed nuisance numerators on the doubled grid. A verified safe interval remains safe after additional observations shrink the hypothesis family; unsafe intervals are NOT reused as negative certificates on newer prefixes. On a cache miss, the eager mode first checks the sound upper cap for globally nonpositive nuisance surpluses, otherwise obtains the full interval partition. UNKNOWN falls back to pointwise verification, then the original slice solver if needed. Cheap cap certificates authorize the entire focus domain. Lazy mode instead collects successful singleton point certificates at two distinct focus prices, and permits one interval promotion per key using at most the cumulative graph nodes of these successful checks, also capped by the usual node budget. If promotion is unknown, revert to pointwise. Proof and use records bind the prefix index and exact nuisance vector. Replaying explicit hypotheses at proof creation independently checks all cached safe points and the complement of full interval proofs; each cache use is matched to the next actual query.
+
+Nine small-world paired fixtures (N,R)=(2,1),(2,2),(3,1), each max-survivor, positive preference, seeded legal (38009). All 27 arm runs valid; all three arms have identical query traces, 242 queries per arm.
+
+| policy | graph nodes | graph relaxations | anchor relaxations | interval calls | hits |
+|---|---:|---:|---:|---:|---:|
+| pointwise | 362 | 18645 | 0 | 0 | 0 |
+| eager | 1748 | 104459 | 15268 | 23 | 4 |
+| lazy | 362 | 18645 | 0 | 0 | 1 |
+
+All have 2118 cap row checks. Eager: 17 proof records (14 full interval), 113 independently checked price points, 4 audited cache uses. Lazy: 7 proof records, 23 checked points, 1 audited use; no interval promotion on these short traces. Eager construction is a negative result for this online workload. At N=2,R=1024 and 10^30, the selected all-positive fixture retains the previous 27 and 206 oracle calls respectively in every cache arm; both cache arms get 10 and 99 hits, all from one globally safe upper-cap proof, independently verified by fresh cap propagation. These wide cases demonstrate safe reuse, not an additional query improvement.
+
+### Amortization fixture with actual nontrivial interval promotion
+
+At N=2 and each R=16,1024,10^30, put C=R/2 and X=2R+C+1. Observe the four queries (x,y) with x=+-X, y=+-2R and labels (-sign(x),sign(y)). For either positive nuisance demand a_j at nuisance price zero, the two observations labeling that slot incorrectly force both focus demands >=a_j-C (the opposite nuisance surplus is negative). Therefore all |x|>=C are safe. The consistent witness a_j=R, both focus demands R-C, other nuisance absent shows that every |x|<C is unsafe. This proves the exact two safe components on [-R,R] without enumerating demands. The separate fixed-transcript workload checks 40 distinct alternating safe/unsafe prices, only positive facts may enter the cache. This workload exercises the same lazy promotion rule, but is not a live recursive query-policy run.
+
+At each of the three ranges, pointwise needs 320 graph nodes/11000 relaxations; eager 34/600 (24 anchor relaxations, 19 hits); lazy 63/1646 (24 anchor relaxations, 18 hits, one successful promotion). All 360 decisions agree with the analytic partition. Node counts exclude bit arithmetic cost and overhead of storing/comparing receipts, not measured speed. Results support workload-adaptive promotion, with a high-reuse regime distinct from the sparse online regime. The synthetic dense workload and all other fixtures are public and selection-exposed. No independent statistical roots or native-model evidence; no paid inference.
+
+### Committed source replay provenance (Git blob SHA)
+
+| file | blob |
+|---|---|
+| envelope_graph.mjs | b2351e3c39551a62e706c37c0844d7b26e2de6a8 |
+| slice_bisection.mjs | d9ab8c2ce6fb4eadc505610dea5c98169f73d342 |
+| slice_reuse.mjs | 2ec99dcc708d2b4b8a314bf0306d155d724379b5 |
+| interval_audit.mjs | ac236a648f217579efd808d26591cd26fe8a5d28 |
+| interval_amortization.mjs | 961f170fa66a2bbb1451d3b281243111c5fa90c1 |
+| interval_campaign.mjs | 2987da686069ffe431c75e6dce63975cd875bd49 |
+
+Next mathematical questions: (1) extend interval certificates to polytopes in several varying focus coordinates, using the anchored witness to describe an unsafe region by linear strict inequalities; (2) certify cache transport under changing nuisance prices and support; (3) bound amortized proof cost using actual bit work and storage, compare lazy promotion against pointwise and midpoint/hybrid. Neural proposal/verification must preserve the exact soundness gate.
