@@ -3,6 +3,7 @@ import {fastEnvelope380} from './envelope_graph.mjs';
 import {sliceBisection380} from './slice_bisection.mjs';
 import {polyhedralAudit} from './polyhedral_audit.mjs';
 import {structuredRegions} from './polyhedral_regions.mjs';
+import {repairAudit} from './polyhedral_repair.mjs';
 const transportAudit=function transportAudit(G,S){
  const ck=(v,m)=>{if(!v)throw Error(m)},max=(a,b)=>a>b?a:b;
  let seed=38013;const rnd=m=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%m};
@@ -58,5 +59,5 @@ const densePolyhedral=function densePolyhedral(G,S){
  return G.serialize({scope:"64 analytic price decisions per range, both focus and nuisance prices change; one fixed public transcript per range",rows})
 };
 const G=fastEnvelope380(),S=sliceBisection380(),mode=process.argv[2]??'all';
-if(!['all','audit','regions','transport','dense'].includes(mode))throw Error('unknown mode');
-const r={};if(mode==='all'||mode==='audit')r.audit=polyhedralAudit(G,S);if(mode==='all'||mode==='regions')r.regions=structuredRegions(G,S);if(mode==='all'||mode==='transport')r.transport=transportAudit(G,S);if(mode==='all'||mode==='dense')r.dense=densePolyhedral(G,S);console.log(JSON.stringify(r,null,2));
+if(!['all','audit','regions','transport','dense','repair'].includes(mode))throw Error('unknown mode');
+const r={};if(mode==='all'||mode==='audit')r.audit=polyhedralAudit(G,S);if(mode==='all'||mode==='regions')r.regions=structuredRegions(G,S);if(mode==='all'||mode==='transport')r.transport=transportAudit(G,S);if(mode==='all'||mode==='dense')r.dense=densePolyhedral(G,S);if(mode==='all'||mode==='repair')r.repair=repairAudit(G,S);console.log(JSON.stringify(r,null,2));
