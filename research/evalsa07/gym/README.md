@@ -1,0 +1,3 @@
+# EVALSA-07 teacher gym
+
+63 public tasks. I injects incident gains and carries; L carries and reads previous local neighbors; G unions all previous node supports; B injects incident gains and reads previous local neighbors in one simultaneous visit. Graph edges in the input define both constraints and local communication. Initial support empty. Root and indices zero-based. Return JSON with id, answer {visibleEdgeIndices (ascending), visibleCycleRank, parityIdentifiable}, and explanation of forward/backward propagation and the cycle-rank formula. Separate answer_key.json. Train/dev/test split by cycle sizes; public regression only. Review derivations separately; only vetted train examples are eligible for training.
