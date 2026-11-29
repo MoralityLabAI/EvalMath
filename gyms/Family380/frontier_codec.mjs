@@ -104,5 +104,37 @@ export const witnessCodec380=function witnessCodec380(){
   for(let j of js){ck(Number.isInteger(j)&&j>=0&&j<2*N,"known anchor");w.u(BigInt(j));w.bits(1n<<BigInt(j),2*N);w.u(0n)}
   return w.size()
  }
- return {receipt,serial,same,plan,encode,decode,minBytes,lenU}
+ // Internal trusted packed-repair assembler. Raw spans must come from
+ // a validated immutable prior view of the same N/R and matching literal
+ // history. The caller proves complete anchor coverage. This routine
+ // does not certify the completeness of arbitrary supplied raw spans.
+ function encodeParts(f,parts,oldHistory=[],{cap=Infinity}={}){
+  domain(f);ck(Array.isArray(parts)&&Array.isArray(oldHistory),"parts");
+  let stats={history_hits:0,record_hits:0,history_rows:f.history.length,records:parts.length,reused_bytes:0,measured_ints:0,metadata_bytes:0,row_bytes:0,validated_records:0,validated_history:0};
+  let last=-1;
+  for(const part of parts){
+   ck(Number.isInteger(part.slot)&&part.slot>=last&&part.slot>=0&&part.slot<2*f.N&&(f.focus===null||!f.focus.includes(part.slot>>1)),"part slot/order");
+   last=part.slot;
+   if(part.raw!==undefined&&part.raw!==null){ck(part.raw instanceof Uint8Array&&part.raw.length>0,"part span");stats.record_hits++;stats.reused_bytes+=part.raw.length}
+   else{ck(part.record&&part.record.slot===part.slot,"part record");rowValid(part.record,f);stats.validated_records++}
+  }
+  for(let i=0;i<f.history.length;i++){
+   qValid(f.history[i],f.N);stats.validated_history++;
+   if(oldHistory[i]){ck(oldHistory[i] instanceof Uint8Array,"history span");stats.history_hits++;stats.reused_bytes+=oldHistory[i].length}
+  }
+  function write(w){
+   header(w,f);let meta=w.size();
+   for(let i=0;i<f.history.length;i++){let r=oldHistory[i];if(r)w.raw(r);else historyRow(w,f.history[i],f.N)}
+   let before=w.size();w.u(BigInt(parts.length));meta+=w.size()-before;
+   for(let r of parts){if(r.raw)w.raw(r.raw);else witnessRow(w,r.record,f.N,f.R)}
+   return meta
+  }
+  let plan=writer(),meta=write(plan),length=plan.size();
+  stats.measured_ints=plan.ints();stats.metadata_bytes=meta;stats.row_bytes=length-meta;
+  ck(Number.isSafeInteger(length),"parts length");
+  if(length>cap)return {status:"over_cap",length,payload:null,stats:{...stats,written_bytes:0,written_ints:0,copied_bytes:0}};
+  let payload=new Uint8Array(length),w=writer(payload);write(w);ck(w.size()===length,"parts size parity");
+  return {status:"encoded",length,payload,stats:{...stats,written_bytes:length,written_ints:w.ints(),copied_bytes:stats.reused_bytes}}
+ }
+ return {receipt,serial,same,plan,encode,decode,minBytes,lenU,encodeParts}
 };
