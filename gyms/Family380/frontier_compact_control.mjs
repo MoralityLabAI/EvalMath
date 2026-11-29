@@ -116,7 +116,7 @@ const compactControl380=function compactControl380(G,S,C,K){
   return {seed:root.seed,kind:root.kind,format,cap,arm,...w,actions,regret:teacherGraph?w.work-teacherGraph.top.value:null,epochs:rows}
  }
  function codecAudit(){
-  const seen=new Set(),stats={receipts:0,json_bytes:0,binary_bytes:0,history_rows:0,witness_records:0,point_checks:0,transport_checks:0,canonical_checks:0,incremental_checks:0,lower_checks:0,malformed_rejects:0,wide:[]};
+  const seen=new Set(),stats={receipts:0,json_bytes:0,binary_bytes:0,max_json_bytes:0,max_binary_bytes:0,history_rows:0,witness_records:0,point_checks:0,transport_checks:0,canonical_checks:0,incremental_checks:0,lower_checks:0,malformed_rejects:0,wide:[]};
   function audit(f,root,epoch){
    const key=ser(receipt(f));if(seen.has(key))return;seen.add(key);
    let e=K.encode(f),d=K.decode(e.payload),re=K.encode(d.frontier);
@@ -125,7 +125,7 @@ const compactControl380=function compactControl380(G,S,C,K){
    const incr=K.encode(d.frontier,{prior:d});
    ck(incr.length===e.length&&incr.payload.every((x,i)=>x===e.payload[i])&&incr.stats.history_hits===f.history.length&&incr.stats.record_hits===f.records.length,"incremental all-hit encoding");
    ck(K.minBytes(f.N,f.R,f.history,f.focus,f.records.map(r=>r.slot))<=e.length,"binary lower bound");
-   stats.receipts++;stats.json_bytes+=key.length;stats.binary_bytes+=e.length;stats.history_rows+=f.history.length;stats.witness_records+=f.records.length;stats.canonical_checks++;stats.incremental_checks++;stats.lower_checks++;
+   stats.receipts++;stats.json_bytes+=key.length;stats.binary_bytes+=e.length;stats.max_json_bytes=Math.max(stats.max_json_bytes,key.length);stats.max_binary_bytes=Math.max(stats.max_binary_bytes,e.length);stats.history_rows+=f.history.length;stats.witness_records+=f.records.length;stats.canonical_checks++;stats.incremental_checks++;stats.lower_checks++;
    for(let r of epoch.batch)if(matches(f,r.F)){
     ck(ser(G.frontierPoint(f,r.q,r.F))===ser(G.frontierPoint(d.frontier,r.q,r.F)),"point decode parity");stats.point_checks++;
     const next=root.epochs[f.history.length];if(next){ck(ser(G.frontierTransport(f,next.history,r.q,r.F))===ser(G.frontierTransport(d.frontier,next.history,r.q,r.F)),"transport decode parity");stats.transport_checks++}
