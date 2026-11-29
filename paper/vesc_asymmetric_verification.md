@@ -33,3 +33,5 @@ Reproduce:
     PYTHONPATH=src python -m pytest -q tests/test_vesc_asymmetric.py
 
 Limitations: exhaustive small-subset vertex enumeration scales poorly, uniform comparator uses full within-size uniformity, no independent LP optimizer cross-check is claimed, and the test harness does not isolate an external model process. Next: column generation using a knapsack pricing oracle, calibrated noisy external verification, and exact risk/reward frontier policy extraction for the separate Bayesian episode guarantee. Companion Compactification-Theory VESC12.md covers labeled subset-moment sufficiency.
+
+Follow-up: [VESC-13 column generation](vesc_column_generation.md) implements exact scalable coverage feasibility with knapsack pricing and primal/dual certificates; general utility pricing remains separate.
