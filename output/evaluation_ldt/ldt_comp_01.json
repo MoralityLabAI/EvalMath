@@ -1,0 +1,48 @@
+{
+  "evidence": "finite exact checks; no neural inference or logical counterfactual semantics inferred",
+  "checks": {
+    "contrast_optimizer_checks": 20625,
+    "quotient_pairs": 15625,
+    "indistinguishable_models": 101,
+    "lottery_grid_checks": 15453,
+    "transparent_policies": 4,
+    "probe_fixtures": 4
+  },
+  "source_sha256": "5cc0ab1092ea51104eed95e952dbd0701d94d0e4bf8bfc2e97a0ee3bb8f92603",
+  "witness": {
+    "same_laws": [
+      [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "q_range": [
+      "0",
+      "1"
+    ],
+    "b": 5,
+    "c": 1,
+    "optimal_external_lottery": [
+      "4/5",
+      "4/5"
+    ]
+  },
+  "probe": {
+    "parity_joint_net_value": "1",
+    "branch_dependent_net_value": "5/4"
+  }
+}
