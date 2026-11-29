@@ -606,3 +606,49 @@ At cap128 on these fresh roots:
 Transport has 1172 legacy prefix-price checks charged vs 132 actual packed open checks (including same-history validation), 1913 streamed demand integer reads during direct lookups and 528 Number-path calls; zero full witness materializations. Scoped and universal repair still expand their prior receipts and may incur additional validation; not claimed faster. At cap64 transport already fits and has same work, while universal rejects two candidates; cap32 all policies remain exact with rejections. These are operation counters, not wall-clock equivalence.
 
 Native benchmark added: real fallback, 5 rotated repetitions per policy (point, expanded/packed/forced BigInt for transport/scoped/universal at cap128), identical exact logical receipts and outcomes. Separate high-reuse workload repeats 528 public queries 64 times on 16 fixed immutable transported frontiers, includes packed view opening once per repetition; reference expanded transport repeats prefix verification. Reports CPU/wall and before/after process memory snapshots, not peak allocations. It measures combined direct streaming, prefix reuse and numeric fast path, with forced BigInt comparator, not a causal separation of all low-level changes. New native workflow assertions and benchmark committed; V8 exact audits passed, native timing remains pending until a completed job receipt is retrieved. No new training corpus, protected data, paid inference or neural efficacy claim. Next use native timing to decide whether to optimize per-record scans/indexing or change repair representation; retain strongest fixed exact controls.
+
+
+## EXTREMAL-21: selective packed repair
+
+Frozen design: [FRONTIER_PACKED_REPAIR_REGISTRATION.md](FRONTIER_PACKED_REPAIR_REGISTRATION.md). Reproduce:
+
+```sh
+node gyms/Family380/frontier_packed_repair_audit.mjs
+node gyms/Family380/frontier_packed_repair_policy.mjs
+node --expose-gc gyms/Family380/frontier_packed_repair_bench.mjs
+```
+
+### Previous native packed timing (negative result)
+
+Dedicated native Family380 replay passed at EXTREMAL-20 head 2416dc1533c9504c7355c4b9805e92b2a8b5faed. [Actions run 46323058821](https://github.com/MoralityLabAI/EvalMath/actions/runs/46323058821), job 141535414212, emitted FAMILY380_PACKED_TIMING. General verify was cancelled. Node v22.23.5/Linux x64, AMD EPYC 7763, four available parallelism, five rotated repetitions on public 38021100..38021115 roots, live fallback. Times in ms for 528 classifications:
+
+| policy | expanded median wall / CPU | packed-auto median wall / CPU | packed-BigInt median wall / CPU |
+|---|---:|---:|---:|
+|pointwise|14.221 / 41.017|--|--|
+|transport|10.526 / 36.996|12.731 / 39.743|13.517 / 49.553|
+|scoped|16.858 / 63.390|20.812 / 72.210|19.614 / 71.208|
+|universal|15.523 / 52.674|22.357 / 80.558|26.761 / 88.466|
+
+Repeated lookup workload, 33792 lookups, same 67456 record checks and 82368 suffix checks: expanded 31.914ms wall/33.060ms process CPU; packed-auto 74.799/134.340; packed-BigInt 85.542/147.515. Wall ranges 31.160..35.371, 72.215..75.550, 82.679..92.607 respectively. Direct streaming is slower in this single hosted benchmark, including the repeated lookup workload, despite removing full dense expansion. The packed transport path still has lower median wall/CPU than pointwise on these roots; expanded transport is stronger. Do not infer universal speed or memory improvements. New optimization must include an expanded execution baseline and consider amortized sparse decoding and suffix-validation memoization rather than assume byte-stream parsing is cheap.
+
+### Packed repair construction and proof
+
+F3/v1 unchanged. Validate old payload, complete status, N/R, rational prefix, scope, and canonical field structure via the packed reader. Revalidate each old record against the appended suffix with the same maximal-surplus/tied-label criterion. Mark an anchor dirty if at least one old witness fails. All valid rows of a clean anchor retain their entire original raw byte span; an empty old group remains clean. Completeness follows from the EXTREMAL-13 cover argument: new hypothesis family is contained in old, and every old covering witness of that anchor survives, so coverage is unchanged. For dirty anchors only, materialize surviving witness records and seed the original anchored graph search. The new subsetPlan path returns subset_complete/subset_unknown, never standalone complete. It takes the count of clean rows as an offset in the original global record cap and checks dirty seed signatures/consistency independently. Preserve anchor and within-anchor order. Exact total receipt is complete iff the trusted clean cover and dirty subset both complete. Reassemble raw clean rows, raw retained dirty seeds and newly encoded records into a fresh self-contained byte buffer. Raw history spans reused only when literal numerators/denominator and labels are identical; rationally rescaled but equal prefixes must be rewritten. Existing incomplete/over-cap results reject insertion and preserve old cache. Scope changes use cold target graph search with old history span reuse, no prior frontier expansion; exact cross-scope partial repair is not implemented here. All trusted raw parts/indices immutable by caller; structural parsing does not prove completeness against arbitrary forged receipts.
+
+### Exact audits
+
+16 fresh public roots 38022100..38022115. 771 repair comparisons, including node/record/byte caps, forced BigInt, duplicate observations, rationally rescaled history, same-scope and cold scope transitions, multi-byte support masks and R=10^100; all match original reference status, reason, candidate size and admitted bytes. 510 complete admitted, 165 unknown, 96 over-cap; 6168 matched graph work field comparisons and 1968 repaired lookup comparisons pass. 2622 clean/780 dirty anchors, 2805 clean raw records, 834 stale records, 120 surviving dirty record materializations out of 4274 old records across repeated audit attempts. 2925 raw record hits, 1008 raw history hits, 12094 actually copied bytes; 306 extra dirty seed consistency checks. All 96 duplicate observations use zero graph nodes/materializations. All 96 rationally rescaled prefix tests rewrite old literal row bytes; 96 cold scope changes. Incomplete prior and mismatched history rejected.
+
+Matched policy: 192 trajectories (16 roots, four caps 32/64/128/1024, transport/scoped/universal), 576 epochs, expanded, packed lookup with expanded repair, packed repair and forced-BigInt packed repair; all 25344 classifications exact, 50112 reference field comparisons, 1728 identical next-payload and fallback-state checks; 144 epochs use live graph fallback. Full expanded prior record decode and packed lookup witness materialization both zero in new repair mode. Legacy work and retained bytes exactly matched, actual repair/codec counters separate.
+
+At 128 bytes on these new public roots:
+
+| policy | work | max bytes | old expanded repair record decodes | new dirty materializations | clean raw records | stale records |
+|---|---:|---:|---:|---:|---:|---:|
+|transport|31566|42|0|0|0|0|
+|scoped|42902|60|111|1|25|15|
+|universal|46242|87|216|15|144|57|
+
+Scoped includes 21 cold scope changes; universal has 126 clean and 50 dirty anchors. Universal validated expanded encoding rows fall from 339 to 180, scoped 155 to 129, with 789/316 copied bytes. Integer encode counts remain identical; the previous incremental encoder already reused unchanged record bytes, so the new gain is avoiding dense old record reconstruction/validation. Packed prefix scan, suffix scans, dirty seed checks and new output view validation can offset this benefit. At cap64 universal five rejected builds, at cap32 transport/scoped/universal 36/19/40, all exact identical to baseline. No speed claim from these counters.
+
+Native benchmark added: expanded/packed/packed-repair policy runs, live fallback, five rotated CPU repetitions; separate repair-only stress of identical public prior bytes and appended/duplicate histories, 128 items x eight repetitions, exact byte and graph-count parity, timing and process memory snapshots. Dedicated workflow assertions added. This pass's exact source functions replayed in V8; native packed-repair timing remains unverified. Retained payload cap excludes transient offsets, dirty graph search, materialized seeds and process allocations. No protected roots, new training data, paid inference or neural claims. Next compare transient sparse numeric indices with byte streaming and expanded reference, memoize suffix validity once per record/history, and measure before changing the policy default.
