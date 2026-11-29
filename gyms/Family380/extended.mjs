@@ -45,10 +45,10 @@ const extended380 = function extended380(){
  }
  // Public training transcript family uses one coordinate, demand 1..4, both possible signs.
  // At p=0 the single slot always has positive maximum surplus; answer is forced.
- for(const h of [-1,1])for(let a=1;a<=4;a++){
+ for(const h of [-1,1]){
    const consistent=[1,2,3,4].map(v=>({h,a:v})),x=4*h;
    check(consistent.every(v=>v.h*x>=v.a),"all hypotheses satisfied");
-   packet("EXTREMAL-01","single-public-"+h+"-"+a,{coordinates:1,demand_range:[1,4],price:[0],observed_label:[h],task:"Return x satisfying all hypotheses consistent with the observation."},{x:[x],surviving_demands:[1,2,3,4]},"At zero price the single slot has positive maximum surplus for every allowed demand, so its label must equal the hidden sign. Choosing magnitude 4 satisfies all consistent demands.");
+   packet("EXTREMAL-01","single-public-"+h,{coordinates:1,demand_range:[1,4],price:[0],observed_label:[h],task:"Return x satisfying all hypotheses consistent with the observation."},{x:[x],surviving_demands:[1,2,3,4]},"At zero price the single slot has positive maximum surplus for every allowed demand, so its label must equal the hidden sign. Choosing magnitude 4 satisfies all consistent demands.");
  }
  stats.public_training_packets=rows.length;
  return {stats,rows};
