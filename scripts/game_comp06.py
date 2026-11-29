@@ -75,7 +75,6 @@ def coefficients(qs,eq):
 
 def project(b,alpha):return (b.long()@alpha.T%2).bool()
 
-
 def pack(t):
     return [int(sum(int(v)<<i for i,v in enumerate(row))) for row in t.tolist()]
 
