@@ -1,0 +1,106 @@
+{
+  "evidence": "exact rational finite synthetic fitting and dynamic programming; no neural checkpoints",
+  "checkCounts": {
+    "04_distillation_moment_cases": 606,
+    "10_adaptive_sampling_posterior_states": 153,
+    "10_fixed_abstraction_subsets": 128,
+    "09_weighted_repair_cases": 512
+  },
+  "fixed_distillation": [
+    {
+      "samples": 1,
+      "average_regret": "1733/4040",
+      "average_decimal": 0.42896039603960395,
+      "worst_regret": "4/5",
+      "worst_decimal": 0.8
+    },
+    {
+      "samples": 2,
+      "average_regret": "7331/40400",
+      "average_decimal": 0.18146039603960396,
+      "worst_regret": "75843/200000",
+      "worst_decimal": 0.379215
+    },
+    {
+      "samples": 4,
+      "average_regret": "133183339/2020000000",
+      "average_decimal": 0.06593234603960396,
+      "worst_regret": "345675429/2000000000",
+      "worst_decimal": 0.1728377145
+    },
+    {
+      "samples": 8,
+      "average_regret": "8880551356566607/202000000000000000",
+      "average_decimal": 0.04396312552755746,
+      "worst_regret": "99712297539/762939453125",
+      "worst_decimal": 0.13069490263031808
+    },
+    {
+      "samples": 16,
+      "average_regret": "2245032688153161839833345111327/80800000000000000000000000000000",
+      "average_decimal": 0.027785058021697544,
+      "worst_regret": "49325342554009780112813096115981/400000000000000000000000000000000",
+      "worst_decimal": 0.12331335638502444
+    },
+    {
+      "samples": 32,
+      "average_regret": "2522860962830082748247631257020395921532433787115049675180427799/202000000000000000000000000000000000000000000000000000000000000000",
+      "average_decimal": 0.012489410707079618,
+      "worst_regret": "1652882153998756806948613725719784251789455731465599883/23283064365386962890625000000000000000000000000000000000",
+      "worst_decimal": 0.07099074795566696
+    }
+  ],
+  "adaptive_calibration": {
+    "horizon": 16,
+    "cost": "1/200",
+    "no_sample": "3/2",
+    "perfect_information": "162/101",
+    "best_fixed_n": 6,
+    "best_fixed": "61123290587/40000000000",
+    "best_fixed_decimal": 1.528082264675,
+    "adaptive": "15554747410052044094870346585913/10000000000000000000000000000000",
+    "adaptive_decimal": 1.5554747410052043,
+    "expected_samples": "785443884131140199556687931/200000000000000000000000000",
+    "expected_samples_decimal": 3.927219420655701,
+    "root_action": "sample",
+    "advantage_decimal": 0.02739247633020441
+  },
+  "abstraction_lattice": {
+    "adaptive": "21/4",
+    "first_mask": 1,
+    "fixed": "22/5",
+    "all_individual_fixed": "4",
+    "direct_oracle": "4"
+  },
+  "weighted_repairs": [
+    {
+      "wy": 1,
+      "wz": 2,
+      "wn": 1,
+      "min_cost": 2,
+      "support": [
+        4
+      ]
+    },
+    {
+      "wy": 1,
+      "wz": 2,
+      "wn": 2,
+      "min_cost": 3,
+      "support": [
+        0,
+        4
+      ]
+    },
+    {
+      "wy": 1,
+      "wz": 2,
+      "wn": 3,
+      "min_cost": 3,
+      "support": [
+        0
+      ]
+    }
+  ],
+  "source_blob_sha": "bf181905b7c084d75e595d5f4e45094613196896"
+}
