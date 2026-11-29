@@ -51,6 +51,7 @@ def add_basis(b,v):
         if v>>p&1:v^=b[p]
     if not v:return False
     b[v.bit_length()-1]=v;return True
+
 def plan(root):
     rng=random.Random(int(root['id'][:12],16));c=[((a,),i) for a in root['menu'] for i in range(B)];rng.shuffle(c)
     basis={};qs=[]
@@ -125,6 +126,7 @@ def radii(m,group):
                     inv=word(1<<j,w[::-1]);ns.extend((h-h[[s^inv for s in xs]]).norm(dim=1).tolist())
             out[d]=1.5*float(np.median(ns))
     return out
+
 def prepare(root,d,rng):
     qs,eq,p=plan(root);prefix=p[d];src=np.tile(rng.choice(1<<B,12,replace=False),B);js=np.repeat(np.arange(B),12)
     donor=src^np.array([word(1<<int(j),prefix[::-1]) for j in js]);state=np.array([word(int(x),prefix) for x in src]);dst=state^(1<<js)
