@@ -21,12 +21,13 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
           node gyms/Family380/frontier_horizon.mjs --jsonl > /tmp/family380/frontier-horizon-public.jsonl
           node gyms/Family380/frontier_advantage.mjs --jsonl > /tmp/family380/frontier-advantage-public.jsonl
+          node gyms/Family380/frontier_gated_horizon.mjs --jsonl > /tmp/family380/frontier-gated-horizon-public.jsonl
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -70,6 +71,20 @@ jobs:
             assert.equal(arows.length,adv.training.states);
             assert.equal(new Set(arows.map(x=>JSON.stringify(x.input))).size,arows.length);
             assert.ok(arows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
+            const gh=JSON.parse(fs.readFileSync(p+"frontier_gated_horizon.json","utf8"));
+            assert.equal(gh.training.states,934);
+            assert.equal(gh.training.transitions,3736);
+            assert.equal(gh.training.size_labels,1868);
+            assert.equal(gh.summary.length,40);
+            assert.ok(gh.summary.every(r=>r.correct===r.requests&&r.peak_bytes<=r.cap&&r.augmented===r.work+r.counted_overhead));
+            assert.ok(gh.audits.every(r=>r.hard_false_reject_truecap===0));
+            for(const v of gh.invariance.filter(v=>v.equal_graphs)) {
+              for(const arm of ["ungated","hard","size","guarded"]) assert.ok(v.pair[arm].same_sequence&&v.pair[arm].delta===0);
+            }
+            const grows=fs.readFileSync(p+"frontier-gated-horizon-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(grows.length,gh.training.states);
+            assert.equal(new Set(grows.map(x=>JSON.stringify(x.input))).size,grows.length);
+            assert.ok(grows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
           '
       - uses: actions/upload-artifact@v4
         with:
