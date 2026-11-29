@@ -272,7 +272,7 @@ export const fastEnvelope380=function fastEnvelope380(){
   }
   for(let j=0;j<S;j++)if(F===null||!F.has(j>>1)){visit(j,[],new Set());if(exhausted)break}
   const records=rows.flat();
-  return {status:exhausted?"unknown":"complete",reason,N,R,focus:focus===null?null:focus.slice(),records,stats}
+  return {status:exhausted?"unknown":"complete",reason,N,R,focus:focus===null?null:focus.slice(),history:trace.map(q=>({numerators:(q.numerators??q.price2).map(BigInt),denominator:BigInt(q.denominator??2),label:q.label.slice()})),records,stats}
  }
  // A complete frontier is bound to its original transcript by the caller.
  // A narrower history must never use a frontier from a more restrictive
@@ -336,5 +336,34 @@ export const fastEnvelope380=function fastEnvelope380(){
   return {status:"complete",safe,unsafe,stats};
  }
 
- return {solve,fullWitnesses,findWitness,dominance,capSweeps,sliceIntervals,anchorFrontier,frontierPoint,frontierBoxes,serialize,eq,le,join};
+
+ // Positive safety is monotone under transcript extension. A stored unsafe
+ // witness remains authoritative only if it satisfies every appended label.
+ // If all stored covering witnesses became stale, return UNKNOWN rather
+ // than claiming the old unsafe region is still exact on the new history.
+ function frontierTransport(frontier,trace,q,focus){
+  const {N,history}=frontier;
+  check(Array.isArray(history)&&trace.length>=history.length,"history does not extend frontier");
+  const rows=queryRows(N,trace),old=queryRows(N,history);
+  for(let k=0;k<old.length;k++){
+   const a=old[k],b=rows[k];
+   check(a.y.every((v,i)=>v*b.D===b.y[i]*a.D)&&a.good.every((v,i)=>v===b.good[i]),"history prefix mismatch");
+  }
+  const D=BigInt(q.denominator??2),y=(q.numerators??q.price2).map(BigInt);
+  check(D>0n&&y.length===N&&Array.isArray(focus)&&new Set(focus).size===focus.length&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N),"transport point");
+  const F=new Set(focus);
+  check(frontier.focus===null||frontier.focus.length===focus.length&&focus.every(i=>frontier.focus.includes(i)),"focus mismatch");
+  let checks=0,stale=0,suffix_checks=0;
+  for(const r of frontier.records){
+   if(F.has(r.slot>>1))continue;checks++;
+   if(D*r.demand-signed(r.slot,y)<=0n||!r.relative.every(([i,v])=>!F.has(i>>1)||v===null||D*v<signed(i,y)-signed(r.slot,y)))continue;
+   let valid=true;
+   for(let k=history.length;k<rows.length;k++){suffix_checks++;if(violated(r.witness,rows[k])){valid=false;break}}
+   if(valid)return {status:"counterexample",slot:r.slot,witness:r.witness,checks,stale,suffix_checks};
+   stale++;
+  }
+  return {status:frontier.status==="complete"&&stale===0?"certified":"unknown",checks,stale,suffix_checks}
+ }
+
+ return {solve,fullWitnesses,findWitness,dominance,capSweeps,sliceIntervals,anchorFrontier,frontierPoint,frontierBoxes,frontierTransport,serialize,eq,le,join};
 };
