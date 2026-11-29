@@ -136,3 +136,50 @@ All four explicit comparator markets match exactly: asymmetric 2D (11 compressed
 | final nonempty certificate valid | false | true |
 
 All nine recursive queries remain at the origin. The flat market finds informative prices and a valid final median. This is a negative result for this reduced schedule and selected groups. The theorem's prescribed depth/branching/full expert pool are not used, so this result neither contradicts nor reproduces the theorem. No causal model claim, paid rollouts, or protected roots. Next steps: compare predeclared budget allocations with more lower-level probes, measure actual computation and state size, and add certificate-aware fallback/early-stop controls without exposing hidden hypotheses to the policy. New code was run in a V8 isolate; native Node CI not yet confirmed.
+
+
+## Fifth pass: EXTREMAL-05 budget allocation and novelty fallback
+
+Run `node gyms/Family380/novelty_pilot.mjs --summary`. The exact explicit-expert reference matches the EXTREMAL-04 891-expert roster and 255-hypothesis verifier. It uses doubled integer prices, nested convex search, all nine ternary directional optimality checks, and exact BigInt wealth. Both model and compressed-runtime conclusions remain untested. We preserve the explicit reference as an independent small-world baseline.
+
+Actual caps are 9 and 15 queries. All depth-three schedules have odd branch counts and their total query counts are matched: [3,1,1] and [1,1,7] at nine; [5,1,1], [1,7,1], [1,1,13] at fifteen. Three deterministic public oracle rules choose a nonempty continuation: largest survivor count, positive-label preference, and one seeded legal-label rule (seed 38005). The verifier alone maintains surviving hypotheses. Pure novelty chooses an unqueried grid point nearest the certified flat optimum (L1 distance, lexicographic tie); off-optimum updates have no wealth-nonincreasing guarantee. Fallback observes repeated identical (price,label) pairs, maintains a flat shadow market from actual transcript queries, aborts recursive work after two or three consecutive identical observations, and spends remaining queries on that flat market. Its replay at off-optimum prices is not guaranteed to conserve wealth. All arms account for objective evaluations, directional checks, expert gain/utility terms and recombination. Both the recursive returned median and the pooled median are scored. No wall-time or byte claims. The 39 runs and three oracle rules are selection-exposed, correlated deterministic development fixtures, not independent research roots.
+
+| queries | policy | valid median /3 | feasible transcript /3 | mean objective calls | mean distinct prices |
+|---:|---|---:|---:|---:|---:|
+|9|flat|2|3|94.33|2.33|
+|9|novel flat|2|3|93|9|
+|9|recursive root|1|1|150|1|
+|9|recursive bottom|1|1|200|1|
+|9|repeat2 fallback|2|3|138.67|2.33|
+|9|repeat3 fallback|2|3|132.67|2.33|
+|15|flat|3|3|162.33|3|
+|15|novel flat|2|3|161|15|
+|15|recursive root|1|1|252.33|1|
+|15|recursive middle|1|1|296|1|
+|15|recursive bottom|1|1|350|1|
+|15|repeat2 fallback|3|3|228.67|3|
+|15|repeat3 fallback|3|3|219.67|2.67|
+
+Query novelty alone does not guarantee a good median. The fallback restores flat behavior at extra objective cost. Native recurrence remains untested.
+
+## Sixth pass: EXTREMAL-06 consistent demand envelope
+
+Run `node gyms/Family380/envelope_campaign.mjs`. This imports the exact novelty reference, replays all 39 traces, and executes the finite envelope tests and adaptive query audit. Source functions executed in V8; the Node import wrapper and hosted workflow still need native replay.
+
+### Algebraic lemma
+
+Represent absent slots by negative infinity. For any nonempty collection of hypotheses consistent with a fixed transcript T, their componentwise maximum is also consistent: at every queried price, a maximizing nonnegative surplus of the maximum comes from a hypothesis attaining that same maximum there, hence carries the required correct sign. The maximum demand vector A(T) over all consistent hypotheses is thus the greatest consistent hypothesis. A certificate for A(T) is exactly a certificate for every consistent hypothesis. The all-absent vector denotes an empty surviving family. A(T) alone preserves terminal certificate feasibility; it does not replace the full transcript for future consistency (the family is generally not downward closed).
+
+For each observed (doubled price y, label z), let t = max(0, max over correctly labeled present slots of (2a_s-h y_i)). Every wrongly labeled present slot must satisfy 2a_s-h y_i < t. Hence cap it by floor((t+h y_i-1)/2) or remove it when the cap is below -R. Starting at the all-R vector, simultaneously apply all these monotone upper caps until unchanged. This terminates on the finite lattice and preserves every genuinely consistent hypothesis below the current cap. The fixed point is itself consistent, establishing that it equals the greatest envelope. A verified previous-prefix envelope may be used as the initial cap for the extended transcript. The implementation never needs the explicit hidden hypothesis list to compute A(T); enumeration is an independent verifier only. Finite descent is pseudopolynomial in R. Replaying opposite labels at zero in one coordinate reduces both upper demands from R to -1, taking R+2 synchronous passes including the final no-change pass. At R=1024 this takes 1026 passes. No bit-polynomial extractor claim.
+
+A nonempty envelope admits a certificate iff each coordinate with both signs present satisfies a_minus+a_plus<=0. Absent bounds impose no condition. Choose any price in each resulting closed interval. Exact construction takes linear work in N given the envelope. Tests: 424 exhaustive two-query transcripts in N=1,R=1,2; 384 additional seeded prefix comparisons in N=2,R=1,2 and N=3,R=1; 808 exact comparisons total, 804 nonempty, 391 feasible. All incremental updates match cold recomputation and explicit enumeration. On the existing novelty traces, 477 extra transcript-prefix checks match exact survivor counts; 5 invalid medians become valid certificates, taking overall 24/39 to 29/39. The ten other transcripts are jointly infeasible. At nine queries the flat, novel-flat, and both fallback arms all reach 3/3 exact terminal extraction; all reduced recursive schedules remain at 1/3. At fifteen queries flat/novel/fallback each reach 3/3, all reduced recursion schedules remain 1/3.
+
+### Midpoint query policy and bound
+
+For both present signs, choose doubled price y_i=a_plus-a_minus. This equalizes doubled surpluses at a_plus+a_minus. For a one-sided slot choose the doubled price at its demand; with no slots choose zero. Let C be the maximum of zero and all two-sided conflict sums. If C>0 then the maximum surplus at the query is C, and every coordinate attaining C has both signs tied. Every possible label assigns one wrong sign at each such coordinate. A consistent updated envelope cannot increase any demand, and at each previous maximum-conflict coordinate it must decrease at least one demand by one integer (or remove a slot), because otherwise that wrong slot remains at the nonnegative global maximum. Thus the new maximum conflict is at most C-1, regardless of response. Initially C<=2R, so the policy reaches a jointly feasible nonempty envelope in at most 2R queries whenever the transcript stays consistent with at least one hypothesis. This bound is exact in the worst case for the policy: if every reply is positive and the hypothesis containing all positive slots at demand R is retained, the negative bounds decrease by precisely one per query from R to -R. The policy is independent of N in query count, but linear in R and therefore not polynomial in the bit length of R. Extractor computation has a separate range-dependent cost.
+
+Exhaustive all-admissible-answer trees: (N,R)=(1,2) worst 4, 7 internal states and 8 terminal leaves; (2,1) worst 2, 5 internal states and 16 leaves; (2,2) worst 4, 45 internal states and 136 terminal visits; (3,1) worst 2, 9 internal states and 64 leaves. No failure. Terminal visit counts can include repeated states. All-positive lower-bound traces reach 2R queries at N=1,4,8,16 with R=16,8,4,2 respectively. One-step envelope minimax over the small half-grid also succeeds in all nine deterministic trials, but matches midpoint query counts with many more candidate envelope solves (e.g. 202 versus two actual updates at N=2,R=1). The midpoint policy uses only public transcript and its computed envelope. Its certificate oracle is a strong exact structural baseline for neural/recurrent query-selection experiments.
+
+### Follow-up
+
+Max-atom / min-max difference constraints are the natural route for accelerating greatest-envelope computation: express each bad-slot cap as a max of constant and shifted good-slot demands. Solve with a range-bit-sensitive algorithm and independently certify feasibility and greatestness; preserve the R+2 pass lower bound for naive descent. Evaluate a log-range query policy against the exact 2R midpoint control and the upstream four-slot market. No claim of a new strongly polynomial algorithm, general LP solution, or trained-model mechanism. The experiments use selected expert groups and a single legal-label RNG seed. No protected data or paid inference.
