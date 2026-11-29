@@ -109,5 +109,9 @@ const noveltyPilot380 = function noveltyPilot380({budgets=[9,15],policies=["max_
  }
  return {scope:"exact explicit 891-expert development reference; selected structural groups, 255 hypotheses in environment, one seed, matched actual oracle cap; no neural or independent statistical claim",experts:experts.length,seed,aggregate,rows};
 };
+export {noveltyPilot380};
+import {pathToFileURL} from 'node:url';
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const args=process.argv.slice(2); const result=noveltyPilot380({budgets:args.includes('--nine-only')?[9]:[9,15]});
 console.log(JSON.stringify(args.includes('--summary')?{scope:result.scope,experts:result.experts,seed:result.seed,aggregate:result.aggregate}:result,null,2));
+}
