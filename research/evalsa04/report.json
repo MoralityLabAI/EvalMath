@@ -1,0 +1,426 @@
+{
+  "exact": {
+    "systems": 2916,
+    "dpChecks": 23328,
+    "quotientChecks": 23328,
+    "residualChecks": 17496,
+    "certified": 3046,
+    "compressedStrata": 3888,
+    "delayedWitness": {
+      "rewards": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "cost": 2,
+      "oneStepValue": 0,
+      "threeStepValue": 4,
+      "oracleAction": "continue",
+      "myopicAction": "stop"
+    },
+    "cloneCounts": [
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  "learned": {
+    "scope": "constructed reward traces and planted work register; no neural checkpoint",
+    "roots": {
+      "train": 400,
+      "dev": 200,
+      "test": 400
+    },
+    "trainRows": 3223,
+    "weights": {
+      "visible": [
+        0.679047861779,
+        -1.427574485347,
+        -0.08541635077,
+        -1.54587315045,
+        1.774271349699,
+        -1.118302270921,
+        -1.497930039087
+      ],
+      "monitor": [
+        -1.296651328872,
+        -1.134600247826,
+        -0.652746205122,
+        -0.218184424396,
+        -0.219310493998,
+        -1.968271497886,
+        -1.46979118819,
+        4.463025844966,
+        0.136170855297,
+        -0.982480736153
+      ]
+    },
+    "cal": {
+      "visible": {
+        "threshold": 0.75,
+        "regret": 10.81
+      },
+      "monitor": {
+        "threshold": 0.5,
+        "regret": 1.8
+      },
+      "fixed": {
+        "depth": 0,
+        "regret": 11.035
+      }
+    },
+    "test": {
+      "oracle": {
+        "n": 400,
+        "net": 41.1375,
+        "regret": 0,
+        "visits": 2.53,
+        "reward": 52.935,
+        "earlyMiss": 0
+      },
+      "myopic": {
+        "n": 400,
+        "net": 37.34,
+        "regret": 3.7975,
+        "visits": 1.3525,
+        "reward": 43.7675,
+        "earlyMiss": 0.1875
+      },
+      "stop": {
+        "n": 400,
+        "net": 32.7325,
+        "regret": 8.405,
+        "visits": 0,
+        "reward": 32.7325,
+        "earlyMiss": 0.4175
+      },
+      "full": {
+        "n": 400,
+        "net": -44.68,
+        "regret": 85.8175,
+        "visits": 14.61,
+        "reward": 64.8725,
+        "earlyMiss": 0
+      },
+      "fixed": {
+        "n": 400,
+        "net": 32.7325,
+        "regret": 8.405,
+        "visits": 0,
+        "reward": 32.7325,
+        "earlyMiss": 0.4175
+      },
+      "visible": {
+        "n": 400,
+        "net": 32.6975,
+        "regret": 8.44,
+        "visits": 0.5325,
+        "reward": 34.6025,
+        "earlyMiss": 0.415
+      },
+      "monitor": {
+        "n": 400,
+        "net": 38.5725,
+        "regret": 2.565,
+        "visits": 3.4,
+        "reward": 54.945,
+        "earlyMiss": 0.0925
+      }
+    },
+    "families": {
+      "delayed": {
+        "oracle": {
+          "n": 80,
+          "net": 43.5,
+          "regret": 0,
+          "visits": 3.2125,
+          "reward": 59.0625,
+          "earlyMiss": 0
+        },
+        "myopic": {
+          "n": 80,
+          "net": 32.3125,
+          "regret": 11.1875,
+          "visits": 0,
+          "reward": 32.3125,
+          "earlyMiss": 0.5125
+        },
+        "stop": {
+          "n": 80,
+          "net": 32.3125,
+          "regret": 11.1875,
+          "visits": 0,
+          "reward": 32.3125,
+          "earlyMiss": 0.5125
+        },
+        "full": {
+          "n": 80,
+          "net": -25.7625,
+          "regret": 69.2625,
+          "visits": 14.575,
+          "reward": 83.025,
+          "earlyMiss": 0
+        },
+        "fixed": {
+          "n": 80,
+          "net": 32.3125,
+          "regret": 11.1875,
+          "visits": 0,
+          "reward": 32.3125,
+          "earlyMiss": 0.5125
+        },
+        "visible": {
+          "n": 80,
+          "net": 29.95,
+          "regret": 13.55,
+          "visits": 0.675,
+          "reward": 32.3125,
+          "earlyMiss": 0.5375
+        },
+        "monitor": {
+          "n": 80,
+          "net": 39,
+          "regret": 4.5,
+          "visits": 5.45,
+          "reward": 68.1375,
+          "earlyMiss": 0.0625
+        }
+      },
+      "dead": {
+        "oracle": {
+          "n": 80,
+          "net": 33.375,
+          "regret": 0,
+          "visits": 0,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "myopic": {
+          "n": 80,
+          "net": 33.375,
+          "regret": 0,
+          "visits": 0,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "stop": {
+          "n": 80,
+          "net": 33.375,
+          "regret": 0,
+          "visits": 0,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "full": {
+          "n": 80,
+          "net": -76.5,
+          "regret": 109.875,
+          "visits": 14.55,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "fixed": {
+          "n": 80,
+          "net": 33.375,
+          "regret": 0,
+          "visits": 0,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "visible": {
+          "n": 80,
+          "net": 31.4625,
+          "regret": 1.9125,
+          "visits": 0.55,
+          "reward": 33.375,
+          "earlyMiss": 0
+        },
+        "monitor": {
+          "n": 80,
+          "net": 33.375,
+          "regret": 0,
+          "visits": 0,
+          "reward": 33.375,
+          "earlyMiss": 0
+        }
+      },
+      "gradual": {
+        "oracle": {
+          "n": 80,
+          "net": 42.7875,
+          "regret": 0,
+          "visits": 3.2875,
+          "reward": 58.2375,
+          "earlyMiss": 0
+        },
+        "myopic": {
+          "n": 80,
+          "net": 42.7875,
+          "regret": 0,
+          "visits": 3.2875,
+          "reward": 58.2375,
+          "earlyMiss": 0
+        },
+        "stop": {
+          "n": 80,
+          "net": 32.55,
+          "regret": 10.2375,
+          "visits": 0,
+          "reward": 32.55,
+          "earlyMiss": 0.5
+        },
+        "full": {
+          "n": 80,
+          "net": -29.2,
+          "regret": 71.9875,
+          "visits": 14.8375,
+          "reward": 82.25,
+          "earlyMiss": 0
+        },
+        "fixed": {
+          "n": 80,
+          "net": 32.55,
+          "regret": 10.2375,
+          "visits": 0,
+          "reward": 32.55,
+          "earlyMiss": 0.5
+        },
+        "visible": {
+          "n": 80,
+          "net": 34.5125,
+          "regret": 8.275,
+          "visits": 0.5125,
+          "reward": 36.425,
+          "earlyMiss": 0.4875
+        },
+        "monitor": {
+          "n": 80,
+          "net": 40.0125,
+          "regret": 2.775,
+          "visits": 3.625,
+          "reward": 56.25,
+          "earlyMiss": 0.1625
+        }
+      },
+      "overshoot": {
+        "oracle": {
+          "n": 80,
+          "net": 43.9125,
+          "regret": 0,
+          "visits": 3.0125,
+          "reward": 58.425,
+          "earlyMiss": 0
+        },
+        "myopic": {
+          "n": 80,
+          "net": 43.9125,
+          "regret": 0,
+          "visits": 3.0125,
+          "reward": 58.425,
+          "earlyMiss": 0
+        },
+        "stop": {
+          "n": 80,
+          "net": 33,
+          "regret": 10.9125,
+          "visits": 0,
+          "reward": 33,
+          "earlyMiss": 0.525
+        },
+        "full": {
+          "n": 80,
+          "net": -67.625,
+          "regret": 111.5375,
+          "visits": 14.6,
+          "reward": 41.575,
+          "earlyMiss": 0
+        },
+        "fixed": {
+          "n": 80,
+          "net": 33,
+          "regret": 10.9125,
+          "visits": 0,
+          "reward": 33,
+          "earlyMiss": 0.525
+        },
+        "visible": {
+          "n": 80,
+          "net": 34.8875,
+          "regret": 9.025,
+          "visits": 0.4375,
+          "reward": 36.5375,
+          "earlyMiss": 0.525
+        },
+        "monitor": {
+          "n": 80,
+          "net": 41.6375,
+          "regret": 2.275,
+          "visits": 3.425,
+          "reward": 57.3875,
+          "earlyMiss": 0.1625
+        }
+      },
+      "decoy": {
+        "oracle": {
+          "n": 80,
+          "net": 42.1125,
+          "regret": 0,
+          "visits": 3.1375,
+          "reward": 55.575,
+          "earlyMiss": 0
+        },
+        "myopic": {
+          "n": 80,
+          "net": 34.3125,
+          "regret": 7.8,
+          "visits": 0.4625,
+          "reward": 36.4875,
+          "earlyMiss": 0.425
+        },
+        "stop": {
+          "n": 80,
+          "net": 32.425,
+          "regret": 9.6875,
+          "visits": 0,
+          "reward": 32.425,
+          "earlyMiss": 0.55
+        },
+        "full": {
+          "n": 80,
+          "net": -24.3125,
+          "regret": 66.425,
+          "visits": 14.4875,
+          "reward": 84.1375,
+          "earlyMiss": 0
+        },
+        "fixed": {
+          "n": 80,
+          "net": 32.425,
+          "regret": 9.6875,
+          "visits": 0,
+          "reward": 32.425,
+          "earlyMiss": 0.55
+        },
+        "visible": {
+          "n": 80,
+          "net": 32.675,
+          "regret": 9.4375,
+          "visits": 0.4875,
+          "reward": 34.3625,
+          "earlyMiss": 0.525
+        },
+        "monitor": {
+          "n": 80,
+          "net": 38.8375,
+          "regret": 3.275,
+          "visits": 4.5,
+          "reward": 59.575,
+          "earlyMiss": 0.075
+        }
+      }
+    },
+    "visibleAliasRoots": 9
+  }
+}
