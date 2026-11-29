@@ -2,7 +2,7 @@
 export const fastEnvelope380=function fastEnvelope380(){
  const check=(x,m)=>{if(!x)throw Error(m)};
  const max=(a,b)=>a===null?b:b===null?a:a>b?a:b;
- const floor2=x=>x>=0n?x/2n:(x-1n)/2n;
+ const floor=(x,d)=>x>=0n?x/d:(x-d+1n)/d;
  const signed=(j,y)=>BigInt(j&1?1:-1)*BigInt(y[j>>1]);
  const label=(j,z)=>(j&1?1:-1)*z[j>>1];
  const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -10,22 +10,22 @@ export const fastEnvelope380=function fastEnvelope380(){
  const join=(a,b)=>a.map((v,i)=>max(v,b[i]));
  const serialize=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==="bigint"?v.toString():v));
  function queryRows(N,trace){
-  return trace.map(({price2:y,label:z})=>{
+  return trace.map(q=>{const y=q.numerators??q.price2,z=q.label,D=BigInt(q.denominator??2);check(D>0n,"positive price denominator");
     check(y.length===N&&z.length===N&&z.every(x=>x===1||x===-1),"invalid query");
     const good=[],bad=[];for(let j=0;j<2*N;j++)(label(j,z)===1?good:bad).push(j);
-    return {y:y.map(BigInt),good,bad};
+    return {y:y.map(BigInt),D,good,bad};
   })
  }
  function violated(a,q){
-   let t=0n;for(let j of q.good)if(a[j]!==null)t=max(t,2n*a[j]-signed(j,q.y));
-   return q.bad.some(i=>a[i]!==null&&2n*a[i]-signed(i,q.y)>=t)
+   let t=0n;for(let j of q.good)if(a[j]!==null)t=max(t,q.D*a[j]-signed(j,q.y));
+   return q.bad.some(i=>a[i]!==null&&q.D*a[i]-signed(i,q.y)>=t)
  }
  // Branch chooses one common maximum witness per query, either outside
  // or one good slot. It need only dominate every bad slot strictly; no
  // need to require it to dominate the other good slots.
  function edges(q,k,S){
-  if(k===S)return q.bad.map(i=>[S,i,floor2(signed(i,q.y)-1n)]);
-  return q.bad.map(i=>[k,i,floor2(signed(i,q.y)-signed(k,q.y)-1n)]);
+  if(k===S)return q.bad.map(i=>[S,i,floor(signed(i,q.y)-1n,q.D)]);
+  return q.bad.map(i=>[k,i,floor(signed(i,q.y)-signed(k,q.y)-1n,q.D)]);
  }
  function solveDiff(N,R,edgeList,stats){
    const S=2*N,V=S+1,root=S;
@@ -64,7 +64,7 @@ export const fastEnvelope380=function fastEnvelope380(){
     if(j<0){best=join(best,a);stats.leaves++;return}
     check(!chosen.has(j),"selected witness violated");
     // Try good slots with largest current surplus first, then outside.
-    const q=qs[j],choices=q.good.filter(k=>a[k]!==null).map(k=>({k,t:2n*a[k]-signed(k,q.y)}));
+    const q=qs[j],choices=q.good.filter(k=>a[k]!==null).map(k=>({k,t:q.D*a[k]-signed(k,q.y)}));
     choices.push({k:S,t:0n});choices.sort((x,y)=>x.t>y.t?-1:x.t<y.t?1:x.k-y.k);
     let next=new Set(chosen);next.add(j);stats.branches++;
     for(const {k} of choices)visit(es.concat(edges(q,k,S)),next,depth+1)
