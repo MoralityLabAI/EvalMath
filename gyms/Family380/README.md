@@ -344,3 +344,49 @@ Given a complete trusted prior frontier from an identical scope and an extended 
 72 public histories, five incremental updates each, alternating universal and scoped frontiers. All 360 repairs mutually cover the corresponding fresh frontiers; 1800 extra explicit point checks and 1332 repaired-witness consistency checks pass. Cold: 10022 graph nodes/371002 relaxations. Repair: 4733/179613, plus 1366 suffix checks. 861 clean anchors, 459 dirty, 868 retained records, 498 stale. 131 zero-node repairs including all 72 deliberately duplicated final observations. Cap-one: 229 UNKNOWN and 131 exact complete; all complete covers match cold. All 72 modified prefixes rejected. No independent statistical roots or native neural performance claim. No protected data or paid inference.
 
 Next: budget-aware promotion/eviction of universal vs scoped frontiers under changing workloads, exact incremental repairs as supervisor, and benchmark total bytes/BigInt bit work and wall clock rather than graph nodes alone. For learned recurrent policies use a separate proposal/verifier interface and compare the strongest exact repair and pointwise baselines.
+
+
+## EXTREMAL-14: fitted frontier resource management and budget stress
+
+Design frozen in [FRONTIER_CONTROL_REGISTRATION.md](FRONTIER_CONTROL_REGISTRATION.md) before scoring. Commands (Node >=18):
+
+```sh
+node gyms/Family380/frontier_control.mjs --summary
+node gyms/Family380/frontier_control.mjs --jsonl > frontier-control-public.jsonl
+node gyms/Family380/frontier_scope_audit.mjs
+node gyms/Family380/frontier_budget_stress.mjs
+```
+
+All implemented source functions were executed in V8. Native Node CLI, hosted CI and wall-clock/resident-memory measurements remain outstanding. The logical work proxy charges graph relaxations, propagation checks, anchor relaxations, slot-scaled record comparisons and suffix checks, prefix checks, and ceil(serialized candidate bytes/32). The workload generation and independent explicit baseline are shared; pointwise receipts are computed once, then their logical reference cost is charged to every arm that uses pointwise fallback. This is not a measured runtime or bit-work comparison. Feature extraction, training, and controller prediction cost are separate. Each retained frontier uses a minimal ASCII JSON representation (status, N, R, focus, exact history, records); the cache cap is on serialized retained payload, not transient bytes or process RAM. Candidate construction and serialization work are charged even when rejected. Graph cap 3000 per build, 4096-byte retained limit in the frozen pilot. Pointwise reference classifications are independently verified by exhaustive hypotheses; policy never sees hidden demands or survivor sets.
+
+Training: 24 workload roots, three epochs each, 72 observed training states and 288 exact action-cost labels; four separate ridge regressions on log1p(current-batch work), 17 source-safe features, 72 fitted coefficients including intercepts, 34 normalization values, ridge lambda 2; training log-cost RMSE 0.651916. Training action-label computation costs 384617 work units, 6743 graph nodes, 3168 logical reference decisions. Development: 12 distinct public seeds, three epochs per root, 396 decisions per arm. N=2,R=2 for sparse and N=3,R=1 otherwise (dimension/range confounded; no range generalization). Four workload types: sparse, focused, mixed, shifting scope. The training model is a fitted stateful cost selector, not a native recurrent neural model. Current batch is public; future requests are unavailable. Myopic oracle executes all actions and selects least current cost but reports only the selected action's cost, so its result is a privileged diagnostic, not an achievable runtime or global optimum.
+
+| arm | work proxy | graph nodes | peak retained serialized bytes | correct | roots beating pointwise /12 |
+|---|---:|---:|---:|---:|---:|
+| point | 43356 | 917 | 0 | 396/396 | 0 |
+| transport (build once, then transport) | 25582 | 342 | 1158 | 396/396 | 9 |
+| universal repair | 36044 | 527 | 1781 | 396/396 | 6 |
+| modal scoped repair | 27484 | 543 | 937 | 396/396 | 5 |
+| heuristic | 27642 | 471 | 1628 | 396/396 | 6 |
+| fitted | 26133 | 464 | 1224 | 396/396 | 6 |
+| myopic diagnostic | 22037 | 409 | 1291 | 396/396 | 9 |
+
+Fitted choices P/T/U/S = 7/7/3/19; 36 predictions, 2592 multiply-adds, plus feature extraction. Fitted reduces the declared work by 39.72% vs pointwise but costs 2.15% more than simple transport, the strongest tested fixed baseline. No scientific mechanism win. Workload-specific costs (sparse/focused/mixed/shift): point 1030/23923/9807/8596; transport 862/10340/7213/7167; scoped 1490/8162/10784/7048; fitted 1038/8162/9885/7048. No rejected builds at 4096. All 72 public training inputs are unique and all four candidate action receipts per packet verify; --jsonl exports training only, with three correlated epochs per workload root. No generated corpus committed.
+
+### Cross-scope projection
+
+The opt-in allowScopeChange flag generalizes exact dirty-anchor repair. For each target nuisance anchor j, old universal coverage includes all relevant relative demands. Old scoped coverage suffices if j was a nuisance there and every target relevant focus coordinate lies in the old focus. A universal target requires all coordinates other than j's. Reproject the full surviving witness onto the new relative coordinates, then Pareto-prune. If the old scope covers the anchor and all its records survive the appended history, its target projection is exact without search (absence of any old record also remains sound). If scope coverage is incomplete or a relevant old record becomes stale, seed target search with the projected still-consistent witnesses and rebuild that anchor. Dropped anchors become irrelevant. Soundness follows from relative-demand cover monotonicity under coordinate restriction; completeness for rebuilt anchors follows from the original graph proof. This never claims that an arbitrary scoped frontier covers a larger focus. Prior history binding is unchanged, and incomplete prior frontiers are rejected.
+
+36 public histories, 180 cross-scope transitions, 1440 explicit point checks and 598 witness checks pass; mutual dominance cover agrees with cold rebuild. Cold 1619 nodes /34669 relaxations; cross-scope 1364/31253, plus 2008 comparisons and 127 suffix checks. 60 zero-node transitions; all 36 pure universal-to-scoped projections use zero nodes and aggregate serialized payload falls from 19092 to 11328 bytes. Cap-one returns 120 UNKNOWN and 60 complete exact covers. All 180 unauthorized scope changes (without opt-in) rejected.
+
+### Post-exposure cache limit stress
+
+Reuses the original public development roots and fitted parameters (trained at 4096 bytes), no new independent confirmation and no refitting. Smaller cap changes normalized cache-size feature distribution. All 30 arm/configuration combinations classify 396/396 and respect the retained serialized cap. The peak candidate payload can exceed the retained cap, so this is not a strict process-memory guarantee.
+
+| retained cap | point | transport | scoped | heuristic | fitted |
+|---:|---:|---:|---:|---:|---:|
+|512|43356|89263|54783|67331|62834|
+|1024|43356|44201|27484|37495|36117|
+|4096|43356|25582|27484|27642|26133|
+
+At 512 bytes transport rejects 30 builds; fitted rejects 22. At 1024 scoped fits (peak 937 bytes) and wins among these five arms; fitted rejects four. Cross-scope opt-in at 4096 changes scoped work from 27484 to 27715 and fitted from 26133 to 26256, despite fewer graph nodes; comparison/projection overhead outweighs savings on this workload. At 512, scoped work changes 54783 to 54762. Exact mathematical projection is useful, but always using it is not a guaranteed improvement. All results are descriptive and selection-exposed. No protected cohorts or paid inference. Next target: cap-conditioned admission policy that predicts whether a proposed frontier fits before construction, compare simple size bounds, cheap rejection, transport and fitted policies; then include measured time and memory under a real local Node runtime.
