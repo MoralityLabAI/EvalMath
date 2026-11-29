@@ -1,0 +1,226 @@
+{
+  "probe": {
+    "systems": 16875,
+    "treesPerSystem": 74,
+    "treeChecks": 1248750,
+    "aliasChecks": 1875,
+    "refinementChecks": 1875,
+    "zeroDecisionFibers": 483,
+    "strictGreedy": 976,
+    "strictAll": 16605,
+    "strictBlind": 4726,
+    "mean": {
+      "blind": {
+        "loss": 1.152853,
+        "regret": 1.152853,
+        "cost": 0,
+        "probes": 0
+      },
+      "greedy": {
+        "loss": 0.907076,
+        "regret": 0.770862,
+        "cost": 0.136213,
+        "probes": 0.243307
+      },
+      "optimal": {
+        "loss": 0.879567,
+        "regret": 0.709801,
+        "cost": 0.169766,
+        "probes": 0.329079
+      },
+      "all": {
+        "loss": 2.42152,
+        "regret": 0.42152,
+        "cost": 2,
+        "probes": 2
+      }
+    },
+    "xor": {
+      "result": {
+        "blind": {
+          "loss": 4,
+          "regret": 4,
+          "cost": 0,
+          "probes": 0
+        },
+        "greedy": {
+          "loss": 4,
+          "regret": 4,
+          "cost": 0,
+          "probes": 0
+        },
+        "optimal": {
+          "loss": 2,
+          "regret": 0,
+          "cost": 2,
+          "probes": 2
+        },
+        "all": {
+          "loss": 2,
+          "regret": 0,
+          "cost": 2,
+          "probes": 2
+        }
+      },
+      "trees": {
+        "blind": {
+          "act": 0
+        },
+        "greedy": {
+          "act": 0
+        },
+        "optimal": {
+          "probe": 0,
+          "zero": {
+            "probe": 1,
+            "zero": {
+              "act": 0
+            },
+            "one": {
+              "act": 1
+            }
+          },
+          "one": {
+            "probe": 1,
+            "zero": {
+              "act": 1
+            },
+            "one": {
+              "act": 0
+            }
+          }
+        },
+        "all": {
+          "probe": 0,
+          "zero": {
+            "probe": 1,
+            "zero": {
+              "act": 0
+            },
+            "one": {
+              "act": 1
+            }
+          },
+          "one": {
+            "probe": 1,
+            "zero": {
+              "act": 1
+            },
+            "one": {
+              "act": 0
+            }
+          }
+        }
+      },
+      "scaledOpt": 128
+    },
+    "selective": {
+      "result": {
+        "blind": {
+          "loss": 2,
+          "regret": 2,
+          "cost": 0,
+          "probes": 0
+        },
+        "greedy": {
+          "loss": 2,
+          "regret": 2,
+          "cost": 0,
+          "probes": 0
+        },
+        "optimal": {
+          "loss": 1.5,
+          "regret": 0,
+          "cost": 1.5,
+          "probes": 1.5
+        },
+        "all": {
+          "loss": 2,
+          "regret": 0,
+          "cost": 2,
+          "probes": 2
+        }
+      },
+      "trees": {
+        "blind": {
+          "act": 1
+        },
+        "greedy": {
+          "act": 1
+        },
+        "optimal": {
+          "probe": 0,
+          "zero": {
+            "act": 1
+          },
+          "one": {
+            "probe": 1,
+            "zero": {
+              "act": 1
+            },
+            "one": {
+              "act": 0
+            }
+          }
+        },
+        "all": {
+          "probe": 0,
+          "zero": {
+            "probe": 1,
+            "zero": {
+              "act": 1
+            },
+            "one": {
+              "act": 1
+            }
+          },
+          "one": {
+            "probe": 1,
+            "zero": {
+              "act": 1
+            },
+            "one": {
+              "act": 0
+            }
+          }
+        }
+      },
+      "scaledOpt": 96
+    }
+  },
+  "geometry": {
+    "cases": 3780,
+    "certificates": 696,
+    "actualCrossings": 960,
+    "positiveBetaWithoutCross": 2400,
+    "zeroBetaBaseCross": 6,
+    "witnesses": {
+      "crossing": {
+        "b": 1,
+        "k": 4,
+        "q": 0,
+        "lambda": 1,
+        "r": 0.5,
+        "plus": 3,
+        "minus": -1,
+        "observationBoth": 0.25
+      },
+      "positiveBetaNoCross": {
+        "b": 3,
+        "k": 1,
+        "q": 0,
+        "r": 0.5,
+        "plus": 3.5,
+        "minus": 2.5
+      },
+      "zeroBetaNonlinear": {
+        "b": -1,
+        "k": 0,
+        "q": 2,
+        "r": 1,
+        "base": -1,
+        "endpoint": 1
+      }
+    }
+  }
+}
