@@ -39,3 +39,5 @@ The zero-risk gap is legitimate: a calibrated belief may establish that every su
     PYTHONPATH=src python -c 'from spiral_ln.evaluation_vesc_frontier import receipt; print(receipt())'
 
 The registered receipt stores exact aggregates and a digest of all per-root results. VESC-12 should integrate heterogeneous audit costs and posterior-informed asymmetric audit selection under worst-case per-item inclusion constraints, then recover executable optimal policy trees, construct prospective hidden worlds, and add independent labels from real scale-transfer experiments.
+
+Follow-up: [VESC-12 asymmetric verification](vesc_asymmetric_verification.md) adds heterogeneous hard-budget audit costs, exact per-item coverage constraints, and replayable robust acquisition trees.
