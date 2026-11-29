@@ -85,5 +85,56 @@ export const fastEnvelope380=function fastEnvelope380(){
    }
    go(0,[]);return {a:best,stats}
  }
- return {solve,fullWitnesses,serialize,eq,le,join};
+
+ // Feasibility of a transcript with additional directed upper inequalities
+ // and a required lower bound on one PRESENT slot. Search stops at its first
+ // genuine witness. No lower bound is added to the graph: each branch's
+ // greatest upper solution satisfies the lower bound iff any solution can.
+ function findWitness(N,R,trace,{extraEdges=[],requiredSlot=null,minDemand=null,nodeCap=10000}={}){
+  R=BigInt(R);const S=2*N,qs=queryRows(N,trace);
+  check(Number.isInteger(N)&&N>=1&&R>=0n,"domain");
+  check(requiredSlot===null||Number.isInteger(requiredSlot)&&requiredSlot>=0&&requiredSlot<S&&minDemand!==null,"required slot");
+  const es0=extraEdges.map(([j,i,w])=>{check(Number.isInteger(j)&&j>=0&&j<=S&&Number.isInteger(i)&&i>=0&&i<S,"edge index");return [j,i,BigInt(w)]});
+  let stats={nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,pruned:0},witness=null,exhausted=false;
+  function visit(es,chosen){
+   if(witness||exhausted)return;
+   if(stats.nodes>=nodeCap){exhausted=true;return}stats.nodes++;
+   const a=solveDiff(N,R,es,stats);
+   if(a.every(x=>x===null)||requiredSlot!==null&&(a[requiredSlot]===null||a[requiredSlot]<BigInt(minDemand))){stats.pruned++;return}
+   const j=qs.findIndex(q=>violated(a,q));
+   if(j<0){witness=a;return}
+   check(!chosen.has(j),"selected witness violated");
+   const q=qs[j],choices=q.good.filter(k=>a[k]!==null).map(k=>({k,t:q.D*a[k]-signed(k,q.y)}));
+   choices.push({k:S,t:0n});choices.sort((x,y)=>x.t>y.t?-1:x.t<y.t?1:x.k-y.k);
+   const next=new Set(chosen);next.add(j);
+   for(const {k} of choices)visit(es.concat(edges(q,k,S)),next);
+  }
+  visit(es0,new Set());
+  return {status:witness?"witness":exhausted?"unknown":"infeasible",witness,stats}
+ }
+ // At q, does every transcript-consistent hypothesis have its nuisance
+ // surplus <= max(0, maximum focus surplus)? An empty focus tests an
+ // ordinary global certificate. Each possible violating nuisance slot j
+ // gives a difference graph and a required positive surplus.
+ function dominance(N,R,trace,q,focus,{nodeCap=10000,envelope=null}={}){
+  R=BigInt(R);const D=BigInt(q.denominator??2),y=(q.numerators??q.price2).map(BigInt),S=2*N;
+  check(D>0n&&y.length===N&&Number.isInteger(N)&&N>=1&&R>=0n,"query");
+  check(focus.every(i=>Number.isInteger(i)&&i>=0&&i<N)&&new Set(focus).size===focus.length,"focus");
+  const F=new Set(focus),good=[],bad=[];for(let j=0;j<S;j++)(F.has(j>>1)?good:bad).push(j);
+  let stats={checks:0,skips:0,nodes:0,diff_solves:0,relaxations:0,propagation_checks:0,pruned:0};
+  // If provided, envelope must be a verified upper bound on all hypotheses.
+  for(const j of bad){
+   const lower=floor(signed(j,y),D)+1n;
+   if(lower>R||envelope&&(envelope[j]===null||envelope[j]<lower)){stats.skips++;continue}
+   if(stats.nodes>=nodeCap)return {status:"unknown",stats};
+   const extraEdges=good.map(i=>[j,i,floor(signed(i,y)-signed(j,y)-1n,D)]);
+   let r=findWitness(N,R,trace,{extraEdges,requiredSlot:j,minDemand:lower,nodeCap:nodeCap-stats.nodes});stats.checks++;
+   for(let k of Object.keys(r.stats))stats[k]+=r.stats[k];
+   if(r.status==="witness")return {status:"counterexample",slot:j,witness:r.witness,stats};
+   if(r.status==="unknown")return {status:"unknown",stats}
+  }
+  return {status:"certified",stats}
+ }
+
+ return {solve,fullWitnesses,findWitness,dominance,serialize,eq,le,join};
 };
