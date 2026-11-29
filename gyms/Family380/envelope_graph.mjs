@@ -235,7 +235,7 @@ export const fastEnvelope380=function fastEnvelope380(){
  // its anchor demand, and relative demands on every relevant focus slot.
  // A record with larger anchor and smaller relative demands covers every
  // violation covered by a dominated record, for ALL rational price vectors.
- function anchorFrontier(N,R,trace,{focus=null,nodeCap=10000,recordCap=10000,prior=null,allowScopeChange=false}={}){
+ function anchorFrontier(N,R,trace,{focus=null,nodeCap=10000,recordCap=10000,prior=null,allowScopeChange=false,subsetPlan=null}={}){
   R=BigInt(R);const S=2*N,qs=queryRows(N,trace);
   check(Number.isInteger(N)&&N>=1&&R>=0n&&Number.isInteger(nodeCap)&&nodeCap>=1&&Number.isInteger(recordCap)&&recordCap>=1,"frontier domain");
   check(focus===null||Array.isArray(focus)&&new Set(focus).size===focus.length&&focus.every(i=>Number.isInteger(i)&&i>=0&&i<N),"focus");
@@ -285,6 +285,27 @@ export const fastEnvelope380=function fastEnvelope380(){
    }
    stats.peak_records=count;if(count>recordCap){exhausted=true;reason="record_cap"}
   }
+  // The packed repair caller has already validated the complete prior
+  // and classified every old anchor. This search result is explicitly
+  // a SUBSET, never a complete standalone frontier.
+  if(subsetPlan!==null){
+   check(prior===null,"subset cannot combine with prior");
+   const {anchors,seeds,cleanCount}=subsetPlan;
+   check(Array.isArray(anchors)&&new Set(anchors).size===anchors.length&&anchors.every(j=>Number.isInteger(j)&&j>=0&&j<S&&(F===null||!F.has(j>>1))),"subset anchors");
+   check(Number.isSafeInteger(cleanCount)&&cleanCount>=0&&Array.isArray(seeds),"subset seed");
+   const target=new Set(anchors);count=cleanCount;
+   for(let j=0;j<S;j++)if(!target.has(j))clean.add(j);
+   for(const r of seeds){
+    check(target.has(r.slot)&&Array.isArray(r.witness)&&r.witness.length===S&&r.witness[r.slot]!==null&&r.witness.every(v=>v===null||typeof v==="bigint"&&v>=-R&&v<=R),"subset seed record");
+    const t=signature(r.slot,r.witness);
+    check(t.demand===r.demand&&t.relative.length===r.relative.length&&t.relative.every(([i,v],k)=>i===r.relative[k][0]&&v===r.relative[k][1]),"subset seed derived fields");
+    // Redundant safety check on the materialized dirty seeds. The packed
+    // caller's old clean byte rows are not ingested by this solver.
+    for(const q of qs){stats.seed_validation_checks=(stats.seed_validation_checks??0)+1;check(!violated(r.witness,q),"subset seed inconsistent")}
+    rows[r.slot].push(r);count++;
+   }
+   stats.peak_records=count;if(count>recordCap){exhausted=true;reason="record_cap"}
+  }
   function signature(j,a){
    const relevant=Array.from({length:S},(_,i)=>i).filter(i=>(i>>1)!==(j>>1)&&(F===null||F.has(i>>1)));
    return {slot:j,demand:a[j],relative:relevant.map(i=>[i,a[i]===null?null:a[i]-a[j]]),witness:a}
@@ -315,7 +336,7 @@ export const fastEnvelope380=function fastEnvelope380(){
   }
   for(let j=0;j<S;j++)if(!exhausted&&!clean.has(j)&&(F===null||!F.has(j>>1))){visit(j,[],new Set())}
   const records=rows.flat();
-  return {status:exhausted?"unknown":"complete",reason,N,R,focus:focus===null?null:focus.slice(),history:trace.map(q=>({numerators:(q.numerators??q.price2).map(BigInt),denominator:BigInt(q.denominator??2),label:q.label.slice()})),records,stats}
+  return {status:subsetPlan!==null?(exhausted?"subset_unknown":"subset_complete"):(exhausted?"unknown":"complete"),reason,N,R,focus:focus===null?null:focus.slice(),history:trace.map(q=>({numerators:(q.numerators??q.price2).map(BigInt),denominator:BigInt(q.denominator??2),label:q.label.slice()})),records,stats}
  }
  // A complete frontier is bound to its original transcript by the caller.
  // A narrower history must never use a frontier from a more restrictive
