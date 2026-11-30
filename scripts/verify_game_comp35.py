@@ -92,7 +92,7 @@ class Audit(v.Audit):
                                     if pred<=0:break
                     a=ts[i]['cell'];w=n+ts[i]['spent'];assert (a,w,h,i)==(tuple(x['cell']),x['work'],x['over'],x['prefix']);assert len(checks)==len(x['checks'])
                     for j,k in zip(checks,x['checks']):assert j[0]==k[0] and j[2]==k[2] and abs(j[1]-k[1])<1e-12
-                    self.stats['checks']+=len(checks);self.stats['decisions']+=1;M=sol.mass(s);vs=[walk(z) for z in dict(sol.options(s))[a]];pair=(M+sum(z[0] for z in vs),M*w+sum(z[1] for z in vs),M*h+sum(z[2] for z in vs))
+                    self.stats['checks']+=len(checks);self.stats['decisions']+=1;M=sol.mass(s);vs=[walk(c) for c in dict(sol.options(s))[a]];pair=(M+sum(z[0] for z in vs),M*w+sum(z[1] for z in vs),M*h+sum(z[2] for z in vs))
                     if arm.startswith(('paid_','free_')):assert pair==self.dp(s,arm.split('_')[1],d,arm.startswith('free_'))[:3]
                     return pair
                 assert list(walk(sol.root))==rec['pair'] and len(seen)==len(lookup);self.stats['trees']+=1
