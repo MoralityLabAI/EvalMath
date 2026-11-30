@@ -652,3 +652,47 @@ At 128 bytes on these new public roots:
 Scoped includes 21 cold scope changes; universal has 126 clean and 50 dirty anchors. Universal validated expanded encoding rows fall from 339 to 180, scoped 155 to 129, with 789/316 copied bytes. Integer encode counts remain identical; the previous incremental encoder already reused unchanged record bytes, so the new gain is avoiding dense old record reconstruction/validation. Packed prefix scan, suffix scans, dirty seed checks and new output view validation can offset this benefit. At cap64 universal five rejected builds, at cap32 transport/scoped/universal 36/19/40, all exact identical to baseline. No speed claim from these counters.
 
 Native benchmark added: expanded/packed/packed-repair policy runs, live fallback, five rotated CPU repetitions; separate repair-only stress of identical public prior bytes and appended/duplicate histories, 128 items x eight repetitions, exact byte and graph-count parity, timing and process memory snapshots. Dedicated workflow assertions added. This pass's exact source functions replayed in V8; native packed-repair timing remains unverified. Retained payload cap excludes transient offsets, dirty graph search, materialized seeds and process allocations. No protected roots, new training data, paid inference or neural claims. Next compare transient sparse numeric indices with byte streaming and expanded reference, memoize suffix validity once per record/history, and measure before changing the policy default.
+
+
+## EXTREMAL-22: transient sparse index and immutable suffix memoization
+
+Frozen design: [FRONTIER_INDEXED_REGISTRATION.md](FRONTIER_INDEXED_REGISTRATION.md). Reproduce:
+
+```sh
+node gyms/Family380/frontier_indexed_audit.mjs
+node --expose-gc gyms/Family380/frontier_indexed_bench.mjs
+```
+
+### Previous native repair timing
+
+Both workflows passed on EXTREMAL-21 head 797a96640ed213d903ec97365c641b17c849807c. [Actions run 46323730539](https://github.com/MoralityLabAI/EvalMath/actions/runs/46323730539), job 141537591401, emitted FAMILY380_REPAIR_TIMING. Node v22.23.5/Linux x64, AMD EPYC 7763, four available parallelism, five rotated repetitions on public 38022100..38022115 roots, live fallback.
+
+| policy | expanded median wall / CPU ms | streaming median wall / CPU ms | packed-repair median wall / CPU ms |
+|---|---:|---:|---:|
+|transport|11.419 / 39.386|14.065 / 52.381|14.449 / 53.357|
+|scoped|17.282 / 58.577|19.915 / 69.137|20.013 / 66.512|
+|universal|16.853 / 54.395|23.926 / 86.996|21.334 / 76.137|
+
+Repair-only workload (1024 repairs, 6208 graph nodes, 42848 output bytes): expanded 89.338ms median wall/187.603ms process CPU, packed repair 92.743/240.293. Wall ranges 73.921..112.067 and 85.051..111.461 respectively. Selective packed repair reduces dense reconstruction and improves universal wall time relative to streaming with expanded repair on this run, yet the expanded baseline wins median wall/CPU. No robust speed claim; same hosted CPU family is not an independent production replication.
+
+### Indexed reader and memoization
+
+Retain F3/v1 bytes unchanged. Opt-in indexed mode uses the already required validated opening scan to store each row's present slot IDs in Uint16Array (dimension capped at 4096, so slot index <=8191). Demand values use Float64Array when R<=MAX_SAFE_INTEGER, which exactly represents every stored integer; otherwise retain sparse BigInt values. The conservative original query gate still requires 2R<=MAX_SAFE_INTEGER and safe integer scaled surplus bounds for every coordinate before Number arithmetic. Forced BigInt or unsafe scaled query converts safe stored values back to BigInt exactly; huge demands remain BigInt. Neither path builds dense witness/relative arrays in status-only lookup. The old streaming default remains unchanged. Typed-array byte accounting counts IDs and Float64 values only; BigInt heap, object metadata, offsets, prepared queries and solver workspace are not included. All are transient outside retained payload.
+
+Memoization is opt-in with indexed mode and local to a single immutable prefix-bound view. For each witness, lazily record the first failed suffix observation (or all-valid), including the number of observations tested. A witness's validity depends only on that witness and the bound public suffix, independently of the later requested price/focus. Thus reusing the result preserves ordered reference witness selection, stale count, unknown status and logical suffix-check counts. Actual suffix checks and memo hit/miss counters are separate. Prepared suffix numerators, denominator and labels are copied/derived on open, preventing external history-array edits from silently changing the bound view. Payload bytes are still trusted immutable solver products. No memo crosses a changed view/history. Prefix, cap and incomplete semantics unchanged. Packed repair continues using its existing streaming repair plan (no cross-view memo). Optional repair arm combines that exact selective repair with indexed memoized lookup.
+
+### Exact audit
+
+16 fresh public roots 38023100..38023115; 150 receipts (144 regular, five wide numeric, one incomplete). 3527 point/3527 transport comparisons, 10581 transport comparisons across indexed/no-memo, memo and forced-BigInt memo, plus 10581 status-only comparisons; 3240 definite transported outcomes independently checked against explicit hypotheses. 217 unknown outcomes, 144 changed prefixes rejected, 144 scaled-equivalent prefixes accepted, 144 view-isolation checks, 14 truncated inputs rejected. Wide fixtures N=9/65, R=0, 2^51, 2^52, 10^100 and prices at/above MAX_SAFE_INTEGER pass. All indexed lookup byte/varint reread counters zero after opening. Memo actual suffix checks 489 vs 8176 in no-memo on paired full/status-only calls (94.02% reduction), 7658 hits and 490 misses, logical suffix checks identical. The sparse audit's typed-array total across memo views is 14262 bytes, peak 1300 bytes (N=65); BigInt values excluded from typed bytes. Streaming reads count and indexed slot-read count cover different call mixes in this audit and are not directly comparable.
+
+Whole-policy audit: 192 root/cap/policy trajectories (16 roots x caps32/64/128/1024 x transport/scoped/universal), 576 epochs, six implementations (expanded, streaming, indexed-no-memo, indexed-memo, forced-BigInt memo, indexed-memo with packed repair), 38016 classifications, 83520 reference field comparisons and 2880 identical next-payload/fallback-state comparisons; 144 epochs use live fallback. All correct, all retained caps and matched work counters satisfied, zero status-only witness materializations. At cap128:
+
+| policy | reference work | max retained bytes | no-memo actual suffix checks | memo actual suffix checks | memo hits | peak typed index bytes |
+|---|---:|---:|---:|---:|---:|---:|
+|transport|25262|42|777|180|501|120|
+|scoped|35220|50|0|0|264|130|
+|universal|34212|92|0|0|337|360|
+
+Transport: 76.83% fewer actual suffix checks; streamed/indexed-no-memo present-demand reads 1842, memo 1110. The fresh-history scoped/universal arms have empty suffix, so their memo hits avoid no suffix checks. Their execution-only index may cost more than it saves; don't select by memo hit count alone. Memo with selective repair avoids all full prior record decodes (scoped 110 -> 2 dirty materializations; universal 215 -> 11). Logical cost unchanged. No rejections at cap128/1024, cap64 universal rejects five, cap32 transport/scoped/universal reject 33/24/41. No pointwise arm in this six-way matched policy audit; the native timing harness includes it.
+
+Native benchmark adds five rotated repetitions for point and all six modes of transport/scoped/universal at cap128, real fallback, and 33792 fixed-history repeated queries across expanded/streaming/indexed/memo/forced-BigInt memo with view opening included. Reports exact logical parity, actual checks, typed bytes, CPU/wall and process snapshots (not peak resident memory). Previous EXTREMAL-21 native passed; current V8 exact audit passed, new hosted timing unverified. No new corpus, neural efficacy, protected roots or paid inference. Next use completed timing to choose whether transient sparse indexing is worth its workspace; if memoization helps, compare a prepared expanded-record memo control to separate decoding representation from suffix reuse. Consider a shared suffix memo/repair plan only under an identical validated immutable view.
