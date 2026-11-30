@@ -21,7 +21,7 @@ jobs:
           set -eu
           node --version
           mkdir -p /tmp/family380
-          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy frontier_packed_repair_audit frontier_packed_repair_policy frontier_indexed_audit; do
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy frontier_packed_repair_audit frontier_packed_repair_policy frontier_indexed_audit frontier_prepared_audit; do
             node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
           done
           node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
@@ -36,6 +36,8 @@ jobs:
           node -e 'const r=require("/tmp/family380/frontier_packed_repair_bench.json"); console.log("FAMILY380_REPAIR_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})),repair:r.repair.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes}))}));'
           node --expose-gc gyms/Family380/frontier_indexed_bench.mjs > /tmp/family380/frontier_indexed_bench.json
           node -e 'const r=require("/tmp/family380/frontier_indexed_bench.json"); console.log("FAMILY380_INDEXED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,actual_suffix_checks,memo_hits,peak_typed_index_bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,actual_suffix_checks,memo_hits,peak_typed_index_bytes})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits,typed_bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits,typed_bytes}))}));'
+          node --expose-gc gyms/Family380/frontier_prepared_bench.mjs > /tmp/family380/frontier_prepared_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_prepared_bench.json"); console.log("FAMILY380_PREPARED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,actual_suffix_checks,memo_hits})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,actual_suffix_checks,memo_hits})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,median_prepare_ms,median_loop_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,median_prepare_ms,median_loop_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits}))}));'
           node --input-type=module -e '
             import fs from "node:fs";
             import assert from "node:assert/strict";
@@ -152,6 +154,21 @@ jobs:
             assert.equal(ib.lookup.length,5);
             assert.ok(ib.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===ib.reps));
             assert.ok(ib.lookup.every(r=>r.lookups===ib.lookup[0].lookups&&r.checksum===ib.lookup[0].checksum&&r.samples.length===ib.reps));
+            const ea=JSON.parse(fs.readFileSync(p+"frontier_prepared_audit.json","utf8"));
+            assert.equal(ea.audit.receipts,149);
+            assert.equal(ea.audit.prepared_checks,6986);
+            assert.equal(ea.audit.status_only,6986);
+            assert.equal(ea.audit.actual_nomemo,8408);
+            assert.equal(ea.audit.actual_memo,515);
+            assert.equal(ea.policy.epochs,576);
+            assert.equal(ea.policy.exact_classifications,25344);
+            assert.equal(ea.policy.payload_checks,1728);
+            assert.ok(ea.rows.every(r=>r.reference.work===r.prepared.work&&r.reference.work===r.prepared_memo.work&&r.reference.work===r.sparse_memo.work&&r.prepared_memo.prepared_actual_suffix_checks<=r.prepared.prepared_actual_suffix_checks&&r.prepared_memo.prepared_actual_suffix_checks===r.sparse_memo.packed_actual_suffix_checks));
+            const eb=JSON.parse(fs.readFileSync(p+"frontier_prepared_bench.json","utf8"));
+            assert.equal(eb.rows.length,13);
+            assert.equal(eb.lookup.length,4);
+            assert.ok(eb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===eb.reps));
+            assert.ok(eb.lookup.every(r=>r.lookups===eb.lookup[0].lookups&&r.checksum===eb.lookup[0].checksum&&r.samples.length===eb.reps));
           '
       - uses: actions/upload-artifact@v4
         with:
