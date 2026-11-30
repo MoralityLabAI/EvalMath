@@ -16,10 +16,10 @@ def weights(ws,k,prior):
 
 class Solver:
     def __init__(self,k,o,prior,seed):
-        self.o=tuple(o);self.seed=seed;self.ws=old.completions(k);self.w=weights(self.ws,k,prior);self.full=(1<<len(self.ws))-1
+        self.seed=seed;self.ws=old.completions(k);self.w=weights(self.ws,k,prior);self.full=(1<<len(self.ws))-1
         labels=defaultdict(int);cells=defaultdict(lambda:defaultdict(int))
         for i,t in enumerate(self.ws):
-            bit=1<<i;labels[old.partition(t,self.o)]|=bit
+            bit=1<<i;labels[old.partition(t,o)]|=bit
             for a,row in enumerate(k):
                 for x,y in enumerate(row):
                     if y<0:cells[a,x][t[a][x]]|=bit
