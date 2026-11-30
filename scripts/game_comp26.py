@@ -132,7 +132,7 @@ def main():
         for prior in PRIORS:
             solver=Solver(root['k'],root['obs'],prior,root['seed']);assert not solver.leaf(solver.full)
             reports[prior]=solver.report();solver.clear()
-        rows.append(dict(root,reports=reports));tmp=file.with_suffix('.tmp');tmp.write_text(json.dumps(rows,separators=(',',':'))+'\n');tmp.replace(file)
+        rows.append(dict(root=root,reports=reports));tmp=file.with_suffix('.tmp');tmp.write_text(json.dumps(rows,separators=(',',':'))+'\n');tmp.replace(file)
         print(len(rows),root['seed'],root['kind'],len(reports['uniform']['weights']),{p:{a:reports[p]['arms'][a]['mean'] for a in ('optimal','gini','sample16','look2')} for p in PRIORS},flush=True)
 
 if __name__=='__main__':main()
