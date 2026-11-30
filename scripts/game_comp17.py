@@ -103,7 +103,7 @@ def dev_job(item):
     for behavior in ('query','early_quadratic','proof_if_closed'):
         _,cs=run(t,o,behavior,seed+123,collect=True)
         for c in cs:
-            key=base.digest([c['prefix'],c['features']['degree'],c['seen'],c['special']]);
+            key=base.digest([c['prefix'],c['features']['degree'],c['seen'],c['special']])
             if key in seen:continue
             seen.add(key);c['behavior']=behavior;c['runs']={}
             for a in available(c['features']):
