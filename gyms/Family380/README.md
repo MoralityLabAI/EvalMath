@@ -696,3 +696,47 @@ Whole-policy audit: 192 root/cap/policy trajectories (16 roots x caps32/64/128/1
 Transport: 76.83% fewer actual suffix checks; streamed/indexed-no-memo present-demand reads 1842, memo 1110. The fresh-history scoped/universal arms have empty suffix, so their memo hits avoid no suffix checks. Their execution-only index may cost more than it saves; don't select by memo hit count alone. Memo with selective repair avoids all full prior record decodes (scoped 110 -> 2 dirty materializations; universal 215 -> 11). Logical cost unchanged. No rejections at cap128/1024, cap64 universal rejects five, cap32 transport/scoped/universal reject 33/24/41. No pointwise arm in this six-way matched policy audit; the native timing harness includes it.
 
 Native benchmark adds five rotated repetitions for point and all six modes of transport/scoped/universal at cap128, real fallback, and 33792 fixed-history repeated queries across expanded/streaming/indexed/memo/forced-BigInt memo with view opening included. Reports exact logical parity, actual checks, typed bytes, CPU/wall and process snapshots (not peak resident memory). Previous EXTREMAL-21 native passed; current V8 exact audit passed, new hosted timing unverified. No new corpus, neural efficacy, protected roots or paid inference. Next use completed timing to choose whether transient sparse indexing is worth its workspace; if memoization helps, compare a prepared expanded-record memo control to separate decoding representation from suffix reuse. Consider a shared suffix memo/repair plan only under an identical validated immutable view.
+
+
+## EXTREMAL-23: prepared expanded execution, matched memo control
+
+Frozen design: [FRONTIER_PREPARED_REGISTRATION.md](FRONTIER_PREPARED_REGISTRATION.md). Reproduce:
+
+```sh
+node gyms/Family380/frontier_prepared_audit.mjs
+node --expose-gc gyms/Family380/frontier_prepared_bench.mjs
+```
+
+### Previous indexed native timing
+
+Dedicated replay passed on EXTREMAL-22 head ccd42fbcc2452e7311e6dedf2c96dff7e4808279. [Actions run 46326883264](https://github.com/MoralityLabAI/EvalMath/actions/runs/46326883264), job 141547622403, emitted FAMILY380_INDEXED_TIMING. Node v22.23.5/Linux x64, Intel Xeon 6975P-C, four available parallelism, five rotated repetitions on public 38023100..38023115 roots. Same-run comparisons, not comparisons across hosted CPU types.
+
+| execution | 33792 fixed-history lookups median wall ms | median process CPU ms | actual suffix checks |
+|---|---:|---:|---:|
+|expanded|25.347|30.774|91136|
+|streaming|56.581|108.829|91136|
+|indexed|54.445|98.374|91136|
+|indexed memo|47.307|87.639|139|
+|indexed memo forced BigInt|43.832|84.275|139|
+
+Expanded lookup remains the strongest measured baseline on this run. Suffix memoization helps indexed execution relative to its matched no-memo control but does not close the representation gap. Whole-policy transport median wall expanded/streaming/indexed/memo/forced-BigInt memo = 6.234/8.817/7.683/7.326/7.969 ms; pointwise 8.118 ms. Fresh-history scoped/universal memo does not avoid suffix checks. The indexed memo uses 120 peak typed bytes on transport; this excludes all other transient allocation. No robust general speed or production throughput claim.
+
+### Prepared expanded control
+
+F3/v1 retained encoding and exact solver unchanged. Opt-in prepared mode consumes the existing expanded receipt after decode or build. Validate rational prefix prices/labels once, prepare signed suffix prices/label snapshots, use BigInt arithmetic and the reference relative-demand comparisons in original ordered records. The no-memo view recomputes suffix legality on every applicable witness. The matched memo view caches each witness's first failure or all-valid result and logical suffix-check count for one bound history. Memo allocation skipped when suffix empty. Optional witness output returns the immutable caller-owned original witness; status-only policy returns none. Prepared queries retain exact rational denominator semantics. The input frontier and payload are trusted immutable solver products, and validation does not prove completeness against forged receipts. Copying prepared suffix labels/prices protects against subsequent edits to input history arrays; it does not authorize mutating the trusted frontier. No memo persists across epochs or distinct views. Prepared prefix counters include same-length validation, while the legacy matched work proxy keeps its original per-lookup accounting. All new execution options default off.
+
+### Exact matched results
+
+16 fresh public roots 38024100..38024115. Audit 149 receipts (144 regular, four wide, one incomplete), 3493 point and 3493 transported requests, 6986 prepared full-output comparisons and 6986 status-only checks, 3493 sparse memo comparisons; 3280 definite outcomes checked against explicit hypotheses, 177 unknown and 1064 stale encounters. 144 changed prefixes rejected, 144 scaled-equivalent prefixes accepted, 144 prepared-history snapshot tests passed. BigInt/wide cases include N=9/65, R=0, 2^52, 10^100. Paired no-memo/memo actual suffix checks 8408 -> 515, 5760 hits and 384 misses; all logical counts, ordered witnesses and classifications match reference. Empty suffix does not produce memo hits in prepared implementation.
+
+Full policy: 192 trajectories (16 roots x caps32/64/128/1024 x transport/scoped/universal), 576 epochs, four implementations reference/prepared/prepared memo/sparse memo, 25344 exact classifications, 50112 matched fields and 1728 identical next-payload/fallback-state checks; 144 epochs use live graph fallback. All retained byte caps satisfied, status-only witness materialization/return zero. At cap128:
+
+| policy | legacy work | max retained bytes | prepared prefix checks | actual suffix no memo | actual suffix memo | sparse memo actual suffix |
+|---|---:|---:|---:|---:|---:|---:|
+|transport|26590|43|132|842|188|188|
+|scoped|47009|58|264|0|0|0|
+|universal|51743|79|264|0|0|0|
+
+Transport legacy prefix-price count 1172 vs 132 actual prepared per-open checks including fresh prefix validation; memo 473 hits. Sparse execution peak typed bytes 130/190/310 respectively, prepared uses existing expanded records plus suffix and memo state (no typed index, no claim of lower heap). No rejections at 128/1024, cap64 universal five, cap32 transport/scoped/universal 33/24/39. Work and next state unchanged; fresh repair has no suffix to reuse. The prepared no-memo vs memo comparison isolates suffix computation under the same representation; prepared memo vs sparse memo compares representations with matched suffix counts (but also different opening/parsing work).
+
+New native benchmark: 13 policy configurations (pointwise + three policies x four execution modes), live pointwise fallback, five rotated repetitions; 33792 high-reuse lookups across four modes with already-decoded expanded inputs, sparse opening included, preparation and loop time recorded separately. Process snapshots are not peak memory. Previous native indexed dedicated workflow passed; current source audits passed V8 and hosted assertions/benchmark committed, timing not yet retrieved. No new corpus, neural efficacy, protected roots or paid inference. Next use the measured comparison before choosing an execution default; consider precompiling per-batch query coefficients, and compare against prepared memo with identical suffix work rather than attributing gains solely to sparse representation.
