@@ -1,5 +1,7 @@
 # EvalMath
 
+**EET-01–03:** [Evaluation efficacy](paper/evaluation_efficacy.md) gives exact false-alarm-constrained fault detection, a trace-coordinate parity ceiling and sharp differential-judge calibration intervals. Synthetic finite evidence; no model runs or Lean proof. Reproduce with `python scripts/check_receipts.py --only eet`.
+
 Exact mathematics of evaluation feedback channels: what a training or evaluation loop can learn from
 an eval it reads, when a reported score separates from the true one, and what an evaluator has to
 publish for that gap to be bounded. Every result is exact arithmetic on declared quantities, carries an
