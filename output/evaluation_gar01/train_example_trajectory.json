@@ -1,0 +1,422 @@
+{
+  "admission": "candidate_only",
+  "family": "collisions",
+  "model_training_performed": false,
+  "root_id": "62f5f92084fa013d7092db507a2c37c2fb0d2374bb25ac2f7e1bb29891e521c1",
+  "schema": "GAR-01/controller-trajectory/v1",
+  "split": "train",
+  "steps": [
+    {
+      "action": {
+        "candidate": "variant_a",
+        "probe": "stress"
+      },
+      "observation": {
+        "brief": {
+          "candidates": [
+            "reference",
+            "variant_a",
+            "variant_b",
+            "variant_c"
+          ],
+          "family": "collisions",
+          "objective": "Return every intersecting closed axis-aligned rectangle pair, including boundary contact.",
+          "probes": [
+            "smoke",
+            "stress"
+          ],
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "can_finish": true,
+        "candidates": [
+          "reference",
+          "variant_a",
+          "variant_b",
+          "variant_c"
+        ],
+        "evidence": [],
+        "legal_actions": [
+          {
+            "candidate": "reference",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "reference",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_a",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_a",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_b",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_b",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "stress"
+          }
+        ],
+        "remaining": {
+          "experiment_units": 4,
+          "model_tokens": 0,
+          "oracle_calls": 16,
+          "usd_micros": 0,
+          "work_units": 187544
+        },
+        "schema": "EvalMath/GAR-01/v1"
+      },
+      "result": {
+        "artifact_sha256": "84d9c64f0cf6ae897340d1004fb8f30f7b29ee932e5d49f5024395b410134f3e",
+        "candidate": "variant_a",
+        "observations": {
+          "cases": 4,
+          "output_sha256": "8c3a136bff20f28612e5a9d2f02a1e3cd0d3b4cf8ef6ea2f97fe7491f4498a5a",
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "oracle_calls": 4,
+        "passed": true,
+        "probe": "stress",
+        "witness": null,
+        "work_units": 801,
+        "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+      },
+      "settlement_sha256": "ac6fcd2f867c284810fb3a3b3dde3e8f973e2e19ec745061715f4228f1d83fb1"
+    },
+    {
+      "action": {
+        "candidate": "variant_b",
+        "probe": "stress"
+      },
+      "observation": {
+        "brief": {
+          "candidates": [
+            "reference",
+            "variant_a",
+            "variant_b",
+            "variant_c"
+          ],
+          "family": "collisions",
+          "objective": "Return every intersecting closed axis-aligned rectangle pair, including boundary contact.",
+          "probes": [
+            "smoke",
+            "stress"
+          ],
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "can_finish": true,
+        "candidates": [
+          "reference",
+          "variant_a",
+          "variant_b",
+          "variant_c"
+        ],
+        "evidence": [
+          {
+            "artifact_sha256": "84d9c64f0cf6ae897340d1004fb8f30f7b29ee932e5d49f5024395b410134f3e",
+            "candidate": "variant_a",
+            "observations": {
+              "cases": 4,
+              "output_sha256": "8c3a136bff20f28612e5a9d2f02a1e3cd0d3b4cf8ef6ea2f97fe7491f4498a5a",
+              "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+            },
+            "oracle_calls": 4,
+            "passed": true,
+            "probe": "stress",
+            "witness": null,
+            "work_units": 801,
+            "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+          }
+        ],
+        "legal_actions": [
+          {
+            "candidate": "reference",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "reference",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_a",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_b",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_b",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "stress"
+          }
+        ],
+        "remaining": {
+          "experiment_units": 3,
+          "model_tokens": 0,
+          "oracle_calls": 12,
+          "usd_micros": 0,
+          "work_units": 186743
+        },
+        "schema": "EvalMath/GAR-01/v1"
+      },
+      "result": {
+        "artifact_sha256": "9eb1d957e2d2f6f1f6478e75f24ffa12731f016d170c77b95e448dd734b674a8",
+        "candidate": "variant_b",
+        "observations": {
+          "cases": 4,
+          "output_sha256": "8c3a136bff20f28612e5a9d2f02a1e3cd0d3b4cf8ef6ea2f97fe7491f4498a5a",
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "oracle_calls": 4,
+        "passed": true,
+        "probe": "stress",
+        "witness": null,
+        "work_units": 1325,
+        "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+      },
+      "settlement_sha256": "90ff1857a4fb3f0fa6a38e9f7835fce0f1bf20402ca48d5eefc935e123552910"
+    },
+    {
+      "action": {
+        "candidate": "variant_c",
+        "probe": "stress"
+      },
+      "observation": {
+        "brief": {
+          "candidates": [
+            "reference",
+            "variant_a",
+            "variant_b",
+            "variant_c"
+          ],
+          "family": "collisions",
+          "objective": "Return every intersecting closed axis-aligned rectangle pair, including boundary contact.",
+          "probes": [
+            "smoke",
+            "stress"
+          ],
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "can_finish": true,
+        "candidates": [
+          "reference",
+          "variant_a",
+          "variant_b",
+          "variant_c"
+        ],
+        "evidence": [
+          {
+            "artifact_sha256": "84d9c64f0cf6ae897340d1004fb8f30f7b29ee932e5d49f5024395b410134f3e",
+            "candidate": "variant_a",
+            "observations": {
+              "cases": 4,
+              "output_sha256": "8c3a136bff20f28612e5a9d2f02a1e3cd0d3b4cf8ef6ea2f97fe7491f4498a5a",
+              "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+            },
+            "oracle_calls": 4,
+            "passed": true,
+            "probe": "stress",
+            "witness": null,
+            "work_units": 801,
+            "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+          },
+          {
+            "artifact_sha256": "9eb1d957e2d2f6f1f6478e75f24ffa12731f016d170c77b95e448dd734b674a8",
+            "candidate": "variant_b",
+            "observations": {
+              "cases": 4,
+              "output_sha256": "8c3a136bff20f28612e5a9d2f02a1e3cd0d3b4cf8ef6ea2f97fe7491f4498a5a",
+              "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+            },
+            "oracle_calls": 4,
+            "passed": true,
+            "probe": "stress",
+            "witness": null,
+            "work_units": 1325,
+            "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+          }
+        ],
+        "legal_actions": [
+          {
+            "candidate": "reference",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "reference",
+            "probe": "stress"
+          },
+          {
+            "candidate": "variant_a",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_b",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "smoke"
+          },
+          {
+            "candidate": "variant_c",
+            "probe": "stress"
+          }
+        ],
+        "remaining": {
+          "experiment_units": 2,
+          "model_tokens": 0,
+          "oracle_calls": 8,
+          "usd_micros": 0,
+          "work_units": 185418
+        },
+        "schema": "EvalMath/GAR-01/v1"
+      },
+      "result": {
+        "artifact_sha256": "f1d9b8d088f141f059f6ecc32ecf0cccb0f2f62571b1423df8cb29b1ec41ee1b",
+        "candidate": "variant_c",
+        "observations": {
+          "cases": 4,
+          "output_sha256": "31c9b02b11838cdac230372c0ed57eb33abdc296bf45bef4c14e2a48f983f027",
+          "work_measure": "axis comparisons, pair/bucket visits, index writes and sort comparisons"
+        },
+        "oracle_calls": 4,
+        "passed": false,
+        "probe": "stress",
+        "witness": {
+          "actual": [],
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "fixture": 0,
+          "input": [
+            [
+              0,
+              0,
+              12,
+              1
+            ],
+            [
+              11,
+              0,
+              13,
+              1
+            ],
+            [
+              -3,
+              -3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "work_units": 61,
+        "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+      },
+      "settlement_sha256": "7118d1ee6880b5a9c716a230c3f12b1e6db4159de84cc40331a333ff7241dd0d"
+    }
+  ],
+  "terminal_receipt": {
+    "accepted": true,
+    "artifact_sha256": "84d9c64f0cf6ae897340d1004fb8f30f7b29ee932e5d49f5024395b410134f3e",
+    "budget": {
+      "active_jobs": [],
+      "allocatable": {
+        "experiment_units": 1,
+        "model_tokens": 0,
+        "oracle_calls": 4,
+        "usd_micros": 0,
+        "work_units": 185357
+      },
+      "breached": false,
+      "event_count": 7,
+      "head_sha256": "7118d1ee6880b5a9c716a230c3f12b1e6db4159de84cc40331a333ff7241dd0d",
+      "held": {
+        "experiment_units": 0,
+        "model_tokens": 0,
+        "oracle_calls": 0,
+        "usd_micros": 0,
+        "work_units": 0
+      },
+      "limits": {
+        "experiment_units": 4,
+        "model_tokens": 0,
+        "oracle_calls": 16,
+        "usd_micros": 0,
+        "work_units": 187544
+      },
+      "spent": {
+        "experiment_units": 3,
+        "model_tokens": 0,
+        "oracle_calls": 12,
+        "usd_micros": 0,
+        "work_units": 2187
+      }
+    },
+    "certified": true,
+    "evidence_class": "finite verified development example",
+    "family": "collisions",
+    "final_population_accessed": false,
+    "grader_allowance": {
+      "oracle_calls": 8,
+      "work_units": 93772
+    },
+    "grader_breached": false,
+    "grader_cost_basis": "measured",
+    "grader_oracle_calls": 8,
+    "grader_work_units": 3156,
+    "native_ludojinn": false,
+    "receipt_sha256": "e5eb4dbb9f919b0fa53c4dacc4ffa62d1a0480f050e82f81e10dcd5185d1e249",
+    "reference_work_units": 2355,
+    "root_id": "62f5f92084fa013d7092db507a2c37c2fb0d2374bb25ac2f7e1bb29891e521c1",
+    "schema": "EvalMath/GAR-01/v1",
+    "selected_candidate": "variant_a",
+    "selected_work_units": 801,
+    "split": "train",
+    "success": true,
+    "trajectory_sha256": "220ac07605ef0db53c7ecd22f053aadeebec716da4a6692801e1ae5c46d65188",
+    "valid": true,
+    "verified_gain": "518/785",
+    "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+  }
+}
