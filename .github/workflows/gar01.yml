@@ -1,0 +1,50 @@
+name: GAR-01 CPU game development
+
+on:
+  push:
+    paths:
+      - 'src/spiral_ln/evaluation_gar01*.py'
+      - 'tests/test_evaluation_gar01*.py'
+      - 'scripts/verify_evaluation_gar01.py'
+      - 'scripts/run_gar01.py'
+      - 'gyms/GAR01/**'
+      - 'output/evaluation_gar01/**'
+      - 'paper/gar01_budgeted_game_development.md'
+      - '.github/workflows/gar01.yml'
+  pull_request:
+    paths:
+      - 'src/spiral_ln/evaluation_gar01*.py'
+      - 'tests/test_evaluation_gar01*.py'
+      - 'scripts/verify_evaluation_gar01.py'
+      - 'scripts/run_gar01.py'
+      - 'gyms/GAR01/**'
+      - 'output/evaluation_gar01/**'
+      - 'paper/gar01_budgeted_game_development.md'
+      - '.github/workflows/gar01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gar01-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_evaluation_gar01*.py' -v
+      - name: Reproduce source-bound development receipt
+        run: python scripts/check_receipts.py --only gar01
+      - name: Train-only export smoke
+        run: >-
+          python scripts/run_gar01.py --family collisions --split train --index 24
+          --experiments 4 --policy audit_first --output /tmp/gar01-receipt.json
+          --trajectory /tmp/gar01-trajectory.json
