@@ -1,0 +1,35 @@
+name: TOPOS-INDUCT-02 CPU pilot
+on:
+  pull_request:
+    paths:
+      - 'gyms/ToposInduct02/**'
+      - '.github/workflows/topos-induct-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macro-transport-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact finite tests and mocked local model
+        run: python -m unittest discover -s gyms/ToposInduct02 -p 'test_*.py'
+      - name: Generate development receipt and verified train records
+        run: python gyms/ToposInduct02/gym02.py --out pilot02-output
+      - name: Strict preflight
+        shell: bash
+        run: |
+          status=0
+          python skills/evalmath-mechinterp-power/scripts/preflight.py --pilot pilot02-output/preflight_input.json --out pilot02-output/preflight_output.json --strict || status=$?
+          test "$status" -eq 2
+          python -c 'import json; p=json.load(open("pilot02-output/preflight_output.json")); assert p["decision"] == "REDESIGN_OR_PILOT_ONLY"; print(json.dumps(p, indent=2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: topos-induct-02-pilot
+          path: pilot02-output/
