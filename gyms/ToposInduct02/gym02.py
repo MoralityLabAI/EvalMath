@@ -106,7 +106,7 @@ def motifs(e):
 
 def ranked(counts, limit=3):
     # Each reuse saves one operation; pay two operations plus argument slots once.
-    eligible = [p for p, n in counts.items() if n > 2 + arity(p)]
+    eligible = [p for p, n in counts.items() if arity(p) >= 2 and n > 2 + arity(p)]
     return sorted(eligible, key=lambda p: (-(counts[p] - 2 - arity(p)), p))[:limit]
 
 

@@ -22,6 +22,8 @@ jobs:
         run: python -m unittest discover -s gyms/ToposInduct02 -p 'test_*.py'
       - name: Generate development receipt and verified train records
         run: python gyms/ToposInduct02/gym02.py --out pilot02-output
+      - name: Export verified macro invention labels
+        run: python gyms/ToposInduct02/macro_rollout.py --oracle --out pilot02-output
       - name: Strict preflight
         shell: bash
         run: |

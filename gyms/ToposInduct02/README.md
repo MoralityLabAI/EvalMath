@@ -39,3 +39,12 @@ python gyms/ToposInduct02/inky_rollout.py --split dev --roots 4 --out /tmp/topos
 ```
 
 Use INKY_API_KEY only if your local server requires it. For remote endpoints explicit --allow-remote is required. Request failures are retained; dev verified records cannot enter the training export. A successful mock fixture proves the wiring only. Actual Inky/looped-transformer training, matched end-to-end compute, blinded confirmation, larger typed domains and neural-controller comparisons require a separately frozen experiment.
+
+## Macro invention labels and model proposals
+
+The library excludes double complement (the only one-argument pattern; it is an identity). This permits distinct arity-matched sham templates. Macro proposal labels are optimized exactly for nonoverlapping two-operation training fragments; the score is a finite operation-count surrogate, not measured runtime compression. The model can propose a library directly and its score is checked against the oracle. An empty library is optimal only when no positive-saving candidate exists. Both proposal and solver exports remain train-only.
+
+```bash
+python gyms/ToposInduct02/macro_rollout.py --oracle --out /tmp/topos02
+python gyms/ToposInduct02/macro_rollout.py --split train --roots 16 --out /tmp/topos02-macro-inky
+```

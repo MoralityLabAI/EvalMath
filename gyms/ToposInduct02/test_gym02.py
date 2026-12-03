@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import gym02 as g
 import inky_rollout as api
+import macro_rollout as macros
 
 
 class Topos02Tests(unittest.TestCase):
@@ -69,6 +70,30 @@ class Topos02Tests(unittest.TestCase):
                 self.assertEqual(r["accepted"],g.TASKS)
                 self.assertEqual(len((out/"verified_train.jsonl").read_text().splitlines()),
                                  g.TASKS if split=="train" else 0)
+
+    def test_all_sham_strata_and_macro_labels(self):
+        for i in range(g.DEV):
+            w = g.world("dev",i)
+            m = g.MemoryController()
+            for e in w["train"]:
+                m.update(e)
+            lib = m.library()
+            sham = g.sham_library(lib,Random(i))
+            self.assertEqual([g.arity(p) for p in lib],[g.arity(p) for p in sham])
+            self.assertFalse(set(lib)&set(sham))
+        rows=list(macros.oracle_records())
+        self.assertEqual(len(rows),48)
+        self.assertTrue(all(x["split"]=="train" and x["verification"]["passed"] for x in rows))
+        w=g.world("train",0)
+        targets=iter([g.canonical({"library":g.ranked(macros.counts_for(w["train"][:n]))})
+                      for n in (12,24,36)])
+        def mock(endpoint,model,prompt,max_tokens,timeout):
+            self.assertIn("verified_training_expressions",prompt)
+            return next(targets),{}
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt=macros.run_model("train",1,"http://localhost:8080/v1","mock",Path(tmp),request_fn=mock)
+            self.assertEqual(receipt["optimal"],3)
+            self.assertEqual(len((Path(tmp)/"macro_verified_train.jsonl").read_text().splitlines()),3)
 
     def test_root(self):
         w=g.evaluate(g.world("dev",1))
