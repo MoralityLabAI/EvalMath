@@ -42,3 +42,7 @@ On BPD/ARG-03, development data from 96 cases contained 103 reported paired comp
 Every research handoff must include `unit`, `n_units`, `n_cases`, `primary contrast`, `physical dose`, `scientific variation floor`, `matched-sham floor with confidence/source`, `planned and actual comparisons`, `estimated resolution/power`, `readout selection exposure`, `causal controls`, `verdict`, and `exact evidence provenance`. For small n, report *what further data would change the conclusion* rather than a false certainty.
 
 See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01](../../paper/finite_sample_inference.md), [selection and adaptive reuse](../../paper/evaluation_feedback_multigen.md).
+
+## Mixed-claim handoff
+
+Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. REDESIGN_OR_PILOT_ONLY remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
