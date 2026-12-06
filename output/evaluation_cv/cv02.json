@@ -1,0 +1,522 @@
+{
+  "allocation": {
+    "candidate_costs": {
+      "ADD_FIT_SEEDS": 260,
+      "ADD_FRESH_ROOTS": 84,
+      "RESAMPLE_SPLITS": 242
+    },
+    "regimes": [
+      {
+        "metrics": {
+          "root": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00203057,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00153646
+            },
+            "mean_regret": 0.00018438,
+            "null_rejections_naive_fitted_oracle": [
+              35,
+              9,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 88,
+              "RESAMPLE_SPLITS": 12
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 88
+          },
+          "row": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00056171,
+              "ADD_FRESH_ROOTS": 0.00080591,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.000137,
+            "null_rejections_naive_fitted_oracle": [
+              47,
+              7,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 17,
+              "RESAMPLE_SPLITS": 83
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 83
+          },
+          "split": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00039249,
+              "ADD_FRESH_ROOTS": 0.00063669,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.00024648,
+            "null_rejections_naive_fitted_oracle": [
+              45,
+              7,
+              3
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 19,
+              "ADD_FRESH_ROOTS": 27,
+              "RESAMPLE_SPLITS": 54
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 54
+          }
+        },
+        "regime": "root"
+      },
+      {
+        "metrics": {
+          "root": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00622552,
+              "ADD_FRESH_ROOTS": 0.00595661,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0,
+            "null_rejections_naive_fitted_oracle": [
+              57,
+              8,
+              6
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 100
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 100
+          },
+          "row": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00645931,
+              "ADD_FRESH_ROOTS": 0.00640589,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0,
+            "null_rejections_naive_fitted_oracle": [
+              52,
+              7,
+              4
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 100
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 100
+          },
+          "split": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00672858,
+              "ADD_FRESH_ROOTS": 0.00667516,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.00006675,
+            "null_rejections_naive_fitted_oracle": [
+              50,
+              6,
+              2
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 1,
+              "RESAMPLE_SPLITS": 99
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 99
+          }
+        },
+        "regime": "split"
+      },
+      {
+        "metrics": {
+          "root": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00044903,
+              "ADD_FRESH_ROOTS": 0.0031549,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.0001841,
+            "null_rejections_naive_fitted_oracle": [
+              36,
+              6,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 41,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 59
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 59
+          },
+          "row": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.0006054,
+              "ADD_FRESH_ROOTS": 0.0034366,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0,
+            "null_rejections_naive_fitted_oracle": [
+              50,
+              5,
+              3
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 100
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 100
+          },
+          "split": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00074479,
+              "ADD_FRESH_ROOTS": 0.00357599,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0,
+            "null_rejections_naive_fitted_oracle": [
+              53,
+              16,
+              9
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 100
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 100
+          }
+        },
+        "regime": "fit"
+      },
+      {
+        "metrics": {
+          "root": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00248649,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00105536
+            },
+            "mean_regret": 0.00024273,
+            "null_rejections_naive_fitted_oracle": [
+              45,
+              15,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 77,
+              "RESAMPLE_SPLITS": 23
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 77
+          },
+          "row": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00302961,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00165814
+            },
+            "mean_regret": 0.00028188,
+            "null_rejections_naive_fitted_oracle": [
+              36,
+              12,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 83,
+              "RESAMPLE_SPLITS": 17
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 83
+          },
+          "split": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00302961,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00171425
+            },
+            "mean_regret": 0.00025714,
+            "null_rejections_naive_fitted_oracle": [
+              51,
+              16,
+              7
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 85,
+              "RESAMPLE_SPLITS": 15
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 85
+          }
+        },
+        "regime": "root_split"
+      },
+      {
+        "metrics": {
+          "root": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00077407,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00035109
+            },
+            "mean_regret": 0.00013134,
+            "null_rejections_naive_fitted_oracle": [
+              30,
+              15,
+              7
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 2,
+              "ADD_FRESH_ROOTS": 65,
+              "RESAMPLE_SPLITS": 33
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 65
+          },
+          "row": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00106074,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00059542
+            },
+            "mean_regret": 0.00016877,
+            "null_rejections_naive_fitted_oracle": [
+              34,
+              19,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 3,
+              "ADD_FRESH_ROOTS": 74,
+              "RESAMPLE_SPLITS": 23
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 74
+          },
+          "split": {
+            "best": "ADD_FRESH_ROOTS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00106074,
+              "ADD_FRESH_ROOTS": 0,
+              "RESAMPLE_SPLITS": 0.00061872
+            },
+            "mean_regret": 0.00020683,
+            "null_rejections_naive_fitted_oracle": [
+              29,
+              15,
+              8
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 2,
+              "ADD_FRESH_ROOTS": 68,
+              "RESAMPLE_SPLITS": 30
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 68
+          }
+        },
+        "regime": "residual"
+      },
+      {
+        "metrics": {
+          "root": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00135361,
+              "ADD_FRESH_ROOTS": 0.00124828,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.00008738,
+            "null_rejections_naive_fitted_oracle": [
+              70,
+              28,
+              4
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 7,
+              "RESAMPLE_SPLITS": 93
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 93
+          },
+          "row": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00147188,
+              "ADD_FRESH_ROOTS": 0.00141846,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.00011348,
+            "null_rejections_naive_fitted_oracle": [
+              75,
+              34,
+              5
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 8,
+              "RESAMPLE_SPLITS": 92
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 92
+          },
+          "split": {
+            "best": "RESAMPLE_SPLITS",
+            "condition": 1134.5145,
+            "fixed_regrets": {
+              "ADD_FIT_SEEDS": 0.00151164,
+              "ADD_FRESH_ROOTS": 0.00145822,
+              "RESAMPLE_SPLITS": 0
+            },
+            "mean_regret": 0.00004375,
+            "null_rejections_naive_fitted_oracle": [
+              76,
+              27,
+              10
+            ],
+            "picks": {
+              "ADD_FIT_SEEDS": 0,
+              "ADD_FRESH_ROOTS": 3,
+              "RESAMPLE_SPLITS": 97
+            },
+            "rank": 6,
+            "trials": 100,
+            "wins": 97
+          }
+        },
+        "regime": "train_overlap"
+      }
+    ],
+    "rows": 60
+  },
+  "evidence": "synthetic_only",
+  "probe": {
+    "fits": 4800,
+    "gain_two_fixed_fit_seeds": 1.4628,
+    "groups_per_panel": 60,
+    "independent_benchmark_roots_per_panel": 4096,
+    "mean_paired_accuracy_gain": 0.17457,
+    "outer_variance_curve": {
+      "12": 0.00470561,
+      "24": 0.00225101,
+      "48": 0.00121027,
+      "96": 0.00084613,
+      "192": 0.00024829,
+      "384": 0.0002048,
+      "768": 0.00011021
+    },
+    "panel_receipts_sha256": "79222c803c820a47d2cc7108b2da5af1f9f488a92abbaaace789209bbc17a4a1",
+    "panels": 60,
+    "results": [
+      {
+        "delta_variance": 0.00209708,
+        "discrete_crossing": "4",
+        "eligible_panels": 60,
+        "mean_redundancy": 0.04491,
+        "ratio_bootstrap_95pct": [
+          2.2215,
+          5.787
+        ],
+        "splits": 5,
+        "variance_ratio": 3.5802
+      },
+      {
+        "delta_variance": 0.00121475,
+        "discrete_crossing": "4",
+        "eligible_panels": 60,
+        "mean_redundancy": 0.04794,
+        "ratio_bootstrap_95pct": [
+          3.903,
+          9.5381
+        ],
+        "splits": 10,
+        "variance_ratio": 6.1806
+      },
+      {
+        "delta_variance": 0.00072043,
+        "discrete_crossing": "16",
+        "eligible_panels": 60,
+        "mean_redundancy": 0.05015,
+        "ratio_bootstrap_95pct": [
+          6.2492,
+          15.6188
+        ],
+        "splits": 20,
+        "variance_ratio": 10.4214
+      }
+    ],
+    "views_per_group": 4
+  },
+  "schema": "EvalMath/CV-02/v1",
+  "seed": 20261207,
+  "source_sha256": {
+    "scripts/verify_evaluation_cv02.py": "9b2beca59b5e3eb98acaa14a65ac3af303624f414737fa86d0c5e7d038c90f05",
+    "src/spiral_ln/evaluation_cv.py": "5221fe5e7420c8f69ce20f53c138a9625da097d4fa227f9310c89bea5f40d4dd",
+    "src/spiral_ln/evaluation_cv02.py": "14ebbcb987110b11d694a64e78131a027dd1d9dfbf32362762b286ffa2a23227",
+    "tests/test_evaluation_cv02.py": "8bb141844ea8301b69884f6697f4666cb7999008ec6ffe1051b5bdd782b401b0"
+  }
+}
