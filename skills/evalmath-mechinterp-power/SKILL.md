@@ -42,3 +42,10 @@ On BPD/ARG-03, development data from 96 cases contained 103 reported paired comp
 Every research handoff must include `unit`, `n_units`, `n_cases`, `primary contrast`, `physical dose`, `scientific variation floor`, `matched-sham floor with confidence/source`, `planned and actual comparisons`, `estimated resolution/power`, `readout selection exposure`, `causal controls`, `verdict`, and `exact evidence provenance`. For small n, report *what further data would change the conclusion* rather than a false certainty.
 
 See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01](../../paper/finite_sample_inference.md), [selection and adaptive reuse](../../paper/evaluation_feedback_multigen.md).
+
+
+## CV-02 development allocation (optional)
+
+Use `python skills/evalmath-mechinterp-power/scripts/preflight_cv.py --pilot pilot.json --cv cv.json --out preflight.json --strict` after installing the EvalMath Python package. Omit `--cv` when no repeated-fit manifest exists. The wrapper preserves the original `decision`, reason codes and strict exit status; report `allocation_decision` separately from `development_allocation`. An unpowered confirmation design still requires independent roots. A failed signal floor requires intervention redesign. The optional manifest can recommend `RESAMPLE_SPLITS`, `ADD_FIT_SEEDS` or `ADD_FRESH_ROOTS` for development precision, with costs and provenance declared. These suggestions never authorize confirmation, never increase independent root counts, and never replace the original gate.
+
+See `paper/evaluation_cv02.md` for the manifest schema, synthetic calibration and limits. Treat the covariance fit as exploratory: fitted nominal 5% tests reached 34% rejection under training overlap. Avoid importing any sealed outcome into the repeated-split planner.
