@@ -32,6 +32,48 @@ def upper_quantile(shams, q=F(95,100), confidence=F(95,100)):
     return None,None
 
 
+def compute_allocation(spec, reasons, minimum_sign_roots):
+    """Recommend development work; never change the legacy confirmation gate."""
+    diagnostics=spec.get('allocation_diagnostics',{})
+    allowed={'invalid_splits','delivery_failed','fit_seed_variance_dominates'}
+    if not isinstance(diagnostics,dict) or diagnostics.keys()-allowed-{'evidence_ref'}:
+        raise ValueError('invalid allocation_diagnostics')
+    if any(type(diagnostics[key]) is not bool for key in diagnostics.keys() & allowed):
+        raise ValueError('allocation diagnostic flags must be boolean')
+    evidence=diagnostics.get('evidence_ref')
+    if (('evidence_ref' in diagnostics or any(diagnostics.get(key) for key in allowed))
+        and (not isinstance(evidence,str) or not evidence.strip())):
+        raise ValueError('allocation_diagnostics.evidence_ref required')
+
+    if diagnostics.get('invalid_splits'):
+        return 'RESAMPLE_SPLITS','audited_split_invalid'
+    unverified={'development_pilot_unverified','heldout_unsealed','independence_unverified'}
+    if unverified.intersection(reasons):
+        return None,'audit_split_and_root_provenance'
+    if diagnostics.get('delivery_failed'):
+        return 'REDESIGN_INTERVENTION','audited_delivery_failure'
+    # A calibrated floor or known scientific/measurement floor can rule out
+    # scaling the same intervention. A split audit takes precedence.
+    weak={'target_below_mechanistic_variation_floor',
+          'pilot_effect_not_above_mechanistic_variation_floor',
+          'zero_variance_pilot_power_uninformative'}
+    if weak.intersection(reasons):
+        return 'REDESIGN_INTERVENTION','effect_not_resolvable'
+    # Fit seeds cannot resolve missing sham calibration or independent worlds.
+    root_calibration={'sham_quantile_uncalibrated','too_few_pilot_worlds'}
+    if root_calibration.intersection(reasons):
+        return 'ADD_FRESH_ROOTS','independent_development_calibration_needed'
+    if spec['confirm_units_planned']<minimum_sign_roots:
+        return 'ADD_FRESH_ROOTS','exact_sign_test_root_minimum'
+    if diagnostics.get('fit_seed_variance_dominates'):
+        return 'ADD_FIT_SEEDS','audited_fit_seed_variance'
+    if 'confirmation_underpowered' in reasons:
+        return 'ADD_FRESH_ROOTS','independent_confirmation_roots_needed'
+    if not reasons:
+        return 'READY_FOR_CONFIRMATION','statistical_gate_passed_review_protocol'
+    return None,'unclassified_planning_blocker'
+
+
 def preflight(spec):
     if spec.get('schema_version')!=1:raise ValueError('schema_version must be 1')
     for field in ('experiment_id','independent_unit'):
@@ -92,8 +134,11 @@ def preflight(spec):
     if pilot_variance_uninformative:
         reasons.append('zero_variance_pilot_power_uninformative')
     if required is None or required>g:reasons.append('confirmation_underpowered')
+    allocation,allocation_reason=compute_allocation(spec,reasons,min_sign_roots)
     return {'schema':'EvalMath/mechinterp-power-preflight/v1','experiment_id':spec['experiment_id'],
         'decision':'REDESIGN_OR_PILOT_ONLY' if reasons else 'READY_FOR_CONFIRMATION',
+        'compute_allocation_verdict':allocation,'compute_allocation_reason':allocation_reason,
+        'compute_allocation_evidence_ref':spec.get('allocation_diagnostics',{}).get('evidence_ref'),
         'reasons':reasons,'independent_unit':spec['independent_unit'],
         'pilot_worlds':len(effects),'planned_confirmation_worlds':g,
         'mean_pilot_effect':float(observed_mean),
