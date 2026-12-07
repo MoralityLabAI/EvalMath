@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "harness_risk": ("scripts/verify_harness_risk.py", "output/harnessgym/hg_harness_05.json", [], False),
     "harness_budget": ("scripts/verify_harness_budget.py", "output/harnessgym/hg_harness_04.json", [], False),
     "harness_acquire": ("scripts/verify_harness_acquire.py", "output/harnessgym/hg_harness_03.json", [], False),
     "harness_native": ("scripts/verify_harness_native.py", "output/harnessgym/hg_harness_02.json", [], False),
