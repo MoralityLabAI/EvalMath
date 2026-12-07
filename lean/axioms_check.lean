@@ -283,3 +283,18 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.CPF03.no_reverse_bound
 #print axioms FeedbackChannel.CPF03.pointwise_threshold
 #print axioms FeedbackChannel.CPF03.no_uniform_threshold
+
+-- Contextual integrity and evidence acquisition (draft; kernel check pending)
+#print axioms FeedbackChannel.ContextualIntegrity.binary_lower
+#print axioms FeedbackChannel.ContextualIntegrity.binary_attains
+#print axioms FeedbackChannel.ContextualIntegrity.randomized_binary_lower
+#print axioms FeedbackChannel.ContextualIntegrity.overlap_eq_one_sub_tv
+#print axioms FeedbackChannel.ContextualIntegrity.deferral_lower
+#print axioms FeedbackChannel.ContextualIntegrity.deferral_attains
+#print axioms FeedbackChannel.ContextualIntegrity.refinement_le
+#print axioms FeedbackChannel.ContextualIntegrity.sequential_lower
+#print axioms FeedbackChannel.ContextualIntegrity.sequential_attains
+#print axioms FeedbackChannel.ContextualIntegrity.global_lower
+#print axioms FeedbackChannel.ContextualIntegrity.global_attains
+#print axioms FeedbackChannel.ContextualIntegrity.free_evidence_eq
+#print axioms FeedbackChannel.ContextualIntegrity.acquire_iff_threshold
