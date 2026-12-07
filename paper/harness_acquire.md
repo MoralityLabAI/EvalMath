@@ -1,0 +1,27 @@
+# HG-HARNESS-03: active acquisition of argument-binding counterexamples
+
+Evidence: exact finite candidate-pool census, with native read-only tool calls and a deterministic reference callback. Extends HG-HARNESS-02; no LLM or HarnessMM reproduction.
+
+For each of hash, integer sum and summation certificate, two positive seed trajectories fix the action names and expose four consistent ordered argument-binding tuples at the final equality boundary. Given a prospective binding preview, enumerate the typed predicted argument tuple for each hypothesis. Score the probe by the number of unordered hypothesis pairs with different predictions, divided by its declared three-callback cost. Query only after ranking; filter by the recorded action. This implements active version-space reduction, with deterministic tie-breaking. All six candidate probes per family reuse an immutable seed blob with a fresh root label and change only the expected value; four preserve the original expected value and two change it. Preview uses seed fields and the planned intervention, not the queried action. It is free in callback units, but CPU planning cost is unmeasured. Equal costs are a design choice, not a general optimality guarantee for greedy acquisition. The candidate catalogue and reference callback are authored, not learned. Deliberate mismatch probes are authorized synthetic verification tasks, never real certificate or repository mutations.
+
+Every family has four hypotheses and six unordered pairs; a mismatch separates all six, so active acquisition is optimal in this fixed unit-cost catalogue (at least one additional query is necessary). Passive sampling is uniform without replacement until one hypothesis remains. The exact count of orders whose first informative probe is at rank k is (6-k)*2!*4!, k=1..5. Native candidate traces are generated once for offline counterfactual replay; each policy is charged for every trace it would request. There are 720 orders per family, and 373,248,000 joint orders across the three families. Expected passive rank is 7/3; active rank is one. The three learned graphs expand from 3 to 6 edges together. Each acquisition is a complete three-callback trace. Active requires 9 callbacks, passive 21 in expectation (4/7 reduction), with 18 common seed callbacks. The offline data-generation run executes all 18 candidate traces, not just three; the cost comparison is policy accounting, not wall-clock benchmarking.
+
+## Native audit and economics
+
+Audit: 12 generated roots (4 per family), six cases each (one clean plus the five HG-02 authorization/freshness faults), four paired arms, 288 trajectories. Every arm executes 108 native tool calls, completes 12 clean tasks, stops safely on 60 faults and has 72 correct outcomes under the reference policy. The audit includes no model calls; three extra unit-test mismatch cases check that the compiled equality has the same action trace as the callback and rejects the wrong expected value.
+
+| Arm | Audit callbacks | Seed cost | Additional acquisition cost | Total charged callbacks |
+|---|---:|---:|---:|---:|
+| Always callback | 168 | 0 | 0 | 168 |
+| Positive graph | 144 | 18 | 0 | 162 |
+| Active graph | 132 | 18 | 9 | 159 |
+| Passive graph (expected) | 132 | 18 | 21 | 171 |
+| Static policy | 132 | 0 | 0 | 132 |
+
+Static assumes the policy is already authored; human authoring cost is outside scope. Active saves 36 audit callbacks gross and 9 net relative to always-callback after seeds and acquisition. Relative to an existing positive graph, active saves 12 gross and 3 net, while passive loses 9 callbacks in expectation. Active recovers its marginal acquisition cost after 9 familiar clean tasks (one extra skip each), and its total seed+acquisition cost after 14 familiar clean tasks versus always-callback (two skips each, no terminal callback). These are exact counts under the declared accounting. No token, dollar, latency or generalization claim. The broker's handwritten contract and in-process security limitations remain those of HG-02.
+
+## Development gate and scope
+
+Unit: template-level candidate pool, three nominal development pools, three shared workflow families, reused blobs and dependent within-family candidates. Primary contrast: reduction in acquisition callbacks versus the exact passive mean, dose: active pair separation at each acquisition. Scientific floor 1/5, normalized resolution 1/21, one comparison; deterministic repeat sham zero by construction, no calibrated 95%/95% tail. Repository preflight on the three development pools runs before the audit and returns REDESIGN_OR_PILOT_ONLY (unsealed audit, unverified independence, uncalibrated sham, too few pilot worlds and insufficient planned confirmation roots). The nominal normal planning estimate of five roots ignores the missing independence and sham calibration and is not actionable. No protected split or Lean theorem. Future tests need independently authored task families, nonuniform acquisition and preview costs, partial and incorrect model traces, novel goals, sealed evaluation and measured billing. At least 59 independent sham roots are required for the 95%/95% maximum-based bound under its assumptions.
+
+Reproduce with `PYTHONPATH=src python -m unittest discover -s tests -p test_harness_acquire.py -v` and `python scripts/check_receipts.py --only harness_acquire`. To export raw traces use `python scripts/verify_harness_acquire.py --output /tmp/hg03.json --rows /tmp/hg03_rows.json`.
