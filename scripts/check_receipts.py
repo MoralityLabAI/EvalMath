@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "task_factory": ("scripts/verify_evaluation_task_factory.py",
+                     "output/evaluation_task_factory/tf01_v1.json", [], False),
     "scouting_value": ("scripts/verify_evaluation_scouting_value.py",
                        "output/evaluation_scouting_value/scout01_dev_v1.json", [], False),
     "hypergames_qwen_preflight": ("scripts/verify_hypergames_qwen_eval.py",
