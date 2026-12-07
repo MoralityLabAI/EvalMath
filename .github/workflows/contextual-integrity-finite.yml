@@ -1,0 +1,33 @@
+name: contextual-integrity-finite
+on:
+  push:
+    paths:
+      - 'gyms/EVAL-CI-01/**'
+      - '.github/workflows/contextual-integrity-finite.yml'
+  pull_request:
+    paths:
+      - 'gyms/EVAL-CI-01/**'
+      - '.github/workflows/contextual-integrity-finite.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run exact offline fixtures
+        run: |
+          mkdir -p "$RUNNER_TEMP/contextual-integrity"
+          node gyms/EVAL-CI-01/evalci01.mjs > "$RUNNER_TEMP/contextual-integrity/ci01.json"
+          node gyms/EVAL-CI-01/sequential01.mjs > "$RUNNER_TEMP/contextual-integrity/ci02.json"
+          node gyms/EVAL-CI-01/budget01.mjs > "$RUNNER_TEMP/contextual-integrity/ci03.json"
+          sha256sum gyms/EVAL-CI-01/*.mjs > "$RUNNER_TEMP/contextual-integrity/SOURCES.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contextual-integrity-exact-receipts
+          path: ${{ runner.temp }}/contextual-integrity/

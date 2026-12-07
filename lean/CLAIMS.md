@@ -305,7 +305,7 @@ Every theorem below is listed in `axioms_check.lean` with standard axioms only. 
 | refinement le | `FeedbackChannel.ContextualIntegrity.refinement_le` | FeedbackChannel/ContextualIntegrity.lean:157 | full within rational finite model |
 | sequential lower | `FeedbackChannel.ContextualIntegrity.sequential_lower` | FeedbackChannel/ContextualIntegrity.lean:193 | one coarse context |
 | sequential attains | `FeedbackChannel.ContextualIntegrity.sequential_attains` | FeedbackChannel/ContextualIntegrity.lean:205 | one coarse context |
-| global lower | `FeedbackChannel.ContextualIntegrity.global_lower` | FeedbackChannel/ContextualIntegrity.lean:228 | full for deterministic two-stage policies |
-| global attains | `FeedbackChannel.ContextualIntegrity.global_attains` | FeedbackChannel/ContextualIntegrity.lean:235 | full for deterministic two-stage policies |
-| free evidence eq | `FeedbackChannel.ContextualIntegrity.free_evidence_eq` | FeedbackChannel/ContextualIntegrity.lean:245 | full within rational finite model |
-| acquire iff threshold | `FeedbackChannel.ContextualIntegrity.acquire_iff_threshold` | FeedbackChannel/ContextualIntegrity.lean:251 | full within rational finite model |
+| global lower | `FeedbackChannel.ContextualIntegrity.global_lower` | FeedbackChannel/ContextualIntegrity.lean:227 | full for deterministic two-stage policies |
+| global attains | `FeedbackChannel.ContextualIntegrity.global_attains` | FeedbackChannel/ContextualIntegrity.lean:234 | full for deterministic two-stage policies |
+| free evidence eq | `FeedbackChannel.ContextualIntegrity.free_evidence_eq` | FeedbackChannel/ContextualIntegrity.lean:244 | full within rational finite model |
+| acquire iff threshold | `FeedbackChannel.ContextualIntegrity.acquire_iff_threshold` | FeedbackChannel/ContextualIntegrity.lean:250 | full within rational finite model |

@@ -215,8 +215,7 @@ theorem sequential_attains {Y : Type*} [Fintype Y] (p q : Y → ℚ)
     rw [if_pos h]
     change k * (mass p + mass q) + (∑ y, terminalLoss (p y) (q y) c
       (terminalChoice (p y) (q y) c)) = acquisitionValue p q c k
-    rw [hnext]
-    rfl
+    exact congrArg (fun z : ℚ => k * (mass p + mass q) + z) hnext
   · have hh : terminalValue (mass p) (mass q) c ≤ acquisitionValue p q c k :=
       le_of_not_ge h
     rw [sequentialValue, min_eq_left hh]
