@@ -300,12 +300,12 @@ Every theorem below is listed in `axioms_check.lean` with standard axioms only. 
 | binary attains | `FeedbackChannel.ContextualIntegrity.binary_attains` | FeedbackChannel/ContextualIntegrity.lean:44 | full within rational finite model |
 | randomized binary lower | `FeedbackChannel.ContextualIntegrity.randomized_binary_lower` | FeedbackChannel/ContextualIntegrity.lean:62 | full for rational binary mixtures |
 | overlap eq one sub tv | `FeedbackChannel.ContextualIntegrity.overlap_eq_one_sub_tv` | FeedbackChannel/ContextualIntegrity.lean:76 | full within rational finite model |
-| deferral lower | `FeedbackChannel.ContextualIntegrity.deferral_lower` | FeedbackChannel/ContextualIntegrity.lean:130 | full within rational finite model |
-| deferral attains | `FeedbackChannel.ContextualIntegrity.deferral_attains` | FeedbackChannel/ContextualIntegrity.lean:136 | full within rational finite model |
-| refinement le | `FeedbackChannel.ContextualIntegrity.refinement_le` | FeedbackChannel/ContextualIntegrity.lean:151 | full within rational finite model |
-| sequential lower | `FeedbackChannel.ContextualIntegrity.sequential_lower` | FeedbackChannel/ContextualIntegrity.lean:187 | one coarse context |
-| sequential attains | `FeedbackChannel.ContextualIntegrity.sequential_attains` | FeedbackChannel/ContextualIntegrity.lean:199 | one coarse context |
-| global lower | `FeedbackChannel.ContextualIntegrity.global_lower` | FeedbackChannel/ContextualIntegrity.lean:217 | full for deterministic two-stage policies |
-| global attains | `FeedbackChannel.ContextualIntegrity.global_attains` | FeedbackChannel/ContextualIntegrity.lean:224 | full for deterministic two-stage policies |
-| free evidence eq | `FeedbackChannel.ContextualIntegrity.free_evidence_eq` | FeedbackChannel/ContextualIntegrity.lean:234 | full within rational finite model |
-| acquire iff threshold | `FeedbackChannel.ContextualIntegrity.acquire_iff_threshold` | FeedbackChannel/ContextualIntegrity.lean:240 | full within rational finite model |
+| deferral lower | `FeedbackChannel.ContextualIntegrity.deferral_lower` | FeedbackChannel/ContextualIntegrity.lean:136 | full within rational finite model |
+| deferral attains | `FeedbackChannel.ContextualIntegrity.deferral_attains` | FeedbackChannel/ContextualIntegrity.lean:142 | full within rational finite model |
+| refinement le | `FeedbackChannel.ContextualIntegrity.refinement_le` | FeedbackChannel/ContextualIntegrity.lean:157 | full within rational finite model |
+| sequential lower | `FeedbackChannel.ContextualIntegrity.sequential_lower` | FeedbackChannel/ContextualIntegrity.lean:193 | one coarse context |
+| sequential attains | `FeedbackChannel.ContextualIntegrity.sequential_attains` | FeedbackChannel/ContextualIntegrity.lean:205 | one coarse context |
+| global lower | `FeedbackChannel.ContextualIntegrity.global_lower` | FeedbackChannel/ContextualIntegrity.lean:228 | full for deterministic two-stage policies |
+| global attains | `FeedbackChannel.ContextualIntegrity.global_attains` | FeedbackChannel/ContextualIntegrity.lean:235 | full for deterministic two-stage policies |
+| free evidence eq | `FeedbackChannel.ContextualIntegrity.free_evidence_eq` | FeedbackChannel/ContextualIntegrity.lean:245 | full within rational finite model |
+| acquire iff threshold | `FeedbackChannel.ContextualIntegrity.acquire_iff_threshold` | FeedbackChannel/ContextualIntegrity.lean:251 | full within rational finite model |

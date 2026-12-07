@@ -123,9 +123,15 @@ theorem terminal_attains (p q c : ℚ) :
   · have hm : min p q ≤ c * (p + q) := le_of_not_ge h
     rw [terminalValue, min_eq_left hm]
     by_cases hb : q ≤ p
-    · simp [terminalChoice, h, hb, terminalLoss, min_eq_right hb]
+    · have hn : ¬ c * (p + q) ≤ q := by
+        rw [min_eq_right hb] at h
+        exact h
+      simp [terminalChoice, hb, hn, terminalLoss]
     · have hp : p ≤ q := le_of_not_ge hb
-      simp [terminalChoice, h, hb, terminalLoss, min_eq_left hp]
+      have hn : ¬ c * (p + q) ≤ p := by
+        rw [min_eq_left hp] at h
+        exact h
+      simp [terminalChoice, hb, hp, hn, terminalLoss]
 
 theorem deferral_lower {X : Type*} [Fintype X] (p q : X → ℚ)
     (c : ℚ) (d : X → Decision) :
@@ -194,7 +200,7 @@ theorem sequential_lower {Y : Type*} [Fintype Y] (p q : Y → ℚ)
   | acquire =>
     apply le_trans (min_le_right _ _)
     unfold acquisitionValue refinedValue sequenceLoss
-    exact add_le_add_left (deferral_lower p q c next) _
+    exact add_le_add (le_refl (k * (mass p + mass q))) (deferral_lower p q c next)
 
 theorem sequential_attains {Y : Type*} [Fintype Y] (p q : Y → ℚ)
     (c k : ℚ) :
@@ -205,12 +211,17 @@ theorem sequential_attains {Y : Type*} [Fintype Y] (p q : Y → ℚ)
     deferral_attains p q c
   by_cases h : acquisitionValue p q c k ≤ terminalValue (mass p) (mass q) c
   · rw [sequentialValue, min_eq_right h]
-    simp only [chooseFirst, if_pos h, sequenceLoss, acquisitionValue]
+    unfold chooseFirst
+    rw [if_pos h]
+    change k * (mass p + mass q) + (∑ y, terminalLoss (p y) (q y) c
+      (terminalChoice (p y) (q y) c)) = acquisitionValue p q c k
     rw [hnext]
+    rfl
   · have hh : terminalValue (mass p) (mass q) c ≤ acquisitionValue p q c k :=
       le_of_not_ge h
     rw [sequentialValue, min_eq_left hh]
-    simp only [chooseFirst, if_neg h, sequenceLoss]
+    unfold chooseFirst
+    rw [if_neg h]
     exact terminal_attains (mass p) (mass q) c
 
 /-- Global lower bound across coarse contexts, with a joint evidence alphabet. -/
