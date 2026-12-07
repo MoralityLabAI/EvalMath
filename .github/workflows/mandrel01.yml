@@ -1,0 +1,36 @@
+name: MANDREL-01 development
+on:
+  pull_request:
+    paths:
+      - 'gyms/mandrel01/**'
+      - '.github/workflows/mandrel01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node gyms/mandrel01/run.mjs /tmp/mandrel01.json
+      - name: EvalMath preflight (pilot only)
+        shell: bash
+        run: |
+          set +e
+          python skills/evalmath-mechinterp-power/scripts/preflight.py --pilot /tmp/mandrel01.json.pilot.json --strict --out /tmp/preflight.json
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          cat /tmp/preflight.json
+          python -c 'import json; assert json.load(open("/tmp/preflight.json"))["decision"]=="REDESIGN_OR_PILOT_ONLY"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandrel01-development
+          path: |
+            /tmp/mandrel01.json
+            /tmp/mandrel01.json.pilot.json
+            /tmp/preflight.json
