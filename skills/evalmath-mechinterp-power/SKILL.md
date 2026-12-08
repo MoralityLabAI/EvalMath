@@ -41,7 +41,26 @@ On BPD/ARG-03, development data from 96 cases contained 103 reported paired comp
 
 Every research handoff must include `unit`, `n_units`, `n_cases`, `primary contrast`, `physical dose`, `scientific variation floor`, `matched-sham floor with confidence/source`, `planned and actual comparisons`, `estimated resolution/power`, `readout selection exposure`, `causal controls`, `verdict`, and `exact evidence provenance`. For small n, report *what further data would change the conclusion* rather than a false certainty.
 
+### Compute allocation verdict
+
+The JSON output includes `compute_allocation_verdict` and `compute_allocation_reason` alongside the existing `decision` and `reasons`. The existing statistical gate and `--strict` exit code are unchanged. Treat the allocation output as an advisory next step, never permission to consume compute or open sealed data.
+
+| Allocation | When to use it |
+| --- | --- |
+| `RESAMPLE_SPLITS` | An audit found overlap, leakage or an invalid split. Retire the invalid readout, freeze a fresh disjoint split and preserve the old receipt. Do not reroll a valid unfavorable result. |
+| `ADD_FRESH_ROOTS` | More independent worlds are needed for sham calibration or planning. Preserve grouping; repeated splits of the same roots do not create new roots. |
+| `ADD_FIT_SEEDS` | A paired, root-preserving variance audit identifies fit-seed variation as the dominant unresolved component; no independent calibration deficit or exact sign-test root minimum takes precedence. Count seeds separately from roots. |
+| `REDESIGN_INTERVENTION` | Delivery failed or the intervention is below the scientific, sham, or measurement floor. |
+| `READY_FOR_CONFIRMATION` | The existing statistical gate passes with no contradictory allocation evidence. Review the frozen protocol first. |
+| JSON `null` | Necessary split or root provenance is not verified, or the blocker is unclassified. Audit instead of prescribing compute. |
+
+An optional `allocation_diagnostics` object can provide audited booleans `invalid_splits`, `delivery_failed`, or `fit_seed_variance_dominates`. A true flag requires a nonblank `evidence_ref` pointing to the supporting receipt, echoed as `compute_allocation_evidence_ref`. The planner does not independently verify the referenced audit and does not infer seed variance from root-mean observations. A contradictory audited diagnostic can postpone a recommendation even when the legacy statistical gate passes.
+
 See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01](../../paper/finite_sample_inference.md), [selection and adaptive reuse](../../paper/evaluation_feedback_multigen.md).
+
+## Mixed-claim handoff
+
+Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. REDESIGN_OR_PILOT_ONLY remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
 
 
 ## CV-02 development allocation (optional)
