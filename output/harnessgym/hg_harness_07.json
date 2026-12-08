@@ -1,0 +1,99 @@
+{
+  "checks": {
+    "all_caps": true,
+    "grid": true,
+    "joint_dominates": true,
+    "joint_optimality": true,
+    "negative_union_result": true,
+    "off_grid_separation": true,
+    "persistent_vs_transient": true,
+    "preflight_blocks_confirmation": true,
+    "safe_controls": true,
+    "stale_witness": true
+  },
+  "evidence": "exact finite schedule census; stipulated fault laws",
+  "preflight": {
+    "approx_resolvable_effect": 0.08846497293671368,
+    "approx_worlds_for_80pct_power": 15,
+    "decision": "REDESIGN_OR_PILOT_ONLY",
+    "experiment_id": "HG-HARNESS-07",
+    "independent_unit": "finite schedule/parameter cell (shared templates)",
+    "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+    "mean_pilot_effect": 0.06458333333333334,
+    "mechanistic_variation_floor": 0.05,
+    "minimum_exact_sign_test_roots": 7,
+    "observed_worst_sham": 0.0,
+    "order_statistic_rank": 95,
+    "pilot_world_sigma": 0.16542078191001064,
+    "pilot_worlds": 96,
+    "planned_comparisons": 5,
+    "planned_confirmation_worlds": 216,
+    "reasons": [
+      "heldout_unsealed",
+      "independence_unverified"
+    ],
+    "schema": "EvalMath/mechinterp-power-preflight/v1",
+    "target_effect": 0.2,
+    "upper_sham_quantile": 0.0
+  },
+  "raw_sha256": {
+    "audit": "7e0da15508cbecd92ae3774d668ec507db94b1e078c00514ef5f1c55c3bf8c3d",
+    "dev": "c9db24fe4b20d06fec0e671e427ef5f60fd7212df1ffe4b2866d42b99e7a2067",
+    "optima": "ab31460b1358f45b783956d4ca3428805485705f8c10895104826d7d5c1d2451",
+    "plan": "6e8208a1f7d424c83a6405096ae68262b6d9a9440d2e7311e5374ec4bcad15e6",
+    "witness": "d036d2277e85ca0bcb56170790a3dca7282cebb8357432f5e0cfaf9d37394ee8"
+  },
+  "schema": "HG-HARNESS-07/v1",
+  "source_sha256": {
+    "paper/harness_ledger.md": "d189d22fb24cbbcbde08e021183a8efad154bdbf071b88c1d7c495729c44965d",
+    "scripts/verify_harness_ledger.py": "c5f75fc28cf91f9c649eb842ba3f24ea6701955a9616fb1492324a180a825e5c",
+    "skills/evalmath-mechinterp-power/scripts/preflight.py": "c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494",
+    "src/spiral_ln/harness_ledger.py": "c55376e124b9989bc5d8bea073cb3e9cbb638ba517d9cb6d7466d92d2bebc581",
+    "tests/test_harness_ledger.py": "54ba5c2427ce0c3eee9c417dc9a5e9ed3edfe99f4db88bd9eff7ea8aa3e085d8"
+  },
+  "strict_joint_vs_per_use": 142,
+  "summary": {
+    "certificate": {
+      "compiled": 186,
+      "cost": 1212,
+      "spent": 102,
+      "stale_uses": 0,
+      "violating_cells": 0
+    },
+    "domain_union": {
+      "compiled": 609,
+      "cost": 710,
+      "spent": 23,
+      "stale_uses": 0,
+      "violating_cells": 0
+    },
+    "joint": {
+      "compiled": 609,
+      "cost": 710,
+      "spent": 23,
+      "stale_uses": 0,
+      "violating_cells": 0
+    },
+    "per_use": {
+      "compiled": 378,
+      "cost": 970,
+      "spent": 52,
+      "stale_uses": 0,
+      "violating_cells": 0
+    },
+    "stale": {
+      "compiled": 630,
+      "cost": 700,
+      "spent": 34,
+      "stale_uses": 13,
+      "violating_cells": 7
+    },
+    "stop": {
+      "compiled": 0,
+      "cost": 1296,
+      "spent": 0,
+      "stale_uses": 0,
+      "violating_cells": 0
+    }
+  }
+}
