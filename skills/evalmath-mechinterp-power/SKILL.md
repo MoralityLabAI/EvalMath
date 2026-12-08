@@ -57,3 +57,7 @@ The JSON output includes `compute_allocation_verdict` and `compute_allocation_re
 An optional `allocation_diagnostics` object can provide audited booleans `invalid_splits`, `delivery_failed`, or `fit_seed_variance_dominates`. A true flag requires a nonblank `evidence_ref` pointing to the supporting receipt, echoed as `compute_allocation_evidence_ref`. The planner does not independently verify the referenced audit and does not infer seed variance from root-mean observations. A contradictory audited diagnostic can postpone a recommendation even when the legacy statistical gate passes.
 
 See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01](../../paper/finite_sample_inference.md), [selection and adaptive reuse](../../paper/evaluation_feedback_multigen.md).
+
+## Mixed-claim handoff
+
+Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. REDESIGN_OR_PILOT_ONLY remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
