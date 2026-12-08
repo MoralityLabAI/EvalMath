@@ -1,0 +1,91 @@
+{
+  "candidate_costs": "illustrative equal cost; real costs must be measured",
+  "design_rows": 40,
+  "evidence": "synthetic_model_only",
+  "independent_root_labels": 12,
+  "limits": "Independent additive factors, no training overlap or model execution; null tests use known variance, not the fitted planner. No confirmation authorization.",
+  "results": [
+    {
+      "dominant": "root",
+      "empirical_null_second_moment": 1.81595,
+      "mean_absolute_regret": 0.0,
+      "naive_known_marginal_rejections": 643,
+      "null_trials": 2000,
+      "oracle_best_actions": ["RESAMPLE_SPLITS"],
+      "oracle_gain_per_cost": {"ADD_FIT_SEEDS": "1/24", "ADD_FRESH_ROOTS": "-533/5000", "RESAMPLE_SPLITS": "203/1200"},
+      "oracle_known_covariance_rejections": 99,
+      "planner_correct": 120,
+      "planner_no_action": 0,
+      "planner_trials": 120,
+      "true_mean_variance": "363/200",
+      "true_variances": {"fit": 1, "residual": 1, "root": 16, "root_split": 1, "split": 1}
+    },
+    {
+      "dominant": "split",
+      "empirical_null_second_moment": 3.488662,
+      "mean_absolute_regret": 0.013187,
+      "naive_known_marginal_rejections": 925,
+      "null_trials": 2000,
+      "oracle_best_actions": ["RESAMPLE_SPLITS"],
+      "oracle_gain_per_cost": {"ADD_FIT_SEEDS": "1/24", "ADD_FRESH_ROOTS": "37/5000", "RESAMPLE_SPLITS": "683/1200"},
+      "oracle_known_covariance_rejections": 93,
+      "planner_correct": 117,
+      "planner_no_action": 0,
+      "planner_trials": 120,
+      "true_mean_variance": "693/200",
+      "true_variances": {"fit": 1, "residual": 1, "root": 1, "root_split": 1, "split": 16}
+    },
+    {
+      "dominant": "fit",
+      "empirical_null_second_moment": 1.977146,
+      "mean_absolute_regret": 0.070458,
+      "naive_known_marginal_rejections": 651,
+      "null_trials": 2000,
+      "oracle_best_actions": ["ADD_FIT_SEEDS"],
+      "oracle_gain_per_cost": {"ADD_FIT_SEEDS": "13/24", "ADD_FRESH_ROOTS": "37/5000", "RESAMPLE_SPLITS": "383/1200"},
+      "oracle_known_covariance_rejections": 107,
+      "planner_correct": 82,
+      "planner_no_action": 0,
+      "planner_trials": 120,
+      "true_mean_variance": "393/200",
+      "true_variances": {"fit": 16, "residual": 1, "root": 1, "root_split": 1, "split": 1}
+    },
+    {
+      "dominant": "root_split",
+      "empirical_null_second_moment": 1.238737,
+      "mean_absolute_regret": 0.011643,
+      "naive_known_marginal_rejections": 429,
+      "null_trials": 2000,
+      "oracle_best_actions": ["RESAMPLE_SPLITS"],
+      "oracle_gain_per_cost": {"ADD_FIT_SEEDS": "1/24", "ADD_FRESH_ROOTS": "787/5000", "RESAMPLE_SPLITS": "233/1200"},
+      "oracle_known_covariance_rejections": 107,
+      "planner_correct": 82,
+      "planner_no_action": 0,
+      "planner_trials": 120,
+      "true_mean_variance": "243/200",
+      "true_variances": {"fit": 1, "residual": 1, "root": 1, "root_split": 16, "split": 1}
+    },
+    {
+      "dominant": "residual",
+      "empirical_null_second_moment": 0.826388,
+      "mean_absolute_regret": 0.015523,
+      "naive_known_marginal_rejections": 256,
+      "null_trials": 2000,
+      "oracle_best_actions": ["ADD_FIT_SEEDS"],
+      "oracle_gain_per_cost": {"ADD_FIT_SEEDS": "1/6", "ADD_FRESH_ROOTS": "103/1250", "RESAMPLE_SPLITS": "79/600"},
+      "oracle_known_covariance_rejections": 106,
+      "planner_correct": 71,
+      "planner_no_action": 0,
+      "planner_trials": 120,
+      "true_mean_variance": "21/25",
+      "true_variances": {"fit": 1, "residual": 16, "root": 1, "root_split": 1, "split": 1}
+    }
+  ],
+  "schema": "EvalMath/CV-01/v1",
+  "seed": 20261207,
+  "source_sha256": {
+    "scripts/verify_evaluation_cv.py": "696876c992f5d151c7f549aa083003adcdb80cd5aecf7bb8c41970c6208c2337",
+    "src/spiral_ln/evaluation_cv.py": "5221fe5e7420c8f69ce20f53c138a9625da097d4fa227f9310c89bea5f40d4dd",
+    "tests/test_evaluation_cv.py": "06f2e445b80fbf5c20c2f23a2ba9b0e3d7bce33a5b6af2c9a4dd1227e9355464"
+  }
+}

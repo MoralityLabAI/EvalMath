@@ -61,3 +61,10 @@ See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01]
 ## Mixed-claim handoff
 
 Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. REDESIGN_OR_PILOT_ONLY remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
+
+
+## CV-02 development allocation (optional)
+
+Use `python skills/evalmath-mechinterp-power/scripts/preflight_cv.py --pilot pilot.json --cv cv.json --out preflight.json --strict` after installing the EvalMath Python package. Omit `--cv` when no repeated-fit manifest exists. The wrapper preserves the original `decision`, reason codes and strict exit status; report `allocation_decision` separately from `development_allocation`. An unpowered confirmation design still requires independent roots. A failed signal floor requires intervention redesign. The optional manifest can recommend `RESAMPLE_SPLITS`, `ADD_FIT_SEEDS` or `ADD_FRESH_ROOTS` for development precision, with costs and provenance declared. These suggestions never authorize confirmation, never increase independent root counts, and never replace the original gate.
+
+See `paper/evaluation_cv02.md` for the manifest schema, synthetic calibration and limits. Treat the covariance fit as exploratory: fitted nominal 5% tests reached 34% rejection under training overlap. Avoid importing any sealed outcome into the repeated-split planner.
