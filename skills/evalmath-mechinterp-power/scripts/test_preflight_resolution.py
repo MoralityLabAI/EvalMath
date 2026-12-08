@@ -122,4 +122,66 @@ class RootPowerGuardTests(unittest.TestCase):
                 pf.preflight(p)
 
 
+
+    def test_report_distinguishes_signal_from_gate_and_hides_legacy(self):
+        out=pf.preflight(pilot())
+        self.assertEqual(out['verdict'],'NO_POSITIVE_PILOT_SIGNAL')
+        self.assertEqual(out['statistical_gate'],'BLOCKED')
+        self.assertFalse(out['confirmation_authorized'])
+        report=pf.report_view(out)
+        self.assertNotIn('decision',report)
+        self.assertEqual(report['reasons'],out['reasons'])
+        self.assertEqual(report['schema'],'EvalMath/mechinterp-power-report/v2')
+        self.assertEqual(out['decision'],'REDESIGN_OR_PILOT_ONLY')
+
+    def test_report_prioritizes_audited_blockers(self):
+        p=pilot()
+        p['units_independent']=False
+        self.assertEqual(pf.preflight(p)['verdict'],'AUDIT_PROVENANCE')
+        p['allocation_diagnostics']={'invalid_splits':True,'evidence_ref':'receipt:overlap'}
+        self.assertEqual(pf.preflight(p)['verdict'],'RESAMPLE_SPLITS')
+        p['units_independent']=True
+        p['allocation_diagnostics']={'delivery_failed':True,'evidence_ref':'receipt:dose'}
+        self.assertEqual(pf.preflight(p)['verdict'],'REPAIR_INTERVENTION_DELIVERY')
+
+    def test_report_separates_calibration_power_and_sealing(self):
+        p=pilot(effects=['1/4']*8,shams=['0']*8)
+        self.assertEqual(pf.preflight(p)['verdict'],'CALIBRATE_SHAMS')
+        p=pilot(effects=['1/4']*64,shams=['0']*64,confirm=4)
+        self.assertEqual(pf.preflight(p)['verdict'],'ADD_FRESH_ROOTS')
+        p['confirm_units_planned']=128
+        p['heldout_sealed']=False
+        self.assertEqual(pf.preflight(p)['verdict'],'SEAL_FRESH_CONFIRMATION')
+        p['heldout_sealed']=True
+        self.assertEqual(pf.preflight(p)['verdict'],'READY_FOR_CONFIRMATION')
+        self.assertFalse(pf.preflight(p)['confirmation_authorized'])
+
+    def test_report_distinguishes_weak_effect_and_unresolvable_target(self):
+        p=pilot(effects=['1/20']*64,shams=['0']*64)
+        self.assertEqual(pf.preflight(p)['verdict'],'PILOT_EFFECT_BELOW_FLOOR')
+        p['target_effect']='1/20'
+        self.assertEqual(pf.preflight(p)['verdict'],'TARGET_BELOW_EFFECT_FLOOR')
+
+    def test_report_does_not_count_fit_seeds_as_roots_or_open_gate(self):
+        p=pilot(effects=['11/100','49/100']*32,shams=['0']*64,confirm=8)
+        p['allocation_diagnostics']={'fit_seed_variance_dominates':True,'evidence_ref':'receipt:paired-fits'}
+        out=pf.preflight(p)
+        self.assertEqual(out['verdict'],'ADD_FIT_SEEDS')
+        self.assertEqual(out['pilot_worlds'],64)
+        self.assertEqual(out['statistical_gate'],'BLOCKED')
+        self.assertFalse(out['confirmation_authorized'])
+
+    def test_report_cli_strict_exit_matches_legacy(self):
+        import json, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'pilot.json'
+            for p,expected in ((pilot(),2),(pilot(effects=['1/4']*64,shams=['0']*64),0)):
+                path.write_text(json.dumps(p))
+                args=[sys.executable,str(Path(__file__).with_name('preflight.py')),'--pilot',str(path),'--strict']
+                legacy=subprocess.run(args,capture_output=True,text=True)
+                report=subprocess.run(args+['--report'],capture_output=True,text=True)
+                self.assertEqual((legacy.returncode,report.returncode),(expected,expected))
+                self.assertEqual(json.loads(report.stdout),pf.report_view(json.loads(legacy.stdout)))
+
+
 if __name__=='__main__':unittest.main()

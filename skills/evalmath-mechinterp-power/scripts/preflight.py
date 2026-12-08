@@ -74,6 +74,52 @@ def compute_allocation(spec, reasons, minimum_sign_roots):
     return None,'unclassified_planning_blocker'
 
 
+def reporting_fields(spec, reasons, observed_mean, variation, minimum_sign_roots):
+    """Claim-local reporting advice. The original statistical gate is unchanged."""
+    blockers=set(reasons)
+    diagnostics=spec.get('allocation_diagnostics',{})
+    observation=('NO_POSITIVE_PILOT_SIGNAL' if observed_mean<=0 else
+                 'PILOT_EFFECT_BELOW_FLOOR' if observed_mean<=variation else
+                 'PILOT_SIGNAL_ABOVE_FLOOR')
+    if diagnostics.get('invalid_splits'):
+        verdict,action='RESAMPLE_SPLITS','Freeze a fresh disjoint split; retain the invalid receipt.'
+    elif blockers & {'development_pilot_unverified','independence_unverified'}:
+        verdict,action='AUDIT_PROVENANCE','Verify development-only origin and independent root groups before choosing compute.'
+    elif diagnostics.get('delivery_failed'):
+        verdict,action='REPAIR_INTERVENTION_DELIVERY','Verify delivered dose against a matched control before repeating the intervention.'
+    elif observation=='NO_POSITIVE_PILOT_SIGNAL':
+        verdict,action=observation,'Preserve the directional pilot; stop scaling this contrast unless a new mechanism or instrument motivates a new test.'
+    elif 'target_below_mechanistic_variation_floor' in blockers:
+        verdict,action='TARGET_BELOW_EFFECT_FLOOR','Choose a scientifically justified resolvable contrast or improve the measurement instrument.'
+    elif observation=='PILOT_EFFECT_BELOW_FLOOR':
+        verdict,action=observation,'Preserve the measured effect; test a stronger contrast or improve delivery before adding confirmation roots.'
+    elif 'sham_quantile_uncalibrated' in blockers:
+        verdict,action='CALIBRATE_SHAMS','Acquire independent matched sham worlds or an audited external tolerance bound.'
+    elif 'too_few_pilot_worlds' in blockers or spec['confirm_units_planned']<minimum_sign_roots:
+        verdict,action='ADD_FRESH_ROOTS','Acquire independent development or planned confirmation roots for the reported root-count deficit.'
+    elif diagnostics.get('fit_seed_variance_dominates'):
+        verdict,action='ADD_FIT_SEEDS','Repeat root-preserving fits under the audited seed-variance diagnosis; do not count fits as roots.'
+    elif 'confirmation_underpowered' in blockers:
+        verdict,action='ADD_FRESH_ROOTS','Plan enough independent confirmation roots to resolve the declared effect; freeze before readout.'
+    elif 'heldout_unsealed' in blockers:
+        verdict,action='SEAL_FRESH_CONFIRMATION','Freeze a new disjoint confirmation population and protocol before any readout.'
+    elif not blockers:
+        verdict,action='READY_FOR_CONFIRMATION','Review the frozen protocol and independent authorization before opening any confirmation data.'
+    else:
+        verdict,action='AUDIT_UNCLASSIFIED_BLOCKER','Resolve the recorded blockers before allocating compute.'
+    return dict(verdict=verdict, next_action=action, pilot_observation=observation,
+                statistical_gate='BLOCKED' if blockers else 'READY_FOR_REVIEW',
+                confirmation_authorized=False)
+
+
+def report_view(result):
+    """Versioned human-facing JSON; old machine consumers retain the v1 contract."""
+    out=dict(result)
+    out.pop('decision')
+    out['schema']='EvalMath/mechinterp-power-report/v2'
+    return out
+
+
 def preflight(spec):
     if spec.get('schema_version')!=1:raise ValueError('schema_version must be 1')
     for field in ('experiment_id','independent_unit'):
@@ -137,6 +183,7 @@ def preflight(spec):
     allocation,allocation_reason=compute_allocation(spec,reasons,min_sign_roots)
     return {'schema':'EvalMath/mechinterp-power-preflight/v1','experiment_id':spec['experiment_id'],
         'decision':'REDESIGN_OR_PILOT_ONLY' if reasons else 'READY_FOR_CONFIRMATION',
+        **reporting_fields(spec,reasons,observed_mean,variation,min_sign_roots),
         'compute_allocation_verdict':allocation,'compute_allocation_reason':allocation_reason,
         'compute_allocation_evidence_ref':spec.get('allocation_diagnostics',{}).get('evidence_ref'),
         'reasons':reasons,'independent_unit':spec['independent_unit'],
@@ -156,8 +203,9 @@ def main():
     p.add_argument('--pilot',type=Path,required=True)
     p.add_argument('--out',type=Path)
     p.add_argument('--strict',action='store_true')
+    p.add_argument('--report',action='store_true',help='human-facing v2 report without legacy decision')
     a=p.parse_args();result=preflight(json.loads(a.pilot.read_text()))
-    s=json.dumps(result,indent=2,sort_keys=True)+'\n'
+    s=json.dumps(report_view(result) if a.report else result,indent=2,sort_keys=True)+'\n'
     if a.out:
         a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(s)
     else:print(s,end='')
