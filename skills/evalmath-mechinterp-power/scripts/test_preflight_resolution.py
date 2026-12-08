@@ -67,4 +67,59 @@ class RootPowerGuardTests(unittest.TestCase):
         with self.assertRaises(ValueError):pf.preflight(p)
 
 
+    def test_allocation_observed_floor_requires_redesign(self):
+        out=pf.preflight(pilot())
+        self.assertEqual(out['compute_allocation_verdict'],'REDESIGN_INTERVENTION')
+        self.assertEqual(out['compute_allocation_reason'],'effect_not_resolvable')
+
+    def test_allocation_fresh_roots_for_power_or_calibration(self):
+        for p in (pilot(effects=['1/4']*64,shams=['0']*64,confirm=4),
+                  pilot(effects=['1/4']*8,shams=['0']*8)):
+            out=pf.preflight(p)
+            self.assertEqual(out['decision'],'REDESIGN_OR_PILOT_ONLY')
+            self.assertEqual(out['compute_allocation_verdict'],'ADD_FRESH_ROOTS')
+
+    def test_allocation_split_and_seed_evidence_are_distinct(self):
+        effects=['11/100','49/100']*32
+        p=pilot(effects=effects,shams=['0']*64,confirm=8)
+        p['allocation_diagnostics']={'fit_seed_variance_dominates':True,'evidence_ref':'receipt:paired-fits'}
+        out=pf.preflight(p)
+        self.assertEqual(out['compute_allocation_verdict'],'ADD_FIT_SEEDS')
+        self.assertEqual(out['pilot_worlds'],64)
+        self.assertEqual(out['compute_allocation_evidence_ref'],'receipt:paired-fits')
+        self.assertIn('confirmation_underpowered',out['reasons'])
+        p['confirm_units_planned']=4
+        self.assertEqual(pf.preflight(p)['compute_allocation_reason'],'exact_sign_test_root_minimum')
+        p['heldout_sealed']=False
+        self.assertIsNone(pf.preflight(p)['compute_allocation_verdict'])
+        p['allocation_diagnostics']['invalid_splits']=True
+        self.assertEqual(pf.preflight(p)['compute_allocation_verdict'],'RESAMPLE_SPLITS')
+
+    def test_allocation_cannot_replace_calibration_or_delivery(self):
+        p=pilot(effects=['1/4']*8,shams=['0']*8)
+        p['allocation_diagnostics']={'fit_seed_variance_dominates':True,'evidence_ref':'receipt:paired-fits'}
+        self.assertEqual(pf.preflight(p)['compute_allocation_verdict'],'ADD_FRESH_ROOTS')
+        p['allocation_diagnostics']['delivery_failed']=True
+        self.assertEqual(pf.preflight(p)['compute_allocation_verdict'],'REDESIGN_INTERVENTION')
+
+    def test_allocation_ready_and_legacy_gate_unchanged_by_diagnostics(self):
+        p=pilot(effects=['1/4']*64,shams=['0']*64)
+        out=pf.preflight(p)
+        self.assertEqual(out['compute_allocation_verdict'],'READY_FOR_CONFIRMATION')
+        p['allocation_diagnostics']={'delivery_failed':True,'evidence_ref':'receipt:delivery'}
+        out=pf.preflight(p)
+        self.assertEqual(out['decision'],'READY_FOR_CONFIRMATION')
+        self.assertEqual(out['reasons'],[])
+        self.assertEqual(out['compute_allocation_verdict'],'REDESIGN_INTERVENTION')
+
+    def test_allocation_diagnostics_reject_unproven_or_malformed_claims(self):
+        for diagnostic in ({'invalid_splits':True},
+                           {'fit_seed_variance_dominates':'yes','evidence_ref':'receipt:bad'},
+                           {'future_label':True,'evidence_ref':'receipt:bad'},None):
+            p=pilot()
+            p['allocation_diagnostics']=diagnostic
+            with self.assertRaisesRegex(ValueError,'allocation_diagnostics|diagnostic flags'):
+                pf.preflight(p)
+
+
 if __name__=='__main__':unittest.main()
