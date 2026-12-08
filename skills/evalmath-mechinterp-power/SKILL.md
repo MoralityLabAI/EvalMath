@@ -13,7 +13,7 @@ Start from the declared *scientific effect*. Ask what physical change in a model
 
 1. **Find the independent unit.** Preserve source puzzle, generator world, task family, training seed and model checkpoint identifiers. Within-world tokens, loop steps, repeated probes, rank-matched random bases and alternative intervention doses are observations on the same unit. Count independent units separately from scored rows.
 2. **Specify the minimum meaningful mechanism variation.** State a primary outcome, physical intervention dose, `delta_mech in the outcome's units, the direction, and the strongest competing null. Calibrate a matched sham distribution using independently generated *development* units. The relevant threshold is the maximum of the scientific minimum, reliable sham-variation envelope and measurement resolution. Distinguish this threshold from arbitrary 5% significance.
-3. **Perform pre-data resolution planning.** Use `python skills/evalmath-mechinterp-power/scripts/preflight.py --pilot pilot.json --strict` with independent development-world paired effects and matched shams. Treat power as a planning estimate; default to `REDESIGN_OR_PILOT_ONLY` when effect size cannot exceed the mechanistic null floor or the planned root count is insufficient.
+3. **Perform pre-data resolution planning.** Use `python skills/evalmath-mechinterp-power/scripts/preflight.py --pilot pilot.json --strict` with independent development-world paired effects and matched shams. Treat power as a planning estimate. For research handoffs add `--report` to emit a specific verdict and concrete next action with the separate statistical gate state; retain strict exit status.
 4. **Freeze selection and tests.** Record candidate count, adaptive queries, researcher degrees of freedom, familywise error budget, minimum effect, independent root population, all controls, failure gates and a manifest hash. Use an independent sealed readout that remained untouched by architecture search.
 5. **Run a causal discrimination test.** When the claim concerns a mechanism, require a physically matched sham or donor/null intervention, equal-dose controls and a measurable distinction between competing causal hypotheses. A linear probe, beautiful SAE feature, or statistically stable accuracy number on its own supports an observational claim.
 6. **Score once and keep the scope.** Apply `spiral_ln.evaluation_finite_sample` (FSI-01): exact paired McNemar for independent paired binary cases, cluster-level signed inference and bootstrap for grouped worlds, Holm/Bonferroni for registered comparisons, uncertainty and effect-floor analysis. A nonzero p-value alone cannot certify a practically important or identifiable mechanism. Archive raw paired outcomes, all discarded arms and source hashes.
@@ -43,7 +43,7 @@ Every research handoff must include `unit`, `n_units`, `n_cases`, `primary contr
 
 ### Compute allocation verdict
 
-The JSON output includes `compute_allocation_verdict` and `compute_allocation_reason` alongside the existing `decision` and `reasons`. The existing statistical gate and `--strict` exit code are unchanged. Treat the allocation output as an advisory next step, never permission to consume compute or open sealed data.
+The v2 human-facing output (`--report`) includes `verdict`, `next_action`, `pilot_observation`, `statistical_gate`, `confirmation_authorized` and all original reason codes and metrics. The v1 machine output retains the deprecated `decision` field for existing automated guards and historical receipts. Never headline or quote that catch-all as a research verdict. The existing statistical gate and `--strict` exit code are unchanged. Treat the allocation output as an advisory next step, never permission to consume compute or open sealed data.
 
 | Allocation | When to use it |
 | --- | --- |
@@ -60,7 +60,7 @@ See [resolution notes](references/resolution-and-evidence.md), [EvalMath FSI-01]
 
 ## Mixed-claim handoff
 
-Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. REDESIGN_OR_PILOT_ONLY remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
+Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite construction, exact engineering replay, directional pilot and untested transfer in separate records. The separate statistical gate remains binding for the empirical contrast. It does not discard a sibling finite witness or prohibit developing a new question. Do not infer equivalence, population refutation, or neural causality from either lane. Record the evidence-specific next action and retain all provenance.
 
 
 ## CV-02 development allocation (optional)
@@ -68,3 +68,23 @@ Use [CLV-01](../../paper/claim_level_verdicts.md) to keep a verified finite cons
 Use `python skills/evalmath-mechinterp-power/scripts/preflight_cv.py --pilot pilot.json --cv cv.json --out preflight.json --strict` after installing the EvalMath Python package. Omit `--cv` when no repeated-fit manifest exists. The wrapper preserves the original `decision`, reason codes and strict exit status; report `allocation_decision` separately from `development_allocation`. An unpowered confirmation design still requires independent roots. A failed signal floor requires intervention redesign. The optional manifest can recommend `RESAMPLE_SPLITS`, `ADD_FIT_SEEDS` or `ADD_FRESH_ROOTS` for development precision, with costs and provenance declared. These suggestions never authorize confirmation, never increase independent root counts, and never replace the original gate.
 
 See `paper/evaluation_cv02.md` for the manifest schema, synthetic calibration and limits. Treat the covariance fit as exploratory: fitted nominal 5% tests reached 34% rejection under training overlap. Avoid importing any sealed outcome into the repeated-split planner.
+
+## Reporting and compute priorities
+
+For new reports use `--report` with the standard or CV preflight CLI. Lead with the claim-specific evidence verdict, the measured contrast, `verdict`, `next_action`, and every unresolved reason. Use the v1 output only for machine compatibility. Preserve immutable old receipts; do not mass-edit their labels.
+
+| Reporting verdict | Meaning |
+| --- | --- |
+| `RESAMPLE_SPLITS` | Audited invalid split. |
+| `AUDIT_PROVENANCE` | Independent development/root provenance unresolved. |
+| `REPAIR_INTERVENTION_DELIVERY` | Audited physical delivery failure. |
+| `NO_POSITIVE_PILOT_SIGNAL` | Observed directional mean is nonpositive; preserve the pilot and stop scaling the same contrast without a new rationale. |
+| `TARGET_BELOW_EFFECT_FLOOR` | Declared target cannot resolve the scientific/sham/measurement floor. |
+| `PILOT_EFFECT_BELOW_FLOOR` | Positive measured pilot mean at or below the floor. |
+| `CALIBRATE_SHAMS` | Matched sham tolerance bound missing. |
+| `ADD_FRESH_ROOTS` | Independent calibration or confirmation count insufficient. |
+| `ADD_FIT_SEEDS` | Audited fit variance calls for repeated fits. |
+| `SEAL_FRESH_CONFIRMATION` | A new untouched readout is needed. |
+| `READY_FOR_CONFIRMATION` | Statistical planning gate passed; independent review still required. |
+
+A primary next action is ordered by dependency, not a verdict on the entire project. Every other blocker remains visible in `reasons`. A weak development signal is not a population refutation or an equivalence claim. A finite witness, exact replay, or useful negative result retains its own evidence lane. No report automatically authorizes confirmation access, training, or compute.

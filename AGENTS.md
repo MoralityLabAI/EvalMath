@@ -5,3 +5,5 @@ Before proposing, training, scoring or interpreting a small or repeated evaluati
 For existing proofs and evidence labeling, follow `CLAUDE.md` and `REVIEW.md`. Preserve exact-rational receipt provenance, distinguish synthetic mechanisms from neural causality and avoid opening protected splits. Use `spiral_ln.evaluation_finite_sample` for paired and clustered inference after a protocol is frozen.
 
 For mixed research outcomes, issue claim-local verdicts using [CLV-01](paper/claim_level_verdicts.md). Preserve checked finite constructions and engineering replays separately from empirical preflight decisions. Never let a constructive witness authorize a statistical or neural mechanism claim.
+
+For new research handoffs, use the preflight CLI `--report` view. Report the specific `verdict`, `next_action`, `pilot_observation`, all blockers, and separate `statistical_gate`. The legacy v1 `decision` is machine compatibility only; never use its generic blocked label as the headline or project conclusion. Preserve historic receipts unchanged.
