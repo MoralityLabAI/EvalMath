@@ -1,0 +1,31 @@
+name: reusable discovery allocation
+on:
+  pull_request:
+    paths:
+      - 'src/spiral_ln/evaluation_research_allocation.py'
+      - 'tests/test_evaluation_research_allocation.py'
+      - 'scripts/verify_evaluation_research_allocation.py'
+      - 'paper/reusable_discovery_allocation.md'
+      - '.github/workflows/reusable-discovery-allocation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest -q tests/test_evaluation_research_allocation.py
+      - run: |
+          python scripts/verify_evaluation_research_allocation.py --output /tmp/rda01.json
+          python scripts/verify_evaluation_research_allocation.py --output /tmp/rda01-repeat.json
+          cmp /tmp/rda01.json /tmp/rda01-repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rda01
+          path: /tmp/rda01.json
