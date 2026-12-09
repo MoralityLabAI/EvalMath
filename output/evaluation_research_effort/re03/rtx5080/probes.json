@@ -1,0 +1,158 @@
+[
+  {
+    "payload": {
+      "max_tokens": 16,
+      "messages": [
+        {
+          "content": "Count from 1 to 200, writing each integer followed by a comma. Continue all the way to 200.",
+          "role": "user"
+        }
+      ],
+      "model": "Qwen3-4B-Q4_K_M",
+      "seed": 5080,
+      "stream": false,
+      "temperature": 0.2
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "length",
+          "index": 0,
+          "message": {
+            "content": "",
+            "reasoning_content": "Okay, the user wants me to count from 1 to 2",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796809913,
+      "id": "chatcmpl-brAXbNZvJ4voj7nki0oV1tpcv27V5akO",
+      "model": "Qwen3-4B-Q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12686-82dd97047",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 186.164,
+        "predicted_n": 16,
+        "predicted_per_second": 80.57411744483359,
+        "predicted_per_token_ms": 12.410933333333332,
+        "prompt_ms": 198.592,
+        "prompt_n": 36,
+        "prompt_per_second": 181.27618433773767,
+        "prompt_per_token_ms": 5.516444444444445
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 52
+      }
+    }
+  },
+  {
+    "payload": {
+      "max_tokens": 16,
+      "messages": [
+        {
+          "content": "Count from 1 to 200, writing each integer followed by a comma. Continue all the way to 200.",
+          "role": "user"
+        }
+      ],
+      "model": "Qwen3-4B-Q4_K_M",
+      "seed": 5080,
+      "stream": false,
+      "temperature": 0.2
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "length",
+          "index": 0,
+          "message": {
+            "content": "",
+            "reasoning_content": "Okay, the user wants me to count from 1 to 2",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796809913,
+      "id": "chatcmpl-7HtMfQbv8ZSr3YzjDexQ70u2WPTRX0eA",
+      "model": "Qwen3-4B-Q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12686-82dd97047",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 165.787,
+        "predicted_n": 16,
+        "predicted_per_second": 90.47754045854018,
+        "predicted_per_token_ms": 11.052466666666668,
+        "prompt_ms": 24.505,
+        "prompt_n": 36,
+        "prompt_per_second": 1469.0879412364823,
+        "prompt_per_token_ms": 0.6806944444444444
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 52
+      }
+    }
+  },
+  {
+    "payload": {
+      "max_tokens": 32,
+      "messages": [
+        {
+          "content": "Count from 1 to 200, writing each integer followed by a comma. Continue all the way to 200.",
+          "role": "user"
+        }
+      ],
+      "model": "Qwen3-4B-Q4_K_M",
+      "seed": 5080,
+      "stream": false,
+      "temperature": 0.2
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "length",
+          "index": 0,
+          "message": {
+            "content": "",
+            "reasoning_content": "Okay, the user wants me to count from 1 to 200, writing each integer followed by a comma. Let me think about how",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796809914,
+      "id": "chatcmpl-WMuCjWBmI9SBUbUm6Sx8wKgCF5WWD9Zx",
+      "model": "Qwen3-4B-Q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12686-82dd97047",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 346.097,
+        "predicted_n": 32,
+        "predicted_per_second": 89.57026498351618,
+        "predicted_per_token_ms": 11.164419354838708,
+        "prompt_ms": 34.709,
+        "prompt_n": 36,
+        "prompt_per_second": 1037.1949638422311,
+        "prompt_per_token_ms": 0.964138888888889
+      },
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 68
+      }
+    }
+  }
+]
