@@ -1,0 +1,213 @@
+{
+  "backend": "UNADMITTED",
+  "dry_run": true,
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "gpu_index": null,
+  "high": 1024,
+  "low": 512,
+  "max_completion_tokens": 28672,
+  "model": "unadmitted-bonsai-2-4b",
+  "model_revision": "UNADMITTED",
+  "phase": "smoke",
+  "prompts": {
+    "affine": "Input [n,a,b]. For f(x)=(a*x+b) mod n on 0<=x<n, report collisions (number of distinct unordered colliding pairs), pairs (all such pairs), and injective (boolean). The property is injectivity. Pair/list order is irrelevant. Answer keys: collisions, pairs, injective.",
+    "paired": "Pairs are [baseline, treatment] binary outcomes. Report wins, losses, ties, and p (exact one-sided sign-test probability of at least the observed wins among discordant pairs, under fair independent signs). The property is p <= 1/20. Answer keys: wins, losses, ties, p. Encode p as a rational string.",
+    "split": "Input [train_roots, dev_roots, confirm_roots]. Report train, dev, confirm (distinct root counts), duplicate_rows (total rows beyond the first occurrence within each split), overlap (all root IDs present in more than one split, unordered). The property is no duplicates and no overlap. Answer keys: train, dev, confirm, duplicate_rows, overlap.",
+    "trace": "Input [initial_bit, [[word, observed_token], ...]]. F flips; R sets 0; the empty word is identity. Report wrong_bit (binary but wrong), non_bit (token other than 0 or 1), disagree_groups (number of equivalence classes of words inducing the same map on both bits whose observed tokens differ, including non-bit tokens), reset_corrupt (any incorrect observed token in a word containing R). The property is that all four counts are zero. Answer keys: wrong_bit, non_bit, disagree_groups, reset_corrupt."
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "recheck": "Recheck your preceding answer independently against the original task. Return the complete JSON answer again; keep or change it as warranted.",
+  "roots": [
+    [
+      "paired-01",
+      "paired",
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      "paired-02",
+      "paired",
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      "affine-02",
+      "affine",
+      [
+        7,
+        3,
+        2
+      ]
+    ],
+    [
+      "affine-01",
+      "affine",
+      [
+        8,
+        4,
+        1
+      ]
+    ],
+    [
+      "trace-02",
+      "trace",
+      [
+        1,
+        [
+          [
+            "",
+            "1"
+          ],
+          [
+            "F",
+            "0"
+          ],
+          [
+            "FF",
+            "1"
+          ],
+          [
+            "R",
+            "0"
+          ],
+          [
+            "RF",
+            "1"
+          ],
+          [
+            "FRF",
+            "1"
+          ]
+        ]
+      ]
+    ],
+    [
+      "trace-01",
+      "trace",
+      [
+        1,
+        [
+          [
+            "",
+            "1"
+          ],
+          [
+            "FF",
+            "0"
+          ],
+          [
+            "R",
+            "?"
+          ],
+          [
+            "FR",
+            "0"
+          ],
+          [
+            "RF",
+            "0"
+          ],
+          [
+            "FRF",
+            "1"
+          ]
+        ]
+      ]
+    ],
+    [
+      "split-01",
+      "split",
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "d",
+          "e"
+        ]
+      ]
+    ],
+    [
+      "split-02",
+      "split",
+      [
+        [
+          "a",
+          "b",
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d",
+          "a",
+          "d"
+        ]
+      ]
+    ]
+  ],
+  "schema": "EvalMath/research-effort-03/v1",
+  "seed": 5080,
+  "source_sha256": {
+    "scripts/run_research_effort_03.py": "2c7e77fc863a57ee1aebacd90ab06078a9c867851b79a76da6faf4600fc45f4d",
+    "src/spiral_ln/evaluation_research_effort_02.py": "7b95e2bab82f077903398098868f662d1d1138d609948f8d89727e88b5ac40a5"
+  },
+  "statistical_gate": "BLOCKED",
+  "suffix": " Return only JSON with keys finding (positive if the property holds, negative otherwise) and answer (object).",
+  "system": "Solve the supplied finite research task. Return only the requested JSON object. A negative finding can be correct.",
+  "task_bank_sha256": "bc444187e2ebf3605cdc0fb904838a09e7cfc9891e0b9e355f11c50d5e805ee7"
+}
