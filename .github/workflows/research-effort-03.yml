@@ -1,0 +1,26 @@
+name: RESEARCH-EFFORT-03
+on:
+  pull_request:
+    paths:
+      - 'scripts/run_research_effort_03.py'
+      - 'tests/test_research_effort_03_runner.py'
+      - 'src/spiral_ln/evaluation_research_effort_02.py'
+      - 'paper/research_effort_03.md'
+      - '.github/workflows/research-effort-03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      - run: PYTHONPATH=src python -m pytest -q tests/test_evaluation_research_effort.py tests/test_evaluation_research_effort_02.py tests/test_research_effort_03_runner.py
+      - run: |
+          PYTHONPATH=src python scripts/run_research_effort_03.py --phase dev --out /tmp/re03-plan --model dry-run --model-revision no-checkpoint --backend dry-run --dry-run
+          python -c "import json; m=json.load(open('/tmp/re03-plan/manifest.json')); assert len(m['roots'])==64 and m['max_completion_tokens']==229376 and m['task_bank_sha256']=='239ef5b30880bc4011c0af2247202272a75d5cfeb2a15079650fbf08eaaba57d'"
