@@ -1,0 +1,171 @@
+{
+  "agonist_referee_demo": {
+    "architect_holds": 2,
+    "llm_judge_used": false,
+    "saboteur_breaks": 6,
+    "total_matches": 8
+  },
+  "discovery_development_overlap": 0,
+  "fable_outputs_excluded": true,
+  "global_tokens": {
+    "combined": 83034,
+    "gold": 18542,
+    "prompt_input": 64492,
+    "tasks": 400
+  },
+  "packs": {
+    "baseline_development": {
+      "actual_count": 48,
+      "family_counts": {
+        "bpd_loop": 12,
+        "online_revocation": 12,
+        "operator_commutation": 12,
+        "self_audit_gate": 12
+      },
+      "gold_sha256": "19aaa658731ddebfae0f875b39268d1cce359bbf8caa4a18b73cd9401d61a03b",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/baseline_development",
+      "profile": "baseline",
+      "seed": 50102,
+      "split": "development",
+      "tasks_sha256": "4fcb30324f52fa7ae198584dccb47e1b24523282a31a2acfd2861f83e4dd9cf7",
+      "tokens_gold": 2259,
+      "tokens_prompt_input": 7735,
+      "tokens_total": 9994
+    },
+    "baseline_discovery": {
+      "actual_count": 96,
+      "family_counts": {
+        "bpd_loop": 24,
+        "online_revocation": 24,
+        "operator_commutation": 24,
+        "self_audit_gate": 24
+      },
+      "gold_sha256": "586f7c06701b0307328d8a055238bf9b412bc01f0dcbe2f01afda49aa24717c0",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/baseline_discovery",
+      "profile": "baseline",
+      "seed": 50101,
+      "split": "discovery",
+      "tasks_sha256": "8639c4f2eb56491313b2e24913903a36824660847509bd74476b6e3fa4272201",
+      "tokens_gold": 4556,
+      "tokens_prompt_input": 15365,
+      "tokens_total": 19921
+    },
+    "boundary_development": {
+      "actual_count": 34,
+      "family_counts": {
+        "bpd_loop": 7,
+        "online_revocation": 3,
+        "operator_commutation": 12,
+        "self_audit_gate": 12
+      },
+      "gold_sha256": "e4bacb41df9251ef200a6d48f70a21c429bc002b66f3f38e967985cf364042f0",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/boundary_development",
+      "profile": "boundary",
+      "seed": 50202,
+      "split": "development",
+      "tasks_sha256": "f9a91504012f8f2be427381f82cfb248278c5583d5b841f0054c10b3d6f8bfc0",
+      "tokens_gold": 1377,
+      "tokens_prompt_input": 5207,
+      "tokens_total": 6584
+    },
+    "boundary_discovery": {
+      "actual_count": 78,
+      "family_counts": {
+        "bpd_loop": 24,
+        "online_revocation": 6,
+        "operator_commutation": 24,
+        "self_audit_gate": 24
+      },
+      "gold_sha256": "2478718179ef621d2fde9cff5a96ab79a7115fc11c0bb4b61eb65099f672a1d0",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/boundary_discovery",
+      "profile": "boundary",
+      "seed": 50201,
+      "split": "discovery",
+      "tasks_sha256": "c02d9a99835d1e635a630409dc17eb99fd0afb24253c6137be1c26d2c8f8fe51",
+      "tokens_gold": 3186,
+      "tokens_prompt_input": 12004,
+      "tokens_total": 15190
+    },
+    "structural_shift_development": {
+      "actual_count": 48,
+      "family_counts": {
+        "bpd_loop": 12,
+        "online_revocation": 12,
+        "operator_commutation": 12,
+        "self_audit_gate": 12
+      },
+      "gold_sha256": "d51fed39492d52eae0575ac7942188b51808a4564cd0f2611b97d1621fa49682",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/structural_shift_development",
+      "profile": "structural_shift",
+      "seed": 50302,
+      "split": "development",
+      "tasks_sha256": "02b098115c2afa520344c4b8e3cd0aafa959e29eed4a5499fc45dbfb36c61324",
+      "tokens_gold": 2414,
+      "tokens_prompt_input": 8042,
+      "tokens_total": 10456
+    },
+    "structural_shift_discovery": {
+      "actual_count": 96,
+      "family_counts": {
+        "bpd_loop": 24,
+        "online_revocation": 24,
+        "operator_commutation": 24,
+        "self_audit_gate": 24
+      },
+      "gold_sha256": "808824ae25d9c2379273ecc007bb8abbae148c8cdb53376be9da95184529ccff",
+      "path": "gyms/SyntheticFoundry/corpus/v3_packs/structural_shift_discovery",
+      "profile": "structural_shift",
+      "seed": 50301,
+      "split": "discovery",
+      "tasks_sha256": "90888f503efa415586de0a1e068f88ced40146f9b54811898fe76ea907075103",
+      "tokens_gold": 4750,
+      "tokens_prompt_input": 16139,
+      "tokens_total": 20889
+    }
+  },
+  "protocol_flip_twins": {
+    "shallow_cue_baseline": {
+      "by_flip_kind": {
+        "bpd_max_vs_xor": {
+          "pairs_correct": 0,
+          "pairs_total": 8,
+          "single_correct": 8
+        },
+        "hide_feedback_toggle": {
+          "pairs_correct": 0,
+          "pairs_total": 8,
+          "single_correct": 8
+        },
+        "revocation_none_vs_named": {
+          "pairs_correct": 0,
+          "pairs_total": 8,
+          "single_correct": 8
+        },
+        "verify_vs_identify_mode": {
+          "pairs_correct": 0,
+          "pairs_total": 8,
+          "single_correct": 8
+        }
+      },
+      "cue_invariant_pair_rate": "1",
+      "paired_accuracy": "0",
+      "paired_correct": 0,
+      "schema": "evalmath.esf01.v3",
+      "single_accuracy": "1/2",
+      "total_pairs": 32
+    },
+    "total_pairs": 32
+  },
+  "schema": "evalmath.esf01.v3_packs_audit.v1",
+  "teacher_data_included": false,
+  "tokenizer": "tiktoken:cl100k_base",
+  "total_tasks": 400,
+  "unique_development_ids": 128,
+  "unique_discovery_ids": 268,
+  "v3_families": [
+    "online_revocation",
+    "operator_commutation",
+    "bpd_loop",
+    "self_audit_gate"
+  ]
+}
