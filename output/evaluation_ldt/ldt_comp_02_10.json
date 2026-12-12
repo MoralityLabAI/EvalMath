@@ -1,0 +1,151 @@
+{
+  "campaign": "LDT-COMP-02–10",
+  "evidence": "exact finite synthetic verification; BigInt rational arithmetic for expected values; no neural or Lean execution",
+  "counts": {
+    "02_belief_horizon_triples": 168,
+    "03_map_pairs": 729,
+    "03_point_checks": 2187,
+    "04_coupling_grid": 101,
+    "05_populations": 2178,
+    "06_probe_subsets": 252,
+    "08_policy_values": 2464,
+    "09_repair_contracts": 4096,
+    "10_interval_certificates": 91125,
+    "07_regret_optimizer_checks": 20625
+  },
+  "findings": {
+    "10": {
+      "stop": "0",
+      "lookahead_1": "0",
+      "lookahead_2": "0",
+      "certificate_example": [
+        0,
+        2
+      ]
+    },
+    "02": {
+      "partition": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "states_before": 6,
+      "states_after": 4,
+      "refinement_rounds": 1
+    },
+    "03": {
+      "noncommuting_pairs": 588,
+      "total_pairs": 729,
+      "reset_then_flip": 1,
+      "flip_then_reset": 0
+    },
+    "04": {
+      "natural_agreement": "1",
+      "compatible_q": [
+        "0",
+        "1"
+      ],
+      "b": 5,
+      "c": 1,
+      "cooperation_regret_at_q0": 1,
+      "defection_regret_at_q1": 4
+    },
+    "05": {
+      "unrestricted": {
+        "populations": 1716,
+        "observable_tables": 84
+      },
+      "monotone": {
+        "populations": 462,
+        "observable_tables": 84
+      },
+      "sharp_bound": "[-(p01+p10), p00+p11]"
+    },
+    "06": [
+      {
+        "depth": 2,
+        "greedy": 0,
+        "optimal": 2,
+        "full_gross": 4
+      },
+      {
+        "depth": 3,
+        "greedy": 0,
+        "optimal": 3,
+        "full_gross": 6
+      },
+      {
+        "depth": 4,
+        "greedy": 0,
+        "optimal": 4,
+        "full_gross": 8
+      },
+      {
+        "depth": 5,
+        "greedy": 0,
+        "optimal": 5,
+        "full_gross": 10
+      },
+      {
+        "depth": 6,
+        "greedy": 0,
+        "optimal": 6,
+        "full_gross": 12
+      },
+      {
+        "depth": 7,
+        "greedy": 0,
+        "optimal": 7,
+        "full_gross": 14
+      }
+    ],
+    "08": {
+      "best_value": "901/10",
+      "best_policies": [
+        [
+          0,
+          1
+        ]
+      ],
+      "policy_sensitive_lottery": {
+        "p": "1/2",
+        "external_mixture": "50.5",
+        "predictor_refuses_nonpure_policy": "0.5"
+      }
+    },
+    "09": {
+      "forced_counterpossible": {
+        "cost": 2,
+        "support": [
+          0
+        ],
+        "lo": -3,
+        "hi": -3
+      },
+      "ambiguous": {
+        "cost": 1,
+        "support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lo": -3,
+        "hi": 5
+      },
+      "hard_infeasible": {
+        "infeasible": true
+      }
+    }
+  },
+  "splitCounts": {
+    "train": 216,
+    "dev": 108,
+    "heldout": 108
+  },
+  "unique_family_inputs": 432,
+  "source_blob_sha": "9145954e6635dcdfe259e56e5418263515748936"
+}
