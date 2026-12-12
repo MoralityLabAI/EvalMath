@@ -1,0 +1,17 @@
+name: EVALSA-05 complementary probe reference
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa05/**'
+      - '.github/workflows/evalsa05.yml'
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa05/run.mjs --check
