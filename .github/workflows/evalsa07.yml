@@ -1,0 +1,17 @@
+name: EVALSA-07 topology reference
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa07/**'
+      - '.github/workflows/evalsa07.yml'
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa07/run.mjs --check
