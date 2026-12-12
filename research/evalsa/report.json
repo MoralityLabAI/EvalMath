@@ -1,0 +1,67 @@
+{
+  "scope": "finite deterministic exact arithmetic, no neural training",
+  "systems": 5832,
+  "quotientChecks": 23328,
+  "stabilityChecks": 5832,
+  "extensionChecks": 57888,
+  "quotientClassHistogram": [
+    1458,
+    1350,
+    3024
+  ],
+  "capacityCases": 40,
+  "capacityN8": [
+    {
+      "n": 8,
+      "mode": "all",
+      "classes": 256,
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "mode": "parity",
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 8,
+      "mode": "weight",
+      "classes": 9,
+      "bits": 4
+    },
+    {
+      "n": 8,
+      "mode": "first",
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 8,
+      "mode": "adjacent_xor",
+      "classes": 128,
+      "bits": 7
+    }
+  ],
+  "conflictExamples": {
+    "pathlessEdge": 2,
+    "triangle": 3
+  },
+  "scheduleWords": 90,
+  "scheduleClasses": [
+    6,
+    12,
+    12,
+    12
+  ],
+  "scheduleExtensionChecks": 4110,
+  "orderChecks": 1440,
+  "hiddenNow": 720,
+  "delayed": 260,
+  "delayedWitness": {
+    "left_state": 3,
+    "right_state": 1,
+    "current_gap": 0,
+    "future_gap": 1,
+    "first_witness": "C"
+  }
+}
