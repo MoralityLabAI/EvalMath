@@ -1,0 +1,47 @@
+# EVALSA-04: optimal stopping on predictive quotients
+
+Status: handwritten finite-horizon theorems, exact integer reference sweeps, synthetic learned policy pilot. No Lean build or native Baby Goblin checkpoint run. Companion to [EVALSA-01–03](https://github.com/MoralityLabAI/EvalMath/pull/115), [IRC-02](../../paper/interface_relative_compactification.md), and [LSA-02](https://github.com/MoralityLabAI/LoopedTransformers/blob/f86175f6a31c4d64f86f773df8e5cd78b70e5684/docs/lsa_typed_architecture_calculus_v0.md). Bellman recursion, lumpability and residual certificates are classical; this campaign applies them to evaluation-relative recurrent computation.
+
+## 1. Exact graded stopping quotient
+
+Let x be a fully observed finite Markov state (or a sufficient belief state with a finite closed reachable domain), d remaining visits, r(x) terminal utility, a an admissible continuation action with known deterministic cost c_a(x)>=0, and P_a(y|x) the next-state probability. Every continuation spends one visit; stop ends the episode. Define V_0(x)=r(x) and V_d(x)=max(r(x), max_a[-c_a(x)+sum_y P_a(y|x)V_(d-1)(y)]). The reference breaks ties in favor of STOP, then the first action in declared order. All public clocks, inputs, action legality, and resources must be retained in the state/stratum. The implementation uses total actions; state-dependent menus require including legality in the signature. If observations are hidden, use posterior histories and their induced kernels, not inaccessible physical states.
+
+Define q_0(x) by equality of r; q_d(x) by the signature (r(x), for each a: c_a(x), probabilities of q_(d-1)(Y) conditional on x,a). Then V_d and the tie-broken optimal action descend to q_d. Proof by induction: r is constant at d=0; the expected continuation value is a sum over predecessor classes, each with a common V_(d-1), hence every action value is constant on q_d. Maximization with a fixed tie rule preserves equality. Conversely, equality of a single scalar optimal value does not imply equality of counterfactual action values, or of public traces. This quotient preserves the declared payoff/cost/action semantics, not arbitrary observations or all mechanistic distinctions. It can be refined to include public events and posterior updates as in IRC-02.
+
+For integer rewards/costs and transition rows of integer masses summing to a common denominator D, store D^d V_d as integers: stop = D^d r(x), continuation = -D^d c_a(x)+sum_y m_a(x,y) [D^(d-1)V_(d-1)(y)]. The small finite fixtures stay within exact JS safe integer range. This is not a general unbounded arithmetic implementation.
+
+## 2. Delayed discovery and the greedy obstruction
+
+For a deterministic forced-continuation trace with rewards r_t and per-visit cost c, V_t=max_{j>=t}(r_j-c(j-t)). STOP is optimal iff every feasible suffix net gain r_j-r_t-c(j-t)<=0. Thus a plateau or even a decrease in observable task score says little about future payoff. Example rewards [0,0,0,10], c=2: one-step lookahead stops at 0, three-step optimum continues for value 4. A greedy rule is sufficient on a deterministic path with nonincreasing reward increments (once the next increment <=c every later increment <=c); there is no such guarantee for arbitrary recurrence. All statements use terminal rewards, not accumulated per-loop rewards.
+
+## 3. Finite-horizon residual and stopping-margin certificate
+
+For any approximate value array W_d with W_0=r, define epsilon_d=||W_d-B W_(d-1)||_infinity over the declared states, where B is the exact Bellman update. The max of action values is 1-Lipschitz in successor value in sup norm, because transition probabilities sum to 1 (STOP does not depend on successor). Induction gives ||W_d-V_d||_infinity <= sum_{i=1}^d epsilon_i. If approximate action values are calculated using W_(d-1), every action is within E_(d-1)=sum epsilon_i of its exact action value (STOP is exact). A strict top-two approximate margin >2E_(d-1) certifies the unique exact optimal action; the specific STOP-vs-continue comparison can use E_(d-1) because STOP is exact. This is a uniform residual certificate; empirical held-out errors do not supply a sup norm guarantee on untested neural states. The code checks deliberately perturbed exact value arrays using integer-scaled residuals and strict margin decisions. It does not claim learned-controller residual certification.
+
+## 4. Exact campaign
+
+Enumerate all pairs of 2-state transition matrices with row masses in {(0,2),(1,1),(2,0)}, two state rewards in {0,1,2}, and per-action costs in {0,1}; horizons 0..3. Compare direct recursion, tabulated Bellman values and independently aggregated quotient-state action/value calculations. Results: 2916 systems; 23328 direct comparisons; 23328 quotient checks; 17496 residual checks; 3046 strict margin certificates. Clone fixture quotient counts: 2, 3, 3, 3. All pass. Counts describe exhaustive finite fixtures, not independent samples.
+
+## 5. Synthetic stopping controller pilot
+
+Generate five trace families (delayed breakthrough, dead plateau, gradual improvement, overshoot, transient decoy then breakthrough). Costs 3/6/9/12 score points per visit. Train roots have 6–10 possible visits, dev 11–12, test 13–16. Fixed generator seeds; split by horizon range, not certified isomorphism groups. Train two logistic policies on all training prefix states with exact oracle continue labels: visible features (current reward, prior increment, elapsed/remaining visits, cost, reward-cost interaction) and the same features plus an explicitly planted work register. Work is a synthetic hidden-state readout, correlated with eventual progress; it is not a measured neural feature. The policies receive only their current/past features at test time. The future trace is available to the offline oracle and the privileged one-step myopic comparator. Fit by deterministic batch gradient descent; select each probability threshold and fixed-depth baseline on dev net-payoff regret, then score test once. Test horizon is out of train range. Report mean net payoff, regret, visits, terminal reward and fraction of stopped states where exact continuation is better (earlyMiss). No causal or inferential confidence claim: generator parameters are constructed and no model checkpoint is used.
+
+| Policy | Test net | Regret to oracle | Visits | Early stop fraction |
+|---|---:|---:|---:|---:|
+| oracle | 41.138 | 0.000 | 2.530 | 0.000 |
+| myopic | 37.340 | 3.797 | 1.353 | 0.188 |
+| stop | 32.733 | 8.405 | 0.000 | 0.417 |
+| full | -44.680 | 85.817 | 14.610 | 0.000 |
+| fixed | 32.733 | 8.405 | 0.000 | 0.417 |
+| visible | 32.697 | 8.440 | 0.532 | 0.415 |
+| monitor | 38.572 | 2.565 | 3.400 | 0.092 |
+
+Report per-family metrics and weights in report.json. Current-observation alias control: 9 delayed test roots have a dead root with the same visible initial features and a strictly positive continuation advantage. A deterministic visible-only policy must give identical first decisions on those paired roots. The planted monitor can resolve this ambiguity, but real latent readouts need a held-out causal/predictive test, and the cost of computing/reading the monitor must be charged. The synthetic scores exclude feature-extraction overhead.
+
+## 6. Reproduce and export
+
+From repo root: `node research/evalsa04/run.mjs --check`. This verifies the exact and learned receipts by regeneration. `node research/evalsa04/run.mjs --export-train /tmp/evalsa04_train.jsonl` exports 3223 TRAIN-only prefix rows, with oracle action/value and source root. The schema is new and explicitly synthetic; it does not claim compatibility with DataGoblin's native checkpoint ingest. Dev/test are never exported by this command. Public fixture split is for regression, not blind evaluation. A teacher can be asked to derive the Bellman values from finite matrices and explain stopping, but those explanations need independent review before training. Never include offline future values in the actor's test-time input.
+
+## 7. Native Baby Goblin experiment handoff
+
+Follow the existing [DataGoblin native TRM exit ingest](https://github.com/MoralityLabAI/DataGoblin/blob/master/docs/rlt_pretrained_trm_exit_ingest.md) separation of train/calibration/eval roots. Pin model checkpoint SHA and architecture; capture genuine recurrent visits (not token-generation steps), fixed target, native readout, logits, state-norm/update statistics if accessible, verifier outcome per visit, synchronized wall time and device budget. Use a declared finite cap (e.g. 16 visits after checking architecture support) and exact offline path-oracle labels for deterministic fixed traces; for branch-selective interventions, use the appropriate action tree or repeated stochastic rollouts. Offline path labels can be hindsight upper bounds under stochastic execution. Fit visible-only and latent-feature STOP controllers using train roots, choose thresholds on calibration, lock test structural roots and report paired root-level intervals for correctness, net utility, recurrent visits, and wall time inclusive of monitor. Include fixed-depth, native halt if supported, random matched-visit and myopic/proxy controls. A verifier is an allowed online feature only if its latency/cost and access are declared. Do not expose future correctness or oracle labels during inference. Stop under a hard resource cap; use the project's resource watchdog. Native checkpoint execution requires an accessible runtime and checkpoint; neither was used in this campaign.

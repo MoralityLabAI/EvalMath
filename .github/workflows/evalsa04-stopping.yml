@@ -1,0 +1,18 @@
+name: EVALSA-04 stopping reference
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa04/**'
+      - '.github/workflows/evalsa04-stopping.yml'
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa04/run.mjs --check
+      - run: node research/evalsa04/run.mjs --export-train /tmp/evalsa04_train.jsonl
