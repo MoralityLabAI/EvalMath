@@ -1,0 +1,35 @@
+name: RESEARCH-EFFORT-02
+on:
+  pull_request:
+    paths:
+      - 'src/spiral_ln/evaluation_research_effort*.py'
+      - 'tests/test_evaluation_research_effort*.py'
+      - 'scripts/verify_research_effort*.py'
+      - 'paper/research_effort*.md'
+      - 'output/evaluation_research_effort/**'
+      - '.github/workflows/research-effort-02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      - run: PYTHONPATH=src python -m pytest -q tests/test_evaluation_research_effort.py tests/test_evaluation_research_effort_02.py
+      - run: |
+          PYTHONPATH=src python scripts/verify_research_effort_02.py --output /tmp/re02.json
+          cmp /tmp/re02.json output/evaluation_research_effort/re02.json
+          PYTHONPATH=src python scripts/verify_research_effort_02.py --prompts > /tmp/re02-prompts.json
+      - run: |
+          printf '%s\n' '{"finding":"negative","answer":{"wins":2,"losses":1,"ties":1,"p":"1/2"}}' > /tmp/re02-candidate.json
+          PYTHONPATH=src python scripts/verify_research_effort_02.py --score paired-02 --candidate /tmp/re02-candidate.json
+          printf '%s\n' '{"finding":"positive","answer":{"wins":2,"losses":1,"ties":1,"p":"1/2"}}' > /tmp/re02-candidate.json
+          status=0
+          PYTHONPATH=src python scripts/verify_research_effort_02.py --score paired-02 --candidate /tmp/re02-candidate.json || status=$?
+          test "$status" -eq 2

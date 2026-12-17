@@ -1,0 +1,77 @@
+{
+  "artifact_sha256": {
+    "RESULTS.md": "7066125d6e7f303c69761baa436d9f7d74f47b612e2db287134b37795084d959",
+    "admission.json": "1961b5b8489460a4a39786fd7a4dc914271607e9efb2871c3e7a34c70a40e866",
+    "analysis.json": "03eb6d3b30114f422d884267bd8cf88414120d0c9253b76d9267c64b27eb2ebf",
+    "analyze_re03_local.py": "4c6ed1b4453e1e8c99964ceef75a726670c107e23efe82ce67efb7aa2b5ac045",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "cooling.jsonl": "a42862719b132ad6f73a6a6819d2b72a355dca33e71cfb30ee2c16ccbf138d74",
+    "dev-plan/manifest.json": "347f50a643ffa971c949242e634a7948f5b095781d050309977757dadff96d15",
+    "dev/journal.jsonl": "bc78d8e499a7dd0475e0c7fb00da7d52c2c69e5deb7e0b2505af7aebf0658e55",
+    "dev/manifest.json": "74b6a4834670973406e97c81a48357e99c9b93b6c2666246a88366cf5ab42ee6",
+    "dev/metering.json": "75118a38460c7c10afe897967eaa11a19a06a784bec45eeb1a3aa22239dd7319",
+    "dev/summary.json": "d4b12a59f2b4245dc6d76faa5ebe88dbcffc259de5a9bc75ffcce1fa1d4fbd22",
+    "gpu_admission.json": "acc20b24fbad10877825c17faa0755d29d8dc6e0d1cffd2bdc9956c8706ae8f0",
+    "pace_re03_local.py": "1dfd87e7f75954504cff764e0e9813887fc8e27ca4d9e6bb61f6ffcce0efb356",
+    "preflight-input.json": "b0c2b91dd4f822dfbae0ede56fbbe489399b3f368158ccaa0d7d7b3fc2e35af7",
+    "preflight.json": "97fec71027a783b0267356fc1fd77df599593a8f50841b267c59ef3f3b4e507c",
+    "probes.json": "6ee01246e42a5050bc152f16a0a4b0dbb0d50198a4425dc2265bb6dc464a5f6c",
+    "run_re03_local.py": "c1f720486e54ca4a417560260bbafeff638dfefe194398c94f0e557515d804fb",
+    "setup-attempts.json": "2e4769e6f1664bf9d7971920bc8fe0e3b9fdac44e0fcccd1cc12e2308d136da7",
+    "smoke-plan/manifest.json": "f5ecf72f6dbd01c6ac75f3077b0eefbb9529ea408412d0bb70dfb6b785cf38a6",
+    "smoke/journal.jsonl": "096471e9f51c7552318c9a9e439d6f96a9a24135a8ede9bc0da7994f4cd9d36f",
+    "smoke/manifest.json": "f3ada4b691fd6f820e5655feb866650cc5e2a740821268be12ac776efff5881c",
+    "smoke/metering.json": "1dd845397d887cbdb6231ab9d80e6863410c4cfea5bcdf9a39e8693a2e93287d",
+    "smoke/summary.json": "4761d57d057e50047f5ec87b67cfd7997a80252bf94bc8f7f44b3d9d0e1384cf",
+    "tests.json": "0e655b786346abfc09de9f4d97090af10e08b2985697d73e8d5f3cb3de6fe39e",
+    "thermal.jsonl": "7e8af7d0208cff6104fe55b907c12e24f4937ecb63b6dccebb08263029bc5f5e",
+    "verify_re03_local.py": "a7a987d21a1238c47a180c034a80e2b345f7f0b4099961e0ccc5b37c732e2999"
+  },
+  "caps": [
+    512,
+    1024
+  ],
+  "confirmation_authorized": false,
+  "evidence_class": "exploratory finite-panel chat trajectories",
+  "gguf_sha256": "3c94a02384e1a1c783df7c7c228c3366eb52102550120264f14e0d488b14e530",
+  "gpu_peak_temperature_c": 80,
+  "gpu_peak_used_mib": 7891,
+  "gpu_telemetry_samples": 5978,
+  "historical_admission_commit": "e98002c292cc89effeb7b8fd3e5563547bc8a8ce",
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "phases": {
+    "dev": {
+      "bank_sha256": "239ef5b30880bc4011c0af2247202272a75d5cfeb2a15079650fbf08eaaba57d",
+      "observed_tasks": 64,
+      "planned_tasks": 64,
+      "requests": 320,
+      "responses": 320,
+      "verification_completed": true
+    },
+    "smoke": {
+      "bank_sha256": "bc444187e2ebf3605cdc0fb904838a09e7cfc9891e0b9e355f11c50d5e805ee7",
+      "observed_tasks": 8,
+      "planned_tasks": 8,
+      "requests": 40,
+      "responses": 40,
+      "verification_completed": true
+    }
+  },
+  "schema": "EvalMath/research-effort-03-rtx5080/v1",
+  "seed": 5080,
+  "source_commit": "75e56066f6507277ae0cfd3857b92eb148593005",
+  "source_sha256": {
+    "AGENTS.md": "6f7e914f6a894827356124ce5a99673553783f51a4c67d26db7f346985be5233",
+    "paper/research_effort_03.md": "b833c54a900c8d7edb3dde2c8a1c1f93dbb4c17e33482f386afa1d5cd9a4602f",
+    "scripts/run_research_effort_03.py": "2c7e77fc863a57ee1aebacd90ab06078a9c867851b79a76da6faf4600fc45f4d",
+    "skills/evalmath-mechinterp-power/SKILL.md": "d13eb8ebdfd56d83b9f6e74096c2c4a8ce771f906640724491cfea81fce03297",
+    "skills/evalmath-mechinterp-power/scripts/preflight.py": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+    "src/spiral_ln/evaluation_research_effort.py": "2f294f3f2bd8b4c5de6663f45d2e6dd6ddc01a9fa1134c039abd63a644a22b49",
+    "src/spiral_ln/evaluation_research_effort_02.py": "7b95e2bab82f077903398098868f662d1d1138d609948f8d89727e88b5ac40a5",
+    "tests/test_evaluation_research_effort.py": "5f01ccc48a737c10449b6c428bc413c32b448fee83f79a6b9220f906c2cf397c",
+    "tests/test_evaluation_research_effort_02.py": "42cca244fe4b4c2cf456c8f88efac0dbe137be6ee8de6d129e757caba3d4f888",
+    "tests/test_research_effort_03_runner.py": "bccb5ccb4e859a6feafba80f25e90e28a21e4136298e6843b427d5b8d16929a6"
+  },
+  "statistical_gate": "BLOCKED"
+}

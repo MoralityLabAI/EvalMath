@@ -1,0 +1,99 @@
+{
+  "checkpoint": "Qwen/Qwen3-4B",
+  "checkpoint_source_files": {
+    "config.json": {
+      "bytes": 726,
+      "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+    },
+    "generation_config.json": {
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 3957900840,
+      "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 3987450520,
+      "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 99630640,
+      "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 32819,
+      "sha256": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "conversion": "convert_hf_to_gguf.py --outtype bf16; llama-quantize Q4_K_M 4; build 12686",
+  "gguf_sha256": "3c94a02384e1a1c783df7c7c228c3366eb52102550120264f14e0d488b14e530",
+  "publisher_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "quantization": "Q4_K_M",
+  "server_binary_sha256": {
+    "ggml-cuda.dll": "77405f1cbdfeb7bdfb3c8c3d99d012e44319d47683c7db2af140422639302b43",
+    "llama-server-impl.dll": "8e861d5d622fd514237b764f996ea9fc5e9658c9fe478ecdfe1b1fb341295f7b",
+    "llama-server.exe": "0eb7f2e2cb415d7a596ae4a3e4bc91ad0dee66e83750cc7ff99875471cc3a905",
+    "llama.dll": "2e4c661d719ab8ad7242c1bcafc68eff05942905654b3f52aa7105f5a4767eb8"
+  },
+  "server_options": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18083",
+    "--alias",
+    "Qwen3-4B-Q4_K_M",
+    "--ctx-size",
+    "4096",
+    "--parallel",
+    "1",
+    "--n-gpu-layers",
+    "all",
+    "--no-context-shift",
+    "--no-cache-prompt",
+    "--cache-ram",
+    "0",
+    "--no-webui",
+    "--no-ui-mcp-proxy",
+    "--metrics",
+    "--jinja",
+    "--reasoning",
+    "on",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning-budget",
+    "-1",
+    "--no-reasoning-preserve",
+    "--top-k",
+    "40",
+    "--top-p",
+    "0.95",
+    "--min-p",
+    "0.05",
+    "--model",
+    "Qwen3-4B-Q4_K_M.gguf",
+    "--chat-template-file",
+    "chat_template.jinja"
+  ],
+  "server_version": "version: 1.0.0-dev (build 12686, commit 82dd97047)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "thermal_poll_seconds": 0.5,
+  "thermal_stop_c": 83
+}

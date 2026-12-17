@@ -1,0 +1,14 @@
+[
+  {
+    "stage": "checkpoint conversion",
+    "outcome": "converter stopped because sentencepiece was unavailable",
+    "remediation": "Installed sentencepiece 0.2.1 to the workspace-local converter dependency directory and reran conversion using the same source weights.",
+    "inference_requests": 0
+  },
+  {
+    "stage": "loopback admission",
+    "outcome": "The HTTP probe to an unused localhost port timed out before the server was started.",
+    "remediation": "Checked port availability with an exclusive IPv4 bind and started the dedicated server in a fresh output directory.",
+    "inference_requests": 0
+  }
+]

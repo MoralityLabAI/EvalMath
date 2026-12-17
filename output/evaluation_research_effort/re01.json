@@ -1,0 +1,52 @@
+{
+  "distinct_prototypes": 6,
+  "empirical_roots": 0,
+  "evidence": "synthetic finite fixture",
+  "fixture_rows": 192,
+  "raw_rows_sha256": "a1927fee505d7497b2bbddf1219aac7a8590f1314a5b3d16c4aeeaac7e782035",
+  "schema": "EvalMath/research-effort-01/v1",
+  "source_sha256": {
+    "paper/research_effort_01.md": "3051c13d4f4587d89835dfa2f858adb0e59aa2b4ed7c46af7bfbbbc5f8eae024",
+    "scripts/verify_research_effort.py": "99ae7cbcaf05a037f191bfd5c9ae610af3fde1af24270d9c2b9bcd9766fe72c4",
+    "src/spiral_ln/evaluation_research_effort.py": "2f294f3f2bd8b4c5de6663f45d2e6dd6ddc01a9fa1134c039abd63a644a22b49",
+    "tests/test_evaluation_research_effort.py": "5f01ccc48a737c10449b6c428bc413c32b448fee83f79a6b9220f906c2cf397c"
+  },
+  "summary": {
+    "failure_aware": {
+      "accepted": 40,
+      "cost": 2656,
+      "false_accept": 8,
+      "roots": 48,
+      "valid": 32,
+      "valid_per_cost": "1/83",
+      "valid_rate": "2/3"
+    },
+    "high_high": {
+      "accepted": 24,
+      "cost": 4680,
+      "false_accept": 0,
+      "roots": 48,
+      "valid": 24,
+      "valid_per_cost": "1/195",
+      "valid_rate": "1/2"
+    },
+    "low_high": {
+      "accepted": 32,
+      "cost": 3280,
+      "false_accept": 8,
+      "roots": 48,
+      "valid": 24,
+      "valid_per_cost": "3/410",
+      "valid_rate": "1/2"
+    },
+    "low_low": {
+      "accepted": 16,
+      "cost": 2000,
+      "false_accept": 8,
+      "roots": 48,
+      "valid": 8,
+      "valid_per_cost": "1/250",
+      "valid_rate": "1/6"
+    }
+  }
+}

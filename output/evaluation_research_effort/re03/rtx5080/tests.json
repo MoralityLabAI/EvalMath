@@ -1,0 +1,17 @@
+{
+  "focused": {
+    "command": "PYTHONPATH=src python -m pytest -q tests/test_evaluation_research_effort.py tests/test_evaluation_research_effort_02.py tests/test_research_effort_03_runner.py",
+    "exit_code": 0,
+    "passed": 26,
+    "platform": "Windows, Python 3.12.10, pytest 9.1.1, with the local socket enabled"
+  },
+  "windows_sandbox_first_attempt": {
+    "failed": 1,
+    "passed": 25,
+    "cause": "WinError 10013 on the loopback socket for test_loopback_http_adapter"
+  },
+  "repository_receipts": {
+    "windows": {"checked": 40, "verified": 39, "failure": "CV02 imports the Unix-only resource module"},
+    "ubuntu_wsl": {"command": "PYTHONPATH=src python3 scripts/check_receipts.py --only cv02", "checked": 1, "verified": 1}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "artifact_sha256": {
+    "RESULTS.md": "d7dcb107529783f2bb148934725ecc6df36ebe4a7195887e1531d0290133330a",
+    "dev/manifest.json": "b218b1e150f031f3aed1cf9b600b7ff3daac1f7603c04fcaec4ab21fa4cf42a2",
+    "smoke/manifest.json": "ffa253ee0524e63e85f7d673a18cc55f5a1ac487328b42ca6e5e75147971c1dd"
+  },
+  "confirmation_authorized": false,
+  "environment": {
+    "free_vram_mib": null,
+    "gpu_temperature_c": null,
+    "gpu_utilization_percent": null,
+    "gpu_workloads": null,
+    "inference_server_started": false,
+    "kind": "selected Codex Cloud workspace",
+    "local_checkpoint_admitted": false,
+    "nvidia_device_nodes": [],
+    "nvidia_pci_devices": [],
+    "nvidia_smi_path": null
+  },
+  "evidence": "offline fixture replay and hardware admission stop",
+  "high_cap": 1024,
+  "intended_checkpoints": {
+    "admitted": [],
+    "count": 2,
+    "family": "Bonsai 2 4B"
+  },
+  "low_cap": 512,
+  "phases": {
+    "dev": {
+      "completed_roots": 0,
+      "family_counts": {
+        "affine": 16,
+        "paired": 16,
+        "split": 16,
+        "trace": 16
+      },
+      "fixture_label_oracle_agreements": 64,
+      "inputs_per_checkpoint": 64,
+      "max_completion_tokens_per_checkpoint": 229376,
+      "metered_usage": null,
+      "planned_requests_per_checkpoint": 320,
+      "raw_journal": null,
+      "request_count": 0,
+      "response_count": 0,
+      "task_bank_sha256": "239ef5b30880bc4011c0af2247202272a75d5cfeb2a15079650fbf08eaaba57d"
+    },
+    "smoke": {
+      "completed_roots": 0,
+      "family_counts": {
+        "affine": 2,
+        "paired": 2,
+        "split": 2,
+        "trace": 2
+      },
+      "fixture_label_oracle_agreements": 8,
+      "inputs_per_checkpoint": 8,
+      "max_completion_tokens_per_checkpoint": 28672,
+      "metered_usage": null,
+      "planned_requests_per_checkpoint": 40,
+      "raw_journal": null,
+      "request_count": 0,
+      "response_count": 0,
+      "task_bank_sha256": "bc444187e2ebf3605cdc0fb904838a09e7cfc9891e0b9e355f11c50d5e805ee7"
+    }
+  },
+  "preflight": {
+    "blockers": [
+      "no_measured_development_pilot",
+      "root_independence_unverified",
+      "effect_floor_unset",
+      "sham_quantile_uncalibrated",
+      "heldout_unsealed"
+    ],
+    "error": "ValueError: pilot worlds required",
+    "exit_code": 1,
+    "mode": [
+      "--report",
+      "--strict"
+    ],
+    "next_action": "Admit exploratory inference and audit independent development-world provenance.",
+    "pilot_observation": null,
+    "pilot_rows": 0,
+    "planner_report": null,
+    "verdict": "AUDIT_PROVENANCE",
+    "verdict_source": "claim-level handoff"
+  },
+  "run_status": "stopped_before_model_requests",
+  "schema": "EvalMath/research-effort-03-admission/v1",
+  "seed": 5080,
+  "source_commit": "75e56066f6507277ae0cfd3857b92eb148593005",
+  "source_sha256": {
+    "AGENTS.md": "6f7e914f6a894827356124ce5a99673553783f51a4c67d26db7f346985be5233",
+    "paper/research_effort_03.md": "b833c54a900c8d7edb3dde2c8a1c1f93dbb4c17e33482f386afa1d5cd9a4602f",
+    "scripts/run_research_effort_03.py": "2c7e77fc863a57ee1aebacd90ab06078a9c867851b79a76da6faf4600fc45f4d",
+    "skills/evalmath-mechinterp-power/SKILL.md": "d13eb8ebdfd56d83b9f6e74096c2c4a8ce771f906640724491cfea81fce03297",
+    "skills/evalmath-mechinterp-power/scripts/preflight.py": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+    "src/spiral_ln/evaluation_research_effort.py": "2f294f3f2bd8b4c5de6663f45d2e6dd6ddc01a9fa1134c039abd63a644a22b49",
+    "src/spiral_ln/evaluation_research_effort_02.py": "7b95e2bab82f077903398098868f662d1d1138d609948f8d89727e88b5ac40a5",
+    "tests/test_evaluation_research_effort.py": "5f01ccc48a737c10449b6c428bc413c32b448fee83f79a6b9220f906c2cf397c",
+    "tests/test_evaluation_research_effort_02.py": "42cca244fe4b4c2cf456c8f88efac0dbe137be6ee8de6d129e757caba3d4f888",
+    "tests/test_research_effort_03_runner.py": "bccb5ccb4e859a6feafba80f25e90e28a21e4136298e6843b427d5b8d16929a6"
+  },
+  "statistical_gate": "BLOCKED",
+  "tests": {
+    "command": [
+      "env",
+      "PYTHONPATH=src",
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_evaluation_research_effort.py",
+      "tests/test_evaluation_research_effort_02.py",
+      "tests/test_research_effort_03_runner.py"
+    ],
+    "exit_code": 0,
+    "passed": 26,
+    "python": "3.12.14"
+  },
+  "verified_independent_worlds": 0
+}
