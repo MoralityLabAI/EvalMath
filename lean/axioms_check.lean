@@ -283,3 +283,6 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.CPF03.no_reverse_bound
 #print axioms FeedbackChannel.CPF03.pointwise_threshold
 #print axioms FeedbackChannel.CPF03.no_uniform_threshold
+#print axioms FeedbackChannel.CPF08.upper
+#print axioms FeedbackChannel.CPF08.attained
+#print axioms FeedbackChannel.CPF08.collision

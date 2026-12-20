@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "experiment_id": "cpf08-development-access",
+  "independent_unit": "pinned theorem",
+  "alpha": "1/20",
+  "scientific_min_effect": "1/12",
+  "target_effect": "1/3",
+  "measurement_resolution": "1/12",
+  "sham_quantile": "19/20",
+  "sham_confidence": "19/20",
+  "planned_comparisons": 1,
+  "confirm_units_planned": 2,
+  "pilot_from_development_only": true,
+  "heldout_sealed": false,
+  "units_independent": false,
+  "pilot": [
+    {
+      "unit_id": "theorem11",
+      "paired_effect": "1/3",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ]
+}

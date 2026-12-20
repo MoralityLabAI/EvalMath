@@ -25,4 +25,5 @@ import FeedbackChannel.CorrelatedProofFidelity
 import FeedbackChannel.CPF02.Canonical
 import FeedbackChannel.CPF02.Bridges
 import FeedbackChannel.CPF03
+import FeedbackChannel.CPF08
 import FeedbackChannel.CPFAudit

@@ -92,6 +92,8 @@ Reviewers: see [`REVIEW.md`](REVIEW.md).
 
 **New (CPF-04–06):** [Prospective critique suite](paper/cpf04_06_prospective_critique_suite.md) provides a procedural semantic benchmark, matched-budget model inference runner and joint-error scoring protocol. Bonsai 2 27B dev preflight is complete; the primary 240-root panel is committed by hash and its collection is resumable ([continuation ledger](output/evaluation_cpf/runs/CONTINUATION.md), [report](paper/cpf_research_report.md), [CPF-07 spec](paper/cpf07_recurrent_critique_spec.md)). Reproduce with `python scripts/check_receipts.py --only cpf_suite`.
 
+**[CPF-08 · Semantic observability of Unique Games](paper/cpf08_observability.md)** derives sharp accuracy ceilings for six pinned statement mutations. Lean 4.34.1 checks the finite decision bound and edited contracts. The upstream proof replay remains incomplete. Run `python scripts/check_receipts.py --only cpf08`.
+
 ## Self-designed evaluation and FRC
 
 The [HRC-FRC-01 extension](paper/frc_harmonic_self_evaluation.md) studies

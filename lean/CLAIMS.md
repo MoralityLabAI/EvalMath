@@ -289,3 +289,5 @@ Every theorem below is listed in `axioms_check.lean` with standard axioms only. 
 | CPF-02 | VP subset of VPBar | `FeedbackChannel.CPF02.vp_subset_vpbar`, `FeedbackChannel.CPF02.statement_vp_subset_vpbar` | FeedbackChannel/CPF02/Bridges.lean | full | Laurent notion only; no geometric-closure claim |
 | CPF-03 | approximate-inclusion transfer and its failed converse | `FeedbackChannel.CPF03.no_reverse_bound` | FeedbackChannel/CPF03.lean | full | logical countermodel only |
 | CPF-03 | pointwise vs uniform threshold | `FeedbackChannel.CPF03.no_uniform_threshold` | FeedbackChannel/CPF03.lean | full | with `pointwise_threshold` |
+| [CPF-08](../paper/cpf08_observability.md) | finite cell count bound and majority attainment | `FeedbackChannel.CPF08.upper`, `FeedbackChannel.CPF08.attained` | FeedbackChannel/CPF08.lean | full | deterministic decisions, natural multiplicities |
+| CPF-08 | identical observations force one error on a balanced pair | `FeedbackChannel.CPF08.collision` | FeedbackChannel/CPF08.lean | supporting lemma | observation equality and case semantics checked separately |

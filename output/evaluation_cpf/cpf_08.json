@@ -1,0 +1,895 @@
+{
+  "checks": {
+    "adaptive_vs_fixed": true,
+    "case_bindings": true,
+    "compiler_transcript_consistent": true,
+    "constructor_partition_agreement": true,
+    "decision_lemma_axioms": true,
+    "exhaustive_classifier_agreement": true,
+    "negative_controls_preserved": true,
+    "source_pins": true
+  },
+  "hidden_instead_of_visible": {
+    "contract_axioms_alone": {
+      "ceiling": "1/2",
+      "cells": [
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "hidden_errors": "1/2",
+        "relations": "1/2",
+        "soundness": "1/2",
+        "source": "1/2"
+      }
+    },
+    "expanded": {
+      "ceiling": "1",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "0",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "hidden_errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "plus_contract_axioms": {
+      "ceiling": "11/12",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/12"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/6",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "hidden_errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1/2"
+      }
+    },
+    "plus_probes": {
+      "ceiling": "1",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "0",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "hidden_errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "plus_record": {
+      "ceiling": "11/12",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/12"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/6",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "hidden_errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1/2"
+      }
+    },
+    "probes_alone": {
+      "ceiling": "3/4",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/4"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/2",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "hidden_errors": "1/2",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "signature": {
+      "ceiling": "1/2",
+      "cells": [
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "hidden_errors": "1/2",
+        "relations": "1/2",
+        "soundness": "1/2",
+        "source": "1/2"
+      }
+    }
+  },
+  "patch_sha256": {
+    "all_complete": "9ef91f459522115d2199750813b3a21bac0c84ba2660c1ce53a793ca55c8cf8f",
+    "alphabet": "a8c05d53bfb5ff6e06c792425e4dab488c3ff2da80a6b8f34e6d31eeefe2c50b",
+    "construction": "5bf99b064eaff8e623fc32c098eb293cd3b14028a94fce69c9f9d446c45b6411",
+    "errors": "211af18f38a29b0345c983e099fb1afbbfc02c91d8f12aaf573c1aeb70e751ff",
+    "hidden_errors": "0e87215cf3170788050f186dfb65fc23cb6c722859bcf69f0da3d7b3a23a30b4",
+    "relations": "afe09b07774ba6622b6cab4082ca2c2b350da08777a7a969bab0d0dd98f88edf",
+    "soundness": "caaa339da21350017800965d5cf62429af8f3e5d40f760fa50f467a106315c03",
+    "source": "b52caa4762a85390e9f57e854e54f95cb79c82f9661505c561c7b6e04ee7901a",
+    "unapplied": "d3cb5a99af71a07201abe7e20f78e544075a66f091f3a02506cc3dbb30b66874"
+  },
+  "primary": {
+    "contract_axioms_alone": {
+      "ceiling": "1/2",
+      "cells": [
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "errors": "1/2",
+        "relations": "1/2",
+        "soundness": "1/2",
+        "source": "1/2"
+      }
+    },
+    "expanded": {
+      "ceiling": "1",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "0",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "plus_contract_axioms": {
+      "ceiling": "11/12",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/12"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/6",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1/2"
+      }
+    },
+    "plus_probes": {
+      "ceiling": "1",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "0",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "plus_record": {
+      "ceiling": "11/12",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/12"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/6",
+      "pair": {
+        "alphabet": "1",
+        "construction": "1",
+        "errors": "1",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1/2"
+      }
+    },
+    "probes_alone": {
+      "ceiling": "3/4",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "1/4"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "1/2",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "errors": "1/2",
+        "relations": "1",
+        "soundness": "1",
+        "source": "1"
+      }
+    },
+    "signature": {
+      "ceiling": "7/12",
+      "cells": [
+        [
+          "0",
+          "1/12"
+        ],
+        [
+          "1/2",
+          "5/12"
+        ]
+      ],
+      "min_false_accept_given_negative_at_full_recall": "5/6",
+      "pair": {
+        "alphabet": "1/2",
+        "construction": "1/2",
+        "errors": "1",
+        "relations": "1/2",
+        "soundness": "1/2",
+        "source": "1/2"
+      }
+    }
+  },
+  "probe_outputs": {
+    "all_complete": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "alphabet": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "construction": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "errors": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "hidden_errors": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "original": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "relations": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "soundness": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "source": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "provenance": {
+    "commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+    "git_blobs": {
+      "lean/LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "lean/OAI/Computability/UniqueGames/Machines/MachineBinaryInputReductionLemmas.lean": "16ae9793492b21a985e6d340bba1c8b9b3c01005",
+      "lean/OAI/Computability/UniqueGames/Model.lean": "748ef33de28fd4154206ab82f501e72cdb7b439b",
+      "lean/OAI/Computability/UniqueGames/Theorem.lean": "5946d0262d07a5b1e55778ab984ecf9b6d5b8a4c",
+      "lean/lake-manifest.json": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+      "lean/lakefile.lean": "cd24ca2ee09fb6fe33e82400534d9e60a616125b",
+      "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+    },
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "paper_blobs_read_not_vendored": {
+      "00-introduction.tex": "da53e7ca7263cebd6ed268b786e8b08ef71ffa16",
+      "01-preliminaries.tex": "cf08fa0cf536c8f71519acd6840ce2464cae9a2f",
+      "06-finish.tex": "468dc7eacc1e769c34d9ddf2c117170d59b8e8a0"
+    },
+    "paper_directory": "preprints/The-Unique-Games-Theorem-September-23-2026/build/sections/",
+    "repository": "https://github.com/openai/math"
+  },
+  "schema": "CPF-08.1",
+  "scope": "Exact finite statement fidelity. Offline receipt validates archived Lean outcomes only.",
+  "source_sha256": {
+    "configs/cpf08_cases.json": "0de8e9b7743fca3ff9da01362b6593ecaadd0b309151b378af280236a63b08ca",
+    "configs/cpf08_development.json": "8fdda4b64a7ead8f42971990af99230d7dbb1db347d3590a02a2418eb8a15bcf",
+    "fixtures/external/cpf08/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "fixtures/external/cpf08/MachineBinaryInputReductionLemmas.lean": "6e17e44283d03ef0eb55bb4d164f3f8f8356af9a8cfbf19734bcd9f826281e02",
+    "fixtures/external/cpf08/Model.lean": "7e320a904db5c51eadcf4959604758de2d6a7a37ca924e4897522b17d280f12d",
+    "fixtures/external/cpf08/Theorem.lean": "9d440290260c3fad2905780465be3a49f2cfa83445a28b1df8d33454ee4350ab",
+    "fixtures/external/cpf08/lake-manifest.json": "cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794",
+    "fixtures/external/cpf08/lakefile.lean": "fc590a5d14923f79e71ea80e29efd42950bb3ec051481b5209157f0a01f63de1",
+    "fixtures/external/cpf08/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lean/FeedbackChannel/CPF08.lean": "a275d59e5754bce7ac941943d03f0b1f64de5b9e45051fc13488090e889197be",
+    "output/evaluation_cpf/cpf08/axioms.txt": "f857be794db73092b4db87f5a742a4d26f2124d5e8c99b8f4a9c2e407fd3d551",
+    "output/evaluation_cpf/cpf08/first-model.txt": "3681e5ba9fcce13278ff8423b243d532023b010ad632a183a341d564a2f39a1b",
+    "output/evaluation_cpf/cpf08/history.md": "20565b422b02ee70070b643d11809ac648a95c92c792b9df8ac4f0fdcdbf30eb",
+    "output/evaluation_cpf/cpf08/lean.json": "3844e5853c57146fdb340cb713abb6a061fba3b832ed5277666b081c4a807a07",
+    "output/evaluation_cpf/cpf08/preflight.json": "bb36113e437af67e218a93826f7d15fde486bd2fb03bc06e25e6439652441f63",
+    "paper/cpf08_observability.md": "077b3643bba93b17ccbd6c2d536cadb2ba86c6fa579a13f53f16878fe337357c",
+    "scripts/cpf08_frontend.lean": "1c7e73b1ae1eb4e8bb0383fe00daeae1ae6ec5bfa8c4fd5aa19cc7063ef79b9a",
+    "scripts/replay_cpf08.py": "0aa0b6c45a33055d02263e7b4a3f0ee3db2a4d99bd5949135b76e87797535b2e",
+    "scripts/verify_evaluation_cpf08.py": "34e6348a3a7c6ae3f2c4efb007dabd048cad9b87d1660ea80e4778afa63fd5f9",
+    "skills/evalmath-mechinterp-power/scripts/preflight.py": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602",
+    "src/spiral_ln/cpf08_sources.py": "e0b606804469fbf2a8a2c93cecaff15c2d61394cb11dabd06cbc7c956783bcd4",
+    "src/spiral_ln/evaluation_cpf08.py": "f62def832126716a0a7ae7bc7ed8641d2d2d47343ba1af7c185aa8af815f23e3",
+    "tests/test_evaluation_cpf08.py": "c81c22ecfe68e15a609ecdf3efb80a453702aa969f70d3867b6cbf17d39b3bb9"
+  },
+  "unit_cost_queries": {
+    "curve": [
+      {
+        "adaptive_ceiling": "1/2",
+        "budget": 0,
+        "ceiling": "1/2",
+        "min_false_accept_given_negative_at_full_recall": "1",
+        "optimal": [
+          []
+        ],
+        "separated": 0
+      },
+      {
+        "adaptive_ceiling": "2/3",
+        "budget": 1,
+        "ceiling": "2/3",
+        "min_false_accept_given_negative_at_full_recall": "2/3",
+        "optimal": [
+          [
+            "machine"
+          ]
+        ],
+        "separated": 2
+      },
+      {
+        "adaptive_ceiling": "3/4",
+        "budget": 2,
+        "ceiling": "3/4",
+        "min_false_accept_given_negative_at_full_recall": "1/2",
+        "optimal": [
+          [
+            "head",
+            "machine"
+          ],
+          [
+            "source",
+            "machine"
+          ],
+          [
+            "machine",
+            "gap"
+          ],
+          [
+            "machine",
+            "target"
+          ]
+        ],
+        "separated": 3
+      },
+      {
+        "adaptive_ceiling": "5/6",
+        "budget": 3,
+        "ceiling": "5/6",
+        "min_false_accept_given_negative_at_full_recall": "1/3",
+        "optimal": [
+          [
+            "head",
+            "source",
+            "machine"
+          ],
+          [
+            "head",
+            "machine",
+            "gap"
+          ],
+          [
+            "head",
+            "machine",
+            "target"
+          ],
+          [
+            "source",
+            "machine",
+            "gap"
+          ],
+          [
+            "source",
+            "machine",
+            "target"
+          ],
+          [
+            "machine",
+            "gap",
+            "target"
+          ]
+        ],
+        "separated": 4
+      },
+      {
+        "adaptive_ceiling": "11/12",
+        "budget": 4,
+        "ceiling": "11/12",
+        "min_false_accept_given_negative_at_full_recall": "1/6",
+        "optimal": [
+          [
+            "head",
+            "source",
+            "machine",
+            "gap"
+          ],
+          [
+            "head",
+            "source",
+            "machine",
+            "target"
+          ],
+          [
+            "head",
+            "machine",
+            "gap",
+            "target"
+          ],
+          [
+            "source",
+            "machine",
+            "gap",
+            "target"
+          ]
+        ],
+        "separated": 5
+      },
+      {
+        "adaptive_ceiling": "1",
+        "budget": 5,
+        "ceiling": "1",
+        "min_false_accept_given_negative_at_full_recall": "0",
+        "optimal": [
+          [
+            "head",
+            "source",
+            "machine",
+            "gap",
+            "target"
+          ]
+        ],
+        "separated": 6
+      },
+      {
+        "adaptive_ceiling": "1",
+        "budget": 6,
+        "ceiling": "1",
+        "min_false_accept_given_negative_at_full_recall": "0",
+        "optimal": [
+          [
+            "head",
+            "source",
+            "parameters",
+            "machine",
+            "gap",
+            "target"
+          ]
+        ],
+        "separated": 6
+      }
+    ],
+    "hits": {
+      "gap": [
+        "soundness"
+      ],
+      "head": [
+        "errors"
+      ],
+      "machine": [
+        "alphabet",
+        "construction"
+      ],
+      "parameters": [
+        "alphabet"
+      ],
+      "source": [
+        "source"
+      ],
+      "target": [
+        "relations"
+      ]
+    },
+    "minimum": 5
+  },
+  "verification": {
+    "constructor_sha256": {
+      "all_complete": "34baa7f8772a2cfded3395cda6224a20645c08a887ada45983a94b2d4e95ea8f",
+      "alphabet": "b0438362b036e1a0ceeccfb41b1546a068daacd9662933ddd990856f43dc3fd2",
+      "construction": "94ac15d05b56527c746e348557734b8bd8b1f62fd3d82c4108d5127aca112846",
+      "hidden_errors": "7a848e4209cf494155000eb12386246f287c6edccb01027446db4fbaef60ee02",
+      "original": "a6b9311ba28776c27d03bae98e6fec82d4d595ec4f634a60bbd6492d2c89e21b",
+      "relations": "8aabcb8de5c04f18d1f79b3496d59e87ba0225f54fef144dc5dc712fa4fefa70",
+      "soundness": "3227dfb804d54262d24b34d43a916c75e1cae569b041b8ac0ad1feaddd69c3df",
+      "source": "a6b9311ba28776c27d03bae98e6fec82d4d595ec4f634a60bbd6492d2c89e21b"
+    },
+    "contract_axioms": {
+      "all_complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "alphabet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "construction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "hidden_errors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "soundness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "decision_lemma_axioms": {
+      "attained": [
+        "propext",
+        "Quot.sound"
+      ],
+      "collision": [],
+      "upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "direct_models": {
+      "all_complete": 0,
+      "alphabet": 0,
+      "construction": 0,
+      "hidden_errors": 0,
+      "original": 0,
+      "relations": 0,
+      "soundness": 0,
+      "source": 0,
+      "unapplied": 1
+    },
+    "endpoint": {
+      "errors": {
+        "exit": 1,
+        "first_line": "full_errors.lean:1:0: error: unknown module prefix 'OAI'",
+        "sha256": "4efbafb445c6132d172ef32599ff6d73b9c939ae21b5d63f4c07b60764af152d"
+      },
+      "original": {
+        "exit": 1,
+        "first_line": "full_original.lean:1:0: error: unknown module prefix 'OAI'",
+        "sha256": "9d440290260c3fad2905780465be3a49f2cfa83445a28b1df8d33454ee4350ab"
+      }
+    },
+    "frontend": {
+      "all_complete.lean": "ok",
+      "alphabet.lean": "ok",
+      "complete_all_complete.lean": "error",
+      "complete_original.lean": "ok",
+      "conditional_errors.lean": "ok",
+      "conditional_original.lean": "ok",
+      "construction.lean": "ok",
+      "coordinates_alphabet.lean": "error",
+      "coordinates_original.lean": "ok",
+      "hidden_errors.lean": "ok",
+      "machine_construction.lean": "error",
+      "machine_original.lean": "ok",
+      "malformed_hidden_errors.lean": "error",
+      "malformed_original.lean": "ok",
+      "malformed_soundness.lean": "error",
+      "malformed_source.lean": "error",
+      "original.lean": "ok",
+      "query_all_complete.lean": "ok",
+      "query_alphabet.lean": "ok",
+      "query_construction.lean": "ok",
+      "query_hidden_errors.lean": "ok",
+      "query_original.lean": "ok",
+      "query_relations.lean": "ok",
+      "query_soundness.lean": "ok",
+      "query_source.lean": "ok",
+      "relations.lean": "ok",
+      "request_errors.lean": "error",
+      "request_original.lean": "ok",
+      "soundness.lean": "ok",
+      "source.lean": "ok",
+      "translation_original.lean": "ok",
+      "translation_relations.lean": "error",
+      "unapplied.lean": "error"
+    },
+    "unconditional_axioms": "never_run",
+    "unconditional_proof_replay": "blocked_at_import",
+    "version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  "weights": {
+    "each_primary_mutant": "1/12",
+    "original": "1/2"
+  }
+}

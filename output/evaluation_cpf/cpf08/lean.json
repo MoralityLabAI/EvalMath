@@ -1,0 +1,246 @@
+{
+  "direct": {
+    "all_complete": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "82f891ebe8d688ccc426cfa77865993427ffb0094a2f1ba73dd61831f36bd672"
+    },
+    "alphabet": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "985593576b7dc9afe3b8547670d3b29d7afd0e65907f6f863c215a1722d4b7e7"
+    },
+    "construction": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "95ab1deeea09554eea858eda98925e033b5f004e6ff309f369c40f75e8e59e04"
+    },
+    "hidden_errors": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "e9a634dcea379da7ef8fd6c580542ed5f4a7a28c72570fa1e94a99ad96af375e"
+    },
+    "original": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "7e320a904db5c51eadcf4959604758de2d6a7a37ca924e4897522b17d280f12d"
+    },
+    "relations": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "c4289c0c728359c3821b1df36f0389ec25532a9d79757e5e0bd3f905db5f61af"
+    },
+    "soundness": {
+      "exit": 0,
+      "log": "",
+      "object": true,
+      "sha256": "dd5a14cbedd3eb117b6f750965197dd76117642eff98d98778989ab58ae9a9bb"
+    },
+    "source": {
+      "exit": 0,
+      "log": "OAI/Computability/UniqueGames/Model.lean:119:14: warning: Variable name `input` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _input\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "object": true,
+      "sha256": "5e7b56048e48509a9169575e4e42f4dde2078140e5e955836696afe74261607a"
+    },
+    "unapplied": {
+      "exit": 1,
+      "log": "OAI/Computability/UniqueGames/Model.lean:208:20: error: Application type mismatch: The argument\n  alphabet\nhas type\n  List Bool → ℕ\nbut is expected to have type\n  ℕ\nin the application\n  Fin alphabet\nOAI/Computability/UniqueGames/Model.lean:209:35: error: Application type mismatch: The argument\n  alphabet\nhas type\n  List Bool → ℕ\nbut is expected to have type\n  ℕ\nin the application\n  Instance alphabet",
+      "object": false,
+      "sha256": "976c9c64cf3b8fc5ff3c0950d00cd92a046167f6f0457d1ea5fcf9d9b91e59d1"
+    }
+  },
+  "driver": "1c7e73b1ae1eb4e8bb0383fe00daeae1ae6ec5bfa8c4fd5aa19cc7063ef79b9a",
+  "frontend": {
+    "all_complete.lean": {
+      "log": "",
+      "sha256": "82f891ebe8d688ccc426cfa77865993427ffb0094a2f1ba73dd61831f36bd672",
+      "status": "ok"
+    },
+    "alphabet.lean": {
+      "log": "",
+      "sha256": "985593576b7dc9afe3b8547670d3b29d7afd0e65907f6f863c215a1722d4b7e7",
+      "status": "ok"
+    },
+    "complete_all_complete.lean": {
+      "log": "complete_all_complete.lean:242:2: error: Type mismatch\n  reduction.completeness input yes\nhas type\n  ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    1 - ε ≤\n      ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length\nbut is expected to have type\n  ∃ labeling,\n    1 - ε ≤\n      ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length",
+      "sha256": "3c485a55bb62a1a57f333dc9baeb92c110c644ad41c1439d84b1f5ca518a250e",
+      "status": "error"
+    },
+    "complete_original.lean": {
+      "log": "",
+      "sha256": "8cf53e071810de31805d3e864e28b12fee6e8cfda225859690e61bfdc61e1577",
+      "status": "ok"
+    },
+    "conditional_errors.lean": {
+      "log": "conditional_errors.lean:230:5: warning: Variable name `hε` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hε\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nconditional_errors.lean:231:5: warning: Variable name `hδ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hδ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\n'OAI.UniqueGamesTheorem.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "sha256": "3b891c2bf5110ab6cfa99536c120f799f3a6e42273545e3f37427d8c60a05db0",
+      "status": "ok"
+    },
+    "conditional_original.lean": {
+      "log": "conditional_original.lean:230:5: warning: Variable name `hε` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hε\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nconditional_original.lean:231:5: warning: Variable name `hδ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hδ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\n'OAI.UniqueGamesTheorem.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "sha256": "f32eff71363ce4e982c5c42d655fc3bdd0ab594c5c730a368867f4ed7da7d11f",
+      "status": "ok"
+    },
+    "construction.lean": {
+      "log": "",
+      "sha256": "95ab1deeea09554eea858eda98925e033b5f004e6ff309f369c40f75e8e59e04",
+      "status": "ok"
+    },
+    "coordinates_alphabet.lean": {
+      "log": "coordinates_alphabet.lean:239:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HPow (List Bool → ℕ) (List Bool → ℕ) ?m.9\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n\ncoordinates_alphabet.lean:240:38: error(lean.unknownIdentifier): Unknown identifier `reduction.coordinates`\n\ncoordinates_alphabet.lean:239:78: error: unsolved goals\n⊢ sorry",
+      "sha256": "784695d0bea30353f76685b72df322af013daa3951341a555b5d81082f753524",
+      "status": "error"
+    },
+    "coordinates_original.lean": {
+      "log": "",
+      "sha256": "12023dc8feead5bfa91353a615927e277ab349df9c7b3708c694130eed6b25ea",
+      "status": "ok"
+    },
+    "hidden_errors.lean": {
+      "log": "",
+      "sha256": "e9a634dcea379da7ef8fd6c580542ed5f4a7a28c72570fa1e94a99ad96af375e",
+      "status": "ok"
+    },
+    "machine_construction.lean": {
+      "log": "machine_construction.lean:237:62: error(lean.invalidField): Invalid field `computation`: The environment does not contain `OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.computation`, so it is not possible to project the field `computation` from an expression\n  reduction\nof type `BinaryGapReduction ε δ`\n\nmachine_construction.lean:238:2: error(lean.unknownIdentifier): Unknown identifier `reduction.finiteAlphabet`",
+      "sha256": "3338174cc2018d84f8948f99ea2cae25e7360df245aec02c42f7cf22d53265f3",
+      "status": "error"
+    },
+    "machine_original.lean": {
+      "log": "",
+      "sha256": "cb63016a1dc0b3b8e75ad8e8e38fc3d276f877622426dea9cf52dec805f62bf6",
+      "status": "ok"
+    },
+    "malformed_hidden_errors.lean": {
+      "log": "malformed_hidden_errors.lean:246:2: error: Tactic `apply` failed: could not unify the conclusion of `reduction.soundness input`\n  ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length ≤\n      reduction.δ\nwith the goal\n  ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length ≤\n      δ\n\nNote: The full type of `reduction.soundness input` is\n  ¬BinaryLanguage.language input →\n    ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n      ↑(countSatisfied labeling (reduction.construct input).constraints) /\n          ↑(reduction.construct input).constraints.length ≤\n        reduction.δ\n\nε δ : ℝ\nreduction : BinaryGapReduction ε δ\ninput : List Bool\nmalformed : BinaryEncoding.decodeFormula input = none\n⊢ ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length ≤\n      δ",
+      "sha256": "e8ca079e76081b78b6b516e2bb8053326ad8d6e11bba11e214991935b5dcf018",
+      "status": "error"
+    },
+    "malformed_original.lean": {
+      "log": "",
+      "sha256": "713ff402bcc608170f4e04b33a97786b5ff9febf4def9c2fcbf7aeb98c256bf7",
+      "status": "ok"
+    },
+    "malformed_soundness.lean": {
+      "log": "malformed_soundness.lean:243:2: error: Tactic `apply` failed: could not unify the type of `reduction.soundness input`\n  ¬BinaryLanguage.language input →\n    ∃ labeling,\n      ↑(countSatisfied labeling (reduction.construct input).constraints) /\n          ↑(reduction.construct input).constraints.length ≤\n        δ\nwith the goal\n  ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length ≤\n      δ\n\nε δ : ℝ\nreduction : BinaryGapReduction ε δ\ninput : List Bool\nmalformed : BinaryEncoding.decodeFormula input = none\n⊢ ∀ (labeling : Fin (reduction.construct input).vertices → Fin reduction.alphabet),\n    ↑(countSatisfied labeling (reduction.construct input).constraints) /\n        ↑(reduction.construct input).constraints.length ≤\n      δ",
+      "sha256": "2aa24936860023ff42ab483dc0edf695ae0bf188b87c0cb32e7efe040e83ddc3",
+      "status": "error"
+    },
+    "malformed_source.lean": {
+      "log": "malformed_source.lean:119:14: warning: Variable name `input` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _input\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nmalformed_source.lean:245:20: error(lean.unknownIdentifier): Unknown identifier `decoded`",
+      "sha256": "0c1f451cab3b313278c5abb1f21efafbaf986b739cd9addd75d75521f081f448",
+      "status": "error"
+    },
+    "original.lean": {
+      "log": "",
+      "sha256": "7e320a904db5c51eadcf4959604758de2d6a7a37ca924e4897522b17d280f12d",
+      "status": "ok"
+    },
+    "query_all_complete.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "0c46fde6c6aaf1e50e44ab897fb0457dafe67ebd7d9cfa11ac9c0b840a46db16",
+      "status": "ok"
+    },
+    "query_alphabet.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : List Bool → ℕ)\n  (alphabetAtLeastTwo : ∀ (input : List Bool), 2 ≤ alphabet input) (dimension : List Bool → ℕ)\n  (dimensionPositive : ∀ (input : List Bool), 1 ≤ dimension input)\n  (coordinates :\n    (input : List Bool) →\n      Fin (alphabet input) ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector (dimension input))\n  (construct : (input : List Bool) → OAI.UniqueGamesTheorem.Foundations.Target.Instance (alphabet input))\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance (coordinates input) (construct input))\n  (computation :\n    Turing.TM2ComputableInPolyTime id id fun input =>\n      OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits (construct input))\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin (alphabet input)),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "3360a60500efb08ca311c0756c1ea28ed169052c61efa1a73266413868f91dc5",
+      "status": "ok"
+    },
+    "query_construction.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "4e02eab255b0e58d00411c178eda15657403fc2ec83cd10123fd9233e8cef6ef",
+      "status": "ok"
+    },
+    "query_hidden_errors.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {_requestedε _requestedδ : ℝ} (ε δ : ℝ)\n  (validErrors : 0 < ε ∧ ε < 1 / 2 ∧ 0 < δ ∧ δ < 1 / 2) (alphabet : ℕ) (alphabetAtLeastTwo : 2 ≤ alphabet)\n  (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction _requestedε _requestedδ",
+      "sha256": "1d1243bd71ca9b3656d5202f0b334012449a4c2399734d317b1ddb73bf335c27",
+      "status": "ok"
+    },
+    "query_original.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "988eb0c56ec909bb12d7c425e27007f2a244d40165aa90f24d280e320f939fb9",
+      "status": "ok"
+    },
+    "query_relations.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "fa324714e9fa5f3af448a257291789dc33ff16cc01dabcb7382bda20e5d8d951",
+      "status": "ok"
+    },
+    "query_soundness.lean": {
+      "log": "'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "2294c0f0ffeaea69c2d2cc20ac105be67e0c66a8ad85b67570c6d3c8a3cf8120",
+      "status": "ok"
+    },
+    "query_source.lean": {
+      "log": "query_source.lean:119:14: warning: Variable name `input` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _input\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\n'OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nOAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)\n  (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)\n  (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)\n  (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)\n  (simpleBipartite :\n    (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))\n  (translations :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))\n  (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)\n  (finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet computation.tm)\n  (completeness :\n    ∀ (input : List Bool),\n      OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∃ labeling,\n          1 - ε ≤\n            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length)\n  (soundness :\n    ∀ (input : List Bool),\n      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →\n        ∀ (labeling : Fin (construct input).vertices → Fin alphabet),\n          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling (construct input).constraints) /\n              ↑(construct input).constraints.length ≤\n            δ) :\n  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ",
+      "sha256": "ad98774a05e8f0f821c32987b9cc87f923e47c3b59687461f5afd6c1a605b4b1",
+      "status": "ok"
+    },
+    "relations.lean": {
+      "log": "",
+      "sha256": "c4289c0c728359c3821b1df36f0389ec25532a9d79757e5e0bd3f905db5f61af",
+      "status": "ok"
+    },
+    "request_errors.lean": {
+      "log": "request_errors.lean:230:5: warning: Variable name `hε` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hε\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nrequest_errors.lean:231:5: warning: Variable name `hδ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hδ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nrequest_errors.lean:245:2: error: Type mismatch\n  theorem11 helper\nhas type\n  ∃ ε δ, 0 < ε ∧ ε < 1 / 2 ∧ 0 < δ ∧ δ < 1 / 2 ∧ Nonempty (Explicit.MachineOutputContract.BinaryGapReduction ε δ)\nbut is expected to have type\n  ∀ (ε δ : ℝ), 0 < ε → ε < 1 / 2 → 0 < δ → δ < 1 / 2 → Nonempty (Explicit.MachineOutputContract.BinaryGapReduction ε δ)",
+      "sha256": "f326a68978cca4213ef024b301bcaabb8ccebf5aabe89fdfebf098ac275b5b40",
+      "status": "error"
+    },
+    "request_original.lean": {
+      "log": "request_original.lean:230:5: warning: Variable name `hε` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hε\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nrequest_original.lean:231:5: warning: Variable name `hδ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hδ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nrequest_original.lean:241:5: warning: Variable name `hε` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hε\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n\nrequest_original.lean:242:5: warning: Variable name `hδ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hδ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "sha256": "2acfcc78838f198477740eb8ca70ff2a68906613aae6abb2660c7f521040ed40",
+      "status": "ok"
+    },
+    "soundness.lean": {
+      "log": "",
+      "sha256": "dd5a14cbedd3eb117b6f750965197dd76117642eff98d98778989ab58ae9a9bb",
+      "status": "ok"
+    },
+    "source.lean": {
+      "log": "source.lean:119:14: warning: Variable name `input` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _input\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "sha256": "5e7b56048e48509a9169575e4e42f4dde2078140e5e955836696afe74261607a",
+      "status": "ok"
+    },
+    "translation_original.lean": {
+      "log": "",
+      "sha256": "5e454d5e6a3cea8dc29682ba086b475ad6688d2973b35c6387cbe5a173178c1e",
+      "status": "ok"
+    },
+    "translation_relations.lean": {
+      "log": "translation_relations.lean:230:56: error(lean.invalidField): Invalid field `permutation`: The environment does not contain `OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation`, so it is not possible to project the field `permutation` from an expression\n  (reduction.construct input).constraints[i]\nof type\n  Constraint (reduction.construct input).vertices reduction.alphabet\n\ntranslation_relations.lean:230:13: error: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\nε δ : ℝ\nreduction : BinaryGapReduction ε δ\ninput : List Bool\ni : Fin (reduction.construct input).constraints.length\nshift : Integration.BinaryLinear.Vector reduction.dimension\nlabel : Fin reduction.alphabet\n⊢ ?m.41 shift label sorry label\n\ntranslation_relations.lean:232:12: error(lean.invalidField): Invalid field `translations`: The environment does not contain `OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.translations`, so it is not possible to project the field `translations` from an expression\n  reduction\nof type `BinaryGapReduction ε δ`",
+      "sha256": "221f48a4d5b27c2d5eb11dda97a46c9ba95edccd22ff7a1b2cd0e8d58463e07b",
+      "status": "error"
+    },
+    "unapplied.lean": {
+      "log": "unapplied.lean:208:20: error: Application type mismatch: The argument\n  alphabet\nhas type\n  List Bool → ℕ\nbut is expected to have type\n  ℕ\nin the application\n  Fin alphabet\n\nunapplied.lean:209:35: error: Application type mismatch: The argument\n  alphabet\nhas type\n  List Bool → ℕ\nbut is expected to have type\n  ℕ\nin the application\n  Instance alphabet",
+      "sha256": "976c9c64cf3b8fc5ff3c0950d00cd92a046167f6f0457d1ea5fcf9d9b91e59d1",
+      "status": "error"
+    }
+  },
+  "frontend_exits": [
+    0,
+    0
+  ],
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "pin": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "schema": "CPF-08/lean-1",
+  "theorem": {
+    "errors": {
+      "exit": 1,
+      "first_line": "full_errors.lean:1:0: error: unknown module prefix 'OAI'",
+      "sha256": "4efbafb445c6132d172ef32599ff6d73b9c939ae21b5d63f4c07b60764af152d"
+    },
+    "original": {
+      "exit": 1,
+      "first_line": "full_original.lean:1:0: error: unknown module prefix 'OAI'",
+      "sha256": "9d440290260c3fad2905780465be3a49f2cfa83445a28b1df8d33454ee4350ab"
+    }
+  },
+  "version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+}

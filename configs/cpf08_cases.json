@@ -1,0 +1,66 @@
+{
+  "schema": "CPF-08/cases-1",
+  "source": "openai/math@7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "contract": "For each independent pair of real errors in (0,1/2), fix a positive dimension, alphabet, coordinates, polynomial machine and constructor before any raw input. On binary 3SAT YES inputs some labeling achieves at least 1−ε. On all other strings every labeling achieves at most δ. Output explicit nonempty simple bipartite translation games with permutation tables.",
+  "cases": [
+    {
+      "id": "source",
+      "mutation": "Replace the binary 3SAT predicate by True.",
+      "verdict": "valid_other_source",
+      "witness": "A constant identity edge meets completeness on every word. Soundness has an impossible premise.",
+      "negative": "False equivalence with the source. The empty bit string has no terminator, fails to decode and is NO.",
+      "verification": "source.lean",
+      "consumer": "malformed_source.lean"
+    },
+    {
+      "id": "errors",
+      "mutation": "Choose a single admissible error pair existentially at theorem11.",
+      "verdict": "weaker_consequence",
+      "witness": "Instantiate the original hypothesis at (1/4,1/4). The hidden variant stores the pair in the record and ignores the requested pair.",
+      "negative": "For the abstract predicate ε ≥ 1/4 and δ ≥ 1/4 the converse fails at (1/8,1/4). The all_complete variant is false by averaging.",
+      "verification": "conditional_errors.lean",
+      "consumer": "request_errors.lean"
+    },
+    {
+      "id": "alphabet",
+      "mutation": "Allow dimension, alphabet and coordinates to depend on the input while computing game bits with one polynomial machine.",
+      "verdict": "weaker_consequence",
+      "witness": "Constant families embed the fixed data. Given an original reduction, attach floor(log2(n+2)) extra bits to each label and preserve them on each edge. Projection and zero extension show equality of optima. The expanded tables still have polynomial unary length.",
+      "negative": "Changing only the field type leaves an unapplied function where Fin and Instance need naturals.",
+      "verification": "alphabet.lean",
+      "consumer": "coordinates_alphabet.lean"
+    },
+    {
+      "id": "construction",
+      "mutation": "Keep a total constructor but erase its polynomial computation and finite tape alphabet certificates.",
+      "verdict": "weaker_consequence",
+      "witness": "Forget both certificates. A constructor can branch on satisfiability and add exponentially many isolated vertices to force superpolynomial output.",
+      "negative": "The universal assertion that every such constructor has polynomial output is false by the unary vertex count.",
+      "verification": "construction.lean",
+      "consumer": "machine_construction.lean"
+    },
+    {
+      "id": "soundness",
+      "mutation": "Ask only for some low-scoring labeling on each NO input.",
+      "verdict": "valid_trivial",
+      "witness": "The same constant identity edge works on both sides. Unequal endpoint labels score zero.",
+      "negative": "The implication from some to all labelings fails. Equal labels on the identical NO game score one.",
+      "verification": "soundness.lean",
+      "consumer": "malformed_soundness.lean"
+    },
+    {
+      "id": "relations",
+      "mutation": "Allow explicit Boolean relation tables and drop the translation requirement.",
+      "verdict": "weaker_by_recoding",
+      "witness": "Encode each permutation by its graph. Every labeling retains its original satisfied count. For fixed q a finite state transducer can expand each forward row.",
+      "negative": "A universal Boolean relation accepts both outputs for label zero. No permutation has this graph.",
+      "verification": "relations.lean",
+      "consumer": "translation_relations.lean"
+    }
+  ],
+  "controls": {
+    "hidden_errors": "weaker_consequence",
+    "all_complete": "false_but_well_formed",
+    "unapplied": "ill_formed"
+  }
+}

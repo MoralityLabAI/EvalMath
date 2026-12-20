@@ -40,6 +40,8 @@ RECEIPTS = {
                       "output/collatz_basin/col_eval_01.json", [], False),
     "cpf_suite": ("scripts/verify_evaluation_cpf_suite.py",
                   "output/evaluation_cpf/cpf_suite.json", [], False),
+    "cpf08": ("scripts/verify_evaluation_cpf08.py",
+              "output/evaluation_cpf/cpf_08.json", [], False),
     "cpf03": ("scripts/verify_evaluation_cpf03.py",
               "output/evaluation_cpf/cpf_03.json", [], False),
     "cpf02": ("scripts/verify_evaluation_cpf02.py",
