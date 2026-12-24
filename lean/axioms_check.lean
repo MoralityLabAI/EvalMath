@@ -283,3 +283,20 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.CPF03.no_reverse_bound
 #print axioms FeedbackChannel.CPF03.pointwise_threshold
 #print axioms FeedbackChannel.CPF03.no_uniform_threshold
+
+-- WJA-01: West Judgment Admission (paired-judgment measurement invariance)
+#print axioms FeedbackChannel.WestJudgmentAdmission.root_cell_partition
+#print axioms FeedbackChannel.WestJudgmentAdmission.root_correct_count_eq
+#print axioms FeedbackChannel.WestJudgmentAdmission.root_slot_counts_eq
+#print axioms FeedbackChannel.WestJudgmentAdmission.complete_pair_accuracy_identity
+#print axioms FeedbackChannel.WestJudgmentAdmission.complete_pair_marginal_asymmetry
+#print axioms FeedbackChannel.WestJudgmentAdmission.complete_pair_sharp_bounds
+#print axioms FeedbackChannel.WestJudgmentAdmission.generalized_scheduled_accuracy_identity
+#print axioms FeedbackChannel.WestJudgmentAdmission.generalized_reduces_to_complete
+#print axioms FeedbackChannel.WestJudgmentAdmission.counterexample_balanced_high_acc
+#print axioms FeedbackChannel.WestJudgmentAdmission.counterexample_balanced_zero_consistency
+#print axioms FeedbackChannel.WestJudgmentAdmission.counterexample_incomplete_asymmetric_masking
+#print axioms FeedbackChannel.WestJudgmentAdmission.brier_human_disagreement_decomposition
+#print axioms FeedbackChannel.WestJudgmentAdmission.brier_strictly_minimized_at_human_dist
+#print axioms FeedbackChannel.WestJudgmentAdmission.brier_irreducible_floor_pos_on_disagreement
+#print axioms FeedbackChannel.WestJudgmentAdmission.dual_gate_non_compensating

@@ -289,3 +289,23 @@ Every theorem below is listed in `axioms_check.lean` with standard axioms only. 
 | CPF-02 | VP subset of VPBar | `FeedbackChannel.CPF02.vp_subset_vpbar`, `FeedbackChannel.CPF02.statement_vp_subset_vpbar` | FeedbackChannel/CPF02/Bridges.lean | full | Laurent notion only; no geometric-closure claim |
 | CPF-03 | approximate-inclusion transfer and its failed converse | `FeedbackChannel.CPF03.no_reverse_bound` | FeedbackChannel/CPF03.lean | full | logical countermodel only |
 | CPF-03 | pointwise vs uniform threshold | `FeedbackChannel.CPF03.no_uniform_threshold` | FeedbackChannel/CPF03.lean | full | with `pointwise_threshold` |
+
+## West Judgment Admission (`paper/west_judgment_admission.md`, WJA-01)
+
+Every theorem below is listed in `axioms_check.lean` with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). No empirical model run or confirmation claim is formalized.
+
+| Note | Claim | Lean theorem | File | Fidelity | Remarks |
+|---|---|---|---|---|---|
+| WJA-01 §2 | every complete binary root falls into exactly one of `{CC, WW, AA, BB}` | `FeedbackChannel.WestJudgmentAdmission.root_cell_partition` | FeedbackChannel/WestJudgmentAdmission.lean | full | arbitrary `N` and gold vector on `Fin N` |
+| WJA-01 §2 | total correct presentations = `2 nCC + nAA + nBB` | `FeedbackChannel.WestJudgmentAdmission.root_correct_count_eq` | FeedbackChannel/WestJudgmentAdmission.lean | full | summed from first principles over `Fin N` |
+| WJA-01 §2 | total slot-A/B predictions = `nCC + nWW + 2 nAA` / `+ 2 nBB` | `FeedbackChannel.WestJudgmentAdmission.root_slot_counts_eq` | FeedbackChannel/WestJudgmentAdmission.lean | full | summed from first principles over `Fin N` |
+| WJA-01 §2 | `A_row = B + (1 - C)/2`, `2 A_row - 1 = B - W`, `B = A_row - (1 - C)/2` | `FeedbackChannel.WestJudgmentAdmission.complete_pair_accuracy_identity` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational rates for all `N > 0` |
+| WJA-01 §2 | `p_A + p_B = 1`, `p_A - p_B = S_A - S_B`, `p_A = p_B ↔ nAA = nBB` | `FeedbackChannel.WestJudgmentAdmission.complete_pair_marginal_asymmetry` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational rates for all `N > 0` |
+| WJA-01 §2 | sharp bounds `max(0, 2A-1) ≤ B ≤ min(A, C)` and `\|2A-1\| ≤ C ≤ 1` | `FeedbackChannel.WestJudgmentAdmission.complete_pair_sharp_bounds` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational rates for all `N > 0` |
+| WJA-01 §2 | generalized identity with missing/abstaining/invalid roots | `FeedbackChannel.WestJudgmentAdmission.generalized_scheduled_accuracy_identity` | FeedbackChannel/WestJudgmentAdmission.lean | full | reduces to complete-pair identity via `generalized_reduces_to_complete` |
+| WJA-01 §3 | `N = 4` balanced 50/50 + 75% accuracy conceals 50% order dependence | `FeedbackChannel.WestJudgmentAdmission.counterexample_balanced_high_acc` | FeedbackChannel/WestJudgmentAdmission.lean | full | explicit `Fin 4` witness (`decide`) |
+| WJA-01 §3 | `N = 2` balanced 50/50 + 50% accuracy conceals 0% consistency | `FeedbackChannel.WestJudgmentAdmission.counterexample_balanced_zero_consistency` | FeedbackChannel/WestJudgmentAdmission.lean | full | explicit `Fin 2` witness (`decide`) |
+| WJA-01 §3 | incomplete swaps mask strictly one-sided sticky-B behind 50/50 A/B | `FeedbackChannel.WestJudgmentAdmission.counterexample_incomplete_asymmetric_masking` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational witness |
+| WJA-01 §4 | 3-class Brier human-disagreement decomposition `E[Brier(p, e_Y)] = Brier(p, q) + (1 - ∑ q_k²)` | `FeedbackChannel.WestJudgmentAdmission.brier_human_disagreement_decomposition` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational simplex `q₀ + q₁ + q₂ = 1` |
+| WJA-01 §4 | expected Brier strictly minimized at `p = q` with strictly positive floor on disagreement | `FeedbackChannel.WestJudgmentAdmission.brier_strictly_minimized_at_human_dist`, `FeedbackChannel.WestJudgmentAdmission.brier_irreducible_floor_pos_on_disagreement` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational simplex |
+| WJA-01 §6 | dual admission gate is non-compensating; balanced marginals do not imply positive consistency | `FeedbackChannel.WestJudgmentAdmission.dual_gate_non_compensating` | FeedbackChannel/WestJudgmentAdmission.lean | full | rational thresholds and witness |

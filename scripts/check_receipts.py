@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "west_judgment": ("scripts/verify_evaluation_west_judgment.py", "output/evaluation_west_judgment/wja01_v1.json", [], False),
     "cv02": ("scripts/verify_evaluation_cv02.py", "output/evaluation_cv/cv02.json", [], False),
     "scouting_value": ("scripts/verify_evaluation_scouting_value.py",
                        "output/evaluation_scouting_value/scout01_dev_v1.json", [], False),
