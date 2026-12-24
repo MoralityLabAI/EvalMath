@@ -6,6 +6,8 @@ publish for that gap to be bounded. Every result is exact arithmetic on declared
 evidence level, and is backed by a module, tests, a verifier that regenerates a receipt, and, where
 formalized, a Lean 4 proof. No model, judge or grader is run anywhere in this repository.
 
+New: [MAM-01 — Multi-objective maxima and assurance-aware evaluation](docs/multivariate_assurance_maxima.md) develops a non-compensatory construct-floor design, Pareto distinctions, a common-gradient ascent criterion and confirmation uncertainty. Proposed mathematical design note; no new empirical or machine-checked result.
+
 **Start with [`paper/feedback_channel_findings.md`](paper/feedback_channel_findings.md)**, the synthesis.
 It states each result, its evidence level and its Lean theorem, and lists what is open. A rendered copy
 of the notes is published at <https://moralitylabai.github.io/EvalMath/>.
