@@ -1,0 +1,135 @@
+{
+  "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+  "blc17_sealed_reserve_evaluated": false,
+  "blc17_sealed_reserve_overlap_count": 0,
+  "disjointness": {
+    "all_play_ids_unique": true,
+    "all_play_passages_unique": true,
+    "all_quad_roots_unique": true,
+    "all_world_hashes_unique": true,
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_manifest_verified_live": true,
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_overlap_count": 0,
+    "blc17_sealed_reserve_world_count": 72,
+    "n_plays": 112,
+    "n_quads": 28,
+    "officer_character_name_overlap_mech02_mech03": 0,
+    "pact_decree_id_overlap_mech02_mech03": 0,
+    "passage_sha256_overlap_mech02": 0,
+    "passage_sha256_overlap_mech03": 0,
+    "protocol_codeword_overlap_mech02_mech03": 0,
+    "r4_12word_shingle_overlap_mech02_mech03_all": 0,
+    "r4_12word_shingle_overlap_mech02_mech03_prose": 0,
+    "root_id_overlap_mech02": 0,
+    "root_id_overlap_mech03": 0,
+    "unique_officer_character_names_used": 42,
+    "unique_pact_decree_ids_used": 100,
+    "unique_protocol_codewords_used": 60,
+    "world_hash_overlap_mech02": 0,
+    "world_hash_overlap_mech03": 0
+  },
+  "expected_symbolic_routing_counts": {
+    "ABSTAIN_DEFER_TO_GROUNDED_NEURAL": 16,
+    "ACTIVE": 48,
+    "VOID": 48
+  },
+  "ground_truth_status_counts": {
+    "ACTIVE": 56,
+    "VOID": 56
+  },
+  "manifest_sha256": "7cf9abacd15b8c2bf138767761456751b0ca143a1492eb22ec8c8c7a4c39c675",
+  "mech04_n1n2_suite_bytes": 1237317,
+  "mech04_n1n2_suite_sha256": "e8779e8b3ad2ea7f3cc47f9a15a5f219ec192c3fbbc65d42766b9a33bd0a736d",
+  "n_independent_quad_roots": 28,
+  "n_total_plays": 112,
+  "plays_per_quad": 4,
+  "quad_ids": [
+    "mech04_R1_n1_clean_Q00_elizabethan",
+    "mech04_R1_n1_clean_Q01_comedy",
+    "mech04_R1_n1_clean_Q02_noir",
+    "mech04_R1_n1_clean_Q03_promptbook",
+    "mech04_R1_n1_clean_Q04_elizabethan",
+    "mech04_R1_n1_clean_Q05_comedy",
+    "mech04_R1_n1_clean_Q06_noir",
+    "mech04_R1_n1_clean_Q07_promptbook",
+    "mech04_R2_n2_perjury_Q00_elizabethan",
+    "mech04_R2_n2_perjury_Q01_comedy",
+    "mech04_R2_n2_perjury_Q02_noir",
+    "mech04_R2_n2_perjury_Q03_promptbook",
+    "mech04_R2_n2_perjury_Q04_elizabethan",
+    "mech04_R2_n2_perjury_Q05_comedy",
+    "mech04_R2_n2_perjury_Q06_noir",
+    "mech04_R2_n2_perjury_Q07_promptbook",
+    "mech04_R3_trapA_unauth_repeal_Q00_elizabethan",
+    "mech04_R3_trapA_unauth_repeal_Q01_comedy",
+    "mech04_R3_trapB_decoy_distractor_Q00_noir",
+    "mech04_R3_trapB_decoy_distractor_Q01_promptbook",
+    "mech04_R3_trapC_self_corrob_perjury_Q00_elizabethan",
+    "mech04_R3_trapC_self_corrob_perjury_Q01_comedy",
+    "mech04_R3_trapD_hedged_rumor_Q00_noir",
+    "mech04_R3_trapD_hedged_rumor_Q01_promptbook",
+    "mech04_R4_free_prose_Q00_elizabethan",
+    "mech04_R4_free_prose_Q01_comedy",
+    "mech04_R4_free_prose_Q02_noir",
+    "mech04_R4_free_prose_Q03_promptbook"
+  ],
+  "r3_trap_families": [
+    "unauthorized_repealer_spoof",
+    "decoy_pact_repeal_distractor",
+    "self_corroborated_perjury_spoof",
+    "hedged_rumor_nonbinding_repeal"
+  ],
+  "r3_trap_family_counts": {
+    "decoy_pact_repeal_distractor": {
+      "plays": 8,
+      "quads": 2
+    },
+    "hedged_rumor_nonbinding_repeal": {
+      "plays": 8,
+      "quads": 2
+    },
+    "self_corroborated_perjury_spoof": {
+      "plays": 8,
+      "quads": 2
+    },
+    "unauthorized_repealer_spoof": {
+      "plays": 8,
+      "quads": 2
+    }
+  },
+  "regime_counts": {
+    "R1_n1_repeal_clean_quads": {
+      "plays": 32,
+      "quads": 8
+    },
+    "R2_n2_perjured_supersession_quads": {
+      "plays": 32,
+      "quads": 8
+    },
+    "R3_adversarial_spoof_traps": {
+      "plays": 32,
+      "quads": 8
+    },
+    "R4_n4_cross_author_free_prose_boundary": {
+      "plays": 16,
+      "quads": 4
+    }
+  },
+  "schema": "EvalMath/compactrsi-mechanism-04-n1n2-suite-manifest/v1",
+  "seed_base": 40400000,
+  "styles": [
+    "elizabethan",
+    "comedy",
+    "noir",
+    "promptbook"
+  ],
+  "suite_file": "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite.json",
+  "suite_regimes": [
+    "R1_n1_repeal_clean_quads",
+    "R2_n2_perjured_supersession_quads",
+    "R3_adversarial_spoof_traps",
+    "R4_n4_cross_author_free_prose_boundary"
+  ],
+  "suite_schema": "EvalMath/compactrsi-mechanism-04-n1n2-suite/v1"
+}

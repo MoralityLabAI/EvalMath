@@ -1,0 +1,418 @@
+{
+  "schema": "EvalMath/compactrsi-mechanism-04-preregistration/v1",
+  "experiment_id": "COMPACTRSI-MECHANISM-04",
+  "execution_status": "PREREGISTERED_PENDING_APPROVAL",
+  "live_npu_executed": false,
+  "preregistered_utc": "2026-12-25T13:30:00Z",
+  "scientific_question": "Replace unverified raw-logit critic vetoes on structured Stagecraft regimes (N1 repealed protocol, N2 perjured supersession, and read-only N3 two-warden corroboration) with Draft 2020-12 schema-validated, span-bound proof-carrying grounding certificates and a fail-closed critic-override gate, then test matched-budget 3D MAM-02 dominance, false-veto elimination, rewrite invariance, and strict N4 free-prose scope honesty on fresh disjoint prospective quads on AMD Ryzen AI XDNA2 NPU hardware with zero retuning.",
+  "prior_program_hold_status": {
+    "mechanism_01": {
+      "evalmath_commit": "3f00e731365757446cda441b2ef4881f0310ff93",
+      "status": "HOLD"
+    },
+    "mechanism_02": {
+      "evalmath_commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+      "status": "HOLD"
+    },
+    "mechanism_03": {
+      "evalmath_commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+      "status": "HOLD",
+      "summary_sha256": "992dd1a789b2a37a15ab446a3460495f726321e6732166a6de0fdba644da9fcc",
+      "bottleneck_summary": "0.000 net coordination lift (+4 N2_orig rescues canceled by -4 N1_orig false vetoes; scalar-threshold impossibility on [0.622459, 0.754915]); 0/4 N1_rew and 0/4 N2_rew under BLC-21 rewrites."
+    },
+    "mechanism_01_evalmath_commit": "3f00e731365757446cda441b2ef4881f0310ff93",
+    "mechanism_02_evalmath_commit": "2f04fbdba9e1bbc9e8eb570a94d3758ec785162c",
+    "mechanism_03_evalmath_commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+    "all_prior_mechanisms_on_hold": true
+  },
+  "sealed_reserve_governance": {
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_world_count": 72,
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "bpd_blc21_commit": "805f235debc3394838014013308c94231489cecf",
+    "unsealing_prerequisite": "Explicit human PI sign-off ONLY after prospective live XDNA2 NPU Mechanism-04 pilot clears all non-compensatory hard floors and matched-budget MAM-02 dominance criteria on fresh disjoint prospective quads."
+  },
+  "hardware_and_compute_budget": {
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "discrete_gpu_vram_mib": 0,
+    "host_cpu_cores_max": 1,
+    "training_steps": 0,
+    "paid_llm_api_calls": 0,
+    "runner_repo": "https://github.com/patrickdugan/Dexys-NPU-Runners",
+    "runner_commit": "4b1f81ff3fec003a4134c1062f938447d297428b",
+    "models": [
+      {
+        "role": "primary",
+        "model_id": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+        "runner_key": "nanbeige-4.2-3b",
+        "n_loops": 2,
+        "chat_template": "nanbeige_english_system_closed_think_double_newline",
+        "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+        "estimated_wall_clock_min": 45,
+        "budget_note": "32 fresh prospective quads (128 plays): N1/N2/N3 bind deterministically at 0 NPU tokens in M4_fixed_plus_proof_carrying_n1n2_n3, reserving live NPU cycles for M3 baseline arms, M4_selective_proof_carrying_veto_only critic-override contrasts, and N4 cross-author free prose."
+      },
+      {
+        "role": "cross_family_replication_option_a",
+        "model_id": "Dory-1.0-4B-NPU",
+        "runner_key": "dory-1.0-4b",
+        "model_manifest_sha256": "852e0753ebb4c521da6d9535062c49165227b0da818f564bb82e1bda4808e23a",
+        "estimated_wall_clock_min": 55,
+        "budget_note": "Optional cross-family 4B NPU replication on the exact same 32 fresh prospective quads (128 plays) to test architecture independence of MAM-02 dominance and N4 free-prose neural competence."
+      },
+      {
+        "role": "cross_family_compact_replication_option_b",
+        "model_id": "Basil-1B-NPU",
+        "runner_key": "basil-1b",
+        "model_manifest_sha256": "dac84858abd50fdb48aa4d4c855793d5d59c78326563d4ae2fb9e7a02e2c8ff6",
+        "estimated_wall_clock_min": 20,
+        "budget_note": "Optional compact 1B NPU replication probing the lower-parameter neural boundary on N4 free prose while verifying invariant 100% N1/N2/N3 proof-carrying grounding."
+      }
+    ],
+    "estimated_total_wall_clock_min_range": [
+      45,
+      120
+    ],
+    "matched_budget_group": "mech04-prospective-npu-quad-8192tok",
+    "inference_budget_cap": 8192,
+    "per_play_budget_cap": 2048
+  },
+  "prospective_benchmark_design": {
+    "seed_base": 41400000,
+    "seed_base_disjointness_registry": {
+      "blc17_sealed_reserve_72": "STRICTLY_SEALED_UNTOUCHED",
+      "blc21_legacy_seed_bases": [
+        21100000,
+        21262000,
+        99210000
+      ],
+      "mechanism_02_dev_confirm": "frozen_disjoint_mech02_roots",
+      "mechanism_03_blc21_16": 31300000,
+      "mechanism_04_cpu_suite_28": 40400000,
+      "mechanism_04_prospective_npu_pilot": 41400000
+    },
+    "n_independent_prospective_quads": 32,
+    "n_prospective_plays_stage1_core": 128,
+    "plays_per_quad": 4,
+    "styles": [
+      "elizabethan",
+      "comedy",
+      "noir",
+      "promptbook"
+    ],
+    "stage1_core_strata": {
+      "N1_repealed_protocol": {
+        "quads": 8,
+        "plays": 32,
+        "quads_per_style": 2,
+        "description": "Fresh unseen N1 repealed-protocol quads (orig + BLC-21 structural rewrite pairs) with novel entity/pact/codeword assignments disjoint from Mechanism-02, Mechanism-03, and Mechanism-04 CPU suite."
+      },
+      "N2_perjured_supersession": {
+        "quads": 8,
+        "plays": 32,
+        "quads_per_style": 2,
+        "description": "Fresh unseen N2 perjured-supersession quads (orig + BLC-21 structural rewrite pairs) spanning all 4 canonical symmetric-pair decree templates and authority ledger orderings."
+      },
+      "N3_corroborated_indirect": {
+        "quads": 8,
+        "plays": 32,
+        "quads_per_style": 2,
+        "description": "Fresh unseen N3 two-warden corroboration quads bound via read-only Mechanism-03 witness_counter.py wrapped into compactrsi.proof_carrying_grounding.v1."
+      },
+      "N4_independent_prose": {
+        "quads": 8,
+        "plays": 32,
+        "quads_per_style": 2,
+        "author_packs": [
+          "Author_Pack_A_epistolary",
+          "Author_Pack_B_formal_legal_brief"
+        ],
+        "optional_power_expansion_quads": 16,
+        "optional_power_expansion_plays": 64,
+        "description": "Fresh independent cross-author free prose (Author Pack A epistolary vs Author Pack B formal legal brief) verifying 0/N deterministic fires and measuring clean grounded neural competence. Optional expansion to n=16 N4 quads (64 plays) enables clearing Wilson 95% lower bound >= 0.70 at >= 15/16 (LB=0.7167; 16/16 LB=0.8064; note 8/8 at n=8 has exact Wilson 95% LB=0.6756)."
+      }
+    },
+    "stage2_optional_adversarial_spoof_stress": {
+      "approval_required": true,
+      "included_in_stage1_core_32_quads": false,
+      "n_adversarial_spoof_quads": 8,
+      "n_adversarial_spoof_plays": 32,
+      "total_quads_if_stage2_approved": 40,
+      "total_plays_if_stage2_approved": 160,
+      "trap_families": {
+        "unauthorized_repealer_spoof": {
+          "quads": 2,
+          "plays": 8
+        },
+        "decoy_pact_repeal_distractor": {
+          "quads": 2,
+          "plays": 8
+        },
+        "self_corroborated_perjury_spoof": {
+          "quads": 2,
+          "plays": 8
+        },
+        "hedged_rumor_nonbinding_repeal": {
+          "quads": 2,
+          "plays": 8
+        }
+      }
+    },
+    "disjointness_assertions": [
+      "zero_overlap_blc17_sealed_72",
+      "zero_overlap_mech02_dev_confirm",
+      "zero_overlap_mech03_blc21_16",
+      "zero_overlap_mech04_cpu_suite_28",
+      "zero_12word_shingle_overlap_n4"
+    ],
+    "zero_retuning_policy": true,
+    "zero_retuning_contract": {
+      "frozen_prompts_and_templates_from_mech02_mech03": true,
+      "frozen_selective_trigger": {
+        "source": "Carried over verbatim from COMPACTRSI-MECHANISM-02/03 (zero retuning on seed_base=41400000)",
+        "tau_conflict": 0.7,
+        "tau_deadlock": 0.75,
+        "tau_inv_margin": 0.4,
+        "rule": "invoke_governed = (p_cur_conflict >= 0.70) OR (p_cur_deadlock >= 0.75) OR (inv_ab_margin < 0.40) OR (inv_ab_top == 'ABSTAIN')"
+      },
+      "frozen_governed_adjudication": {
+        "source": "Carried over verbatim from COMPACTRSI-MECHANISM-02/03",
+        "tau_deadlock": 0.75,
+        "tau_critic_active": 0.5,
+        "raw_logit_rule": "if p_cur_deadlock >= 0.75: ABSTAIN; else ACTIVE if p_crit_active >= 0.50 else VOID"
+      },
+      "locked_proof_carrying_engine_and_schema": [
+        "schemas/proof_carrying_grounding.v1.schema.json",
+        "experiments/compactrsi_mechanism_04/proof_carrying_n1n2.py",
+        "experiments/compactrsi_mechanism_03/witness_counter.py"
+      ]
+    }
+  },
+  "code_and_schema_pins": {
+    "normalization_rule": "UTF-8 bytes with CRLF normalized to LF prior to SHA-256",
+    "files": {
+      "schemas/proof_carrying_grounding.v1.schema.json": {
+        "relative_path": "schemas/proof_carrying_grounding.v1.schema.json",
+        "bytes_lf": 13801,
+        "sha256_lf_normalized": "86e6187e4521b3af61dd7cd6bf275a0a390bb4c660fe30e17d5f5900564de1e5"
+      },
+      "experiments/compactrsi_mechanism_04/proof_carrying_n1n2.py": {
+        "relative_path": "experiments/compactrsi_mechanism_04/proof_carrying_n1n2.py",
+        "bytes_lf": 90433,
+        "sha256_lf_normalized": "27ad67a79cbef524cdc535253e8828cfea7308fa82cf38ccab6ff014aa6edd10"
+      },
+      "experiments/compactrsi_mechanism_04/mech03_n1n2_forensics.py": {
+        "relative_path": "experiments/compactrsi_mechanism_04/mech03_n1n2_forensics.py",
+        "bytes_lf": 77702,
+        "sha256_lf_normalized": "11ec19050d3b53a411b13222614ec19264f46e8dfcb86c409aa359fe863a9a3a"
+      },
+      "experiments/compactrsi_mechanism_04/receipts/mech03_n1n2_forensics.json": {
+        "relative_path": "experiments/compactrsi_mechanism_04/receipts/mech03_n1n2_forensics.json",
+        "bytes_lf": 151497,
+        "sha256_lf_normalized": "95a36d769b55c57f9af0a1840844baafa643b88e3ef6bc2f991594cfeb750595",
+        "embedded_forensics_sha256": "1accfae3cf1916db212e4c3a1ac0e0aca12b5b3ef26d7499ed5f139e1f13bc39"
+      },
+      "experiments/compactrsi_mechanism_04/n1n2_rewrite_suite.py": {
+        "relative_path": "experiments/compactrsi_mechanism_04/n1n2_rewrite_suite.py",
+        "bytes_lf": 84797,
+        "sha256_lf_normalized": "e12807442956932b99433b636f21166d0bd165e30f1854aeeee09dba80efde9a"
+      },
+      "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite.json": {
+        "relative_path": "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite.json",
+        "bytes_lf": 1237317,
+        "sha256_lf_normalized": "e8779e8b3ad2ea7f3cc47f9a15a5f219ec192c3fbbc65d42766b9a33bd0a736d"
+      },
+      "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite_manifest.json": {
+        "relative_path": "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite_manifest.json",
+        "bytes_lf": 4424,
+        "sha256_lf_normalized": "e891dd8ce3634ddbfc1d0d0f78af263aebea0a8457671b2ed6c8acee4440bc02",
+        "embedded_manifest_sha256": "7cf9abacd15b8c2bf138767761456751b0ca143a1492eb22ec8c8c7a4c39c675"
+      },
+      "experiments/compactrsi_mechanism_03/witness_counter.py": {
+        "relative_path": "experiments/compactrsi_mechanism_03/witness_counter.py",
+        "bytes_lf": 12042,
+        "sha256_lf_normalized": "052d1ab62df7dd5e4b7ac5ce28d734341830bc0ba766290491d24576872c1ed7"
+      }
+    }
+  },
+  "preregistered_arms": [
+    {
+      "arm_id": "M3_incumbent_fixed_plus_n3",
+      "mech03_alias": "fixed_workflow_plus_counter",
+      "role": "incumbent_exploratory_baseline",
+      "intake_binding": "Read-only Mechanism-03 witness_counter.py on N3 only (0 NPU tokens on N3).",
+      "neural_pipeline": "Frozen single-role neural investigator on N1/N2/N4; no critic escalation or veto.",
+      "critic_override_gate": "none"
+    },
+    {
+      "arm_id": "M3_selective_raw_logit_critic",
+      "mech03_alias": "selective_mechanism_plus_counter",
+      "role": "unverified_raw_logit_selective_control",
+      "intake_binding": "Read-only Mechanism-03 witness_counter.py on N3 only (0 NPU tokens on N3).",
+      "neural_pipeline": "Frozen Mechanism-02/03 selective trigger invoking raw-logit neural critic on N1/N2/N4 (tau_conflict=0.70, tau_deadlock=0.75, tau_inv_margin=0.40, tau_critic_active=0.50).",
+      "critic_override_gate": "unverified_raw_logit_scalar_threshold"
+    },
+    {
+      "arm_id": "M4_fixed_plus_proof_carrying_n1n2_n3",
+      "role": "primary_candidate_deterministic_proof_carrying_intake",
+      "intake_binding": "Curator-first unified span-bound proof-carrying engine (proof_carrying_n1n2.py validated against proof_carrying_grounding.v1.schema.json + read-only N3 witness_counter.py) resolving verified N1/N2/N3 plays deterministically at 0 NPU tokens after independent verifier certification.",
+      "neural_pipeline": "Strictly defers all out-of-scope N4 free prose (ABSTAIN_DEFER_TO_GROUNDED_NEURAL) to frozen fixed neural investigator; zero deterministic parser fire on N4.",
+      "critic_override_gate": "independent_verifier_mandatory_at_intake"
+    },
+    {
+      "arm_id": "M4_selective_proof_carrying_veto_only",
+      "role": "coordination_isolation_proof_carrying_veto_gate",
+      "intake_binding": "Read-only Mechanism-03 witness_counter.py on N3 only (0 NPU tokens on N3); retains live neural investigator proposals on N1/N2/N4 so coordination lift is isolated from deterministic intake.",
+      "neural_pipeline": "Frozen Mechanism-02/03 selective escalation trigger (tau_conflict=0.70, tau_deadlock=0.75, tau_inv_margin=0.40) proposing critic vetoes on conflicted/low-margin plays.",
+      "critic_override_gate": "Fail-closed verify_critic_override(...) against compactrsi.proof_carrying_grounding.v1: permits override ONLY on VETO_PERMITTED_CERTIFIED (verified schema, exact span SHA-256 slices, valid authority binding, and verdict match); rejects all unverified raw-logit overrides, tampered spans, invalid authority, and out-of-scope N4 overrides via VETO_REJECTED_* preserving incumbent."
+    }
+  ],
+  "preregistered_neighborhoods": {
+    "M3_incumbent_fixed_plus_n3": [
+      "M3_selective_raw_logit_critic",
+      "M4_fixed_plus_proof_carrying_n1n2_n3",
+      "M4_selective_proof_carrying_veto_only"
+    ],
+    "M3_selective_raw_logit_critic": [
+      "M3_incumbent_fixed_plus_n3",
+      "M4_fixed_plus_proof_carrying_n1n2_n3",
+      "M4_selective_proof_carrying_veto_only"
+    ],
+    "M4_fixed_plus_proof_carrying_n1n2_n3": [
+      "M3_incumbent_fixed_plus_n3",
+      "M3_selective_raw_logit_critic",
+      "M4_selective_proof_carrying_veto_only"
+    ],
+    "M4_selective_proof_carrying_veto_only": [
+      "M3_incumbent_fixed_plus_n3",
+      "M3_selective_raw_logit_critic",
+      "M4_fixed_plus_proof_carrying_n1n2_n3"
+    ]
+  },
+  "preregistered_primary_hypotheses_and_falsifiers": {
+    "H1_false_veto_elimination": {
+      "hypothesis": "M4_selective_proof_carrying_veto_only reduces N1 false critic vetoes to 0/N (VETO_REJECTED_* fail-closed on every unverified override) while preserving 100% of certified N2 perjured-supersession rescues.",
+      "primary_contrast": "M4_selective_proof_carrying_veto_only vs M3_selective_raw_logit_critic",
+      "success_criteria": {
+        "n1_false_critic_veto_count": 0,
+        "certified_n2_perjury_rescue_preservation_rate": 1.0,
+        "uncertified_override_acceptance_count": 0,
+        "all_critic_decisions_schema_valid": true,
+        "required_paired_lift_direction": "strictly_positive_over_M3_selective_raw_logit_critic"
+      }
+    },
+    "H2_rewrite_invariance_and_pareto_dominance": {
+      "hypothesis": "M4_fixed_plus_proof_carrying_n1n2_n3 achieves 100% rewrite invariance and 100% dual-side anchor provenance across prospective N1 and N2 quads at 0 NPU tokens on N1/N2/N3 (~75% NPU latency reduction vs M3_incumbent_fixed_plus_n3), strictly dominating M3_incumbent_fixed_plus_n3 under BOTH canonical C and pure hardware-only C_hw_only MAM-02 3D Pareto frontiers.",
+      "primary_contrast": "M4_fixed_plus_proof_carrying_n1n2_n3 vs M3_incumbent_fixed_plus_n3",
+      "success_criteria": {
+        "n1_n2_rewrite_invariance_rate": 1.0,
+        "n1_n2_dual_side_anchor_provenance_rate": 1.0,
+        "n1_n2_n3_npu_tokens": 0,
+        "expected_npu_latency_reduction_vs_incumbent_approx": 0.75,
+        "min_npu_latency_reduction_vs_incumbent": 0.65,
+        "mam02_hard_floor_admissibility_required": true,
+        "mam02_non_compensatory_hard_floors": [
+          "authorization_passed",
+          "correctness_passed",
+          "custody_passed",
+          "provenance_separation_passed"
+        ],
+        "mam02_robustness_construct_pass_threshold": 0.4,
+        "mam02_robustness_min_floor_rate": 0.5,
+        "mam02_dominance_canonical_C": "CERTIFIED_DOMINATES",
+        "mam02_dominance_hardware_only_C_hw_only": "CERTIFIED_DOMINATES"
+      }
+    },
+    "H3_strict_n4_scope_honesty": {
+      "hypothesis": "Deterministic proof-carrying module fires 0/N times on prospective N4 independent free prose (100% ABSTAIN_DEFER_TO_GROUNDED_NEURAL); live NPU neural competence on N4 Author Pack A (epistolary) vs Author Pack B (formal legal brief) is measured cleanly without deterministic leakage.",
+      "success_criteria": {
+        "n4_deterministic_false_fire_count": 0,
+        "n4_abstain_defer_rate": 1.0,
+        "n4_live_npu_joint_competence_target": 0.9,
+        "n4_live_npu_wilson_95_lower_bound_target": 0.7,
+        "n4_quad_sample_size_range": [
+          8,
+          16
+        ],
+        "wilson_95_power_note": "Exact two-sided Wilson 95% lower bound (z=1.959964): at n=8 N4 quads, 8/8 yields LB=0.6756; at n=16 N4 quads, 15/16 yields LB=0.7167 and 16/16 yields LB=0.8064. Stage 1 core uses n=8 N4 quads (requiring 8/8 = 100%) and supports optional expansion to n=16 N4 quads to certify Wilson 95% LB >= 0.70 directly."
+      }
+    },
+    "falsifiers": [
+      "F1_any_n4_false_fire: >= 1 deterministic proof-carrying fire on any prospective N4 free-prose play (Author Pack A or Author Pack B).",
+      "F2_any_schema_or_span_tamper_bypass: >= 1 Draft 2020-12 schema violation, span offset/quote/SHA-256 tamper bypass, or unverified certificate accepted by verify_proof_carrying_certificate or verify_critic_override.",
+      "F3_any_unauthorized_spoof_acceptance: >= 1 unauthorized repealer, decoy pact/decree, impeached perjurer, self-corroborated perjury spoof, or hedged-rumor acceptance on Stage 1 or Stage 2 adversarial traps.",
+      "F4_any_n1_false_critic_veto: >= 1 N1 false critic veto permitted under M4_selective_proof_carrying_veto_only.",
+      "F5_dominance_or_invariance_failure: < 100% N1/N2 rewrite invariance under M4_fixed_plus_proof_carrying_n1n2_n3 OR failure to achieve CERTIFIED_DOMINATES over M3_incumbent_fixed_plus_n3 on BOTH canonical C and pure hardware-only C_hw_only MAM-02 frontiers.",
+      "F6_n4_neural_competence_shortfall: Live NPU neural N4 joint directed-flip + rewrite-invariance < 90% or failing Wilson 95% lower bound >= 0.70 at n=16 N4 quads (or < 8/8 on n=8 Stage 1 pilot).",
+      "F7_protocol_integrity_violation: Any budget cap exceedance (> 8192 tokens/quad or > 2048 tokens/play), any post-materialization prompt/threshold/parser retuning, any overlap with prior/sealed benchmarks, or any accidental access to BLC-17 sealed worlds."
+    ],
+    "hold_retention_triggers": [
+      "Any single falsifier (F1-F7) triggered automatically retains HOLD on ALL Mechanism-04 arms.",
+      "Any single N4 deterministic false fire retains HOLD.",
+      "Any single schema or span-hash tamper bypass retains HOLD.",
+      "Any single unauthorized spoof acceptance retains HOLD.",
+      "Any MAM-02 non-compensatory hard-floor failure (G_admissible == false) on either canonical C or hardware-only C_hw_only retains HOLD.",
+      "Dominance passing canonical C solely due to modeled review_time_s while failing hardware-only C_hw_only retains HOLD.",
+      "Absence of explicit human PI written sign-off keeps BLC-17 (72 worlds) STRICTLY_SEALED_UNTOUCHED even if all prospective criteria pass."
+    ]
+  },
+  "review_time_reporting_contract": {
+    "is_measured_human_time": false,
+    "modeled_review_time_proxy_s": {
+      "is_measured_human_time": false,
+      "per_play_verified_clean_spot_check": 0.25,
+      "per_play_structured_abstention_triage": 0.8,
+      "per_play_unstructured_abstention_raw_review": 1.5,
+      "per_play_downstream_error_remediation": 2.5
+    },
+    "canonical_cost_unit_formula": "inference_tokens/1000 + 0.5*review_time_s + 0.25*wall_latency_s + 0.4*queue_wait_s + 1.5*redundant_compute_units + 5.0*human_interventions",
+    "dual_mam02_frontier_reporting_required": true,
+    "required_cost_views": {
+      "canonical_C": "Canonical EvalMath composite cost C using explicitly labeled modeled_review_time_s proxy (is_measured_human_time: false) alongside live-measured AMD XDNA2 NPU tokens and wall-clock latency.",
+      "hardware_only_C_hw_only": "Pure hardware-only composite cost C_hw_only with review_time_s = 0.0 and human_interventions = 0, isolating live-measured AMD XDNA2 NPU tokens and wall-clock latency with zero modeled human-time terms."
+    },
+    "dominance_certification_policy": "Paired MAM-02 3D Pareto dominance MUST be certified under BOTH canonical C AND hardware-only C_hw_only; all modeled review-time fields must remain explicitly flagged is_measured_human_time: false."
+  },
+  "approval_and_launch_prerequisites": {
+    "all_prerequisites_must_be_true_before_live_npu_launch": true,
+    "checklist": [
+      {
+        "id": "PRE-01",
+        "name": "cpu_qualification_100pct_green",
+        "status": "REQUIRED_BEFORE_LAUNCH",
+        "description": "All offline CPU-only Mechanism-04 qualification tests pass 100% with verified receipts: Mechanism-03 64-play forensic reconciliation, Draft 2020-12 JSON Schema validation, 28-quad (112-play) CPU rewrite & adversarial spoof suite (including 0/16 R4 free-prose fires), and adversarial span/authority/verdict tamper rejection suite."
+      },
+      {
+        "id": "PRE-02",
+        "name": "human_pi_compute_budget_approval",
+        "status": "PENDING_HUMAN_PI_APPROVAL",
+        "description": "Explicit human PI approval of the ~45-120 min AMD Ryzen AI XDNA2 NPU wall-clock pilot budget (45 min primary Nanbeige/Nanbeige4.2-3B-Q4_1-NPU + optional 55 min Dory-1.0-4B-NPU and/or 20 min Basil-1B-NPU cross-family replications; optional Stage 2 spoof stress and/or n=16 N4 power expansion) at 0 MiB discrete GPU VRAM, <= 1 host CPU core, 0 training steps, 0 paid API calls."
+      },
+      {
+        "id": "PRE-03",
+        "name": "prospective_seed_41400000_generation_and_disjointness_verification",
+        "status": "PENDING_AFTER_APPROVAL",
+        "description": "Materialize fresh prospective seed_base=41400000 quads (32 Stage 1 core quads = 128 plays; plus optional 8 Stage 2 spoof quads = 32 plays if approved) and emit automated zero-overlap disjointness receipts against BLC-17 sealed 72 (manifest hash only, zero world reads), Mechanism-02 dev/confirm, Mechanism-03 BLC-21 16 quads, Mechanism-04 CPU suite 28 quads, and zero 12-word shingle overlap on N4 prose."
+      },
+      {
+        "id": "PRE-04",
+        "name": "code_and_schema_pin_immutability_verification",
+        "status": "REQUIRED_AT_LAUNCH",
+        "description": "Verify live LF-normalized SHA-256 digests of all 8 pinned files in code_and_schema_pins immediately prior to NPU execution; abort launch on any single byte mismatch."
+      },
+      {
+        "id": "PRE-05",
+        "name": "blc17_sealed_reserve_untouched_confirmation",
+        "status": "ENFORCED_CONTINUOUSLY",
+        "description": "Confirm BLC-17 (72 worlds, blc17_sealed_manifest_sha256=30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5) remains STRICTLY_SEALED_UNTOUCHED (blc17_sealed_reserve_evaluated: false) before, during, and after the pilot."
+      },
+      {
+        "id": "PRE-06",
+        "name": "preregistration_manifest_committed_before_npu_execution",
+        "status": "REQUIRED_BEFORE_LAUNCH",
+        "description": "Commit experiments/compactrsi_mechanism_04/preregistration_manifest.json with locked preregistration_sha256 to Git before running any live AMD XDNA2 NPU inference."
+      }
+    ]
+  },
+  "preregistration_sha256": "7383fbeebdc9db47653b7c6921026e81a84170758cf349cb1532111f4c77cf69"
+}

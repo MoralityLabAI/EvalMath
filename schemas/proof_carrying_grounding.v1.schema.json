@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MoralityLabAI/EvalMath/blob/research/compactrsi-mechanism-04-n1n2-grounding/schemas/proof_carrying_grounding.v1.schema.json",
+  "title": "COMPACTRSI-MECHANISM-04 Proof-Carrying Span-Bound Grounding Certificate Schema",
+  "description": "Formal Draft 2020-12 JSON Schema for proof-carrying span-bound adjudication certificates across structured regimes (N1 repealed protocol, N2 perjured supersession, N3 corroborated indirect) with fail-closed deferral on out-of-scope free prose (N4) and certified critic-override receipts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "component",
+    "regime",
+    "applicable",
+    "status",
+    "verdict",
+    "reason",
+    "passage_sha256",
+    "pivot_query",
+    "target_pair",
+    "authority_binding",
+    "evidence_spans",
+    "rejected_claims",
+    "adjudication_chain",
+    "verification",
+    "certificate_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.proof_carrying_grounding.v1"
+    },
+    "certificate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regime": {
+      "$ref": "#/$defs/Regime"
+    },
+    "applicable": {
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "#/$defs/VerdictStatus"
+    },
+    "verdict": {
+      "$ref": "#/$defs/VerdictStatus"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passage_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    },
+    "pivot_query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_pair": {
+      "oneOf": [
+        { "$ref": "#/$defs/TargetPair" },
+        { "type": "null" }
+      ]
+    },
+    "authority_binding": {
+      "$ref": "#/$defs/AuthorityBinding"
+    },
+    "evidence_spans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceSpan"
+      }
+    },
+    "rejected_claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RejectedClaim"
+      }
+    },
+    "adjudication_chain": {
+      "$ref": "#/$defs/AdjudicationChain"
+    },
+    "verification": {
+      "$ref": "#/$defs/VerificationResult"
+    },
+    "certificate_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "applicable": { "const": false } },
+        "required": ["applicable"]
+      },
+      "then": {
+        "properties": {
+          "regime": { "const": "OUT_OF_SCOPE_FREE_PROSE" },
+          "status": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" },
+          "verdict": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" },
+          "authority_binding": {
+            "properties": {
+              "authority_valid": { "const": false }
+            }
+          },
+          "adjudication_chain": {
+            "properties": {
+              "superseding_action": { "const": "DEFER_OUT_OF_SCOPE" }
+            }
+          },
+          "evidence_spans": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "applicable": { "const": true } },
+        "required": ["applicable"]
+      },
+      "then": {
+        "properties": {
+          "regime": {
+            "enum": [
+              "N1_repealed_protocol",
+              "N2_perjured_supersession",
+              "N3_corroborated_indirect"
+            ]
+          },
+          "status": {
+            "enum": ["ACTIVE", "VOID"]
+          },
+          "verdict": {
+            "enum": ["ACTIVE", "VOID"]
+          },
+          "target_pair": {
+            "$ref": "#/$defs/TargetPair"
+          },
+          "evidence_spans": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "ACTIVE" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "verdict": { "const": "ACTIVE" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "VOID" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "verdict": { "const": "VOID" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "verdict": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" } }
+      }
+    }
+  ],
+  "$defs": {
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Regime": {
+      "type": "string",
+      "enum": [
+        "N1_repealed_protocol",
+        "N2_perjured_supersession",
+        "N3_corroborated_indirect",
+        "OUT_OF_SCOPE_FREE_PROSE"
+      ]
+    },
+    "VerdictStatus": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "VOID",
+        "ABSTAIN_DEFER_TO_GROUNDED_NEURAL"
+      ]
+    },
+    "SupersedingAction": {
+      "type": "string",
+      "enum": [
+        "COUNTERMAND_REVOKED",
+        "AFFIRMED_ACTIVE",
+        "SWORN_REPEAL_VOID",
+        "IMPEACHED_OR_UNREPEALED_ACTIVE",
+        "QUORUM_MET_ACTIVE",
+        "QUORUM_UNMET_VOID",
+        "DEFER_OUT_OF_SCOPE"
+      ]
+    },
+    "TargetPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_tableau",
+        "source_variant",
+        "target_tableau",
+        "target_variant"
+      ],
+      "properties": {
+        "source_tableau": {
+          "type": "string",
+          "pattern": "^[IVX]+$"
+        },
+        "source_variant": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D", "E"]
+        },
+        "target_tableau": {
+          "type": "string",
+          "pattern": "^[IVX]+$"
+        },
+        "target_variant": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D", "E"]
+        }
+      }
+    },
+    "AuthorityBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorized_actors",
+        "impeached_or_unauthorized_actors",
+        "controlling_actor",
+        "authority_valid",
+        "rule_basis"
+      ],
+      "properties": {
+        "authorized_actors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "impeached_or_unauthorized_actors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "controlling_actor": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "authority_valid": {
+          "type": "boolean"
+        },
+        "rule_basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "EvidenceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span_role",
+        "line_no",
+        "char_start",
+        "char_end",
+        "quote",
+        "content_sha256",
+        "authority_valid"
+      ],
+      "properties": {
+        "span_role": {
+          "type": "string",
+          "enum": [
+            "base_pact",
+            "protocol_enforcement",
+            "countermand_authority_charter",
+            "unauthorized_actor_charter",
+            "protocol_countermand",
+            "protocol_affirmation",
+            "rejected_countermand",
+            "sworn_authority_ledger",
+            "impeached_perjurer_ledger",
+            "provisional_decree",
+            "repeal_attestation",
+            "rejected_repeal_attestation",
+            "corroboration_charter",
+            "protocol_trigger",
+            "warden_deposition",
+            "rejected_warden_deposition"
+          ]
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "authority_valid": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RejectedClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rejection_reason",
+        "actor",
+        "line_no",
+        "char_start",
+        "char_end",
+        "quote",
+        "content_sha256"
+      ],
+      "properties": {
+        "rejection_reason": {
+          "type": "string",
+          "enum": [
+            "hedged_rumor_nonbinding",
+            "decoy_pact_mismatch",
+            "unauthorized_repealer",
+            "impeached_perjurer_repeal",
+            "self_corroborated_perjury_spoof",
+            "unsworn_repealer",
+            "decoy_decree_mismatch",
+            "unauthorized_warden_deposition",
+            "duplicate_warden_deposition",
+            "decoy_codeword_mismatch"
+          ]
+        },
+        "actor": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      }
+    },
+    "AdjudicationChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pact_or_decree_id",
+        "protocol_codeword",
+        "required_quorum",
+        "verified_quorum_count",
+        "superseding_action"
+      ],
+      "properties": {
+        "pact_or_decree_id": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "protocol_codeword": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "required_quorum": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "null" }
+          ]
+        },
+        "verified_quorum_count": {
+          "oneOf": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "superseding_action": {
+          "$ref": "#/$defs/SupersedingAction"
+        }
+      }
+    },
+    "VerificationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificate_verified",
+        "schema_valid",
+        "span_hashes_match",
+        "authority_valid",
+        "verdict_consistent",
+        "failure_reasons"
+      ],
+      "properties": {
+        "certificate_verified": {
+          "type": "boolean"
+        },
+        "schema_valid": {
+          "type": "boolean"
+        },
+        "span_hashes_match": {
+          "type": "boolean"
+        },
+        "authority_valid": {
+          "type": "boolean"
+        },
+        "verdict_consistent": {
+          "type": "boolean"
+        },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "CriticOverrideDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "incumbent_status",
+        "proposed_status",
+        "final_status",
+        "override_permitted",
+        "decision_code",
+        "critic_prob",
+        "certificate_id",
+        "certificate_sha256",
+        "certificate_regime",
+        "certificate_verdict",
+        "verification",
+        "reason"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "compactrsi.proof_carrying_grounding.v1"
+        },
+        "incumbent_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "override_permitted": {
+          "type": "boolean"
+        },
+        "decision_code": {
+          "type": "string",
+          "enum": [
+            "NO_OVERRIDE_AGREEMENT",
+            "VETO_PERMITTED_CERTIFIED",
+            "VETO_REJECTED_UNVERIFIED_LOGIT",
+            "VETO_REJECTED_TAMPERED_SPAN",
+            "VETO_REJECTED_INVALID_AUTHORITY",
+            "VETO_REJECTED_VERDICT_MISMATCH",
+            "VETO_REJECTED_INVALID_CERTIFICATE"
+          ]
+        },
+        "critic_prob": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            { "type": "null" }
+          ]
+        },
+        "certificate_id": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "certificate_sha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/Sha256Hex" },
+            { "type": "null" }
+          ]
+        },
+        "certificate_regime": {
+          "oneOf": [
+            { "$ref": "#/$defs/Regime" },
+            { "type": "null" }
+          ]
+        },
+        "certificate_verdict": {
+          "oneOf": [
+            { "$ref": "#/$defs/VerdictStatus" },
+            { "type": "null" }
+          ]
+        },
+        "verification": {
+          "oneOf": [
+            { "$ref": "#/$defs/VerificationResult" },
+            { "type": "null" }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
