@@ -1,0 +1,65 @@
+{
+  "program": "COMPACTRSI-MECHANISM-01",
+  "shared_schema_version": "compactrsi.mechanism_01.v1",
+  "upstream_pins": {
+    "dickerson_essay": "https://jpdickerson.com/blog/predictions-for-2027/",
+    "evalmath_mam02": "https://github.com/MoralityLabAI/EvalMath/blob/dc5a0d28b731c2d25cfff02d5b08ec0062767577/docs/multivariate_assurance_maxima.md",
+    "datagoblin_rrf01": "https://github.com/MoralityLabAI/DataGoblin/commit/a7d8395ffbaed608a4c3b43e4904c8245cf0eaf3",
+    "datagoblin_west_annotation": "https://github.com/MoralityLabAI/DataGoblin/tree/86913f83b3ead09d79429e344fef9186beb2cd84/papers/pretraining/data_annotation_west_02",
+    "hybridtrmldt_constellationbench_base": "https://github.com/MoralityLabAI/HybridTRMLDT/tree/dd85321b509fd3336ad6542ac698781a1ee7426b/environments/LoopedModelConstellationBench",
+    "hybridtrmldt_constellationbench_pkg_commit": "https://github.com/MoralityLabAI/HybridTRMLDT/commit/93ce6ba9a65390d0c742d2e0eb011bbf38da1798"
+  },
+  "branches": {
+    "north_constellationbench": {
+      "repo": "MoralityLabAI/HybridTRMLDT",
+      "branch": "research/compactrsi-mechanism-01-north",
+      "commit": "0a0e4948adcea74a9e7a610c9e127864b431a140",
+      "uris": {
+        "mechanism_party": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/looped_model_constellation_bench/mechanism_party.py",
+        "storyworld_tasks": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/looped_model_constellation_bench/storyworld_tasks.py",
+        "design_note": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/MECHANISM_DESIGN.md",
+        "fixtures_manifest": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_01/manifest.json",
+        "dev_bundles": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_01/dev_bundles.jsonl",
+        "confirm_bundles": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_01/confirm_bundles.jsonl",
+        "tests": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/tests/test_mechanism_party.py"
+      }
+    },
+    "west_annotationbench": {
+      "repo": "MoralityLabAI/DataGoblin",
+      "branch": "research/compactrsi-mechanism-01-west",
+      "commit": "cba95feb92382750c5a49733042e7eed6cb286ab",
+      "uris": {
+        "preference_provenance": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/src/datagoblin/datasets/preference_provenance.py",
+        "design_note": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/docs/annotation_preference_provenance.md",
+        "fixtures_manifest": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/fixtures/compactrsi_mechanism_01/manifest.json",
+        "dev_bundles": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/fixtures/compactrsi_mechanism_01/west_dev_bundles.jsonl",
+        "confirm_bundles": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/fixtures/compactrsi_mechanism_01/west_confirm_bundles.jsonl",
+        "swap_pairs_audit": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/fixtures/compactrsi_mechanism_01/west_swap_pairs_audit.json",
+        "tests": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/tests/test_preference_provenance.py"
+      }
+    },
+    "evalmath_and_pi_integration": {
+      "repo": "MoralityLabAI/EvalMath",
+      "branch": "research/compactrsi-mechanism-01-evalmath",
+      "commit_note": "See git HEAD of research/compactrsi-mechanism-01-evalmath",
+      "relative_paths": {
+        "shared_schema": "schemas/compactrsi_mechanism_01.schema.json",
+        "mechanism_contract": "src/spiral_ln/mechanism_contract.py",
+        "team_utility_evaluator": "src/spiral_ln/evaluation_team_utility.py",
+        "mam02_team_utility_note": "docs/mam02_team_utility.md",
+        "unified_research_note": "docs/compactrsi_mechanism_01.md",
+        "counterexamples_manifest": "fixtures/compactrsi_mechanism_01/manifest.json",
+        "counterexamples_bundles": "fixtures/compactrsi_mechanism_01/counterexamples_bundles.jsonl",
+        "counterexamples_audit": "fixtures/compactrsi_mechanism_01/counterexamples_audit.json",
+        "pilot_runner": "experiments/compactrsi_mechanism_01/run_pilot.py",
+        "pilot_summary": "experiments/compactrsi_mechanism_01/pilot_summary.json",
+        "pilot_manifest": "experiments/compactrsi_mechanism_01/pilot_manifest.json",
+        "tests": [
+          "tests/test_mechanism_contract.py",
+          "tests/test_evaluation_team_utility.py",
+          "tests/test_compactrsi_mechanism_01_pilot.py"
+        ]
+      }
+    }
+  }
+}

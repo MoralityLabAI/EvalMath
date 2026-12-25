@@ -1,0 +1,41 @@
+{
+  "bundle_count": 8,
+  "bundle_schema_version": "compactrsi.mechanism_01.v1",
+  "counterexample_ids": [
+    "queue_drowning_100x_proposer",
+    "silent_agent_truce_misalignment",
+    "model_default_consensus_override",
+    "redundant_budget_starvation"
+  ],
+  "files": [
+    {
+      "bytes": 51051,
+      "path": "fixtures/compactrsi_mechanism_01/counterexamples_bundles.jsonl",
+      "record_count": 8,
+      "sha256": "bbc5f0ca0a2657d4df31d1f1b69ee469e1d979a53ad28edafe7f459eab3c96b5"
+    },
+    {
+      "bytes": 38725,
+      "path": "fixtures/compactrsi_mechanism_01/counterexamples_audit.json",
+      "sha256": "c3a635d9dd1d2dbdbcf0b059e378e061e2476f6b446e0dc34462f0637b7359ea"
+    },
+    {
+      "bytes": 15206,
+      "path": "schemas/compactrsi_mechanism_01.schema.json",
+      "sha256": "4d784b16d62860a1f9e789aa6b2f20d39b7969de00b0201f3d807945d1cca501"
+    },
+    {
+      "bytes": 18179,
+      "path": "src/spiral_ln/mechanism_contract.py",
+      "sha256": "b1c79a15952e0a748bf6ba5bf9abf8f64cbbb8ff2603d6375e63378e2b877586"
+    },
+    {
+      "bytes": 157201,
+      "path": "src/spiral_ln/evaluation_team_utility.py",
+      "sha256": "d78afc001b64a63ff43442b10f4d5c8efeafa06be887fcc5e3e221ab7362431e"
+    }
+  ],
+  "manifest_sha256": "c3e8a2312073b967dbcf3953be617d68b0cc2ffc09182b2e8b7764914e250a15",
+  "schema": "EvalMath/fixture-manifest/v1",
+  "source_commit": "dc5a0d28b731c2d25cfff02d5b08ec0062767577"
+}

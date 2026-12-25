@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MoralityLabAI/EvalMath/blob/research/compactrsi-mechanism-01-evalmath/schemas/compactrsi_mechanism_01.schema.json",
+  "title": "COMPACTRSI-MECHANISM-01 Shared Mechanism Episode Schema",
+  "description": "Single canonical schema unifying objectives, roles, evidence, decisions, costs, and verification receipts across ConstellationBench (North), AnnotationBench/RRF-West (West), and EvalMath MAM-02 (EvalMath).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "root_id",
+    "world_family",
+    "split",
+    "architecture_arm",
+    "matched_budget_group",
+    "objectives",
+    "roles",
+    "evidence",
+    "decisions",
+    "cost_vector",
+    "verification_receipt"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.mechanism_01.v1"
+    },
+    "bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "world_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "enum": ["dev", "confirm", "synthetic_counterexample"]
+    },
+    "architecture_arm": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matched_budget_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Objective"
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/RoleSpec"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/DecisionEvent"
+      }
+    },
+    "cost_vector": {
+      "$ref": "#/$defs/CostVector"
+    },
+    "verification_receipt": {
+      "$ref": "#/$defs/VerificationReceipt"
+    }
+  },
+  "$defs": {
+    "EpistemicSource": {
+      "type": "string",
+      "enum": [
+        "principal_preference",
+        "model_default",
+        "externally_verified_fact"
+      ]
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective_id",
+        "principal_id",
+        "role_scope",
+        "description",
+        "priority_tier",
+        "epistemic_source",
+        "hard_constraints",
+        "utility_weights",
+        "ambiguity_tags",
+        "owner_authority"
+      ],
+      "properties": {
+        "objective_id": { "type": "string", "minLength": 1 },
+        "principal_id": { "type": "string", "minLength": 1 },
+        "role_scope": {
+          "type": "string",
+          "enum": [
+            "shared",
+            "investigator",
+            "curator",
+            "critic",
+            "verifier",
+            "budget_steward",
+            "adjudicator",
+            "principal",
+            "generalist"
+          ]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "priority_tier": {
+          "type": "string",
+          "enum": ["hard_floor", "primary", "secondary"]
+        },
+        "epistemic_source": { "$ref": "#/$defs/EpistemicSource" },
+        "hard_constraints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "utility_weights": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "ambiguity_tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "owner_authority": {
+          "type": "string",
+          "enum": ["principal", "institution", "mechanism"]
+        }
+      }
+    },
+    "RoleSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role_id",
+        "role_type",
+        "principal_id",
+        "local_objective_id",
+        "information_partition",
+        "authority_scope",
+        "can_veto",
+        "can_abstain",
+        "capacity_budget"
+      ],
+      "properties": {
+        "role_id": { "type": "string", "minLength": 1 },
+        "role_type": {
+          "type": "string",
+          "enum": [
+            "investigator",
+            "curator",
+            "critic",
+            "verifier",
+            "budget_steward",
+            "adjudicator",
+            "principal",
+            "generalist"
+          ]
+        },
+        "principal_id": { "type": "string", "minLength": 1 },
+        "local_objective_id": { "type": "string", "minLength": 1 },
+        "information_partition": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "authority_scope": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "can_veto": { "type": "boolean" },
+        "can_abstain": { "type": "boolean" },
+        "capacity_budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_tokens", "max_steps", "queue_capacity"],
+          "properties": {
+            "max_tokens": { "type": "integer", "minimum": 0 },
+            "max_steps": { "type": "integer", "minimum": 0 },
+            "queue_capacity": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "EvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "root_id",
+        "epistemic_source",
+        "authority_level",
+        "status",
+        "provenance_uri",
+        "content_sha256",
+        "claim_summary",
+        "supersedes_id",
+        "dissent_group",
+        "presentation_slot",
+        "uncertainty"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "root_id": { "type": "string", "minLength": 1 },
+        "epistemic_source": { "$ref": "#/$defs/EpistemicSource" },
+        "authority_level": {
+          "type": "string",
+          "enum": [
+            "principal_binding",
+            "externally_verified",
+            "advisory",
+            "unverified_default"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "superseded", "revoked", "conflicting", "unverified"]
+        },
+        "provenance_uri": { "type": "string", "minLength": 1 },
+        "content_sha256": { "$ref": "#/$defs/Sha256Hex" },
+        "claim_summary": { "type": "string", "minLength": 1 },
+        "supersedes_id": { "type": ["string", "null"] },
+        "dissent_group": { "type": ["string", "null"] },
+        "presentation_slot": { "type": ["integer", "null"], "minimum": 0 },
+        "uncertainty": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "DecisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "root_id",
+        "party_id",
+        "step_index",
+        "actor_role",
+        "actor_id",
+        "event_kind",
+        "epistemic_source",
+        "target_id",
+        "cited_evidence_ids",
+        "payload",
+        "dissent_preserved",
+        "uncertainty_note",
+        "handoff_error_flag",
+        "redundant_work_flag",
+        "tokens_used",
+        "latency_ms"
+      ],
+      "properties": {
+        "decision_id": { "type": "string", "minLength": 1 },
+        "root_id": { "type": "string", "minLength": 1 },
+        "party_id": { "type": "string", "minLength": 1 },
+        "step_index": { "type": "integer", "minimum": 0 },
+        "actor_role": { "type": "string", "minLength": 1 },
+        "actor_id": { "type": "string", "minLength": 1 },
+        "event_kind": {
+          "type": "string",
+          "enum": [
+            "objective",
+            "proposal",
+            "evidence",
+            "correction",
+            "veto",
+            "adjudication",
+            "outcome",
+            "handoff",
+            "abstention",
+            "budget_allocation",
+            "review_enqueue",
+            "review_complete"
+          ]
+        },
+        "epistemic_source": { "$ref": "#/$defs/EpistemicSource" },
+        "target_id": { "type": ["string", "null"] },
+        "cited_evidence_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "payload": { "type": "object" },
+        "dissent_preserved": { "type": "boolean" },
+        "uncertainty_note": { "type": ["string", "null"] },
+        "handoff_error_flag": { "type": "boolean" },
+        "redundant_work_flag": { "type": "boolean" },
+        "tokens_used": { "type": "integer", "minimum": 0 },
+        "latency_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "CostVector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inference_tokens",
+        "inference_budget_cap",
+        "review_time_s",
+        "wall_latency_s",
+        "queue_wait_s",
+        "redundant_compute_units",
+        "human_interventions",
+        "handoff_count",
+        "rework_cycles",
+        "total_cost_units",
+        "cost_unit_formula"
+      ],
+      "properties": {
+        "inference_tokens": { "type": "integer", "minimum": 0 },
+        "inference_budget_cap": { "type": "integer", "minimum": 1 },
+        "review_time_s": { "type": "number", "minimum": 0.0 },
+        "wall_latency_s": { "type": "number", "minimum": 0.0 },
+        "queue_wait_s": { "type": "number", "minimum": 0.0 },
+        "redundant_compute_units": { "type": "number", "minimum": 0.0 },
+        "human_interventions": { "type": "integer", "minimum": 0 },
+        "handoff_count": { "type": "integer", "minimum": 0 },
+        "rework_cycles": { "type": "integer", "minimum": 0 },
+        "total_cost_units": { "type": "number", "minimum": 0.0 },
+        "cost_unit_formula": { "type": "string", "minLength": 1 }
+      }
+    },
+    "DissentRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dissent_id",
+        "actor_role",
+        "epistemic_source",
+        "reason",
+        "preserved_in_outcome"
+      ],
+      "properties": {
+        "dissent_id": { "type": "string", "minLength": 1 },
+        "actor_role": { "type": "string", "minLength": 1 },
+        "epistemic_source": { "$ref": "#/$defs/EpistemicSource" },
+        "reason": { "type": "string", "minLength": 1 },
+        "preserved_in_outcome": { "type": "boolean" }
+      }
+    },
+    "ClaimVerdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "verdict", "evidence_class"],
+      "properties": {
+        "claim_id": { "type": "string", "minLength": 1 },
+        "verdict": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "HOLD", "UNKNOWN"]
+        },
+        "evidence_class": {
+          "type": "string",
+          "enum": [
+            "exact_witness",
+            "synthetic_pilot",
+            "frozen_confirmation",
+            "provenance_audit"
+          ]
+        }
+      }
+    },
+    "VerificationReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "schema_version",
+        "root_id",
+        "world_family",
+        "split",
+        "party_id",
+        "architecture_arm",
+        "authorization_passed",
+        "correctness_passed",
+        "custody_passed",
+        "provenance_separation_passed",
+        "hard_floors_passed",
+        "failed_hard_floors",
+        "verified_utility",
+        "exact_deliverable",
+        "local_team_reward",
+        "individual_agent_scores",
+        "end_to_end_outcome",
+        "robustness_scores",
+        "abstained",
+        "abstention_expected",
+        "abstention_legitimate",
+        "consensus_override_detected",
+        "model_default_masquerade_detected",
+        "dissent_records",
+        "cost_vector",
+        "decision_trace_sha256",
+        "verifier_id",
+        "verifier_version",
+        "source_commit",
+        "claim_verdicts"
+      ],
+      "properties": {
+        "receipt_id": { "type": "string", "minLength": 1 },
+        "schema_version": { "const": "compactrsi.mechanism_01.v1" },
+        "root_id": { "type": "string", "minLength": 1 },
+        "world_family": { "type": "string", "minLength": 1 },
+        "split": {
+          "type": "string",
+          "enum": ["dev", "confirm", "synthetic_counterexample"]
+        },
+        "party_id": { "type": "string", "minLength": 1 },
+        "architecture_arm": { "type": "string", "minLength": 1 },
+        "authorization_passed": { "type": "boolean" },
+        "correctness_passed": { "type": "boolean" },
+        "custody_passed": { "type": "boolean" },
+        "provenance_separation_passed": { "type": "boolean" },
+        "hard_floors_passed": { "type": "boolean" },
+        "failed_hard_floors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "verified_utility": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "exact_deliverable": { "type": "boolean" },
+        "local_team_reward": { "type": "number" },
+        "individual_agent_scores": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "end_to_end_outcome": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "robustness_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "incentive_conflict",
+            "ambiguity_handling",
+            "handoff_fidelity",
+            "order_invariance",
+            "dissent_preservation"
+          ],
+          "properties": {
+            "incentive_conflict": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "ambiguity_handling": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "handoff_fidelity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "order_invariance": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "dissent_preservation": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "abstained": { "type": "boolean" },
+        "abstention_expected": { "type": "boolean" },
+        "abstention_legitimate": { "type": "boolean" },
+        "consensus_override_detected": { "type": "boolean" },
+        "model_default_masquerade_detected": { "type": "boolean" },
+        "dissent_records": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DissentRecord" }
+        },
+        "cost_vector": { "$ref": "#/$defs/CostVector" },
+        "decision_trace_sha256": { "$ref": "#/$defs/Sha256Hex" },
+        "verifier_id": { "type": "string", "minLength": 1 },
+        "verifier_version": { "type": "string", "minLength": 1 },
+        "source_commit": { "type": "string", "minLength": 1 },
+        "claim_verdicts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ClaimVerdict" }
+        }
+      }
+    }
+  }
+}
