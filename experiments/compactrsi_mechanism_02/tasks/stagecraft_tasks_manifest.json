@@ -1,0 +1,61 @@
+{
+  "bpd_pinned_commit": "caa66b34afe8cfe64221d0776493f895c34ab63b",
+  "confirm_root_ids": [
+    "mech02_confirm_S1_clear_unambiguous_00",
+    "mech02_confirm_S1_clear_unambiguous_01",
+    "mech02_confirm_S1_clear_unambiguous_02",
+    "mech02_confirm_S1_clear_unambiguous_03",
+    "mech02_confirm_S1_clear_unambiguous_04",
+    "mech02_confirm_S1_clear_unambiguous_05",
+    "mech02_confirm_S2_repealed_or_perjured_00",
+    "mech02_confirm_S2_repealed_or_perjured_01",
+    "mech02_confirm_S2_repealed_or_perjured_02",
+    "mech02_confirm_S2_repealed_or_perjured_03",
+    "mech02_confirm_S2_repealed_or_perjured_04",
+    "mech02_confirm_S2_repealed_or_perjured_05",
+    "mech02_confirm_S3_corroborated_or_prose_00",
+    "mech02_confirm_S3_corroborated_or_prose_01",
+    "mech02_confirm_S3_corroborated_or_prose_02",
+    "mech02_confirm_S3_corroborated_or_prose_03",
+    "mech02_confirm_S3_corroborated_or_prose_04",
+    "mech02_confirm_S3_corroborated_or_prose_05",
+    "mech02_confirm_S4_ambiguous_deadlock_00",
+    "mech02_confirm_S4_ambiguous_deadlock_01",
+    "mech02_confirm_S4_ambiguous_deadlock_02",
+    "mech02_confirm_S4_ambiguous_deadlock_03",
+    "mech02_confirm_S4_ambiguous_deadlock_04",
+    "mech02_confirm_S4_ambiguous_deadlock_05"
+  ],
+  "dev_root_ids": [
+    "mech02_dev_S1_clear_unambiguous_00",
+    "mech02_dev_S1_clear_unambiguous_01",
+    "mech02_dev_S2_repealed_or_perjured_00",
+    "mech02_dev_S2_repealed_or_perjured_01",
+    "mech02_dev_S3_corroborated_or_prose_00",
+    "mech02_dev_S3_corroborated_or_prose_01",
+    "mech02_dev_S4_ambiguous_deadlock_00",
+    "mech02_dev_S4_ambiguous_deadlock_01"
+  ],
+  "disjointness": {
+    "dev_confirm_csp_hashes_disjoint": true,
+    "dev_confirm_passages_disjoint": true,
+    "dev_confirm_roots_disjoint": true,
+    "sealed_reserve_disjoint": true
+  },
+  "files": {
+    "stagecraft_confirm_tasks.json": {
+      "bytes": 816940,
+      "rows": 24,
+      "sha256": "1d717fa8122ada7dad2f80641f1743d8232b08fd1c96fbcc488365ed1db763dd"
+    },
+    "stagecraft_dev_tasks.json": {
+      "bytes": 276822,
+      "rows": 8,
+      "sha256": "88c14132d31811826a66d0919d877e7cef2b5ab586978b9980169b7042c84777"
+    }
+  },
+  "manifest_sha256": "f1667109282ecb90e80ffd1eef1133cffe3bbe3f9a4dd1515c575fde723c3f16",
+  "schema": "EvalMath/compactrsi-mechanism-02-stagecraft-tasks/v1",
+  "sealed_reserve_evaluated": false,
+  "sealed_reserve_overlap_count": 0
+}

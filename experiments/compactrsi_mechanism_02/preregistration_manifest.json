@@ -1,0 +1,65 @@
+{
+  "schema": "EvalMath/compactrsi-mechanism-02-preregistration/v1",
+  "experiment_id": "COMPACTRSI-MECHANISM-02",
+  "preregistered_utc": "2026-12-25T09:12:00Z",
+  "prior_program_hold_status": {
+    "program": "COMPACTRSI-MECHANISM-01",
+    "evalmath_commit": "3f00e731365757446cda441b2ef4881f0310ff93",
+    "north_commit": "0a0e4948adcea74a9e7a610c9e127864b431a140",
+    "west_commit": "cba95feb92382750c5a49733042e7eed6cb286ab",
+    "mechanism_governed_north_status": "HOLD",
+    "hold_reason": "59/60 correctness_passed on frozen North confirm (residual miss on mech_confirm_multihop_evidence_handoff_stress_01); kept on HOLD per non-compensatory MAM-02 hard-floor gate."
+  },
+  "held_constant_controls": {
+    "frozen_model": "Nanbeige/Nanbeige4.2-3B (Q4_1 AMD XDNA2 NPU)",
+    "n_loops": 2,
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "discrete_gpu_vram_mib": 0,
+    "training_steps": 0,
+    "llm_api_calls": 0,
+    "matched_budget_group": "mech02-nanbeige4.2-3b-npu-2048tok",
+    "inference_budget_cap": 2048,
+    "chat_template": "nanbeige_english_system_closed_think_double_newline"
+  },
+  "benchmark_pins": {
+    "bpd_stagecraft_commit": "caa66b34afe8cfe64221d0776493f895c34ab63b",
+    "tasks_manifest_sha256": "f1667109282ecb90e80ffd1eef1133cffe3bbe3f9a4dd1515c575fde723c3f16",
+    "dev_tasks_sha256": "88c14132d31811826a66d0919d877e7cef2b5ab586978b9980169b7042c84777",
+    "confirm_tasks_sha256": "1d717fa8122ada7dad2f80641f1743d8232b08fd1c96fbcc488365ed1db763dd",
+    "dev_styles": ["comedy", "elizabethan"],
+    "confirm_styles": ["noir", "promptbook"],
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_overlap_count": 0
+  },
+  "arms": [
+    "fixed_workflow",
+    "fixed_matched_budget",
+    "governed_mechanism",
+    "selective_mechanism"
+  ],
+  "preregistered_selective_trigger": {
+    "calibration_source": "dev split only (N=8 roots, elizabethan/comedy); frozen before confirm execution",
+    "tau_conflict": 0.70,
+    "tau_deadlock": 0.75,
+    "tau_inv_margin": 0.40,
+    "rule": "invoke_governed = (p_cur_conflict >= 0.70) OR (p_cur_deadlock >= 0.75) OR (inv_ab_margin < 0.40) OR (inv_ab_top == 'ABSTAIN')",
+    "zero_ground_truth_access": true
+  },
+  "preregistered_governed_adjudication": {
+    "tau_deadlock": 0.75,
+    "tau_critic_active": 0.50,
+    "rule": "if p_cur_deadlock >= 0.75: ABSTAIN (preserve dissent + bounded human escalation); else ACTIVE if p_crit_active >= 0.50 else VOID (critic vetoes investigator on disagreement with dissent preserved)"
+  },
+  "preregistered_review_time_model_s": {
+    "verified_clean_spot_check": 0.25,
+    "structured_escalation_triage_packet": 0.80,
+    "unstructured_abstention_raw_review": 1.50,
+    "downstream_error_remediation": 2.50
+  },
+  "preregistered_neighborhoods": {
+    "fixed_workflow": ["fixed_matched_budget", "selective_mechanism", "governed_mechanism"],
+    "fixed_matched_budget": ["fixed_workflow", "governed_mechanism"],
+    "selective_mechanism": ["fixed_workflow", "governed_mechanism"],
+    "governed_mechanism": ["fixed_workflow", "fixed_matched_budget", "selective_mechanism"]
+  }
+}
