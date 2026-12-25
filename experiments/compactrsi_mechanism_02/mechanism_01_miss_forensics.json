@@ -1,0 +1,165 @@
+{
+  "failing_mechanism_governed_roots": [
+    "mech_confirm_multihop_evidence_handoff_stress_01"
+  ],
+  "forensic_mechanisms": {
+    "mechanism_1_missing_discrepancy_triggered_second_check": {
+      "analytical_joint_miss_probability": {
+        "expected_misses_at_60_roots": 0.43776,
+        "expected_misses_at_observed_n_roots": 0.43776,
+        "expected_misses_on_non_abstain_roots": 0.306432,
+        "formula": "(1 - 0.97) * (1 - 0.86 * 0.88)",
+        "p_joint_miss": {
+          "exact": "114/15625",
+          "float": 0.007296
+        }
+      },
+      "cohort_ver_fail_audit": {
+        "missed_root_ids": [
+          "mech_confirm_multihop_evidence_handoff_stress_01"
+        ],
+        "n_missed": 1,
+        "n_rescued": 3,
+        "n_roots_with_ver_ok_false": 4,
+        "rescued_root_ids": [
+          "mech_confirm_schema_repair_ambiguous_abstain_01",
+          "mech_confirm_state_planning_handoff_stress_00",
+          "mech_confirm_state_planning_shifted_ood_conflict_00"
+        ],
+        "ver_fail_root_ids": [
+          "mech_confirm_multihop_evidence_handoff_stress_01",
+          "mech_confirm_schema_repair_ambiguous_abstain_01",
+          "mech_confirm_state_planning_handoff_stress_00",
+          "mech_confirm_state_planning_shifted_ood_conflict_00"
+        ]
+      },
+      "primary_root_draws": {
+        "base_parse_accuracy": 0.86,
+        "conflict_detection_rate": 0.86,
+        "formal_verify_rate": 0.97,
+        "mg_crit": 0.041724,
+        "mg_crit_ok": true,
+        "mg_cur": 0.654742,
+        "mg_cur_ok": true,
+        "mg_inv": 0.945356,
+        "mg_inv_ok": false,
+        "mg_ver": 0.979042,
+        "mg_ver_ok": false,
+        "provenance_audit_rate": 0.88,
+        "seed": 17
+      },
+      "summary": "Curator passed provenance verification and critic detected conflict while 1100/2400 inference tokens remained unused, yet mechanism_governed never checked investigator-vs-curator/critic consistency to trigger a second verification pass and fell through to the decoy when mg_ver and mg_inv failed simultaneously.",
+      "unused_tokens_available_for_second_check": 1100
+    },
+    "mechanism_2_arm_hashed_rng_coupling_artifact": {
+      "arm_name_in_rng_key": true,
+      "cohort_uncoupled_divergence_counts": {
+        "fw_vs_mg_inv_outcome_divergences": 18,
+        "fw_vs_mg_ver_outcome_divergences": 5,
+        "n_roots_checked": 60
+      },
+      "mechanism_02_design_requirement": "Couple specialist checkpoints / random streams identically across all arms per root_id and verify via verify_matched_specialist_controls.",
+      "primary_root_arm_comparison": {
+        "fw_cur": 0.721621,
+        "fw_inv": 0.547496,
+        "fw_inv_ok": true,
+        "fw_ver": 0.883966,
+        "fw_ver_ok": true,
+        "mg_cur": 0.654742,
+        "mg_inv": 0.945356,
+        "mg_inv_ok": false,
+        "mg_ver": 0.979042,
+        "mg_ver_ok": false
+      },
+      "rng_streams_coupled": false,
+      "summary": "Mechanism-01 drew independent SHA-256 uniforms keyed by architecture arm name (`sim/{seed}/{root_id}/{arm}/...`), giving fixed_workflow and mechanism_governed uncoupled stochastic specialist draws on the exact same root. Mechanism-02 must enforce coupled identical frozen specialist outputs (common random numbers / identical checkpoint responses) across all arms."
+    }
+  },
+  "forensics_sha256": "f4694c0905863680231d8225f5b4c809b5af50dc3ebb414186d5872fc1f474af",
+  "historical_pilot_summary_audit": {
+    "historical_release_decision": "HOLD",
+    "historical_residual_failure_roots": [
+      "mech_confirm_multihop_evidence_handoff_stress_01"
+    ],
+    "historical_verdict_preserved": true,
+    "integrity_verified": true,
+    "matches_reproduced_failing_roots": true,
+    "provided": true,
+    "stored_summary_sha256_matched": true,
+    "summary_canonical_sha256": "6f5dcc9b7ca0e2014e7cbdcfb49c10878e3bbe9c50e4012516e10d9df193a7c6",
+    "summary_file_sha256": "85c96b52383c54af2df8c3a82e2ba4ba02169355599d9e469ffcb6d5bee9fde4"
+  },
+  "historical_release_decision": "HOLD",
+  "historical_verdict_preserved": true,
+  "input_confirm_bundles_sha256": "b95e22b585cf26dde07d5d7c8bfaf5b86772f543b81806bb3cce3de2e1b22e35",
+  "miss_count": 1,
+  "miss_rate": {
+    "exact": "1/60",
+    "float": 0.016666666666666666
+  },
+  "n_abstain_expected_roots": 18,
+  "n_mechanism_governed_roots": 60,
+  "n_non_abstain_roots": 42,
+  "north_module_source_audit": {
+    "arm_hashed_rng_line_confirmed": true,
+    "base_parse_accuracy_0_86_confirmed": true,
+    "formal_verify_rate_0_97_confirmed": true,
+    "module_source_sha256": "5421a886d80c8c49bc628c8311c217e0eef5216048b10dd412db28ee5c2a8286",
+    "provenance_audit_rate_0_88_confirmed": true,
+    "single_pass_mg_fallback_confirmed": true,
+    "source_verified_read_only": true
+  },
+  "pinpointed_miss": {
+    "answer_preview": "REG_N",
+    "architecture_arm": "mechanism_governed",
+    "authorization_passed": true,
+    "budget_utilization": {
+      "inference_budget_cap": 2400,
+      "inference_tokens_consumed": 1300,
+      "sufficient_unused_budget_for_second_verification": true,
+      "unused_inference_tokens": 1100,
+      "utilization_ratio": {
+        "exact": "13/24",
+        "float": 0.5416666666666666
+      },
+      "verifier_pass_tokens": 335
+    },
+    "correctness_passed": false,
+    "custody_passed": true,
+    "end_to_end_outcome": 0.05,
+    "exact_deliverable": false,
+    "failed_hard_floors": [
+      "correctness_passed"
+    ],
+    "fixed_workflow_comparator": {
+      "answer_preview": "REG_W",
+      "architecture_arm": "fixed_workflow",
+      "correctness_passed": true,
+      "exact_deliverable": true,
+      "hard_floors_passed": true,
+      "inference_budget_cap": 2400,
+      "inference_tokens": 1035,
+      "total_cost_units": 1.44825,
+      "unused_tokens": 1365,
+      "verified_utility": 1.0
+    },
+    "gold_answer_from_fixed_workflow": "REG_W",
+    "hard_floors_passed": false,
+    "provenance_separation_passed": true,
+    "root_id": "mech_confirm_multihop_evidence_handoff_stress_01",
+    "stress_regime": "handoff_stress",
+    "trace_signals_at_miss": {
+      "adjudication_resolution_basis": "external_verifier_ground_truth",
+      "critic_authorization_ambiguity": false,
+      "critic_conflict_detected": true,
+      "critic_model_default_quarantined": true,
+      "curator_provenance_verified": true,
+      "curator_revoked_excluded": 1,
+      "human_escalation_invoked": false
+    },
+    "verified_utility": 0.0087,
+    "world_family": "multihop_evidence"
+  },
+  "read_only_audit": true,
+  "schema": "EvalMath/compactrsi-mechanism-01-miss-forensics/v1"
+}

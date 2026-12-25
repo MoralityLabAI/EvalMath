@@ -1,0 +1,75 @@
+{
+  "foundation_pins": {
+    "blc20_stagecraft_anti_goodhart": {
+      "commit": "caa66b34afe8cfe64221d0776493f895c34ab63b",
+      "handoff_uri": "https://github.com/MoralityLabAI/BPD/blob/caa66b34afe8cfe64221d0776493f895c34ab63b/mechinterp/bpd/experiments/blc20/receipts/e2e_eval/cb22_evalmath_handoff.json",
+      "npu_dual_twins_uri": "https://github.com/MoralityLabAI/BPD/blob/caa66b34afe8cfe64221d0776493f895c34ab63b/mechinterp/bpd/experiments/blc20/receipts/npu_anti_goodhart/blc20_npu_dual_twins_summary.json",
+      "repo": "MoralityLabAI/BPD"
+    },
+    "mechanism_01_evalmath": {
+      "commit": "3f00e731365757446cda441b2ef4881f0310ff93",
+      "repo": "MoralityLabAI/EvalMath",
+      "report_uri": "https://github.com/MoralityLabAI/EvalMath/blob/3f00e731365757446cda441b2ef4881f0310ff93/docs/compactrsi_mechanism_01.md",
+      "schema_uri": "https://github.com/MoralityLabAI/EvalMath/blob/3f00e731365757446cda441b2ef4881f0310ff93/schemas/compactrsi_mechanism_01.schema.json"
+    },
+    "mechanism_01_north": {
+      "commit": "0a0e4948adcea74a9e7a610c9e127864b431a140",
+      "doc_uri": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/MECHANISM_DESIGN.md",
+      "repo": "MoralityLabAI/HybridTRMLDT"
+    },
+    "mechanism_01_west": {
+      "commit": "cba95feb92382750c5a49733042e7eed6cb286ab",
+      "doc_uri": "https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/docs/annotation_preference_provenance.md",
+      "repo": "MoralityLabAI/DataGoblin"
+    }
+  },
+  "mechanism_02_branches": {
+    "evalmath_and_pi": {
+      "branch": "research/compactrsi-mechanism-02-evalmath",
+      "relative_paths": {
+        "live_npu_manifest": "experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json",
+        "live_npu_pilot_runner": "experiments/compactrsi_mechanism_02/run_live_npu_pilot.py",
+        "miss_forensics": "experiments/compactrsi_mechanism_02/mechanism_01_miss_forensics.json",
+        "pi_pilot_runner": "experiments/compactrsi_mechanism_02/run_mechanism_02_pilot.py",
+        "pi_pilot_tests": "tests/test_compactrsi_mechanism_02_pilot.py",
+        "pilot_manifest": "experiments/compactrsi_mechanism_02/pilot_manifest.json",
+        "pilot_summary": "experiments/compactrsi_mechanism_02/pilot_summary.json",
+        "qualification_module": "src/spiral_ln/mechanism_02_qualification.py",
+        "qualification_tests": "tests/test_mechanism_02_qualification.py",
+        "unified_report": "docs/compactrsi_mechanism_02.md"
+      },
+      "repo": "MoralityLabAI/EvalMath"
+    },
+    "north": {
+      "branch": "research/compactrsi-mechanism-02-north",
+      "commit": "00ba877e9a6d0bc227ac46fddc0cbb879dd6f093",
+      "repo": "MoralityLabAI/HybridTRMLDT",
+      "uris": {
+        "branch_report": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/MECHANISM_02_NORTH.md",
+        "cached_npu_replay_bundles": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_02/cached_npu_replay_bundles.jsonl",
+        "confirm_bundles": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_02/confirm_bundles.jsonl",
+        "dev_bundles": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_02/dev_bundles.jsonl",
+        "manifest": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/fixtures/compactrsi_mechanism_02/manifest.json",
+        "specialist_party_m02": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/looped_model_constellation_bench/specialist_party_m02.py",
+        "stagecraft_party": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/looped_model_constellation_bench/stagecraft_party.py",
+        "tests": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/tests/test_mechanism_02_north.py"
+      }
+    },
+    "west": {
+      "branch": "research/compactrsi-mechanism-02-west",
+      "commit": "d024a19d19c9733f8c93291472cb8768d04efb61",
+      "repo": "MoralityLabAI/DataGoblin",
+      "uris": {
+        "branch_report": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/docs/mechanism_02_trace_provenance.md",
+        "confirm_bundles": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/fixtures/compactrsi_mechanism_02/west_m02_confirm_bundles.jsonl",
+        "dev_bundles": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/fixtures/compactrsi_mechanism_02/west_m02_dev_bundles.jsonl",
+        "manifest": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/fixtures/compactrsi_mechanism_02/manifest.json",
+        "mechanism02_provenance": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/src/datagoblin/datasets/mechanism02_provenance.py",
+        "swap_review_audit": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/fixtures/compactrsi_mechanism_02/west_m02_swap_review_audit.json",
+        "tests": "https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/tests/test_mechanism_02_provenance.py"
+      }
+    }
+  },
+  "schema": "EvalMath/compactrsi-mechanism-02-handoff-uris/v1",
+  "shared_schema_version": "compactrsi.mechanism_01.v1"
+}

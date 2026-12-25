@@ -1,0 +1,97 @@
+{
+  "adapter_dry_run_verification": {
+    "adapter_importable": true,
+    "adapter_preflight_summary": {
+      "discrete_gpu_vram_mib": 0,
+      "dry_run": true,
+      "model_id": "nanbeige-4.2-3b-npu",
+      "transport": "openai_http",
+      "zero_gpu_vram_enforced": true
+    },
+    "bounded_smoke_worlds": 4,
+    "dry_run_passed": true,
+    "jsonschema_draft_2020_12_verified": true,
+    "validated_bundles_count": 24
+  },
+  "bounded_pilot_design": {
+    "arms_compared": [
+      "single_model",
+      "fixed_pipeline",
+      "always_governed",
+      "selective_governance",
+      "exact_symbolic_reference",
+      "learned_orchestrator"
+    ],
+    "bundles_per_checkpoint": 48,
+    "frozen_specialist_coupling": "Single frozen NPU extraction cached per (world_id, checkpoint_id) and replayed identically across all compact-model arms.",
+    "matched_inference_budget_cap_tokens": 2400,
+    "pilot_worlds_per_checkpoint": 8,
+    "regimes_covered": [
+      "clean_stagecraft (2)",
+      "evidence_conflict_twin (2 = 1 SAT/UNSAT pair)",
+      "missing_prerequisite (2)",
+      "ambiguous_authority (1)",
+      "meaning_preserving_rewrite (1 pair)"
+    ],
+    "review_cost_measurement_class": "simulated",
+    "target_frozen_models": [
+      {
+        "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+        "discrete_gpu_vram_mib": 0,
+        "expected_role": "NO-biased compact specialist reference (BLC-20 AUROC 0.771)",
+        "loop_schedule": "22x2 (n_loops=2)",
+        "model_id": "nanbeige-4.2-3b-npu",
+        "quantization": "Q4_K / Q4_1 fused mm_rtm2_glu",
+        "runner_model_arg": "nanbeige-4.2-3b"
+      },
+      {
+        "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+        "discrete_gpu_vram_mib": 0,
+        "expected_role": "YES-biased compact specialist contrast (BLC-20 AUROC 0.490)",
+        "loop_schedule": "8+16x2+8 (n_loops=2)",
+        "model_id": "dory-1.0-4b-npu",
+        "quantization": "Q4_K / Q4_1 fused mm_rtm2_glu",
+        "runner_model_arg": "dory-1.0-4b"
+      }
+    ]
+  },
+  "compute_policy": {
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "discrete_gpu_vram_mib": 0,
+    "gpu_workloads_launched": 0,
+    "neural_training_steps": 0,
+    "paid_api_calls": 0,
+    "respect_active_resource_leases": true
+  },
+  "execution_status": "QUALIFIED_DEFERRED_NPU_LEASE_BUSY",
+  "launch_prerequisites": [
+    "Confirm zero active npu_deli / flm processes hold the local AMD Ryzen AI XDNA2 NPU (`active_npu_process_count == 0`).",
+    "Set portable environment variables: `NPU_DELI_MODELS_DIR` (folder containing pre-converted `nanbeige-4.2-3b-npu` and `dory-1.0-4b-npu`), `NPU_DELI_FLM_DIR` (FastFlowLM extracted XDNA2 runtime), and `PYTHONPATH` including Dexy's NPU Runners `shared/xdna2-deli-engine`.",
+    "Keep discrete GPU completely idle/untouched (`0 MiB` GPU VRAM; do NOT run `vramorama` CUDA workloads).",
+    "Launch one local loopback NPU server per checkpoint (`--mode fast`, `0 MiB` GPU VRAM), run the bounded 8-world pilot emitting `compactrsi.mechanism_01.v1` JSONL, qualify via `spiral_ln.mechanism_02_qualification.evaluate_mechanism_02_qualification`, then terminate the loopback server cleanly."
+  ],
+  "manifest_sha256": "289433e872f1aa2ab800beb6ea36ff43cfef3a79b65a2b5d9b20203f21d3d812",
+  "portable_launch_commands": {
+    "step_1_serve_nanbeige_npu": "python -u -m npu_deli.openai_server --model nanbeige-4.2-3b --mode fast --host 127.0.0.1 --port 18080 --max-tokens 192",
+    "step_2_run_bounded_live_pilot": "python experiments/compactrsi_mechanism_02/run_live_npu_pilot.py --mode live --base-url http://127.0.0.1:18080/v1 --model-id nanbeige-4.2-3b-npu --north-pkg <HybridTRMLDT>/environments/LoopedModelConstellationBench --out experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json",
+    "step_3_serve_dory_npu": "python -u -m npu_deli.openai_server --model dory-1.0-4b --mode fast --host 127.0.0.1 --port 18081 --max-tokens 192"
+  },
+  "preregistered_routing_rule_sha256": "ad80f7a72a50276b82cee39190bc4b636c04f2497bf6d41fc947eaee2667831e",
+  "requested_mode": "dry-run",
+  "resource_lease_preflight": {
+    "active_npu_process_count": 2,
+    "active_npu_server_detected": true,
+    "discrete_gpu_vram_requested_mib": 0,
+    "flm_runtime_configured": true,
+    "lease_state": "BUSY_CONCURRENT_NPU_SESSION_RESPECTED",
+    "models_dir_configured": true,
+    "npu_lease_busy": true,
+    "probe_method": "powershell_cim_npu_process_check",
+    "verified_frozen_models_present": [
+      "nanbeige-4.2-3b-npu",
+      "dory-1.0-4b-npu"
+    ]
+  },
+  "schema": "EvalMath/compactrsi-mechanism-02-live-npu-pilot-manifest/v1",
+  "shared_bundle_schema_version": "compactrsi.mechanism_01.v1"
+}
