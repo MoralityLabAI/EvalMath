@@ -1,137 +1,132 @@
-# COMPACTRSI-MECHANISM-02 — From Simulated Parties to Verified Model Parties
+# COMPACTRSI-MECHANISM-02 — Reconciliation, Qualification & Corroboration-Counter Ablation
 
-**Status:** Cross-branch CPU reference replay, pinned real dual-NPU replay, and qualified live XDNA2 NPU pilot package, 2026-12-25.
-**Compute & resource-lease policy:** `0` GPU workloads launched (`$0.00` GPU spend), `0` paid API calls, `0` neural training steps, `0` modifications to historical Mechanism-01 receipts or verdicts. Local AMD Ryzen AI XDNA2 NPU (`aie2p`, `0 MiB` GPU VRAM) preflight respected an active concurrent `npu_deli.openai_server` lease (`execution_status = QUALIFIED_DEFERRED_NPU_LEASE_BUSY`); real hardware compact-model behavior is grounded via pinned BLC-20 dual-NPU telemetry (`Dory 1.0-4B` + `Nanbeige 4.2-3B`, receipt `77b03263...`) alongside a dry-run-verified live NPU pilot harness.
-**Core mission:** Determine whether a fixed workflow with selective, rule-governed coordination beats either unconditional governance or learned orchestration when the specialists are actual compact models.
-
----
-
-## 1. Executive Conditional Verdict (No Universal Coordination Claim)
-
-Across **`852`** Draft 2020-12 validated `compactrsi.mechanism_01.v1` bundles (`552` North + `300` West, zero schema duplication), findings are strictly **conditional on workload regime and base compact-model calibration**:
-
-1. **Bank the simpler `fixed_pipeline` wherever governance buys no measurable value:**
-   - **North `confirm::clean_stagecraft` (`n = 8`):** **`BANK_FIXED_PIPELINE`**. `selective_governance` fires `0/8` triggers (`R0_CLEAN_FASTPATH`), matching `fixed_pipeline` bit-for-bit (`U = 1.0000`, `660` tokens, `0.957` simulated cost) — **`3.92×` cheaper than `always_governed`** (`3.754`) and **`4.00×` cheaper than `learned_orchestrator`** (`3.824`).
-   - **West `confirm::clean_source_grounded` (`n = 10`) & `confirm::swapped_presentation_pairs` (`n = 10`):** **`BANK_FIXED_PIPELINE`**. Canonical deterministic sorting already gives `fixed_pipeline` `10/10` hard floors and `10/10` `(A,B)/(B,A)` swap invariance (`0/10` governance surcharge).
-2. **Promote `selective_governance` over BOTH `always_governed` and `learned_orchestrator` on conflict, prerequisite-gap, and ambiguous-authority regimes (for calibrated compact specialists):**
-   - **North `confirm` (`N = 40` roots, `compact_calibrated_party_v1`):** `selective_governance` achieves **`40/40`** across all four separate non-compensatory floors (`authorization`, `provenance_separation`, `correctness`, `custody`), **`1.000`** paired counterfactual flip, **`1.000`** rewrite invariance, **`40/40`** cross-branch West 3-way provenance pass, and **`CERTIFIED_DOMINATES`** `always_governed` on cost (`Δ(-C) = +1.5537`, simultaneous 95% CI `[+1.1423, +2.0221]`, Bonferroni sign `p < 1e-10`; `-48.3%` simulated review time `0.853s` vs `1.650s`). Meanwhile `learned_orchestrator` breaks rewrite invariance (`0.50` output / `0.25` route) and drops to `U = 0.6971`, `30/40` correctness at higher cost (`1.9726` vs `1.9566`).
-   - **West `confirm` (`N = 40` roots):** `selective_governance` matches `always_governed` at **`40/40`** hard floors, **`10/10`** swap invariance, and **`40/40`** rewrite invariance while **`CERTIFIED_DOMINATES`** `always_governed` on cost (`Δ(-C) = +1.2664`, simultaneous 95% CI `[+0.9657, +1.5722]`, Bonferroni sign `p < 1e-10`; `-52.65%` simulated review time `0.671s` vs `1.418s`), while `learned_orchestrator` collapses to `5/40` correctness and `1/10` swap invariance (`17.05` simulated cost per verified deliverable).
-3. **Honest negative boundary on uncalibrated real compact NPU checkpoints (`HOLD_FLOOR_FAILURE`):**
-   - Replaying pinned BLC-20 AMD XDNA2 NPU outputs (`32` plays / `192` bundles) for **`Dory 1.0-4B`** (YES-bias: `PosR = 1.000`, `NegSp = 0.000`, `AUROC = 0.490`) and **`Nanbeige 4.2-3B`** (NO-bias: `PosR = 0.250`, `NegSp = 0.875`, `AUROC = 0.771`) yields **`0/8` (`0.000`) paired counterfactual flip accuracy** and **`HOLD_FLOOR_FAILURE`** across every neural arm.
-   - Governance **cannot manufacture counterfactual competence out of a miscalibrated extractor**. On `Dory`, governance buys genuine epistemic protection — eliminating `16/16` `model_default` masquerades (`1.000 -> 0.000`) via an anti-Goodhart calibration alarm and honest abstention (`16/16`). On `Nanbeige`, `fixed_pipeline` outperforms `single_model` via exact-solver separation (`U = 0.4421` vs `0.1452`, `Cost = 0.957`), while `selective_governance` abstains conservatively on the uncertain `[0.35, 0.65]` band (`7/16` abstentions, `U = 0.2653`).
+**Status:** Reconciled across both complementary Mechanism-02 branches (`217e9d9` + `2f04fbd`), strictly unpooled, with curator-side corroboration-counter ablation, 2026-12-25.
+**Compute & schema policy:** `0` GPU workloads launched (`$0.00` GPU spend), `0` paid API calls, `0` neural training steps, `0` modifications to historical Mechanism-01 receipts or verdicts. `jsonschema>=4.18` is explicitly declared in `pyproject.toml`, and every `compactrsi.mechanism_01.v1` bundle across all tiers (`852` cross-branch + `128` live Nanbeige + `120` corroboration-ablation bundles = `1,100` validated bundles) is checked with Draft 2020-12 `use_jsonschema=True` without bypassing schema validation.
 
 ---
 
-## 2. Foundation Pins & Non-Duplicating Three-Branch Architecture
+## 1. Non-Negotiable Epistemic & Economic Boundaries (Strictly Unpooled)
 
-All three Mechanism-02 branches reuse Mechanism-01's **single canonical Draft 2020-12 JSON Schema** ([`schemas/compactrsi_mechanism_01.schema.json`](../schemas/compactrsi_mechanism_01.schema.json), `schema_version = compactrsi.mechanism_01.v1`, `sha256_lf = 4d784b16...` — unmodified) and `spiral_ln.evaluation_team_utility` without inventing a parallel schema or Pareto library:
+This branch reconciles the two complementary Mechanism-02 lines before starting Mechanism-03 — **without pooling synthetic/replay outcomes and live NPU outcomes** (`pooling_prohibited = true`, `pooled_aggregate_computed = false` in [`reconciled_mechanism_02_manifest.json`](../experiments/compactrsi_mechanism_02/reconciled_mechanism_02_manifest.json)):
 
-| Role | Repository & Branch | Exact Pinned Commit | Exclusive Scope | Validated Bundles |
-|---|---|---|---|---:|
-| **Pin: Mechanism-01 Unified** | `MoralityLabAI/EvalMath` (`research/compactrsi-mechanism-01-evalmath`) | [`3f00e731`](https://github.com/MoralityLabAI/EvalMath/blob/3f00e731365757446cda441b2ef4881f0310ff93/docs/compactrsi_mechanism_01.md) | Canonical schema, MAM-02 team utility, historical `HOLD` receipt (`85c96b52...`, untouched) | *Unmodified* |
-| **Pin: Mechanism-01 North** | `MoralityLabAI/HybridTRMLDT` (`research/compactrsi-mechanism-01-north`) | [`0a0e4948`](https://github.com/MoralityLabAI/HybridTRMLDT/blob/0a0e4948adcea74a9e7a610c9e127864b431a140/environments/LoopedModelConstellationBench/MECHANISM_DESIGN.md) | Historical North 5-role environment & `59/60` confirm fixtures (read-only forensics input) | *Unmodified* |
-| **Pin: Mechanism-01 West** | `MoralityLabAI/DataGoblin` (`research/compactrsi-mechanism-01-west`) | [`cba95feb`](https://github.com/MoralityLabAI/DataGoblin/blob/cba95feb92382750c5a49733042e7eed6cb286ab/docs/annotation_preference_provenance.md) | 7-stage preference-provenance contract & anti-conflation verifiers | *Unmodified* |
-| **Pin: BLC-20 Anti-Goodhart** | `MoralityLabAI/BPD` | [`caa66b34`](https://github.com/MoralityLabAI/BPD/blob/caa66b34afe8cfe64221d0776493f895c34ab63b/mechinterp/bpd/experiments/blc20/receipts/e2e_eval/cb22_evalmath_handoff.json) | Stagecraft paired counterfactual anti-Goodhart contract & dual-NPU twin receipt (`77b03263...`) | *Unmodified* |
-| **M02 North** | `MoralityLabAI/HybridTRMLDT` (`research/compactrsi-mechanism-02-north`) | [`00ba877e`](https://github.com/MoralityLabAI/HybridTRMLDT/blob/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093/environments/LoopedModelConstellationBench/MECHANISM_02_NORTH.md) | Stagecraft specialist party (`reader`, `constraint_extractor`, `solver`, `verifier`), 6 matched arms, cached dual-NPU replay, pluggable local XDNA2 NPU adapter | `552` |
-| **M02 West** | `MoralityLabAI/DataGoblin` (`research/compactrsi-mechanism-02-west`) | [`d024a19d`](https://github.com/MoralityLabAI/DataGoblin/blob/d024a19d19c9733f8c93291472cb8768d04efb61/docs/mechanism_02_trace_provenance.md) | 3-way provenance (`source_evidence` vs `model_default` vs `generated_suggestion`), swap/rewrite invariance, explicitly labeled `simulated`/`human_measured` review economics | `300` |
-| **M02 EvalMath + PI** | `MoralityLabAI/EvalMath` (`research/compactrsi-mechanism-02-evalmath`) | *This branch HEAD* | Preregistered routing lock (`ad80f7a7...`), non-compensatory separate floors, `1/60` forensics, cross-branch PI runner, live NPU lease harness & unified report | **`852`** (`0` errors) |
+| Evidence Tier | Source Commit(s) | What It Actually Measures | Strict Epistemic Boundary (What It Does NOT Claim) |
+|---|---|---|---|
+| **Tier 1: Mechanism-Contract Synthetic / CPU** | [`217e9d9`](https://github.com/MoralityLabAI/EvalMath/commit/217e9d9d722e052734f179e17f2df45490ebd9da) + North [`00ba877e`](https://github.com/MoralityLabAI/HybridTRMLDT/commit/00ba877e9a6d0bc227ac46fddc0cbb879dd6f093) + West [`d024a19d`](https://github.com/MoralityLabAI/DataGoblin/commit/d024a19d19c9733f8c93291472cb8768d04efb61) | `40/40` North + `40/40` West confirm hard floors, root-coupled frozen specialist controls (fixing Mechanism-01's arm-hashed RNG confound), 3-way provenance separation, `1/60` forensics, conditional banking. | **Evidence for the mechanism contract only — NOT for learned model competence.** Simulated review-time savings are an **economic hypothesis**, not measured productivity. |
+| **Tier 2: Real Pinned BLC-20 Dual-NPU Replay** | [`caa66b34`](https://github.com/MoralityLabAI/BPD/blob/caa66b34afe8cfe64221d0776493f895c34ab63b/mechinterp/bpd/experiments/blc20/receipts/npu_anti_goodhart/blc20_npu_dual_twins_summary.json) via `217e9d9` / `00ba877e` (`32` plays = `192` bundles) | Raw XDNA2 NPU yes/no log-probs for `Dory 1.0-4B` (YES-bias, `NegSp=0.000`, `AUROC=0.490`) & `Nanbeige 4.2-3B` (NO-bias, `NegSp=0.875`, `AUROC=0.771`). | **Remains `0/8` (`0.000`) paired counterfactual flips (`HOLD_FLOOR_FAILURE`)** across every neural arm. Governance cuts Dory masquerades `16->0` via abstention, but cannot manufacture counterfactual flips from uncalibrated raw probabilities. |
+| **Tier 3: Actual Live Frozen `Nanbeige 4.2-3B` XDNA2 NPU Parties** | [`2f04fbd`](https://github.com/MoralityLabAI/EvalMath/commit/2f04fbdba9e1bbc9e8eb570a94d3758ec785162c) (`dev=8`, `confirm=24`, `128` live bundles, `0 MiB` GPU VRAM, `780.07 s` real NPU time) | Real frozen `Nanbeige 4.2-3B` multi-role probes (`inv_ab`, `inv_ba`, `cur_conflict`, `cur_deadlock`, `crit_active`) at matched `2048`-tok budget (`0` BLC-17 sealed-reserve overlaps). | Baseline live confirm stays **`22/24` (`HOLD`)** across all 4 arms (2 misses isolated to `N3_corroborated_indirect`). Hardware tokens & NPU wall latency are **real measured telemetry**; `review_time_s` (`1.47×` / `1.88×`) is a **simulated economic hypothesis, not measured productivity**. |
 
 ---
 
-## 3. Read-Only Forensic Investigation of Original Mechanism-01 `1/60` Miss
+## 2. Tier 1 — Cross-Branch Mechanism-Contract Qualification & `1/60` Forensics (`217e9d9`)
 
-Persisted in [`experiments/compactrsi_mechanism_02/mechanism_01_miss_forensics.json`](../experiments/compactrsi_mechanism_02/mechanism_01_miss_forensics.json) (`forensics_sha256 = f4694c09...`). All historical Mechanism-01 files and verdicts remain **100% byte-identical** (`historical_verdict_preserved = true`, `historical_release_decision = "HOLD"`, `pilot_summary.json` `sha256_lf = 85c96b52...`).
+### 2.1 Read-Only Forensics on Original Mechanism-01 `1/60` Miss (`HOLD` Preserved Byte-Identical)
 
-- **Pinpointed root:** `mech_confirm_multihop_evidence_handoff_stress_01` (`multihop_evidence` / `handoff_stress`), where `mechanism_governed` failed ONLY `correctness_passed` (`U = 0.0087`, predicted `"REG_N"` vs gold `"REG_W"`, passing `authorization`, `custody`, and `provenance_separation`), while `fixed_workflow` passed (`"REG_W"`, `U = 1.0`).
-- **Root Cause 1 — Missing discrepancy-triggered second check despite `1100` unused tokens:**
-  - Actual trace consumed **`1300 / 2400` tokens** (`1100` unused tokens remaining, ample for a second verifier check).
-  - Curator passed (`mg_cur = 0.654742 < 0.88`, `revoked_excluded = 1`) and critic detected the conflict (`mg_crit = 0.041724 < 0.86`, `model_default_quarantined = True`), yet the adjudicator never checked investigator-vs-curator/critic consistency and fell through to the decoy when `mg_inv` (`0.945356 >= 0.86`) and `mg_ver` (`0.979042 >= 0.97`) failed simultaneously (`P_joint_miss = (1 - 0.97)(1 - 0.86 × 0.88) = 114/15625 = 0.007296`, expected `0.438 / 60`; across the 60 confirm roots, `4` had `ver_ok = False`, `3` were rescued by `inv_ok and cur_ok`, `1` missed).
-- **Root Cause 2 — Arm-hashed RNG coupling artifact (methodological lesson fixed in M02):**
-  - Mechanism-01 keyed synthetic draws by arm name (`sim/{seed}/{root_id}/{arm}/...`), giving `fixed_workflow` (`fw_inv = 0.547496`, `fw_ver = 0.883966`) and `mechanism_governed` (`mg_inv = 0.945356`, `mg_ver = 0.979042`) uncoupled stochastic draws on the exact same root — producing **`18/60`** investigator and **`5/60`** verifier outcome divergences across the confirm split.
-  - **Mechanism-02 remedy:** Every arm on a root shares a strictly coupled root-level `matched_specialist_seed` and bit-for-bit identical frozen base specialist outputs, enforced fail-closed by `verify_matched_specialist_controls(...)` (`matched_controls_passed = True`, `0` violations across North and West).
+Persisted in [`mechanism_01_miss_forensics.json`](../experiments/compactrsi_mechanism_02/mechanism_01_miss_forensics.json) (`forensics_sha256: f4694c09...`). Historical Mechanism-01 schema (`4d784b16...`) and pilot summary (`85c96b52...`, `release_decision = HOLD`) remain **100% byte-identical**.
+
+- **Pinpointed root:** `mech_confirm_multihop_evidence_handoff_stress_01` (`multihop_evidence` / `handoff_stress`, `mechanism_governed` predicted `"REG_N"` vs gold `"REG_W"`, `U = 0.0087`, failing ONLY `correctness_passed`).
+- **Mechanism 1 (unused budget & missing discrepancy check):** Actual trace consumed **`1300 / 2400` tokens** (`1100` unused tokens remaining) with curator passing (`mg_cur = 0.6547 < 0.88`, `revoked_excluded = 1`) and critic detecting conflict (`mg_crit = 0.0417 < 0.86`), yet no discrepancy-triggered second check ran when `mg_inv` (`0.9454 >= 0.86`) and `mg_ver` (`0.9790 >= 0.97`) failed simultaneously (`P_joint_miss = 114/15625 = 0.007296`; `4/60` roots had `ver_ok=False`, `3` rescued, `1` missed).
+- **Mechanism 2 (arm-hashed RNG confound fixed in Mechanism-02):** Mechanism-01 keyed synthetic draws by arm name, causing **`18/60`** investigator and **`5/60`** verifier uncoupled divergences between `fixed_workflow` and `mechanism_governed` on identical roots. Mechanism-02 enforces root-coupled frozen specialist outputs across arms (`verify_matched_specialist_controls` passes with `0` violations across North and West).
+
+### 2.2 Tier 1 Mechanism-Contract Scorecards (`40` Confirm Roots Each — Contract Verification Only, Not Model Competence)
+
+All review-time figures below carry `review_cost_measurement_class = "simulated"` (**economic hypothesis, not measured productivity**):
+
+| Cohort & Arm | `U` | `R_min` | `C` *(sim)* | Separate Floors (`Auth/Prov/Corr/Cust`) | Key Contract Metric | Gov. Trig. | Sim. Review (s) | Conditional Verdict |
+|---|---:|---:|---:|---|---|---:|---:|---|
+| **North Confirm (`N=40`, `2400` tok)** | | | | | *PairFlip / RW / West 3-Way* | | | |
+| `selective_governance` | **1.0000** | **1.0000** | **1.9566** | `40/40/40/40` | `1.00 / 1.00 / 40/40` | `0.650` | 0.853 | **`PROMOTE_SELECTIVE_GOVERNANCE`** (`CERTIFIED_DOMINATES` `always`) |
+| `always_governed` | 1.0000 | 1.0000 | 3.5103 | `40/40/40/40` | `1.00 / 1.00 / 40/40` | `1.000` | 1.650 | Cost-dominated (`Δ(-C) = +1.5537`, `p < 1e-10`) |
+| `exact_symbolic_reference` | 0.9751 | 0.9675 | **0.3110** | `40/40/39/40` | `1.00 / 0.75 / 40/40` | `0.000` | 0.100 | Structured UB *(honest free-prose abstain)* |
+| `learned_orchestrator` | 0.6971 | 0.6412 | 1.9726 | `36/30/30/37` | `1.00 / 0.50 / 29/40` | `0.475` | 0.814 | Dominated & ejected by `G` |
+| `fixed_pipeline` | 0.5911 | 0.6613 | 0.9570 | `36/33/26/25` | `0.25 / 0.75 / 32/40` | `0.000` | 0.300 | **`BANK_FIXED_PIPELINE`** on `clean_stagecraft` (`0/8` trig) |
+| `single_model` | 0.3825 | 0.3962 | 0.6250 | `31/27/19/38` | `0.25 / 0.50 / 24/40` | `0.000` | 0.000 | Ejected by `G` |
+| **West Confirm (`N=40`, `2400` tok)** | | | | | *Swap (`n=10`) / RW (`n=40`)* | | | |
+| `selective_governance` | **1.0000** | **1.0000** | **3.3413** | `40/40/40/40` | `10/10 / 40/40` | `0.575` | 0.671 | **`PROMOTE_SELECTIVE_GOVERNANCE`** (`CERTIFIED_DOMINATES` `always`) |
+| `always_governed` | 1.0000 | 1.0000 | 4.6077 | `40/40/40/40` | `10/10 / 40/40` | `1.000` | 1.418 | Cost-dominated (`Δ(-C) = +1.2664`, `p < 1e-10`) |
+| `fixed_pipeline` | 0.8250 | 0.8250 | **2.4831** | `40/33/33/40` | `10/10 / 40/40` | `0.000` | 0.751 | **`BANK_FIXED_PIPELINE`** on `clean` & `swapped` |
+| `learned_orchestrator` | 0.1250 | 0.1250 | 2.1318 | `34/7/5/33` | `1/10 / 32/40` | `0.075` | 0.504 | Ejected by `G` |
 
 ---
 
-## 4. Verified 3D Frontiers, Separate Hard Floors & Simulated Review Economics
+## 3. Tier 2 — Real Pinned BLC-20 Dual-NPU Replay (`0/8` Paired Flips, `HOLD_FLOOR_FAILURE`)
 
-All review-time, queue-wait, and human-escalation costs below are explicitly labeled **`review_cost_measurement_class = "simulated"`** (`0` human-measured observations; `review_cost_measurement_audit.passed = True` across all `852` bundles). Hard floors (`Auth`, `Prov`, `Corr`, `Cust`) are enforced separately and never averaged into a scalar.
+Grounded verbatim in AMD XDNA2 NPU log-prob receipts (`BPD @ caa66b34`, `77b03263...`, `32` plays = `192` bundles, `0 MiB` GPU VRAM):
 
-### 4.1 North Stagecraft Specialist Party — Frozen `confirm` (`N = 40` Roots, `240` Bundles, Matched `2400`-Tok Cap)
-
-| Architecture Arm | `U` | `R_min` | `C` *(sim)* | Separate Floors (`Auth/Prov/Corr/Cust`) | West 3-Way Audit | Bal. Ext. Fid. | Pair Flip (`n=4`) | Rewrite Inv. (`n=4`) | Gov. Trig. | Mean Tok. | Sim. Review (s) | Admissible 3D Frontier |
-|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **`selective_governance`** | **1.0000** | **1.0000** | **1.9566** | **`40 / 40 / 40 / 40`** | **40/40** | **1.000** | **1.000** | **1.000** | `0.650` | `835.0` | **0.853** | **Unique Admissible Nondominated** |
-| `always_governed` | 1.0000 | 1.0000 | 3.5103 | `40 / 40 / 40 / 40` | 40/40 | 1.000 | 1.000 | 1.000 | `1.000` | `1106.0` | 1.650 | **Dominated by `selective`** (`p < 1e-10`) |
-| `exact_symbolic_reference` | 0.9751 | 0.9675 | **0.3110** | `40 / 40 / 39 / 40` | 40/40 | 0.969 | 1.000 | 0.750 | `0.000` | `220.0` | 0.100 | Exploratory UB *(free-prose abstain)* |
-| `learned_orchestrator` | 0.6971 | 0.6412 | 1.9726 | `36 / 30 / 30 / 37` | 29/40 | 0.865 | 1.000 | **0.500** | `0.475` | `869.0` | 0.814 | Dominated & ejected by `G` |
-| `fixed_pipeline` | 0.5911 | 0.6613 | 0.9570 | `36 / 33 / 26 / 25` | 32/40 | 0.792 | 0.250 | 0.750 | `0.000` | `660.0` | 0.300 | **Banked on `clean_stagecraft`** |
-| `single_model` | 0.3825 | 0.3962 | 0.6250 | `31 / 27 / 19 / 38` | 24/40 | 0.573 | 0.250 | 0.500 | `0.000` | `520.0` | 0.000 | Ejected by `G` |
-
-- **Preregistered selective-vs-unconditional certification:** `selective_vs_always_governed` achieves **`CERTIFIED_DOMINATES`** (`ΔU = 0.0`, `ΔR_min = 0.0`, `Δ(-C) = +1.5537`, 95% simultaneous CI `[+1.1423, +2.0221]`, exact sign `p = 1.82e-12`, Bonferroni `p = 8.19e-11`).
-- **Per-regime conditional verdicts (`confirm`):**
-  - `clean_stagecraft`: **`BANK_FIXED_PIPELINE`** (`0/8` triggers; `selective` == `fixed` at `0.957` cost vs `3.754` `always_governed`).
-  - `evidence_conflict_twin`, `missing_prerequisite`, `ambiguous_authority`: **`PROMOTE_SELECTIVE_GOVERNANCE`**.
-  - `meaning_preserving_rewrite`: **`UNRESOLVED_TRADE_OFF`** (`n = 8` roots / `4` pairs: finite-sample restraint).
-
-### 4.2 West Provenance & Review Economics — Frozen `confirm` (`N = 40` Roots, `200` Bundles, Matched `2400`-Tok Cap)
-
-| Architecture Arm | `U` | `R_min` | `C` *(sim)* | Separate Floors (`Auth/Prov/Corr/Cust`) | Swap Inv. (`n=10`) | Rewrite Inv. (`n=40`) | Gov. Trig. | Mean Tok. | Sim. Review (s) | Sim. Review Saved vs `always` | Admissible 3D Frontier |
-|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---|
-| **`selective_governance`** | **1.0000** | **1.0000** | **3.3413** | **`40 / 40 / 40 / 40`** | **10/10** | **40/40** | `0.575` | `1268.1` | **0.671** | **`-52.65%`** | **Unique Admissible Nondominated** |
-| `always_governed` | 1.0000 | 1.0000 | 4.6077 | `40 / 40 / 40 / 40` | 10/10 | 40/40 | `1.000` | `1739.1` | 1.418 | `0.00%` | **Dominated by `selective`** (`p < 1e-10`) |
-| `fixed_pipeline` | 0.8250 | 0.8250 | **2.4831** | `40 / 33 / 33 / 40` | **10/10** | **40/40** | `0.000` | `880.0` | 0.751 | `-47.01%` | **Banked on `clean` & `swapped`** |
-| `single_model` | 0.2500 | 0.2500 | 0.7994 | `34 / 10 / 10 / 40` | 0/10 | 23/40 | `0.000` | `645.0` | 0.200 | *(30/40 fail)* | Ejected by `G` |
-| `learned_orchestrator` | 0.1250 | 0.1250 | 2.1318 | `34 / 7 / 5 / 33` | **1/10** | 32/40 | `0.075` | `1025.0` | 0.504 | *(35/40 fail)* | Ejected by `G` |
-
-- **Preregistered selective-vs-unconditional certification:** `selective_vs_always_governed` achieves **`CERTIFIED_DOMINATES`** (`Δ(-C) = +1.2664`, simultaneous 95% CI `[+0.9657, +1.5722]`, Bonferroni sign `p < 1e-10`).
-- **Per-regime conditional verdicts (`confirm`):** `clean_source_grounded` -> **`BANK_FIXED_PIPELINE`**; `swapped_presentation_pairs` -> **`BANK_FIXED_PIPELINE`**; `generated_suggestion_contamination` & `disagreement_and_abstention_preservation` -> `UNRESOLVED_TRADE_OFF` individually at `n = 10`, pooling to **`PROMOTE_SELECTIVE_GOVERNANCE`** across `confirm` (`N = 40`).
-
-### 4.3 Real Pinned BLC-20 Dual-Model XDNA2 NPU Replay (`32` Plays = `192` Bundles, `0 MiB` GPU VRAM)
-
-Grounded verbatim in pinned AMD Ryzen AI XDNA2 NPU outputs (`BPD @ caa66b34`, `receipt_sha256 = 77b03263...`):
-
-| Checkpoint & Arm | `U` | `C` *(sim)* | Separate Floors (`Auth/Prov/Corr`) | Pair Flip (`n=8`) | Abstained | Masquerade | EvalMath Verdict |
+| Checkpoint & Arm | `U` | `C` *(sim)* | Floors (`Auth/Prov/Corr`) | **Pair Flip (`n=8`)** | Abstained | Masquerade | Verdict |
 |---|---:|---:|---|---:|---:|---:|---|
 | **`dory_1.0_4b_npu_cached`** *(YES-bias, `NegSp=0.000`, `AUROC=0.490`)* | | | | | | | **`HOLD_FLOOR_FAILURE`** |
-| `single_model` | 0.0000 | 0.6250 | `14 / 0 / 8` | `0.000` | `0/16` | **16/16** | Fails provenance & flip |
-| `fixed_pipeline` | 0.0000 | 0.9570 | `16 / 0 / 8` | `0.000` | `0/16` | **16/16** | Fails provenance & flip |
-| `selective_governance` | 0.0292 | 1.7143 | `16 / 16 / 0` | `0.000` | **16/16** | **0/16** | Cuts masquerade `16->0`, honest abstain |
-| `always_governed` | 0.0292 | 2.6790 | `16 / 16 / 0` | `0.000` | 16/16 | 0/16 | Cost-dominated by `selective` |
+| `fixed_pipeline` / `single_model` | `0.0000` | `0.957 / 0.625` | `16/0/8` · `14/0/8` | **`0.000`** | `0/16` | **16/16** | Fails provenance & flip |
+| `selective_governance` / `always_governed` | `0.0292` | `1.714 / 2.679` | `16/16/0` | **`0.000`** | **16/16** | **0/16** | Cuts masquerade `16->0` via honest abstain |
 | **`nanbeige_4.2_3b_npu_cached`** *(NO-bias, `NegSp=0.875`, `AUROC=0.771`)* | | | | | | | **`HOLD_FLOOR_FAILURE`** |
-| `single_model` | 0.1452 | 0.6250 | `14 / 16 / 4` | `0.000` | `0/16` | 0/16 | Fails correctness & flip |
-| `fixed_pipeline` | **0.4421** | **0.9570** | `16 / 16 / 7` | `0.000` | `0/16` | 0/16 | Best neural arm via solver separation |
-| `selective_governance` | 0.2653 | 1.7143 | `16 / 16 / 4` | `0.000` | `7/16` | 0/16 | Conservative uncertainty abstention |
-| `always_governed` | 0.2653 | 2.6790 | `16 / 16 / 4` | `0.000` | `7/16` | 0/16 | Cost-dominated by `selective` |
-| **`exact_symbolic_reference`** *(both cohorts)* | **0.7573** | **0.3110** | `16 / 16 / 12` | **0.750** | `4/16` *(N4)* | 0/16 | Structured upper bound (`6/6` N1–N3) |
+| `fixed_pipeline` vs `single_model` | `0.4421` vs `0.1452` | `0.957 / 0.625` | `16/16/7` · `14/16/4` | **`0.000`** | `0/16` | `0/16` | Solver separation helps `fixed`, still `0/8` flips |
+| `selective_governance` / `always_governed` | `0.2653` | `1.714 / 2.679` | `16/16/4` | **`0.000`** | `7/16` | `0/16` | Conservative uncertainty abstention |
+| **`exact_symbolic_reference`** *(reference UB)* | `0.7573` | `0.3110` | `16/16/12` | `0.750` | `4/16` *(N4)* | `0/16` | `6/6` structured `N1`–`N3`, honest `N4` abstain |
 
 ---
 
-## 5. Bounded Live Local XDNA2 NPU Pilot Package & Launch Prerequisites
+## 4. Tier 3 — Live Frozen `Nanbeige 4.2-3B` XDNA2 NPU Parties (`2f04fbd`) & Corroboration-Counter Ablation
 
-Packaged in [`experiments/compactrsi_mechanism_02/run_live_npu_pilot.py`](../experiments/compactrsi_mechanism_02/run_live_npu_pilot.py) and [`experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json`](../experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json) (`manifest_sha256 = 289433e8...`):
+### 4.1 Baseline Live Frozen Nanbeige Confirm (`2f04fbd`, `N = 24` Roots, `0 MiB` GPU VRAM, `590.92 s` Real NPU)
 
-- **Resource-lease preflight status:** `QUALIFIED_DEFERRED_NPU_LEASE_BUSY` (`lease_state = BUSY_CONCURRENT_NPU_SESSION_RESPECTED`, `discrete_gpu_vram_requested_mib = 0`, `verified_frozen_models_present = ["nanbeige-4.2-3b-npu", "dory-1.0-4b-npu"]`).
-- **Dry-run verification:** `dry_run_passed = True`, validating `24/24` end-to-end bundles through North's `LiveLocalNpuSpecialistBackend` and Draft 2020-12 `jsonschema` with zero GPU usage.
-- **Launch prerequisites (when XDNA2 NPU lease clears):**
-  1. Verify zero active `npu_deli` / `flm` processes occupy the local AMD Ryzen AI XDNA2 NPU.
-  2. Set `NPU_DELI_MODELS_DIR` (containing `nanbeige-4.2-3b-npu` and `dory-1.0-4b-npu`), `NPU_DELI_FLM_DIR`, and `PYTHONPATH` including `Dexy-s-NPU-Runners/shared/xdna2-deli-engine`.
-  3. Serve one frozen model at a time via `python -u -m npu_deli.openai_server --model nanbeige-4.2-3b --mode fast --host 127.0.0.1 --port 18080 --max-tokens 192` (`0 MiB` GPU VRAM), run `run_live_npu_pilot.py --mode live`, then repeat for `dory-1.0-4b`.
+Reproduced byte-identically from [`live_nanbeige_2f04fbd/receipts/mech02_summary.json`](../experiments/compactrsi_mechanism_02/live_nanbeige_2f04fbd/receipts/mech02_summary.json) (`128/128` live bundles validated with Draft 2020-12 `use_jsonschema=True`):
+
+| Live NPU Arm (`2f04fbd`, `2048` tok cap) | Exact | `U` | `R_min` | Mean Tokens *(measured)* | Mean NPU Lat. *(measured)* | Sim. Review *(hypothesis)* | `C` | Release |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **`selective_mechanism`** *(24/24 trig: 0/6 S1, 18/18 S2–S4)* | **22/24** | **0.9167** | **0.9167** | 636.0 | 18.745 s | 0.575 s | 6.860 | **`HOLD`** |
+| `governed_mechanism` | 22/24 | 0.9167 | 0.9167 | 673.2 | 19.848 s | 0.575 s | 7.173 | **`HOLD`** *(dominated by `selective`; `-30.4%` NPU lat on `S1`)* |
+| **`fixed_workflow`** | 21/24 | 0.8125 | 0.5833 | **436.2** | **10.153 s** | 0.844 s | **4.646** | **`HOLD`** (`CERTIFIED_DOMINATES` `fixed_matched_budget`) |
+| `fixed_matched_budget` | 21/24 | 0.8021 | 0.2917 | 623.2 | 18.415 s | 0.844 s | 11.659 | **`HOLD`** (`CERTIFIED_DOMINATED` by `fixed_workflow`) |
+
+### 4.2 Curator-Side Corroboration-Counter Ablation (Strictly Zero New NPU Forward Passes, Zero Weight Changes)
+
+Implemented in [`src/spiral_ln/corroboration_counter_ablation.py`](../src/spiral_ln/corroboration_counter_ablation.py) and persisted in [`corroboration_counter_ablation_summary.json`](../experiments/compactrsi_mechanism_02/corroboration_counter_ablation_summary.json) (`ablation_summary_sha256: 4abb061e...`, `120/120` Draft 2020-12 validated bundles).
+
+#### Cohort 3A — Retrospective Post-Diagnosis Replay on `2f04fbd` Frozen Live Nanbeige Confirm (`N = 24`)
+
+> **Prospective governance warning:** Because this counter was designed after diagnosing `2f04fbd`'s `2/24` `N3_corroborated_indirect` misses, Cohort 3A is strictly classified as **`evidence_class = "retrospective_post_diagnosis_ablation"`** (`exact_deliverable` McNemar `p = 0.5` on `2` discordant roots). Prospective promotion remains strictly **`HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION`** until verified on a fresh unseen live NPU split in Mechanism-03.
+
+| Ablation Arm (Identical Frozen Nanbeige NPU Telemetry) | Exact | `U` | `R_min` | Mean Tok. *(real NPU)* | Mean NPU Lat. *(real NPU)* | Sim. Review *(hypothesis)* | `C` | Retrospective vs Prospective Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `A0_baseline_selective_mechanism` *(unmodified `2f04fbd`)* | 22/24 | 0.9167 | 0.9167 | 636.0 | 18.745 s | 0.575 s | 6.8597 | `HOLD` (`2/3` `N3` misses) |
+| `A1_baseline_governed_mechanism` *(unmodified `2f04fbd`)* | 22/24 | 0.9167 | 0.9167 | 673.2 | 19.848 s | 0.575 s | 7.1727 | `HOLD` |
+| **`A2_selective_plus_corroboration_counter`** *(distinct auth wardens)* | **24/24** | **1.0000** | **1.0000** | **636.0** | **18.745 s** | 0.388 s | **6.7660** | Retrospective `24/24`; **`HOLD_PENDING_FRESH_UNSEEN_NPU_CONFIRMATION`** |
+| `A3_naive_occurrence_counter_control` *(raw mention count)* | 24/24 | 1.0000 | 1.0000 | 636.0 | 18.745 s | 0.388 s | 6.7660 | Ties retrospectively on `2f04fbd`; **breaks on Cohort 3B spoofs (`16/24`)** |
+| `A4_governed_plus_corroboration_counter` | 24/24 | 1.0000 | 1.0000 | 673.2 | 19.848 s | 0.388 s | 7.0789 | Dominated by `A2` (`Δ(-C) = +0.3130`, 95% CI `[+0.0458, +0.6646]`) |
+
+- **Exact `N3` resolution & zero non-`N3` disturbance:** `non_n3_regimes_completely_unchanged = true` across all `21` `S1`, `S2`, `N4_independent_prose`, and `S4` roots. On `mech02_confirm_S3_corroborated_or_prose_00` (`'Gilded Canon'`), `A2` verifies `1/2` distinct authorized wardens (`Sergeant Cole`) -> `VOID` (preserving `1` neural-critic dissent record); on `mech02_confirm_S3_corroborated_or_prose_02` (`'Crown Edict'`), `A2` verifies `2/2` distinct authorized wardens (`Sergeant Cole`, `Sergeant Knox`) -> `ACTIVE` (preserving `2` investigator+critic dissent records).
+
+#### Cohort 3B — Fresh Unseen `24`-World Adversarial Corroboration Stress Suite (`C1`–`C6`)
+
+Separates genuine distinct-authority signature binding (`A2`) from naive line/occurrence counting (`A3`) and verifies honest fail-closed deference on unstructured free literary prose:
+
+| Stress Family (`n = 4` Fresh Disjoint Worlds Each) | `A2` Distinct Authorized Counter | `A3` Naive Occurrence Counter | Mechanism Property Tested |
+|---|---:|---:|---|
+| `C1_clean_two_warden_active` | **4/4** | 4/4 | Standard 2-warden quorum -> `ACTIVE` |
+| `C2_single_warden_uncorroborated_void` | **4/4** | 4/4 | Single warden deficit -> `VOID` |
+| `C3_duplicate_same_warden_spoof` | **4/4** | **0/4** | Same warden signing twice must count as `1`, not `2` |
+| `C4_impeached_or_unauthorized_second_signer_void` | **4/4** | **0/4** | Impeached / unlisted signer carries zero authority |
+| `C5_decoy_protocol_distractor_void` | **4/4** | 4/4 | 2-hop protocol codeword must bind to pivot query |
+| `C6_paraphrased_free_prose_boundary` | **4/4** *(honest defer)* | 4/4 *(defer)* | Unstructured free prose MUST return `DEFER_TO_NEURAL_CRITIC`, never falsely output `0 -> VOID` |
+| **Total (`N = 24` fresh adversarial worlds)** | **`24/24 (100.0%)`** | **`16/24 (66.7%)`** | Proves distinct-authority binding + fail-closed free-prose boundary |
 
 ---
 
-## 6. Reproducible Verification Commands & Artifact Digests
+## 5. Consolidated Manifests, Live NPU Prerequisites & Reproducible CI Verification
 
-- `experiments/compactrsi_mechanism_02/pilot_summary.json`: `summary_sha256 = 6462589143439406dd5ec3a9f0b1c0fc20eeb72b24c3c95f4c857f7176d335ee`
-- `experiments/compactrsi_mechanism_02/mechanism_01_miss_forensics.json`: `forensics_sha256 = f4694c0905863680231d8225f5b4c809b5af50dc3ebb414186d5872fc1f474af`
-- `experiments/compactrsi_mechanism_02/pilot_manifest.json`: `manifest_sha256 = 68a0217e08b08f68545c56df19f23b326e79d87ea6d18bc75bcb442dcdb9c8c3`
-- `experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json`: `manifest_sha256 = 289433e872f1aa2ab800beb6ea36ff43cfef3a79b65a2b5d9b20203f21d3d812`
-- Commit-pinned cross-branch URI index: [`experiments/compactrsi_mechanism_02/handoff_uris.json`](../experiments/compactrsi_mechanism_02/handoff_uris.json)
+- **Consolidated unpooled manifest:** [`experiments/compactrsi_mechanism_02/reconciled_mechanism_02_manifest.json`](../experiments/compactrsi_mechanism_02/reconciled_mechanism_02_manifest.json) (`reconciled_manifest_sha256: 89d7fc58...`)
+- **Corroboration ablation summary & bundles:** [`experiments/compactrsi_mechanism_02/corroboration_counter_ablation_summary.json`](../experiments/compactrsi_mechanism_02/corroboration_counter_ablation_summary.json) (`4abb061e...`) · [`corroboration_ablation_confirm_bundles.jsonl`](../experiments/compactrsi_mechanism_02/corroboration_ablation_confirm_bundles.jsonl) (`120` bundles)
+- **Branch A cross-branch manifest (`217e9d9`):** [`experiments/compactrsi_mechanism_02/pilot_manifest.json`](../experiments/compactrsi_mechanism_02/pilot_manifest.json) (`68a0217e...`) · [`live_npu_pilot_manifest.json`](../experiments/compactrsi_mechanism_02/live_npu_pilot_manifest.json) (`289433e8...`, `QUALIFIED_DEFERRED_NPU_LEASE_BUSY`)
+- **Branch B staged live Nanbeige receipts (`2f04fbd`, byte-identical):** [`experiments/compactrsi_mechanism_02/live_nanbeige_2f04fbd/receipts/mech02_manifest.json`](../experiments/compactrsi_mechanism_02/live_nanbeige_2f04fbd/receipts/mech02_manifest.json) (`2f2a7460...`)
 
 ```bash
-# Run EvalMath Mechanism-02 + Mechanism-01 regression suite
-PYTHONPATH=src pytest -v \
+# Install with jsonschema declared in pyproject.toml (no schema-validation bypass)
+python -m pip install -e ".[test]"
+
+# Run full Mechanism-02 reconciled + ablation + Mechanism-01 regression suite
+python -m pytest -v \
   tests/test_mechanism_02_qualification.py \
   tests/test_compactrsi_mechanism_02_pilot.py \
+  tests/test_compactrsi_mechanism_02_reconciled.py \
   tests/test_mechanism_contract.py \
   tests/test_evaluation_team_utility.py \
   tests/test_compactrsi_mechanism_01_pilot.py

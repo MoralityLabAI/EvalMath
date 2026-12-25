@@ -25,13 +25,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import sys
 from collections.abc import Mapping, Sequence
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+
+import jsonschema  # Required for Draft 2020-12 schema validation (never bypass)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = REPO_ROOT / "src"
@@ -56,7 +57,7 @@ from spiral_ln.mechanism_contract import (
     sha256_canonical,
 )
 
-HAS_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
+HAS_JSONSCHEMA = jsonschema is not None
 
 PILOT_M02_SCHEMA = "EvalMath/compactrsi-mechanism-02-pilot/v1"
 MANIFEST_M02_SCHEMA = "EvalMath/compactrsi-mechanism-02-manifest/v1"

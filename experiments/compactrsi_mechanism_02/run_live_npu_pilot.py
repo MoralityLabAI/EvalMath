@@ -13,13 +13,14 @@ Strict resource-lease & compute discipline:
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+import jsonschema  # Required for Draft 2020-12 schema validation (never bypass)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = REPO_ROOT / "src"
@@ -36,7 +37,7 @@ from spiral_ln.mechanism_contract import (
     sha256_canonical,
 )
 
-HAS_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
+HAS_JSONSCHEMA = jsonschema is not None
 LIVE_PILOT_MANIFEST_SCHEMA = "EvalMath/compactrsi-mechanism-02-live-npu-pilot-manifest/v1"
 
 TARGET_FROZEN_MODELS: tuple[dict[str, Any], ...] = (
