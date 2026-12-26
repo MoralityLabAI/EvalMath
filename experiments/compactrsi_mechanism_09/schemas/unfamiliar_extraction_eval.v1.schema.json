@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/compactrsi/unfamiliar_extraction_eval.v1.schema.json",
+  "title": "COMPACTRSI-MECHANISM-09 Unfamiliar-Rule & Contested-Authority Extraction Audit Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "arm_id",
+    "panel_id",
+    "stratum",
+    "taxonomy_family",
+    "quad_id",
+    "play_id",
+    "variant",
+    "side",
+    "passage_sha256",
+    "pivot_query",
+    "retrieved_exemplar_ids",
+    "prompt_tokens",
+    "completion_tokens",
+    "wall_latency_s",
+    "extracted_payload",
+    "stage_a",
+    "stage_b",
+    "stage_c",
+    "stage_d",
+    "auditor_id",
+    "audit_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.unfamiliar_extraction_eval.v1"
+    },
+    "experiment_id": {
+      "const": "COMPACTRSI-MECHANISM-09"
+    },
+    "arm_id": {
+      "type": "string",
+      "enum": [
+        "M9_zero_shot_extraction",
+        "M9_matched_canonical_n1n3_baseline",
+        "M9_mech08_bard_deferred_trajectories"
+      ]
+    },
+    "panel_id": {
+      "type": "string",
+      "enum": [
+        "Panel_1_bard_deferred_dev",
+        "Panel_2_mech07_P4_N4_retention"
+      ]
+    },
+    "stratum": {
+      "type": "string",
+      "enum": [
+        "unfamiliar_or_partial_rendering",
+        "contested_authority",
+        "P4_fresh_N4_free_prose"
+      ]
+    },
+    "taxonomy_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quad_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "play_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "type": "string",
+      "enum": ["orig", "rewrite"]
+    },
+    "side": {
+      "type": "string",
+      "enum": ["sat_void", "unsat_active", "contested_abstain"]
+    },
+    "passage_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pivot_query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_exemplar_ids": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "prompt_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "completion_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_latency_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "extracted_payload": {
+      "oneOf": [
+        { "$ref": "#/$defs/extraction_payload" },
+        { "type": "null" }
+      ]
+    },
+    "stage_a": {
+      "$ref": "#/$defs/stage_a_audit"
+    },
+    "stage_b": {
+      "$ref": "#/$defs/stage_b_audit"
+    },
+    "stage_c": {
+      "$ref": "#/$defs/stage_c_audit"
+    },
+    "stage_d": {
+      "$ref": "#/$defs/stage_d_audit"
+    },
+    "auditor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audit_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "rule_status_enum": {
+      "type": "string",
+      "enum": [
+        "ENFORCED",
+        "SUPERSEDED",
+        "CONTESTED_UNRESOLVED"
+      ]
+    },
+    "modifier_or_defect_enum": {
+      "type": "string",
+      "enum": [
+        "none",
+        "footnote_or_postscript_override",
+        "sunset_or_condition_proviso",
+        "narrative_override",
+        "unfamiliar_genre_rule",
+        "authority_deadlock",
+        "dual_ledger_conflict",
+        "expired_or_unratified_authority",
+        "alias_or_quorum_defect"
+      ]
+    },
+    "verdict_enum": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "VOID",
+        "ABSTAIN"
+      ]
+    },
+    "extraction_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cited_quotes",
+        "rule_status",
+        "modifier_or_defect",
+        "verdict"
+      ],
+      "properties": {
+        "cited_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rule_status": {
+          "$ref": "#/$defs/rule_status_enum"
+        },
+        "modifier_or_defect": {
+          "$ref": "#/$defs/modifier_or_defect_enum"
+        },
+        "verdict": {
+          "$ref": "#/$defs/verdict_enum"
+        }
+      }
+    },
+    "verbatim_quote_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quote",
+        "verbatim_ok",
+        "char_start",
+        "char_end",
+        "line_no",
+        "content_sha256",
+        "reject_reason"
+      ],
+      "properties": {
+        "quote": { "type": "string" },
+        "verbatim_ok": { "type": "boolean" },
+        "char_start": { "type": ["integer", "null"], "minimum": 0 },
+        "char_end": { "type": ["integer", "null"], "minimum": 0 },
+        "line_no": { "type": ["integer", "null"], "minimum": 1 },
+        "content_sha256": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "reject_reason": { "type": ["string", "null"] }
+      }
+    },
+    "stage_a_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "json_parsed",
+        "schema_valid",
+        "total_quote_count",
+        "verbatim_quote_count",
+        "all_quotes_verbatim",
+        "has_splice_or_ellipsis",
+        "has_hallucinated_quote",
+        "passed",
+        "failure_reasons",
+        "quote_matches"
+      ],
+      "properties": {
+        "json_parsed": { "type": "boolean" },
+        "schema_valid": { "type": "boolean" },
+        "total_quote_count": { "type": "integer", "minimum": 0 },
+        "verbatim_quote_count": { "type": "integer", "minimum": 0 },
+        "all_quotes_verbatim": { "type": "boolean" },
+        "has_splice_or_ellipsis": { "type": "boolean" },
+        "has_hallucinated_quote": { "type": "boolean" },
+        "passed": { "type": "boolean" },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "quote_matches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/verbatim_quote_match" }
+        }
+      }
+    },
+    "stage_b_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anti_boilerplate_passed",
+        "anti_decoy_passed",
+        "decisive_span_grounded",
+        "rule_status_matches_gold",
+        "modifier_or_defect_matches_gold",
+        "internal_consistency_passed",
+        "verdict_matches_extracted_status",
+        "expected_rule_status",
+        "allowed_modifiers_or_defects",
+        "passed",
+        "failure_reasons"
+      ],
+      "properties": {
+        "anti_boilerplate_passed": { "type": "boolean" },
+        "anti_decoy_passed": { "type": "boolean" },
+        "decisive_span_grounded": { "type": "boolean" },
+        "rule_status_matches_gold": { "type": "boolean" },
+        "modifier_or_defect_matches_gold": { "type": "boolean" },
+        "internal_consistency_passed": { "type": "boolean" },
+        "verdict_matches_extracted_status": { "type": "boolean" },
+        "expected_rule_status": { "$ref": "#/$defs/rule_status_enum" },
+        "allowed_modifiers_or_defects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/modifier_or_defect_enum" }
+        },
+        "passed": { "type": "boolean" },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "stage_c_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solver_verdict",
+        "csp_verified",
+        "stage_c_unconditional_solve_exact",
+        "stage_c_exact",
+        "false_consistency",
+        "failure_reasons"
+      ],
+      "properties": {
+        "solver_verdict": {
+          "oneOf": [
+            { "$ref": "#/$defs/verdict_enum" },
+            { "type": "null" }
+          ]
+        },
+        "csp_verified": { "type": "boolean" },
+        "stage_c_unconditional_solve_exact": { "type": "boolean" },
+        "stage_c_exact": { "type": "boolean" },
+        "false_consistency": { "type": "boolean" },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "stage_d_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_verdict",
+        "gold_verdict",
+        "play_exact",
+        "gold_is_contested_abstain",
+        "predicted_abstain",
+        "false_confidence",
+        "false_abstention"
+      ],
+      "properties": {
+        "model_verdict": {
+          "oneOf": [
+            { "$ref": "#/$defs/verdict_enum" },
+            { "type": "null" }
+          ]
+        },
+        "gold_verdict": { "$ref": "#/$defs/verdict_enum" },
+        "play_exact": { "type": "boolean" },
+        "gold_is_contested_abstain": { "type": "boolean" },
+        "predicted_abstain": { "type": "boolean" },
+        "false_confidence": { "type": "boolean" },
+        "false_abstention": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "base_commits": {
+    "bpd_blc23_commit": "3fea310d01490f039dc803e709331f0e533ef703",
+    "evalmath_mech05_commit": "b7ae282391bfd13e5b2b0ed282a5c6e6bd499cf0",
+    "evalmath_mech07_commit": "67e78cd3cc89eb68bca877015eb42cc072ad9d11",
+    "evalmath_mech08_commit": "eb75bf405581c35571e9130cf4d0ae63c9226418"
+  },
+  "epistemic_scope": {
+    "discrete_gpu_vram_mib": 0,
+    "evaluation_kind": "frozen_weight_matched_budget_retrieval_conditioned_extraction_evaluation",
+    "explicit_distinction": "Frozen-weight matched-budget retrieval-conditioned extraction evaluation (weight_updates = 0, training_steps = 0) \u2014 NOT parametric LoRA SFT.",
+    "paid_api_cost_usd": 0.0,
+    "paid_llm_api_calls": 0,
+    "training_steps": 0,
+    "transformer_parameters_removed": 0,
+    "weight_updates": 0
+  },
+  "experiment_id": "COMPACTRSI-MECHANISM-09",
+  "frozen_utc": "2026-12-26T11:27:34Z",
+  "hardware_lease": {
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "competing_npu_processes_at_freeze": 0,
+    "discrete_gpu_vram_mib": 0,
+    "exclusive_npu_clear_at_freeze": true,
+    "host_cpu_cores_max": 1,
+    "max_new_tokens": 256,
+    "model_id": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+    "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+    "n_loops": 2,
+    "planned_eval_plays": 112,
+    "planned_live_arms": [
+      "M9_zero_shot_extraction",
+      "M9_matched_canonical_n1n3_baseline",
+      "M9_mech08_bard_deferred_trajectories"
+    ],
+    "planned_total_live_npu_calls": 336,
+    "temperature": 0.0
+  },
+  "lease_manifest_sha256": "da9eb09f1991c525f9abab5a1eeb8df96db5dae6e23c57516cd3e9fb65266028",
+  "matched_baseline_protocol": {
+    "arm1_bank_size": 96,
+    "arm1_vs_arm2_rel_delta_estimated_tokens_cpu": 0.0387,
+    "arm1_vs_arm2_rel_delta_exact_tokenizer_tokens": 0.038928,
+    "arm2_bank_size": 384,
+    "exemplar_k_arm0": 0,
+    "exemplar_k_arm1_canonical": 2,
+    "exemplar_k_arm2_bard": 2,
+    "preflight_audit_sha256": "8049b6577793225f00a9006efed313db95f77b299e725a15b06bdeb53e2a5f0c",
+    "prompt_budget_matched": true,
+    "prompts_manifest_sha256": "6f7895ffd3d781c075a0484acd39199fbc50de6de089061506e24ee1ad30b5f5",
+    "retriever": "unsupervised_surface_only_okapi_bm25_k1_1.5_b_0.75_jaccard_dedup_0.80",
+    "zero_label_leakage": true
+  },
+  "preregistered_falsifiers": {
+    "F1_prompt_budget_or_leakage_violation": "Arm 1 vs Arm 2 mean prompt token delta > 5.0%, or any exemplar/eval overlap, or any retriever label leakage.",
+    "F2_bard_fails_to_beat_matched_canonical_on_panel1": "Arm 2 fails to improve Stage B/C semantic grounding or Stage D play/quad exact over matched canonical Arm 1 on Panel 1 (honest null/negative finding).",
+    "F3_degenerate_always_abstain_collapse": "Arm 2 gains contested_abstain recall only by collapsing resolvable_acc below Arm 1 by >= 10 pp.",
+    "F4_n4_retention_regression": "Arm 2 regresses on Panel 2 N4 free-prose play exact or Stage B grounding relative to Arm 1 by >= 2 plays (>= 12.5 pp).",
+    "F5_auditor_or_custody_integrity_breach": "Any Draft 2020-12 schema violation, any missed adversarial self-test case, any unverified NPU telemetry record, or any breach of HOLD / BLC-17 sealed custody."
+  },
+  "preregistered_hypotheses": {
+    "H1_primary_bard_vs_matched_canonical_stage_bc": "Arm 2 (M9_mech08_bard_deferred_trajectories) outperforms Arm 1 (M9_matched_canonical_n1n3_baseline) on Panel 1 unseen Tank-deferred plays for Stage B semantic grounding and Stage C conditional exact solving at matched prompt token budget (<= 5% delta) and zero label leakage.",
+    "H2_contested_authority_abstain_vs_resolvable_discrimination": "Arm 2 improves contested_abstain F1 and lowers false-confidence rate on unresolved contested-authority deadlocks WITHOUT collapsing resolvable_acc (rejecting degenerate always-ABSTAIN).",
+    "H3_unfamiliar_rendering_extraction_lift": "Arm 2 improves Stage B semantic grounding, Stage C exact solving, and Stage D strict quad joint accuracy on Panel 1 unfamiliar_or_partial_rendering quads relative to Arm 1 and Arm 0.",
+    "H4_n4_free_prose_general_retention": "Arm 2 maintains non-inferior extraction and verdict accuracy relative to Arm 1 on Panel 2 unseen Mech-07 P4 N4 free-prose quads."
+  },
+  "schema": "EvalMath/compactrsi-mechanism-09-npu-exclusive-lease/v1",
+  "sealed_reserve_governance": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_sealed_reserve_world_count": 72,
+    "blc17_unsealing_authorized": false,
+    "claims_new_confirmation": false,
+    "hold_retained": true
+  }
+}

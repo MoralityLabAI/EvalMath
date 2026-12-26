@@ -1,0 +1,63 @@
+{
+  "base_commits": {
+    "bpd_blc23_commit": "3fea310d01490f039dc803e709331f0e533ef703",
+    "evalmath_mech05_commit": "b7ae282391bfd13e5b2b0ed282a5c6e6bd499cf0",
+    "evalmath_mech07_commit": "67e78cd3cc89eb68bca877015eb42cc072ad9d11",
+    "evalmath_mech08_commit": "eb75bf405581c35571e9130cf4d0ae63c9226418"
+  },
+  "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+  "blc17_sealed_reserve_evaluated": false,
+  "blc17_unsealing_authorized": false,
+  "discrete_gpu_vram_mib": 0,
+  "exclusive_lease_sha256": "da9eb09f1991c525f9abab5a1eeb8df96db5dae6e23c57516cd3e9fb65266028",
+  "experiment_id": "COMPACTRSI-MECHANISM-09",
+  "extraction_schema": {
+    "bytes_lf": 9216,
+    "repo_path": "experiments/compactrsi_mechanism_09/schemas/unfamiliar_extraction_eval.v1.schema.json",
+    "sha256": "88711da387c8ce1a664279187db99284eaa50d49964cc0cb4ead7f2e37581372"
+  },
+  "files": {
+    "mech09_cpu_preflight_audit.json": {
+      "bytes_lf": 6320,
+      "repo_path": "experiments/compactrsi_mechanism_09/receipts/mech09_cpu_preflight_audit.json",
+      "sha256": "ba43424c3b54d378085414412edbbd5ffe8742dca2ced5c29bcb37a4e0cd1242"
+    },
+    "mech09_extraction_audits.jsonl": {
+      "bytes_lf": 1157888,
+      "record_count": 336,
+      "repo_path": "experiments/compactrsi_mechanism_09/receipts/mech09_extraction_audits.jsonl",
+      "sha256": "df7b24513e56615b750fba55a204698dccb52b3b2584a27559392e0b22990c7a"
+    },
+    "mech09_extraction_summary.json": {
+      "bytes_lf": 143197,
+      "repo_path": "experiments/compactrsi_mechanism_09/receipts/mech09_extraction_summary.json",
+      "sha256": "4c4d1701afea45e8748b8cb20daf1fd4199bf8125e752b995baf694d2af31dce"
+    },
+    "npu_extraction_telemetry.jsonl": {
+      "bytes_lf": 709133,
+      "record_count": 336,
+      "repo_path": "experiments/compactrsi_mechanism_09/receipts/npu_extraction_telemetry.jsonl",
+      "sha256": "a3ae934691b0e2bb80b7f158c853209b163e130e6463c65812e9ae5b66d75f6f"
+    },
+    "npu_hardware_receipt.json": {
+      "bytes_lf": 1336,
+      "repo_path": "experiments/compactrsi_mechanism_09/receipts/npu_hardware_receipt.json",
+      "sha256": "91b2a712e012e514d381ed3e86e826539fe079249e5e658d1be62b7d58763b01"
+    }
+  },
+  "governance_verdict": "HOLD_FROZEN_ICL_PARTIAL_OR_MIXED_BARD_EXTRACTION_LIFT",
+  "hold_retained": true,
+  "is_parametric_lora_sft": false,
+  "mam02_receipt_sha256s": {
+    "panel1_deployable_3arms_canonical": "78a8049a1c18978a745a9e6288d4473d7eebc64e28da1158bea1407d7b939432",
+    "panel1_deployable_3arms_hw_only": "8b4047f5f3ff6d739242d62f1a48c960994afde0746fbc9776a9be49655c1cc3",
+    "panel1_diagnostic_4arms_hw_only": "bffcf4976320fbdda2a5103c5bce2df16af491c748ff256ffcfa60400ca971cf"
+  },
+  "manifest_sha256": "74d2c190f97df163e8a743a8a1f72defec566f83c02f5b3f70f771e046b7b04f",
+  "paid_api_cost_usd": 0.0,
+  "prompts_manifest_sha256": "6f7895ffd3d781c075a0484acd39199fbc50de6de089061506e24ee1ad30b5f5",
+  "schema": "EvalMath/compactrsi-mechanism-09-manifest/v1",
+  "summary_sha256": "cdcde239b4fc84dded29e530821bf27965541aabcbf5667c2e3a868246a2f14e",
+  "training_steps": 0,
+  "weight_updates": 0
+}
