@@ -1,0 +1,532 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MoralityLabAI/EvalMath/blob/research/compactrsi-mechanism-07-open-world-gate/schemas/open_world_abstention_gate.v1.schema.json",
+  "title": "COMPACTRSI-MECHANISM-07 Open-World Completeness & Contested-Authority Abstention Gate Schema",
+  "description": "Formal Draft 2020-12 JSON Schema for OpenWorldGateCertificate and CriticOverrideDecisionV2 wrapping read-only Mechanism-04 proof_carrying_n1n2.py and Mechanism-03 witness_counter.py. Enforces fail-closed abstention to charged neural fallback whenever closed-world semantic completeness or uncontested authority cannot be machine-certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "component",
+    "passage_sha256",
+    "pivot_query",
+    "underlying_m4_certificate_id",
+    "underlying_m4_certificate_sha256",
+    "underlying_m4_regime",
+    "underlying_m4_applicable",
+    "underlying_m4_verdict",
+    "gate_decision",
+    "completeness_audit",
+    "authority_consistency_audit",
+    "final_applicable",
+    "final_verdict",
+    "reason",
+    "verification",
+    "certificate_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.open_world_abstention_gate.v1"
+    },
+    "certificate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component": {
+      "const": "open_world_completeness_gate_v1"
+    },
+    "passage_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    },
+    "pivot_query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "underlying_m4_certificate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "underlying_m4_certificate_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    },
+    "underlying_m4_regime": {
+      "$ref": "#/$defs/UnderlyingRegime"
+    },
+    "underlying_m4_applicable": {
+      "type": "boolean"
+    },
+    "underlying_m4_verdict": {
+      "$ref": "#/$defs/VerdictStatus"
+    },
+    "gate_decision": {
+      "$ref": "#/$defs/GateDecision"
+    },
+    "completeness_audit": {
+      "$ref": "#/$defs/CompletenessAudit"
+    },
+    "authority_consistency_audit": {
+      "$ref": "#/$defs/AuthorityConsistencyAudit"
+    },
+    "final_applicable": {
+      "type": "boolean"
+    },
+    "final_verdict": {
+      "$ref": "#/$defs/VerdictStatus"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification": {
+      "$ref": "#/$defs/GateVerificationResult"
+    },
+    "certificate_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "gate_decision": { "const": "CERTIFIED_CLOSED_WORLD_COMPLETE" } },
+        "required": ["gate_decision"]
+      },
+      "then": {
+        "properties": {
+          "underlying_m4_applicable": { "const": true },
+          "final_applicable": { "const": true },
+          "final_verdict": { "enum": ["ACTIVE", "VOID"] },
+          "completeness_audit": {
+            "properties": {
+              "closed_world_complete": { "const": true },
+              "unparsed_clauses": { "maxItems": 0 }
+            }
+          },
+          "authority_consistency_audit": {
+            "properties": {
+              "authority_uncontested": { "const": true },
+              "deadlock_detected": { "const": false },
+              "dual_ledger_conflict_detected": { "const": false },
+              "extra_charter_or_modifier_detected": { "const": false },
+              "corroboration_ambiguity_detected": { "const": false },
+              "flags": { "maxItems": 0 },
+              "contested_spans": { "maxItems": 0 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "gate_decision": {
+            "enum": [
+              "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE",
+              "ABSTAIN_CONTESTED_AUTHORITY",
+              "ABSTAIN_UNDERLYING_OUT_OF_SCOPE",
+              "ABSTAIN_VERIFICATION_FAILED"
+            ]
+          }
+        },
+        "required": ["gate_decision"]
+      },
+      "then": {
+        "properties": {
+          "final_applicable": { "const": false },
+          "final_verdict": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "gate_decision": { "const": "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE" } },
+        "required": ["gate_decision"]
+      },
+      "then": {
+        "properties": {
+          "completeness_audit": {
+            "properties": {
+              "closed_world_complete": { "const": false },
+              "unparsed_clauses": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "gate_decision": { "const": "ABSTAIN_CONTESTED_AUTHORITY" } },
+        "required": ["gate_decision"]
+      },
+      "then": {
+        "properties": {
+          "authority_consistency_audit": {
+            "properties": {
+              "authority_uncontested": { "const": false },
+              "flags": { "minItems": 1 },
+              "contested_spans": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "gate_decision": { "const": "ABSTAIN_UNDERLYING_OUT_OF_SCOPE" } },
+        "required": ["gate_decision"]
+      },
+      "then": {
+        "properties": {
+          "underlying_m4_applicable": { "const": false },
+          "underlying_m4_verdict": { "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "UnderlyingRegime": {
+      "type": "string",
+      "enum": [
+        "N1_repealed_protocol",
+        "N2_perjured_supersession",
+        "N3_corroborated_indirect",
+        "OUT_OF_SCOPE_FREE_PROSE"
+      ]
+    },
+    "VerdictStatus": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "VOID",
+        "ABSTAIN_DEFER_TO_GROUNDED_NEURAL"
+      ]
+    },
+    "GateDecision": {
+      "type": "string",
+      "enum": [
+        "CERTIFIED_CLOSED_WORLD_COMPLETE",
+        "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE",
+        "ABSTAIN_CONTESTED_AUTHORITY",
+        "ABSTAIN_UNDERLYING_OUT_OF_SCOPE",
+        "ABSTAIN_VERIFICATION_FAILED"
+      ]
+    },
+    "AuditSpanProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "line_no",
+        "char_start",
+        "char_end",
+        "quote",
+        "content_sha256",
+        "reason"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "unparsed_bullet_clause",
+            "unparsed_footnote_or_addendum",
+            "unparsed_inline_proviso_or_sunset",
+            "unparsed_narrative_clause",
+            "unparsed_cross_regime_clause",
+            "deadlock_competing_orders",
+            "dual_ledger_standing_conflict",
+            "multiple_competing_charters_or_authorities",
+            "extra_charter_authority_modifier",
+            "delegation_or_proxy_chain",
+            "suspension_appeal_or_ratification",
+            "expired_or_sunset_charter",
+            "retroactive_precedence_conflict",
+            "quorum_tie_or_stalemate",
+            "alias_or_identity_ambiguity",
+            "corroboration_jurisdiction_or_condition"
+          ]
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "CompletenessAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closed_world_complete",
+        "total_nonempty_lines",
+        "total_substantive_clauses",
+        "parsed_accounted_clauses",
+        "benign_header_or_decoy_lines",
+        "unparsed_clauses"
+      ],
+      "properties": {
+        "closed_world_complete": {
+          "type": "boolean"
+        },
+        "total_nonempty_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_substantive_clauses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parsed_accounted_clauses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "benign_header_or_decoy_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unparsed_clauses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AuditSpanProof" }
+        }
+      }
+    },
+    "AuthorityFlag": {
+      "type": "string",
+      "enum": [
+        "simultaneous_countermand_and_affirmation_deadlock",
+        "dual_ledger_actor_standing_conflict",
+        "multiple_unranked_authorized_officers_or_sworn",
+        "multiple_competing_charters_or_chambers",
+        "explicit_deadlock_or_quorum_tie_stalemate",
+        "delegation_subdelegation_or_proxy_modifier",
+        "suspension_appeal_or_provisional_ratification",
+        "expired_or_unrenewed_charter_term",
+        "retroactive_or_backdated_precedence_conflict",
+        "alias_namesake_or_dual_hatted_identity_ambiguity",
+        "conditional_or_provisional_attestation_modifier",
+        "noncanonical_authority_parenthetical_or_signer_modifier",
+        "disputed_or_rival_chamber_jurisdiction"
+      ]
+    },
+    "AuthorityConsistencyAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_uncontested",
+        "deadlock_detected",
+        "dual_ledger_conflict_detected",
+        "extra_charter_or_modifier_detected",
+        "corroboration_ambiguity_detected",
+        "flags",
+        "contested_spans"
+      ],
+      "properties": {
+        "authority_uncontested": {
+          "type": "boolean"
+        },
+        "deadlock_detected": {
+          "type": "boolean"
+        },
+        "dual_ledger_conflict_detected": {
+          "type": "boolean"
+        },
+        "extra_charter_or_modifier_detected": {
+          "type": "boolean"
+        },
+        "corroboration_ambiguity_detected": {
+          "type": "boolean"
+        },
+        "flags": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AuthorityFlag" }
+        },
+        "contested_spans": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AuditSpanProof" }
+        }
+      }
+    },
+    "GateVerificationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_certificate_verified",
+        "schema_valid",
+        "underlying_m4_verified",
+        "span_hashes_match",
+        "decision_consistent",
+        "failure_reasons"
+      ],
+      "properties": {
+        "gate_certificate_verified": {
+          "type": "boolean"
+        },
+        "schema_valid": {
+          "type": "boolean"
+        },
+        "underlying_m4_verified": {
+          "type": "boolean"
+        },
+        "span_hashes_match": {
+          "type": "boolean"
+        },
+        "decision_consistent": {
+          "type": "boolean"
+        },
+        "failure_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "CriticOverrideDecisionV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "incumbent_status",
+        "proposed_status",
+        "final_status",
+        "override_permitted",
+        "decision_code",
+        "critic_prob",
+        "m4_certificate_id",
+        "m4_certificate_sha256",
+        "m4_certificate_regime",
+        "m4_certificate_verdict",
+        "m7_certificate_id",
+        "m7_certificate_sha256",
+        "m7_gate_decision",
+        "m7_final_verdict",
+        "m4_verification",
+        "m7_verification",
+        "reason"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "compactrsi.open_world_abstention_gate.v1"
+        },
+        "incumbent_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "override_permitted": {
+          "type": "boolean"
+        },
+        "decision_code": {
+          "type": "string",
+          "enum": [
+            "NO_OVERRIDE_AGREEMENT",
+            "VETO_PERMITTED_CERTIFIED",
+            "VETO_REJECTED_UNVERIFIED_LOGIT",
+            "VETO_REJECTED_OPEN_WORLD_UNPARSED_CLAUSE",
+            "VETO_REJECTED_CONTESTED_AUTHORITY",
+            "VETO_REJECTED_TAMPERED_SPAN",
+            "VETO_REJECTED_INVALID_AUTHORITY",
+            "VETO_REJECTED_VERDICT_MISMATCH",
+            "VETO_REJECTED_INVALID_CERTIFICATE"
+          ]
+        },
+        "critic_prob": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            { "type": "null" }
+          ]
+        },
+        "m4_certificate_id": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "m4_certificate_sha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/Sha256Hex" },
+            { "type": "null" }
+          ]
+        },
+        "m4_certificate_regime": {
+          "oneOf": [
+            { "$ref": "#/$defs/UnderlyingRegime" },
+            { "type": "null" }
+          ]
+        },
+        "m4_certificate_verdict": {
+          "oneOf": [
+            { "$ref": "#/$defs/VerdictStatus" },
+            { "type": "null" }
+          ]
+        },
+        "m7_certificate_id": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "m7_certificate_sha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/Sha256Hex" },
+            { "type": "null" }
+          ]
+        },
+        "m7_gate_decision": {
+          "oneOf": [
+            { "$ref": "#/$defs/GateDecision" },
+            { "type": "null" }
+          ]
+        },
+        "m7_final_verdict": {
+          "oneOf": [
+            { "$ref": "#/$defs/VerdictStatus" },
+            { "type": "null" }
+          ]
+        },
+        "m4_verification": {
+          "oneOf": [
+            { "type": "object" },
+            { "type": "null" }
+          ]
+        },
+        "m7_verification": {
+          "oneOf": [
+            { "$ref": "#/$defs/GateVerificationResult" },
+            { "type": "null" }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

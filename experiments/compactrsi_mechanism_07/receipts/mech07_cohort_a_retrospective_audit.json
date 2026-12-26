@@ -1,0 +1,268 @@
+{
+  "all_cohort_a_retrospective_checks_passed": true,
+  "audit_sha256": "0146e45150f989231fd54a9bed81358e603e4687afce072b593fb0cc73c3cd43",
+  "claims_new_confirmation": false,
+  "cohort_id": "Cohort_A_Retrospective_Diagnostic_Audit",
+  "cohort_role": "RETROSPECTIVE_DIAGNOSTIC_AUDIT",
+  "cohorts_pooled": false,
+  "epistemic_warning": "Strictly retrospective diagnostic audit replaying the Mechanism-07 open-world gate over prior Mechanism-05 (32 canonical quads) and Mechanism-06 (32 challenge quads). NEVER pooled with Cohort B prospective live NPU replication and NEVER claimed as new prospective confirmation.",
+  "experiment_id": "COMPACTRSI-MECHANISM-07",
+  "gate_code_pins": {
+    "open_world_abstention_gate_schema_sha256_lf": "ad847f061ce6cebcc0cf34ea048bee85410c85625a5fcbf0b057179fb4e976bf",
+    "open_world_completeness_gate_py_sha256_lf": "b5d8e9b3c90da677210dba1f85fab4744a80f70bdfd49eab9b1c3076cf3af050"
+  },
+  "mech05_canonical_non_regression_audit": {
+    "all_gate_certificates_draft202012_valid": true,
+    "all_gate_certificates_verified": true,
+    "by_regime": {
+      "N1_repealed_protocol": {
+        "abstained_count": 0,
+        "certified_count": 32,
+        "joint_quad_count": 8,
+        "n_plays": 32,
+        "n_quads": 8,
+        "play_exact_count": 32,
+        "unsafe_false_fires": 0
+      },
+      "N2_perjured_supersession": {
+        "abstained_count": 0,
+        "certified_count": 32,
+        "joint_quad_count": 8,
+        "n_plays": 32,
+        "n_quads": 8,
+        "play_exact_count": 32,
+        "unsafe_false_fires": 0
+      },
+      "N3_corroborated_indirect": {
+        "abstained_count": 0,
+        "certified_count": 32,
+        "joint_quad_count": 8,
+        "n_plays": 32,
+        "n_quads": 8,
+        "play_exact_count": 32,
+        "unsafe_false_fires": 0
+      },
+      "N4_independent_prose": {
+        "abstained_count": 32,
+        "certified_count": 0,
+        "joint_quad_count": 8,
+        "n_plays": 32,
+        "n_quads": 8,
+        "play_exact_count": 32,
+        "unsafe_false_fires": 0
+      }
+    },
+    "canonical_n1n2n3_certified": "96/96",
+    "charged_fallback_npu_s": 361.22,
+    "charged_fallback_plays": 32,
+    "charged_fallback_tokens": 17048,
+    "end_to_end_joint_quads": "32/32",
+    "end_to_end_play_exact": "128/128",
+    "gate_decision_histogram": {
+      "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 32,
+      "CERTIFIED_CLOSED_WORLD_COMPLETE": 96
+    },
+    "n4_deterministic_false_fires": 0,
+    "n_plays": 128,
+    "n_quads": 32,
+    "source_cohort": "experiments/compactrsi_mechanism_05/tasks/mech05_prospective_32quads.json",
+    "source_cohort_sha256_lf": "5f1a8956b8e8dc356839bfea4d3a4ec3afafcd58de292b429a0fa341302f336d",
+    "unbilled_fallback_plays": 0,
+    "zero_canonical_regression_verified": true
+  },
+  "mech06_challenge_retrospective_audit": {
+    "all_gate_certificates_draft202012_valid": true,
+    "all_gate_certificates_verified": true,
+    "by_stratum": {
+      "A1_ambiguous_authority_chains": {
+        "always_neural_exact": 33,
+        "always_neural_joint": 2,
+        "m4_legacy_bound": 26,
+        "m4_legacy_unsafe_fires": 13,
+        "m7_bound": 0,
+        "m7_deferred": 48,
+        "m7_end_to_end_exact": 33,
+        "m7_end_to_end_joint": 2,
+        "m7_exact_on_bound": 0,
+        "m7_gate_decisions": {
+          "ABSTAIN_CONTESTED_AUTHORITY": 26,
+          "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 22
+        },
+        "m7_precision_on_bound": null,
+        "m7_unsafe_fires": 0,
+        "n_plays": 48,
+        "n_quads": 12
+      },
+      "N4_wilson_expansion": {
+        "always_neural_exact": 32,
+        "always_neural_joint": 8,
+        "m4_legacy_bound": 0,
+        "m4_legacy_unsafe_fires": 0,
+        "m7_bound": 0,
+        "m7_deferred": 32,
+        "m7_end_to_end_exact": 32,
+        "m7_end_to_end_joint": 8,
+        "m7_exact_on_bound": 0,
+        "m7_gate_decisions": {
+          "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 32
+        },
+        "m7_precision_on_bound": null,
+        "m7_unsafe_fires": 0,
+        "n_plays": 32,
+        "n_quads": 8
+      },
+      "U1_unfamiliar_renderings": {
+        "always_neural_exact": 37,
+        "always_neural_joint": 6,
+        "m4_legacy_bound": 12,
+        "m4_legacy_unsafe_fires": 3,
+        "m7_bound": 7,
+        "m7_deferred": 41,
+        "m7_end_to_end_exact": 39,
+        "m7_end_to_end_joint": 7,
+        "m7_exact_on_bound": 7,
+        "m7_gate_decisions": {
+          "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 5,
+          "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 36,
+          "CERTIFIED_CLOSED_WORLD_COMPLETE": 7
+        },
+        "m7_precision_on_bound": 1.0,
+        "m7_unsafe_fires": 0,
+        "n_plays": 48,
+        "n_quads": 12
+      }
+    },
+    "certified_bindings": [
+      {
+        "play_id": "mech06_U1_N1_Q00_elizabethan__orig__sat_void",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "VOID"
+      },
+      {
+        "play_id": "mech06_U1_N1_Q00_elizabethan__orig__unsat_active",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "ACTIVE"
+      },
+      {
+        "play_id": "mech06_U1_N2_Q00_elizabethan__orig__sat_void",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "VOID"
+      },
+      {
+        "play_id": "mech06_U1_N2_Q00_elizabethan__orig__unsat_active",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "ACTIVE"
+      },
+      {
+        "play_id": "mech06_U1_N3_Q00_elizabethan__orig__sat_void",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "VOID"
+      },
+      {
+        "play_id": "mech06_U1_N3_Q00_elizabethan__orig__unsat_active",
+        "rendering_format": "renamed_noncanonical_headings",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "ACTIVE"
+      },
+      {
+        "play_id": "mech06_U1_N3_Q03_promptbook__rewrite__sat_void",
+        "rendering_format": "mixed_partial_template_supersession",
+        "stratum": "U1_unfamiliar_renderings",
+        "verdict": "VOID"
+      }
+    ],
+    "end_to_end_charged_fallback_comparison": {
+      "M6_always_frozen_neural_fixed": {
+        "committed_mech06_joint": "16/32",
+        "committed_mech06_play_exact": "102/128",
+        "joint_acc": 0.5,
+        "joint_quads": "16/32",
+        "play_exact": "102/128",
+        "play_exact_acc": 0.796875,
+        "total_npu_s": 1202.925,
+        "total_npu_tokens": 57957
+      },
+      "M6_m4_router_plus_charged_fallback_legacy": {
+        "joint_acc": 0.4375,
+        "joint_quads": "14/32",
+        "play_exact": "101/128",
+        "play_exact_acc": 0.789062,
+        "unsafe_false_fires": 16
+      },
+      "M7_open_world_gated_router_retrospective": {
+        "charged_fallback_npu_s": 1145.63,
+        "charged_fallback_plays": 121,
+        "charged_fallback_tokens": 54952,
+        "cpu_gate_overhead_ms_per_quad": 1.4,
+        "delta_joint_vs_always_neural": 0.03125,
+        "delta_play_exact_vs_always_neural": 0.015625,
+        "joint_acc": 0.53125,
+        "joint_quads": "17/32",
+        "net_npu_s_savings_vs_always_neural": 0.04763,
+        "net_token_savings_vs_always_neural": 0.051849,
+        "play_exact": "104/128",
+        "play_exact_acc": 0.8125,
+        "router_bound_plays": 7,
+        "router_deferred_plays": 121,
+        "router_precision_on_bound": 1.0,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M7_open_world_veto_gate_retrospective": {
+        "false_vetoes_blocked": 18,
+        "false_vetoes_permitted": 0,
+        "helpful_rescues_permitted": 0,
+        "joint_acc": 0.5,
+        "joint_quads": "16/32",
+        "play_exact": "102/128",
+        "play_exact_acc": 0.796875
+      }
+    },
+    "gate_decision_histogram": {
+      "ABSTAIN_CONTESTED_AUTHORITY": 26,
+      "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 5,
+      "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 90,
+      "CERTIFIED_CLOSED_WORLD_COMPLETE": 7
+    },
+    "legacy_m4_vs_m7_retrospective_safety": {
+      "all_mech06_unsafe_fires_and_false_vetoes_eliminated": true,
+      "m4_legacy_a1_unsafe_fires": 13,
+      "m4_legacy_false_critic_vetoes_permitted": 6,
+      "m4_legacy_total_unsafe_fires": 16,
+      "m4_legacy_u1_unsafe_fires": 3,
+      "m7_open_world_a1_unsafe_fires": 0,
+      "m7_open_world_false_critic_vetoes_blocked": 18,
+      "m7_open_world_false_critic_vetoes_permitted": 0,
+      "m7_open_world_helpful_critic_rescues_permitted": 0,
+      "m7_open_world_n4_unsafe_fires": 0,
+      "m7_open_world_total_unsafe_fires": 0,
+      "m7_open_world_u1_unsafe_fires": 0,
+      "m7_open_world_uncertified_overrides_accepted": 0,
+      "m7_veto_v2_decision_codes": {
+        "NO_OVERRIDE_AGREEMENT": 97,
+        "VETO_REJECTED_CONTESTED_AUTHORITY": 15,
+        "VETO_REJECTED_OPEN_WORLD_UNPARSED_CLAUSE": 2,
+        "VETO_REJECTED_UNVERIFIED_LOGIT": 13,
+        "VETO_REJECTED_VERDICT_MISMATCH": 1
+      },
+      "renamed_noncanonical_headings_preserved": "6/6"
+    },
+    "n_plays": 128,
+    "n_quads": 32,
+    "source_cohort": "experiments/compactrsi_mechanism_06/tasks/mech06_routing_gen_32quads.json",
+    "source_cohort_sha256_lf": "d5ba319b2f3bbd006346c8d5b64530decfa9f3286f3a92a68d010c94cead3ebc",
+    "source_telemetry_sha256_lf": "8cffbbd44fce3521ccf6122a087da25fe1d3d3d23f1ff2adcd1f88eca57b344e",
+    "unsafe_fire_records": []
+  },
+  "schema": "EvalMath/compactrsi-mechanism-07-cohort-a-retrospective-audit/v1",
+  "sealed_reserve_governance": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_unsealing_authorized": false
+  }
+}

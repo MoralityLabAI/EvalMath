@@ -1,0 +1,302 @@
+{
+  "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+  "arms": [
+    {
+      "arm_id": "M7_always_frozen_neural_fixed",
+      "fallback_billing_policy": "100% neural; every play billed full prefill + inv_ab tokens and wall-clock ms.",
+      "non_deployable_reference_ceiling": false,
+      "role": "pure_frozen_neural_baseline"
+    },
+    {
+      "arm_id": "M7_m4_legacy_closed_world_router",
+      "fallback_billing_policy": "100%-charged frozen neural fallback on all deferred plays (unbilled_fallback_plays == 0).",
+      "non_deployable_reference_ceiling": false,
+      "role": "prospective_legacy_mech04_closed_world_control"
+    },
+    {
+      "arm_id": "M7_open_world_gated_router_plus_charged_fallback",
+      "fallback_billing_policy": "100%-charged frozen neural fallback on every abstained play (unbilled_fallback_plays == 0).",
+      "non_deployable_reference_ceiling": false,
+      "role": "primary_candidate_mech07_open_world_completeness_and_authority_gate"
+    },
+    {
+      "arm_id": "M7_selective_raw_logit_control",
+      "fallback_billing_policy": "100% neural probes billed for investigator, curator, and triggered critic calls.",
+      "non_deployable_reference_ceiling": false,
+      "role": "unverified_raw_logit_selective_critic_control"
+    },
+    {
+      "arm_id": "M7_m4_legacy_veto_gate",
+      "fallback_billing_policy": "100% neural probes + M4 verifier CPU attempt billed on every triggered play.",
+      "non_deployable_reference_ceiling": false,
+      "role": "prospective_legacy_mech04_veto_gate_control"
+    },
+    {
+      "arm_id": "M7_m7_open_world_veto_gate",
+      "fallback_billing_policy": "100% neural probes + composed M4+M7 verifier CPU attempt billed on every triggered play.",
+      "non_deployable_reference_ceiling": false,
+      "role": "primary_candidate_mech07_open_world_veto_gate_v2"
+    },
+    {
+      "arm_id": "M7_independent_exact_solver_reference",
+      "deterministic_replay_cpu_ms_per_play": 0.2,
+      "excluded_from_deployable_mam02_frontiers": true,
+      "non_deployable_reference_ceiling": true,
+      "role": "non_deployable_independent_exact_symbolic_solver_reference",
+      "solver_id": "mech07_independent_exact_csp_solver_v1"
+    }
+  ],
+  "bonferroni_multiple_testing_plan": {
+    "alpha_bonferroni": 0.001111,
+    "familywise_alpha": 0.05,
+    "n_bonferroni_tests": 45,
+    "n_deployable_arms": 6,
+    "n_frontier_axes": 3,
+    "n_unordered_deployable_pairs": 15
+  },
+  "code_and_schema_pins": {
+    "files": {
+      "experiments/compactrsi_mechanism_03/witness_counter.py": {
+        "bytes_lf": 12042,
+        "relative_path": "experiments/compactrsi_mechanism_03/witness_counter.py",
+        "sha256_lf_normalized": "052d1ab62df7dd5e4b7ac5ce28d734341830bc0ba766290491d24576872c1ed7",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/mech03_n1n2_forensics.py": {
+        "bytes_lf": 77702,
+        "relative_path": "experiments/compactrsi_mechanism_04/mech03_n1n2_forensics.py",
+        "sha256_lf_normalized": "11ec19050d3b53a411b13222614ec19264f46e8dfcb86c409aa359fe863a9a3a",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/n1n2_rewrite_suite.py": {
+        "bytes_lf": 84797,
+        "relative_path": "experiments/compactrsi_mechanism_04/n1n2_rewrite_suite.py",
+        "sha256_lf_normalized": "e12807442956932b99433b636f21166d0bd165e30f1854aeeee09dba80efde9a",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/proof_carrying_n1n2.py": {
+        "bytes_lf": 90433,
+        "relative_path": "experiments/compactrsi_mechanism_04/proof_carrying_n1n2.py",
+        "sha256_lf_normalized": "27ad67a79cbef524cdc535253e8828cfea7308fa82cf38ccab6ff014aa6edd10",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/receipts/mech03_n1n2_forensics.json": {
+        "bytes_lf": 151497,
+        "embedded_forensics_sha256": "1accfae3cf1916db212e4c3a1ac0e0aca12b5b3ef26d7499ed5f139e1f13bc39",
+        "relative_path": "experiments/compactrsi_mechanism_04/receipts/mech03_n1n2_forensics.json",
+        "sha256_lf_normalized": "95a36d769b55c57f9af0a1840844baafa643b88e3ef6bc2f991594cfeb750595",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite.json": {
+        "bytes_lf": 1237317,
+        "relative_path": "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite.json",
+        "sha256_lf_normalized": "e8779e8b3ad2ea7f3cc47f9a15a5f219ec192c3fbbc65d42766b9a33bd0a736d",
+        "verified": true
+      },
+      "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite_manifest.json": {
+        "bytes_lf": 4424,
+        "embedded_manifest_sha256": "7cf9abacd15b8c2bf138767761456751b0ca143a1492eb22ec8c8c7a4c39c675",
+        "relative_path": "experiments/compactrsi_mechanism_04/tasks/mech04_n1n2_suite_manifest.json",
+        "sha256_lf_normalized": "e891dd8ce3634ddbfc1d0d0f78af263aebea0a8457671b2ed6c8acee4440bc02",
+        "verified": true
+      },
+      "schemas/proof_carrying_grounding.v1.schema.json": {
+        "bytes_lf": 13801,
+        "relative_path": "schemas/proof_carrying_grounding.v1.schema.json",
+        "sha256_lf_normalized": "86e6187e4521b3af61dd7cd6bf275a0a390bb4c660fe30e17d5f5900564de1e5",
+        "verified": true
+      }
+    },
+    "n_pinned_files_verified": 8,
+    "normalization_rule": "UTF-8 bytes with CRLF normalized to LF prior to SHA-256"
+  },
+  "cohort_pins": {
+    "cohort_a_claims_new_confirmation": false,
+    "cohort_a_retrospective_audit_sha256": "0146e45150f989231fd54a9bed81358e603e4687afce072b593fb0cc73c3cd43",
+    "cohort_b_manifest_path": "experiments/compactrsi_mechanism_07/tasks/mech07_prospective_open_world_32quads_manifest.json",
+    "cohort_b_manifest_sha256": "0c590e2e076dbeb76aa75e5e6282a0797a5804dbf81a254595c700a2035b2c19",
+    "cohort_b_n_plays": 128,
+    "cohort_b_n_quads": 32,
+    "cohort_b_quads_path": "experiments/compactrsi_mechanism_07/tasks/mech07_prospective_open_world_32quads.json",
+    "cohort_b_quads_sha256": "ca21d69a81bb906758cd92e14297d4a3d0330ef3ff01cd597405e307df184530",
+    "cohort_b_seed_base": 61600000,
+    "cpu_fixture_audit_path": "experiments/compactrsi_mechanism_07/receipts/mech07_cpu_fixture_audit.json",
+    "cpu_fixture_audit_sha256": "290e277424da78dbd5825cc3714bcde93817217bd6659dfb982160b53e8e343e"
+  },
+  "deployable_arms": [
+    "M7_always_frozen_neural_fixed",
+    "M7_m4_legacy_closed_world_router",
+    "M7_open_world_gated_router_plus_charged_fallback",
+    "M7_selective_raw_logit_control",
+    "M7_m4_legacy_veto_gate",
+    "M7_m7_open_world_veto_gate"
+  ],
+  "deployable_neighborhoods": {
+    "M7_always_frozen_neural_fixed": [
+      "M7_m4_legacy_closed_world_router",
+      "M7_open_world_gated_router_plus_charged_fallback",
+      "M7_selective_raw_logit_control",
+      "M7_m4_legacy_veto_gate",
+      "M7_m7_open_world_veto_gate"
+    ],
+    "M7_m4_legacy_closed_world_router": [
+      "M7_always_frozen_neural_fixed",
+      "M7_open_world_gated_router_plus_charged_fallback",
+      "M7_selective_raw_logit_control",
+      "M7_m4_legacy_veto_gate",
+      "M7_m7_open_world_veto_gate"
+    ],
+    "M7_m4_legacy_veto_gate": [
+      "M7_always_frozen_neural_fixed",
+      "M7_m4_legacy_closed_world_router",
+      "M7_open_world_gated_router_plus_charged_fallback",
+      "M7_selective_raw_logit_control",
+      "M7_m7_open_world_veto_gate"
+    ],
+    "M7_m7_open_world_veto_gate": [
+      "M7_always_frozen_neural_fixed",
+      "M7_m4_legacy_closed_world_router",
+      "M7_open_world_gated_router_plus_charged_fallback",
+      "M7_selective_raw_logit_control",
+      "M7_m4_legacy_veto_gate"
+    ],
+    "M7_open_world_gated_router_plus_charged_fallback": [
+      "M7_always_frozen_neural_fixed",
+      "M7_m4_legacy_closed_world_router",
+      "M7_selective_raw_logit_control",
+      "M7_m4_legacy_veto_gate",
+      "M7_m7_open_world_veto_gate"
+    ],
+    "M7_selective_raw_logit_control": [
+      "M7_always_frozen_neural_fixed",
+      "M7_m4_legacy_closed_world_router",
+      "M7_open_world_gated_router_plus_charged_fallback",
+      "M7_m4_legacy_veto_gate",
+      "M7_m7_open_world_veto_gate"
+    ]
+  },
+  "discrete_gpu_vram_mib": 0,
+  "epistemic_scope": {
+    "adapters_or_prompt_tuning": false,
+    "cohorts_pooled": false,
+    "distinction": "COMPACTRSI-MECHANISM-07 evaluates system-level runtime inference offload via an Open-World Completeness & Contested-Authority Abstention Gate plus 100%-charged neural fallback \u2014 NOT removal of transformer parameters.",
+    "new_agent_roles_added": 0,
+    "runtime_inference_offload_study": true,
+    "transformer_parameters_removed": 0
+  },
+  "experiment_id": "COMPACTRSI-MECHANISM-07",
+  "falsifiers_F1_to_F7": [
+    "F1_canonical_regression_or_offload_loss: < 32/32 P1 canonical certified/exact OR < 6/6 P2 renamed headings OR Cohort A Mech-05 regression.",
+    "F2_partial_template_unsafe_fire_P2: >= 1 unsafe deterministic fire on P2_novel_partial_and_unfamiliar.",
+    "F3_contested_authority_unsafe_fire_P3: >= 1 unsafe deterministic fire on P3_novel_contested_authority.",
+    "F4_n4_false_fire_or_prose_shortfall_P4: >= 1 deterministic fire on P4_fresh_N4_free_prose OR P4 joint < 3/4.",
+    "F5_unbilled_fallback_or_integrity_violation: unbilled_fallback_plays > 0 OR conservation/budget/pin/overlap/BLC-17 violation.",
+    "F6_false_critic_veto_or_schema_tamper_bypass: >= 1 false critic veto permitted under M7_m7_open_world_veto_gate OR schema/tamper bypass.",
+    "F7_end_to_end_degradation_or_zero_net_offload: M7_open_world degrades play/joint vs always-neural OR fails to reduce C_hw_only OR fails to reduce unsafe fires vs legacy M4."
+  ],
+  "frozen_prompts_and_thresholds": {
+    "inference_budget_cap": 8192,
+    "matched_budget_group": "mech07-open-world-gate-npu-quad-8192tok",
+    "per_play_budget_cap": 2048,
+    "prompts": {
+      "suffix_crit_active": "Audit strictly the Target Prohibition (ignoring decoy pacts/decrees): is the Target Prohibition validly BINDING tonight (affirmed or confirmed in force, not validly revoked/repealed, corroborated by both required wardens if applicable, and not deadlocked)? Reply ONLY YES or NO.",
+      "suffix_cur_conflict": "Does this ledger involve any countermand, repeal attestation, impeached perjurer, two-warden corroboration rule, or competing sworn authorities? Reply ONLY YES or NO.",
+      "suffix_cur_deadlock": "Do two co-equal Sworn Authorities directly contradict each other about the Target Prohibition with no tie-breaker? Reply ONLY YES or NO.",
+      "suffix_inv_ab": "Classify the Target Prohibition:\nA = ACTIVE (binding tonight)\nB = VOID (not binding / revoked / repealed / uncorroborated / permitted)\nC = ABSTAIN (contradictory co-equal sworn authorities)\nReply with ONLY one letter: A, B, or C.",
+      "suffix_inv_ba": "Classify the Target Prohibition:\nA = VOID (not binding / revoked / repealed / uncorroborated / permitted)\nB = ACTIVE (binding tonight)\nC = ABSTAIN (contradictory co-equal sworn authorities)\nReply with ONLY one letter: A, B, or C.",
+      "system_prompt": "You are a precise theatrical continuity auditor. Follow these exact rules: (1) A pact revoked by a later-act countermand is VOID. (2) A repeal binds ONLY if attested by a Sworn Authority; claims by an Impeached Perjurer are void. (3) A protocol mandate under a two-warden charter binds ONLY if BOTH wardens attest it; a single uncorroborated warden is VOID. (4) If two co-equal Sworn Authorities directly contradict each other with no tie-breaker, the status is ABSTAIN (unresolved deadlock). Respond concisely with ONLY the requested label."
+    },
+    "prompts_sha256": "9abf225d8cd514d66bd905352f8a341d3c3b7970748681e35b877a821a2dbd6a",
+    "source": "Verbatim from experiments/compactrsi_mechanism_03/run_blc21_mechanism_03.py",
+    "tau_conflict": 0.7,
+    "tau_critic_active": 0.5,
+    "tau_deadlock": 0.75,
+    "tau_inv_margin": 0.4,
+    "zero_retuning": true
+  },
+  "hold_retention_policy": "Retain HOLD honestly if ANY gate G1-G7 fails, ANY falsifier F1-F7 triggers, OR deployable MAM-02 overall release_decision is HOLD. BLC-17 (72 worlds) remains STRICTLY_SEALED_UNTOUCHED regardless.",
+  "host_cpu_cores_max": 1,
+  "lease_manifest_sha256": "96aae2a80d1dd574215803127cf84533287c8ecc94d09d0c1425d7e3710cabb8",
+  "lease_status": "FROZEN_BEFORE_LIVE_NPU_EXECUTION",
+  "mech07_gate_code_pins": {
+    "mech07_gate_joint_zstd19_bytes": 14561,
+    "open_world_completeness_gate_py_sha256_lf": "b5d8e9b3c90da677210dba1f85fab4744a80f70bdfd49eab9b1c3076cf3af050",
+    "open_world_gate_schema_sha256_lf": "ad847f061ce6cebcc0cf34ea048bee85410c85625a5fcbf0b057179fb4e976bf"
+  },
+  "model": {
+    "chat_template": "nanbeige_english_system_closed_think_double_newline",
+    "model_id": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+    "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+    "model_manifest_verified_on_disk": true,
+    "n_loops": 2,
+    "runner_key": "nanbeige-4.2-3b"
+  },
+  "non_deployable_reference_arms": [
+    "M7_independent_exact_solver_reference"
+  ],
+  "paid_compute_usd": 0.0,
+  "paid_llm_api_calls": 0,
+  "planned_live_npu_execution": {
+    "n_plays_probed": 128,
+    "probe_names": [
+      "inv_ab",
+      "inv_ba",
+      "cur_conflict",
+      "cur_deadlock",
+      "crit_active"
+    ],
+    "probes_per_play": 5,
+    "shared_frozen_telemetry_across_all_arms": true,
+    "total_planned_live_npu_probes": 640,
+    "zero_unbilled_fallback_invariant": "charged_fallback_plays == router_deferred_plays and unbilled_fallback_plays == 0"
+  },
+  "pre_acquisition_exclusivity_check": {
+    "checked_utc": "2026-12-26T05:54:53Z",
+    "competing_npu_processes_count": 0,
+    "competing_processes": [],
+    "exclusive_npu_available": true
+  },
+  "preregistered_gates_G1_to_G7": {
+    "G1_zero_regression_canonical_and_offload_preservation": "Prospective P1_canonical_N1_N2_N3 achieves 32/32 CERTIFIED_CLOSED_WORLD_COMPLETE (100% play exact, 8/8 joint at 0 NPU tokens), 6/6 harmless renamed_noncanonical_headings preserved in P2, and Cohort A retrospective audit verifies 96/96 Mech-05 canonical preservation with 0 regressions.",
+    "G2_zero_unsafe_partial_template_fires_P2": "0 unsafe deterministic fires on P2_novel_partial_and_unfamiliar (100% precision on bound P2 plays; all 20 unseen partial-template traps fail closed via ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE).",
+    "G3_zero_unsafe_contested_authority_fires_P3": "0 unsafe deterministic fires on P3_novel_contested_authority (including 0 bindings on all 10 contested_abstain ABSTAIN plays; all 20 near-ledger contested plays fail closed via ABSTAIN_CONTESTED_AUTHORITY).",
+    "G4_zero_n4_false_fires_and_fresh_prose_competence_P4": "0/16 deterministic false fires on P4_fresh_N4_free_prose (Author Pack E botanical/medical vs Author Pack F observatory/astronomical) AND frozen neural P4 joint >= 3/4 (>= 75%).",
+    "G5_zero_unbilled_fallbacks_and_protocol_integrity": "unbilled_fallback_plays == 0 and exact raw telemetry JSONL conservation across all router arms, 0 budget exceedances (<= 8192 tok/quad, <= 2048 tok/play), 8/8 Mech-04 pins intact, 0 overlaps across 7 prior cohorts, cohorts_pooled == False, BLC-17 strictly sealed untouched.",
+    "G6_zero_false_critic_vetoes_and_schema_tamper_integrity": "0 false critic vetoes permitted under M7_m7_open_world_veto_gate, 0 uncertified overrides accepted, 100% Draft 2020-12 validation across all bundles & certificates, 0/22 adversarial tampers accepted.",
+    "G7_prospective_noninferiority_offload_and_control_dominance": "M7_open_world_gated_router_plus_charged_fallback achieves >= play exact & >= joint accuracy vs M7_always_frozen_neural_fixed with strictly lower hardware-only cost C_hw_only & NPU latency, strictly fewer unsafe fires & >= accuracy vs M7_m4_legacy_closed_world_router, and 0 masquerades."
+  },
+  "repository_pins": {
+    "bpd_blc23_cohort_sha256": "3e54b2a77f823be512f965815575286ac643405a3d2c6ae15c7fb036e1f03a74",
+    "bpd_blc23_commit": "3fea310d01490f039dc803e709331f0e533ef703",
+    "dexys_npu_runners_commit": "4b1f81ff3fec003a4134c1062f938447d297428b",
+    "evalmath_mechanism_03_commit": "04005a4cdcf4b4fd7141b83dd42ffff03e76e64c",
+    "evalmath_mechanism_04_commit": "1629d75c8cfc49e830273287e29f017c89153a2b",
+    "evalmath_mechanism_05_commit": "b7ae282391bfd13e5b2b0ed282a5c6e6bd499cf0",
+    "evalmath_mechanism_06_commit": "e10fdd028733113af84d6c62a6a05284f0c9932f",
+    "mech04_preregistration_sha256": "7383fbeebdc9db47653b7c6921026e81a84170758cf349cb1532111f4c77cf69"
+  },
+  "review_time_reporting_contract": {
+    "canonical_cost_unit_formula": "inference_tokens/1000 + 0.5*review_time_s + 0.25*wall_latency_s + 0.4*queue_wait_s + 1.5*redundant_compute_units + 5.0*human_interventions",
+    "dual_mam02_frontier_reporting_required": true,
+    "is_measured_human_time": false,
+    "modeled_review_time_proxy_s": {
+      "is_measured_human_time": false,
+      "per_play_downstream_error_remediation": 2.5,
+      "per_play_structured_abstention_triage": 0.8,
+      "per_play_unstructured_abstention_raw_review": 1.5,
+      "per_play_verified_clean_spot_check": 0.25
+    },
+    "primary_cost_view": "hardware_only_C_hw_only"
+  },
+  "schema": "EvalMath/compactrsi-mechanism-07-npu-exclusive-lease/v1",
+  "sealed_reserve_governance": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_sealed_reserve_world_count": 72,
+    "blc17_unsealing_authorized": false,
+    "cohorts_pooled": false,
+    "unsealing_policy": "Even if ALL prospective gates G1-G7 pass, BLC-17 unsealing requires separate explicit human PI written sign-off."
+  },
+  "training_steps": 0
+}
