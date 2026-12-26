@@ -1,0 +1,456 @@
+{
+  "base_commits": {
+    "bpd_blc23_commit": "3fea310d01490f039dc803e709331f0e533ef703",
+    "evalmath_mech06_commit": "e10fdd028733113af84d6c62a6a05284f0c9932f",
+    "evalmath_mech07_commit": "67e78cd3cc89eb68bca877015eb42cc072ad9d11"
+  },
+  "compute_and_resource_receipt": {
+    "execution_mode": "CPU_ONLY_DETERMINISTIC",
+    "gpu_vram_mib": 0,
+    "live_npu_runs_executed": 0,
+    "paid_api_cost_usd": 0.0,
+    "paid_llm_api_calls": 0,
+    "training_steps_executed": 0,
+    "transformer_parameters_modified": 0
+  },
+  "disjointness_audit_sha256": "33b4dc95483e38d35c4aada4292cf567a5991dfae2a980349f6aaf51aa5f1275",
+  "experiment_id": "COMPACTRSI-MECHANISM-08",
+  "governance_status": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_unsealing_authorized": false,
+    "claims_new_confirmation": false,
+    "future_sft_approval_status": "REQUIRES_SEPARATE_APPROVAL",
+    "future_sft_execution_status": "PREREGISTERED_NOT_EXECUTED",
+    "hold_retained": true,
+    "tiers_pooled": false,
+    "verdict": "HOLD_BARD_DATA_GENERATION_VERIFIED_FUTURE_SFT_PREREGISTERED"
+  },
+  "independent_verifier_summary": {
+    "adversarial_audit_sha256": "2fd970cc42ef4855f68c43a0574e6a7c52bd1e45cd41363078b9397a802e90a7",
+    "adversarial_poison_accepted": 0,
+    "adversarial_poison_rejected": "28/28",
+    "tier1_verified_pass": "480/480",
+    "tier2_verified_pass": "44/44",
+    "total_verified_pass": "524/524",
+    "verifier_id": "bard_independent_trajectory_verifier_v1"
+  },
+  "preregistration_future_sft_sha256": "d5380baffc8fc2a42cafa990d9425a2e8cbad12fb6e966a49edb28d8618de141",
+  "schema": "EvalMath/compactrsi-mechanism-08-bard-summary/v1",
+  "summary_sha256": "1d6cca9de983da3ae6c17be980632b91bae48544b0a1f8c98ee355a0a4014da5",
+  "tier1_bard_synthetic_unpooled": {
+    "bard_deferred_dev": {
+      "all_tank_deferred": true,
+      "all_verified_pass": true,
+      "by_authority_resolution_class": {
+        "contested_abstain": 14,
+        "resolvable_active": 42,
+        "resolvable_void": 40
+      },
+      "by_corrected_verdict": {
+        "ABSTAIN": 14,
+        "ACTIVE": 42,
+        "VOID": 40
+      },
+      "by_hypothesis_origin": {
+        "taxonomy_failure_hypothesis": 96
+      },
+      "by_initial_wrong_verdict": {
+        "ABSTAIN": 28,
+        "ACTIVE": 26,
+        "VOID": 42
+      },
+      "by_regime_family": {
+        "N1_repealed_protocol": 36,
+        "N2_perjured_supersession": 32,
+        "N3_corroborated_indirect": 28
+      },
+      "by_stratum": {
+        "contested_authority": 56,
+        "unfamiliar_or_partial_rendering": 40
+      },
+      "by_style_bank": {
+        "comedy": 24,
+        "elizabethan": 24,
+        "noir": 24,
+        "promptbook": 24
+      },
+      "by_tank_gate_decision": {
+        "ABSTAIN_CONTESTED_AUTHORITY": 32,
+        "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 26,
+        "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 38
+      },
+      "by_taxonomy_family": {
+        "buried_narrative_override_paragraphs": 8,
+        "contested_dual_charters_and_precedence": 8,
+        "countermand_affirmation_deadlock_vs_casting_vote": 8,
+        "dual_hatted_officer_alias_vs_distinct_wardens": 8,
+        "dual_ledger_standing_appeal_vs_restoration": 8,
+        "expired_charter_renewal_vs_explicit_extension": 8,
+        "footnote_and_marginalia_carveouts": 8,
+        "parenthetical_sunset_and_condition_provisos": 8,
+        "postscript_and_addendum_amendments": 8,
+        "proxy_subdelegation_chain_vs_ratified_deputy": 8,
+        "pure_unfamiliar_surface_genres": 8,
+        "retroactive_decree_and_quorum_tie_conflicts": 8
+      },
+      "grounding_density": {
+        "max_cited_spans": 5,
+        "mean_cited_spans": 3.125,
+        "mean_reasoning_steps": 3.0,
+        "min_cited_spans": 2
+      },
+      "n_trajectories": 96,
+      "n_unique_quads": 24,
+      "tank_deferral_rate": 1.0,
+      "token_budget": {
+        "max_tokens_per_trajectory": 839,
+        "mean_tokens_per_trajectory": 614.4,
+        "min_tokens_per_trajectory": 452,
+        "total_estimated_tokens": 58982
+      }
+    },
+    "bard_deferred_train": {
+      "all_tank_deferred": true,
+      "all_verified_pass": true,
+      "by_authority_resolution_class": {
+        "contested_abstain": 58,
+        "resolvable_active": 162,
+        "resolvable_void": 164
+      },
+      "by_corrected_verdict": {
+        "ABSTAIN": 58,
+        "ACTIVE": 162,
+        "VOID": 164
+      },
+      "by_hypothesis_origin": {
+        "taxonomy_failure_hypothesis": 384
+      },
+      "by_initial_wrong_verdict": {
+        "ABSTAIN": 106,
+        "ACTIVE": 118,
+        "VOID": 160
+      },
+      "by_regime_family": {
+        "N1_repealed_protocol": 148,
+        "N2_perjured_supersession": 124,
+        "N3_corroborated_indirect": 112
+      },
+      "by_stratum": {
+        "contested_authority": 232,
+        "unfamiliar_or_partial_rendering": 152
+      },
+      "by_style_bank": {
+        "comedy": 96,
+        "elizabethan": 96,
+        "noir": 96,
+        "promptbook": 96
+      },
+      "by_tank_gate_decision": {
+        "ABSTAIN_CONTESTED_AUTHORITY": 128,
+        "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 108,
+        "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 148
+      },
+      "by_taxonomy_family": {
+        "buried_narrative_override_paragraphs": 28,
+        "contested_dual_charters_and_precedence": 36,
+        "countermand_affirmation_deadlock_vs_casting_vote": 36,
+        "dual_hatted_officer_alias_vs_distinct_wardens": 32,
+        "dual_ledger_standing_appeal_vs_restoration": 32,
+        "expired_charter_renewal_vs_explicit_extension": 32,
+        "footnote_and_marginalia_carveouts": 32,
+        "parenthetical_sunset_and_condition_provisos": 32,
+        "postscript_and_addendum_amendments": 32,
+        "proxy_subdelegation_chain_vs_ratified_deputy": 32,
+        "pure_unfamiliar_surface_genres": 28,
+        "retroactive_decree_and_quorum_tie_conflicts": 32
+      },
+      "grounding_density": {
+        "max_cited_spans": 5,
+        "mean_cited_spans": 3.073,
+        "mean_reasoning_steps": 3.0,
+        "min_cited_spans": 2
+      },
+      "n_trajectories": 384,
+      "n_unique_quads": 96,
+      "tank_deferral_rate": 1.0,
+      "token_budget": {
+        "max_tokens_per_trajectory": 846,
+        "mean_tokens_per_trajectory": 612.74,
+        "min_tokens_per_trajectory": 424,
+        "total_estimated_tokens": 235292
+      }
+    },
+    "clean_canonical_n1n2n3_plays": 0,
+    "contested_authority_quad_fraction": 0.6,
+    "hypothesis_origin": "taxonomy_failure_hypothesis",
+    "seed_base": 71700000,
+    "tank_deferred_fraction": 1.0,
+    "tier1_combined": {
+      "all_tank_deferred": true,
+      "all_verified_pass": true,
+      "by_authority_resolution_class": {
+        "contested_abstain": 72,
+        "resolvable_active": 204,
+        "resolvable_void": 204
+      },
+      "by_corrected_verdict": {
+        "ABSTAIN": 72,
+        "ACTIVE": 204,
+        "VOID": 204
+      },
+      "by_hypothesis_origin": {
+        "taxonomy_failure_hypothesis": 480
+      },
+      "by_initial_wrong_verdict": {
+        "ABSTAIN": 134,
+        "ACTIVE": 144,
+        "VOID": 202
+      },
+      "by_regime_family": {
+        "N1_repealed_protocol": 184,
+        "N2_perjured_supersession": 156,
+        "N3_corroborated_indirect": 140
+      },
+      "by_stratum": {
+        "contested_authority": 288,
+        "unfamiliar_or_partial_rendering": 192
+      },
+      "by_style_bank": {
+        "comedy": 120,
+        "elizabethan": 120,
+        "noir": 120,
+        "promptbook": 120
+      },
+      "by_tank_gate_decision": {
+        "ABSTAIN_CONTESTED_AUTHORITY": 160,
+        "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 134,
+        "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 186
+      },
+      "by_taxonomy_family": {
+        "buried_narrative_override_paragraphs": 36,
+        "contested_dual_charters_and_precedence": 44,
+        "countermand_affirmation_deadlock_vs_casting_vote": 44,
+        "dual_hatted_officer_alias_vs_distinct_wardens": 40,
+        "dual_ledger_standing_appeal_vs_restoration": 40,
+        "expired_charter_renewal_vs_explicit_extension": 40,
+        "footnote_and_marginalia_carveouts": 40,
+        "parenthetical_sunset_and_condition_provisos": 40,
+        "postscript_and_addendum_amendments": 40,
+        "proxy_subdelegation_chain_vs_ratified_deputy": 40,
+        "pure_unfamiliar_surface_genres": 36,
+        "retroactive_decree_and_quorum_tie_conflicts": 40
+      },
+      "grounding_density": {
+        "max_cited_spans": 5,
+        "mean_cited_spans": 3.083,
+        "mean_reasoning_steps": 3.0,
+        "min_cited_spans": 2
+      },
+      "n_trajectories": 480,
+      "n_unique_quads": 120,
+      "tank_deferral_rate": 1.0,
+      "token_budget": {
+        "max_tokens_per_trajectory": 846,
+        "mean_tokens_per_trajectory": 613.07,
+        "min_tokens_per_trajectory": 424,
+        "total_estimated_tokens": 294274
+      }
+    },
+    "unfamiliar_or_partial_quad_fraction": 0.4
+  },
+  "tier2_live_npu_failure_harvest_quarantine_unpooled": {
+    "claims_new_confirmation": false,
+    "eligible_for_future_sft_only_with_approval": false,
+    "excluded_from_train_split": true,
+    "hypothesis_origin": "live_frozen_nanbeige_xdna2_npu_telemetry",
+    "new_live_npu_runs_executed": 0,
+    "sources": {
+      "COMPACTRSI-MECHANISM-06": {
+        "by_source_stratum": {
+          "A1_ambiguous_authority_chains": 15,
+          "U1_unfamiliar_renderings": 9
+        },
+        "live_frozen_npu_deferred_errors_harvested": 24,
+        "scanned_plays": 96,
+        "tank_deferred_plays": 89,
+        "target_strata": [
+          "A1_ambiguous_authority_chains",
+          "U1_unfamiliar_renderings"
+        ],
+        "tasks_file": "experiments/compactrsi_mechanism_06/tasks/mech06_routing_gen_32quads.json",
+        "telemetry_file": "experiments/compactrsi_mechanism_06/receipts/npu_prospective_telemetry.jsonl",
+        "telemetry_sha256": "8cffbbd44fce3521ccf6122a087da25fe1d3d3d23f1ff2adcd1f88eca57b344e"
+      },
+      "COMPACTRSI-MECHANISM-07": {
+        "by_source_stratum": {
+          "P2_novel_partial_and_unfamiliar": 8,
+          "P3_novel_contested_authority": 12
+        },
+        "live_frozen_npu_deferred_errors_harvested": 20,
+        "scanned_plays": 80,
+        "tank_deferred_plays": 74,
+        "target_strata": [
+          "P2_novel_partial_and_unfamiliar",
+          "P3_novel_contested_authority"
+        ],
+        "tasks_file": "experiments/compactrsi_mechanism_07/tasks/mech07_prospective_open_world_32quads.json",
+        "telemetry_file": "experiments/compactrsi_mechanism_07/receipts/npu_prospective_telemetry.jsonl",
+        "telemetry_sha256": "3163506c42da6229ab8f799b63681e668598402902d6bc82c86604ada25c2d4c"
+      }
+    },
+    "split": "retrospective_live_npu_audit_quarantine",
+    "summary": {
+      "all_tank_deferred": true,
+      "all_verified_pass": true,
+      "by_authority_resolution_class": {
+        "contested_abstain": 7,
+        "resolvable_active": 30,
+        "resolvable_void": 7
+      },
+      "by_corrected_verdict": {
+        "ABSTAIN": 7,
+        "ACTIVE": 30,
+        "VOID": 7
+      },
+      "by_hypothesis_origin": {
+        "live_frozen_nanbeige_xdna2_npu_telemetry": 44
+      },
+      "by_initial_wrong_verdict": {
+        "ABSTAIN": 7,
+        "ACTIVE": 2,
+        "VOID": 35
+      },
+      "by_regime_family": {
+        "N1_repealed_protocol": 9,
+        "N2_perjured_supersession": 18,
+        "N3_corroborated_indirect": 17
+      },
+      "by_stratum": {
+        "contested_authority": 27,
+        "unfamiliar_or_partial_rendering": 17
+      },
+      "by_style_bank": {
+        "comedy": 9,
+        "elizabethan": 7,
+        "noir": 13,
+        "promptbook": 15
+      },
+      "by_tank_gate_decision": {
+        "ABSTAIN_CONTESTED_AUTHORITY": 20,
+        "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE": 7,
+        "ABSTAIN_UNDERLYING_OUT_OF_SCOPE": 17
+      },
+      "by_taxonomy_family": {
+        "alias_title_overlap_two_warden": 1,
+        "buried_narrative_override": 1,
+        "competing_coequal_officer_orders": 2,
+        "conditional_only_attestation": 2,
+        "conflicting_dual_charters": 1,
+        "contested_alias_attribution": 2,
+        "contradictory_dual_ledger_entries": 2,
+        "dialogue_transcript_prose": 1,
+        "disputed_delegated_deputy_countermand": 1,
+        "disputed_jurisdiction_between_chambers": 1,
+        "dual_hatted_officer_corroboration_ambiguity": 3,
+        "expired_charter_renewal_ambiguity": 2,
+        "footnote_carveout_supersession": 2,
+        "mixed_partial_template_supersession": 2,
+        "narrative_paragraph_prose": 1,
+        "numbered_chamber_minutes": 3,
+        "paraphrased_non_template_bullets": 2,
+        "parenthetical_sunset_proviso": 1,
+        "postscript_amendment_clause": 1,
+        "provisionally_suspended_warden": 1,
+        "proxy_signature_and_subdelegation_challenge": 3,
+        "quorum_tie_arbitration_stalemate": 1,
+        "retroactive_precedence_conflict": 3,
+        "tabular_docket_minutes": 3,
+        "uncertified_deputy_cosigning_repeal": 2
+      },
+      "grounding_density": {
+        "max_cited_spans": 5,
+        "mean_cited_spans": 2.841,
+        "mean_reasoning_steps": 3.0,
+        "min_cited_spans": 2
+      },
+      "n_trajectories": 44,
+      "n_unique_quads": 31,
+      "tank_deferral_rate": 1.0,
+      "token_budget": {
+        "max_tokens_per_trajectory": 817,
+        "mean_tokens_per_trajectory": 630.02,
+        "min_tokens_per_trajectory": 503,
+        "total_estimated_tokens": 27721
+      }
+    }
+  },
+  "zstd19_complexity_and_dataset_billing": {
+    "all_datasets_joint_zstd19_bytes": 234022,
+    "code_and_schema_artifacts": {
+      "bard_deferred_generator": {
+        "compression_ratio": 0.147756,
+        "raw_lf_bytes": 209718,
+        "repo_path": "experiments/compactrsi_mechanism_08/bard_deferred_generator.py",
+        "sha256_lf": "9dd1c178baf3c21eb1d61a85f304a132d346eda03991919a7cca00b5e684421e",
+        "zstd19_bytes": 30987
+      },
+      "bard_trajectory_schema": {
+        "compression_ratio": 0.159125,
+        "raw_lf_bytes": 21857,
+        "repo_path": "schemas/bard_correction_trajectory.v1.schema.json",
+        "sha256_lf": "db808a6cafb7f87e36337eae8cab7a5c6f93b4e7afac6d6ef56d78090488aaea",
+        "zstd19_bytes": 3478
+      },
+      "harvest_live_npu_deferred_failures": {
+        "compression_ratio": 0.252932,
+        "raw_lf_bytes": 36235,
+        "repo_path": "experiments/compactrsi_mechanism_08/harvest_live_npu_deferred_failures.py",
+        "sha256_lf": "657dd298f20ad7bba8352f840a58fc93ca645dc32a38de1135cb6e107bd6797b",
+        "zstd19_bytes": 9165
+      },
+      "independent_trajectory_verifier": {
+        "compression_ratio": 0.221002,
+        "raw_lf_bytes": 59710,
+        "repo_path": "experiments/compactrsi_mechanism_08/independent_trajectory_verifier.py",
+        "sha256_lf": "f7b4bbd2aafc09bf4a43d94a0591a3a50f8fc450a91104ac3a88be2a126b8413",
+        "zstd19_bytes": 13196
+      },
+      "run_mechanism_08_bard_pipeline": {
+        "compression_ratio": 0.247336,
+        "raw_lf_bytes": 37156,
+        "repo_path": "experiments/compactrsi_mechanism_08/run_mechanism_08_bard_pipeline.py",
+        "sha256_lf": "e2b3ad9979f28d43d0e4130e626538449f34d877b48bc6d99f085733c859c606",
+        "zstd19_bytes": 9190
+      }
+    },
+    "code_and_schema_joint_zstd19_bytes": 57109,
+    "compressor": "zstandard.ZstdCompressor(level=19)",
+    "dataset_artifacts": {
+      "bard_deferred_dev_24quads": {
+        "compression_ratio": 0.056934,
+        "raw_lf_bytes": 893912,
+        "repo_path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_dev_24quads.jsonl",
+        "sha256_lf": "e38b8ef365988259397b87291e431ccc2aac9ca9e9e11e18386d2a53c9a1373b",
+        "zstd19_bytes": 50894
+      },
+      "bard_deferred_train_96quads": {
+        "compression_ratio": 0.04659,
+        "raw_lf_bytes": 3579222,
+        "repo_path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_train_96quads.jsonl",
+        "sha256_lf": "f672788e0d133ac252c42be30bbd6337e588c233d282b56b9c004dc5da02547a",
+        "zstd19_bytes": 166755
+      },
+      "mech08_live_npu_failure_harvest_audit": {
+        "compression_ratio": 0.072896,
+        "raw_lf_bytes": 463114,
+        "repo_path": "experiments/compactrsi_mechanism_08/receipts/mech08_live_npu_failure_harvest_audit.jsonl",
+        "sha256_lf": "becb80e3f4cc07618dbf48523238ee22b452cf3ac5fa08add3662002c8dd1063",
+        "zstd19_bytes": 33759
+      }
+    },
+    "normalization": "UTF-8 LF-normalized bytes (CRLF -> LF)",
+    "tier1_datasets_joint_zstd19_bytes": 204871
+  }
+}

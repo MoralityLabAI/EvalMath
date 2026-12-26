@@ -1,0 +1,63 @@
+{
+  "adversarial_audit_sha256": "2fd970cc42ef4855f68c43a0574e6a7c52bd1e45cd41363078b9397a802e90a7",
+  "blc17_sealed_reserve_evaluated": false,
+  "blc17_unsealing_authorized": false,
+  "disjointness_audit_sha256": "33b4dc95483e38d35c4aada4292cf567a5991dfae2a980349f6aaf51aa5f1275",
+  "experiment_id": "COMPACTRSI-MECHANISM-08",
+  "files": {
+    "datasets/bard_deferred_dev_24quads.jsonl": {
+      "bytes_lf": 893912,
+      "record_count": 96,
+      "repo_path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_dev_24quads.jsonl",
+      "sha256": "e38b8ef365988259397b87291e431ccc2aac9ca9e9e11e18386d2a53c9a1373b"
+    },
+    "datasets/bard_deferred_quad_specs_120.json": {
+      "bytes_lf": 987671,
+      "repo_path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_quad_specs_120.json",
+      "sha256": "f37bb6378409a56b2f2598c6423d740bf3327b1130555e77a4537d8851535f7a"
+    },
+    "datasets/bard_deferred_train_96quads.jsonl": {
+      "bytes_lf": 3579222,
+      "record_count": 384,
+      "repo_path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_train_96quads.jsonl",
+      "sha256": "f672788e0d133ac252c42be30bbd6337e588c233d282b56b9c004dc5da02547a"
+    },
+    "preregistration_future_sft_manifest.json": {
+      "bytes_lf": 5135,
+      "repo_path": "experiments/compactrsi_mechanism_08/preregistration_future_sft_manifest.json",
+      "sha256": "eaf176201c8513a8388cadbe7e55b3e5ae515bfd3e54d5e937e27a69e784d047"
+    },
+    "receipts/mech08_adversarial_verifier_audit.json": {
+      "bytes_lf": 10142,
+      "repo_path": "experiments/compactrsi_mechanism_08/receipts/mech08_adversarial_verifier_audit.json",
+      "sha256": "d3f18b74584fb63107370f42bd65e7663357b8ece84dabee37f9249562170398"
+    },
+    "receipts/mech08_disjointness_and_tank_audit.json": {
+      "bytes_lf": 6324,
+      "repo_path": "experiments/compactrsi_mechanism_08/receipts/mech08_disjointness_and_tank_audit.json",
+      "sha256": "a35edbe3acd6fb6856fc309e5ad7d905f342855d5c6845d2afc37505ff49d476"
+    },
+    "receipts/mech08_live_npu_failure_harvest_audit.jsonl": {
+      "bytes_lf": 463114,
+      "record_count": 44,
+      "repo_path": "experiments/compactrsi_mechanism_08/receipts/mech08_live_npu_failure_harvest_audit.jsonl",
+      "sha256": "becb80e3f4cc07618dbf48523238ee22b452cf3ac5fa08add3662002c8dd1063"
+    },
+    "receipts/mech08_summary.json": {
+      "bytes_lf": 16727,
+      "repo_path": "experiments/compactrsi_mechanism_08/receipts/mech08_summary.json",
+      "sha256": "dc5ced554462169fd757b2e13e896c6d5480c50f7811c236287be62a1bfdad55"
+    }
+  },
+  "hold_retained": true,
+  "manifest_sha256": "cb9d6c1b4f48062203e39fd5706be524915253007cf38c499d72953d20b4c8fb",
+  "preregistration_future_sft_sha256": "d5380baffc8fc2a42cafa990d9425a2e8cbad12fb6e966a49edb28d8618de141",
+  "schema": "EvalMath/compactrsi-mechanism-08-manifest/v1",
+  "seed_base": 71700000,
+  "summary_sha256": "1d6cca9de983da3ae6c17be980632b91bae48544b0a1f8c98ee355a0a4014da5",
+  "trajectory_schema": {
+    "bytes_lf": 21857,
+    "repo_path": "schemas/bard_correction_trajectory.v1.schema.json",
+    "sha256": "db808a6cafb7f87e36337eae8cab7a5c6f93b4e7afac6d6ef56d78090488aaea"
+  }
+}

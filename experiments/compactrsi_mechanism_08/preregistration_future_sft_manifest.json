@@ -1,0 +1,84 @@
+{
+  "approval_status": "REQUIRES_SEPARATE_APPROVAL",
+  "execution_status": "PREREGISTERED_NOT_EXECUTED",
+  "experiment_id": "COMPACTRSI-MECHANISM-08-FUTURE-SFT-ROADMAP",
+  "gpu_vram_mib_used_in_mech08": 0,
+  "hold_retained": true,
+  "live_npu_runs_executed_in_mech08": 0,
+  "paid_llm_api_calls": 0,
+  "pinned_training_and_dev_artifacts": {
+    "dev_split": {
+      "bytes_lf": 893912,
+      "estimated_tokens": 58982,
+      "excluded_from_train_split": true,
+      "n_quads": 24,
+      "n_trajectories": 96,
+      "path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_dev_24quads.jsonl",
+      "sha256": "e38b8ef365988259397b87291e431ccc2aac9ca9e9e11e18386d2a53c9a1373b",
+      "usage": "Held-out checkpoint selection & verification audit ONLY (0 shared roots/entities/codewords/IDs with train)."
+    },
+    "independent_verifier_path": "experiments/compactrsi_mechanism_08/independent_trajectory_verifier.py",
+    "independent_verifier_sha256": "f7b4bbd2aafc09bf4a43d94a0591a3a50f8fc450a91104ac3a88be2a126b8413",
+    "quarantined_tier2_live_npu_audit": {
+      "claims_new_confirmation": false,
+      "eligible_for_future_sft_only_with_approval": false,
+      "excluded_from_train_split": true,
+      "n_trajectories": 44,
+      "path": "experiments/compactrsi_mechanism_08/receipts/mech08_live_npu_failure_harvest_audit.jsonl",
+      "quarantine_policy": "NEVER mixed into bard_deferred_train or bard_deferred_dev; retrospective diagnostic audit only.",
+      "sha256": "becb80e3f4cc07618dbf48523238ee22b452cf3ac5fa08add3662002c8dd1063"
+    },
+    "train_split": {
+      "bytes_lf": 3579222,
+      "clean_canonical_n1n2n3_count": 0,
+      "eligible_for_future_sft_only_with_approval": true,
+      "estimated_tokens": 235292,
+      "n_quads": 96,
+      "n_trajectories": 384,
+      "path": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_train_96quads.jsonl",
+      "sha256": "f672788e0d133ac252c42be30bbd6337e588c233d282b56b9c004dc5da02547a",
+      "tank_deferred_fraction": 1.0
+    },
+    "trajectory_schema_path": "schemas/bard_correction_trajectory.v1.schema.json",
+    "trajectory_schema_sha256": "db808a6cafb7f87e36337eae8cab7a5c6f93b4e7afac6d6ef56d78090488aaea"
+  },
+  "preregistered_promotion_gates_for_future_sft": {
+    "G1_tank_non_regression": "Mechanism-07 Open-World Gate retains 100% canonical P1 offload and 0 unsafe fires.",
+    "G2_dev_contested_authority_lift": "Student beats frozen Nanbeige baseline on bard_deferred_dev contested_authority joint accuracy by >= +35 pp with >= 90% ABSTAIN recall on unresolved deadlocks.",
+    "G3_dev_unfamiliar_rendering_lift": "Student achieves >= 90% play exact and >= 80% joint accuracy on bard_deferred_dev unfamiliar_or_partial_rendering.",
+    "G4_blc23_span_grounding_fidelity": ">= 95% of student generated trajectories on bard_deferred_dev pass independent_trajectory_verifier.py Draft 2020-12 + verbatim-span + anti-self-contradiction checks.",
+    "G5_fresh_prospective_npu_replication": "Before any BLC-17 unsealing request, candidate must be exported to XDNA2 NPU and evaluated on a brand-new disjoint prospective deferred cohort (seed_base >= 81800000) under dual C_hw_only & canonical C MAM-02 frontiers."
+  },
+  "preregistration_sha256": "d5380baffc8fc2a42cafa990d9425a2e8cbad12fb6e966a49edb28d8618de141",
+  "proposed_student_training_protocol_pending_approval": {
+    "frozen_reference_baseline_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+    "stage_a_sft": {
+      "estimated_local_gpu_vram_budget": "12-16 GiB via vramorama --vram 16G --max-commit 92 (0 GPU used in Mechanism-08)",
+      "estimated_tokens_per_epoch": 235292,
+      "estimated_total_sft_tokens": 705876,
+      "estimated_wall_clock_min": [
+        15,
+        35
+      ],
+      "method": "LoRA / QLoRA SFT strictly on bard_deferred_train_96quads.jsonl (384 verified Tank-deferred trajectories)",
+      "paid_api_cost_usd": 0.0,
+      "planned_epochs": 3
+    },
+    "stage_b_optional_rlvr": {
+      "method": "Outcome + BLC-23 verbatim-span verifier reward using independent_trajectory_verifier.py on fresh Tank-deferred rollouts",
+      "paid_api_cost_usd": 0.0,
+      "requires_stage_a_dev_pass": true
+    },
+    "target_student_base_model": "Nanbeige/Nanbeige4.2-3B (or approved <=4B open student converted to XDNA2 NPU)"
+  },
+  "schema": "EvalMath/compactrsi-mechanism-08-future-sft-preregistration/v1",
+  "sealed_reserve_governance": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_sealed_reserve_world_count": 72,
+    "blc17_unsealing_authorized": false,
+    "unsealing_prerequisite": "Requires separate explicit human PI written authorization ONLY AFTER an approved student SFT/RLVR candidate trained strictly on bard_deferred_train clears all preregistered bard_deferred_dev and fresh unseen prospective XDNA2 NPU hard floors under dual C_hw_only and canonical C MAM-02 frontiers with 0 unsafe fires."
+  },
+  "training_steps_executed": 0
+}

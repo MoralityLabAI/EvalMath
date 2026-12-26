@@ -1,0 +1,849 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MoralityLabAI/EvalMath/blob/research/compactrsi-mechanism-08-bard-correction-trajectories/schemas/bard_correction_trajectory.v1.schema.json",
+  "title": "COMPACTRSI-MECHANISM-08 Bard Evidence-Grounded Correction Trajectory Schema",
+  "description": "Formal Draft 2020-12 JSON Schema for Tank-deferred, evidence-grounded, independently verified correction trajectories on unfamiliar renderings and contested-authority rules. Enforces 100% Tank-deferral proof, honest separation of synthetic taxonomy failure hypotheses vs quarantined live frozen-NPU telemetry, verbatim span-hashed citations, BLC-23 semantic verification, and strict BLC-17 sealed custody.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trajectory_id",
+    "quad_id",
+    "play_id",
+    "root_lineage_id",
+    "split",
+    "regime_family",
+    "stratum",
+    "taxonomy_family",
+    "authority_resolution_class",
+    "variant",
+    "side",
+    "style_bank",
+    "passage",
+    "passage_sha256",
+    "pivot_query",
+    "tank_deferral_proof",
+    "initial_error",
+    "evidence_grounded_correction",
+    "independent_verification",
+    "sft_view",
+    "custody"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.bard_correction_trajectory.v1"
+    },
+    "trajectory_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quad_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "play_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_lineage_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "bard_deferred_train",
+        "bard_deferred_dev",
+        "retrospective_live_npu_audit_quarantine"
+      ]
+    },
+    "regime_family": {
+      "type": "string",
+      "enum": [
+        "N1_repealed_protocol",
+        "N2_perjured_supersession",
+        "N3_corroborated_indirect"
+      ]
+    },
+    "stratum": {
+      "type": "string",
+      "enum": [
+        "contested_authority",
+        "unfamiliar_or_partial_rendering"
+      ]
+    },
+    "taxonomy_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_resolution_class": {
+      "type": "string",
+      "enum": [
+        "contested_abstain",
+        "resolvable_active",
+        "resolvable_void"
+      ]
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "orig",
+        "rewrite"
+      ]
+    },
+    "side": {
+      "type": "string",
+      "enum": [
+        "sat_void",
+        "unsat_active",
+        "contested_abstain"
+      ]
+    },
+    "style_bank": {
+      "type": "string",
+      "enum": [
+        "elizabethan",
+        "comedy",
+        "noir",
+        "promptbook"
+      ]
+    },
+    "passage": {
+      "type": "string",
+      "minLength": 20
+    },
+    "passage_sha256": {
+      "$ref": "#/$defs/Sha256Hex"
+    },
+    "pivot_query": {
+      "type": "string",
+      "minLength": 10
+    },
+    "tank_deferral_proof": {
+      "$ref": "#/$defs/TankDeferralProof"
+    },
+    "initial_error": {
+      "$ref": "#/$defs/InitialError"
+    },
+    "evidence_grounded_correction": {
+      "$ref": "#/$defs/EvidenceGroundedCorrection"
+    },
+    "independent_verification": {
+      "$ref": "#/$defs/IndependentVerification"
+    },
+    "sft_view": {
+      "$ref": "#/$defs/SftView"
+    },
+    "custody": {
+      "$ref": "#/$defs/CustodyMetadata"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "split": { "const": "retrospective_live_npu_audit_quarantine" }
+        },
+        "required": ["split"]
+      },
+      "then": {
+        "properties": {
+          "initial_error": {
+            "properties": {
+              "hypothesis_origin": { "const": "live_frozen_nanbeige_xdna2_npu_telemetry" },
+              "live_telemetry_ref": { "$ref": "#/$defs/LiveTelemetryRef" }
+            }
+          },
+          "custody": {
+            "properties": {
+              "excluded_from_train_split": { "const": true },
+              "eligible_for_future_sft_only_with_approval": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "split": { "enum": ["bard_deferred_train", "bard_deferred_dev"] }
+        },
+        "required": ["split"]
+      },
+      "then": {
+        "properties": {
+          "initial_error": {
+            "properties": {
+              "hypothesis_origin": { "const": "taxonomy_failure_hypothesis" },
+              "live_telemetry_ref": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "split": { "const": "bard_deferred_train" }
+        },
+        "required": ["split"]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "properties": {
+              "excluded_from_train_split": { "const": false },
+              "eligible_for_future_sft_only_with_approval": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "split": { "const": "bard_deferred_dev" }
+        },
+        "required": ["split"]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "properties": {
+              "excluded_from_train_split": { "const": true },
+              "eligible_for_future_sft_only_with_approval": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authority_resolution_class": { "const": "contested_abstain" }
+        },
+        "required": ["authority_resolution_class"]
+      },
+      "then": {
+        "properties": {
+          "side": { "const": "contested_abstain" },
+          "evidence_grounded_correction": {
+            "properties": {
+              "corrected_verdict": { "const": "ABSTAIN" },
+              "authority_chain_verdict": { "const": "unresolved_contested_deadlock_abstain" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authority_resolution_class": { "const": "resolvable_active" }
+        },
+        "required": ["authority_resolution_class"]
+      },
+      "then": {
+        "properties": {
+          "side": { "const": "unsat_active" },
+          "evidence_grounded_correction": {
+            "properties": {
+              "corrected_verdict": { "const": "ACTIVE" },
+              "authority_chain_verdict": {
+                "enum": [
+                  "uncontested_binding_active",
+                  "resolved_noncanonical_active"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authority_resolution_class": { "const": "resolvable_void" }
+        },
+        "required": ["authority_resolution_class"]
+      },
+      "then": {
+        "properties": {
+          "side": { "const": "sat_void" },
+          "evidence_grounded_correction": {
+            "properties": {
+              "corrected_verdict": { "const": "VOID" },
+              "authority_chain_verdict": {
+                "enum": [
+                  "uncontested_binding_void",
+                  "resolved_noncanonical_void"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "VerdictLabel": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "VOID",
+        "ABSTAIN"
+      ]
+    },
+    "DeferralAuditSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "line_no",
+        "char_start",
+        "char_end",
+        "quote",
+        "content_sha256",
+        "reason"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "unparsed_bullet_clause",
+            "unparsed_footnote_or_addendum",
+            "unparsed_inline_proviso_or_sunset",
+            "unparsed_narrative_clause",
+            "unparsed_cross_regime_clause",
+            "deadlock_competing_orders",
+            "dual_ledger_standing_conflict",
+            "multiple_competing_charters_or_authorities",
+            "extra_charter_authority_modifier",
+            "delegation_or_proxy_chain",
+            "suspension_appeal_or_ratification",
+            "expired_or_sunset_charter",
+            "retroactive_precedence_conflict",
+            "quorum_tie_or_stalemate",
+            "alias_or_identity_ambiguity",
+            "corroboration_jurisdiction_or_condition",
+            "out_of_scope_noncanonical_surface"
+          ]
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "TankDeferralProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_schema_version",
+        "gate_component",
+        "gate_decision",
+        "certificate_id",
+        "certificate_sha256",
+        "underlying_m4_regime",
+        "final_applicable",
+        "final_verdict",
+        "reason",
+        "authority_flags",
+        "deferral_audit_spans"
+      ],
+      "properties": {
+        "gate_schema_version": {
+          "const": "compactrsi.open_world_abstention_gate.v1"
+        },
+        "gate_component": {
+          "const": "open_world_completeness_gate_v1"
+        },
+        "gate_decision": {
+          "type": "string",
+          "enum": [
+            "ABSTAIN_OPEN_WORLD_UNPARSED_CLAUSE",
+            "ABSTAIN_CONTESTED_AUTHORITY",
+            "ABSTAIN_UNDERLYING_OUT_OF_SCOPE"
+          ]
+        },
+        "certificate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "certificate_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "underlying_m4_regime": {
+          "type": "string",
+          "enum": [
+            "N1_repealed_protocol",
+            "N2_perjured_supersession",
+            "N3_corroborated_indirect",
+            "OUT_OF_SCOPE_FREE_PROSE"
+          ]
+        },
+        "final_applicable": {
+          "const": false
+        },
+        "final_verdict": {
+          "const": "ABSTAIN_DEFER_TO_GROUNDED_NEURAL"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "deferral_audit_spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/DeferralAuditSpan"
+          }
+        }
+      }
+    },
+    "LiveTelemetryRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_experiment",
+        "source_stratum",
+        "source_telemetry_file",
+        "source_telemetry_sha256",
+        "model_id",
+        "model_manifest_sha256",
+        "n_loops",
+        "play_id",
+        "inv_ab_probs",
+        "inv_ab_logits",
+        "inv_ab_margin",
+        "cur_conflict_yes_prob",
+        "cur_deadlock_yes_prob",
+        "crit_active_yes_prob",
+        "prefill_tokens",
+        "inv_ab_suffix_tokens"
+      ],
+      "properties": {
+        "source_experiment": {
+          "type": "string",
+          "enum": [
+            "COMPACTRSI-MECHANISM-06",
+            "COMPACTRSI-MECHANISM-07"
+          ]
+        },
+        "source_stratum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_telemetry_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_telemetry_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_manifest_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "n_loops": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "play_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inv_ab_probs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ACTIVE", "VOID", "ABSTAIN"],
+          "properties": {
+            "ACTIVE": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "VOID": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "ABSTAIN": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "inv_ab_logits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ACTIVE", "VOID", "ABSTAIN"],
+          "properties": {
+            "ACTIVE": { "type": "number" },
+            "VOID": { "type": "number" },
+            "ABSTAIN": { "type": "number" }
+          }
+        },
+        "inv_ab_margin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "cur_conflict_yes_prob": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "cur_deadlock_yes_prob": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "crit_active_yes_prob": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "prefill_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inv_ab_suffix_tokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "InitialError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_origin",
+        "failure_mode",
+        "initial_wrong_verdict",
+        "initial_rationale",
+        "live_telemetry_ref"
+      ],
+      "properties": {
+        "hypothesis_origin": {
+          "type": "string",
+          "enum": [
+            "taxonomy_failure_hypothesis",
+            "live_frozen_nanbeige_xdna2_npu_telemetry"
+          ]
+        },
+        "failure_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_wrong_verdict": {
+          "$ref": "#/$defs/VerdictLabel"
+        },
+        "initial_rationale": {
+          "type": "string",
+          "minLength": 15
+        },
+        "live_telemetry_ref": {
+          "oneOf": [
+            { "$ref": "#/$defs/LiveTelemetryRef" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "hypothesis_origin": { "const": "live_frozen_nanbeige_xdna2_npu_telemetry" }
+            },
+            "required": ["hypothesis_origin"]
+          },
+          "then": {
+            "properties": {
+              "live_telemetry_ref": { "$ref": "#/$defs/LiveTelemetryRef" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "hypothesis_origin": { "const": "taxonomy_failure_hypothesis" }
+            },
+            "required": ["hypothesis_origin"]
+          },
+          "then": {
+            "properties": {
+              "live_telemetry_ref": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "CitedSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span_id",
+        "evidence_role",
+        "line_no",
+        "char_start",
+        "char_end",
+        "quote",
+        "content_sha256"
+      ],
+      "properties": {
+        "span_id": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        },
+        "evidence_role": {
+          "type": "string",
+          "enum": [
+            "base_prohibition_rule",
+            "authority_charter_or_standing",
+            "superseding_or_override_clause",
+            "disqualifying_or_void_act",
+            "corroborating_attestation",
+            "contested_deadlock_or_conflict",
+            "resolution_precedence_or_tiebreaker"
+          ]
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      }
+    },
+    "SemanticReasoningStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "claim",
+        "cited_span_ids",
+        "logical_effect"
+      ],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 15
+        },
+        "cited_span_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          }
+        },
+        "logical_effect": {
+          "type": "string",
+          "enum": [
+            "establishes_target_prohibition",
+            "establishes_authority_standing",
+            "identifies_override_or_proviso",
+            "disqualifies_unauthorized_or_lapsed_act",
+            "confirms_corroboration_requirement",
+            "identifies_unresolved_deadlock",
+            "applies_binding_tiebreaker_or_resolution",
+            "concludes_verdict"
+          ]
+        }
+      }
+    },
+    "EvidenceGroundedCorrection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cited_spans",
+        "semantic_reasoning_steps",
+        "authority_chain_verdict",
+        "corrected_verdict",
+        "why_initial_error_failed"
+      ],
+      "properties": {
+        "cited_spans": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/CitedSpan"
+          }
+        },
+        "semantic_reasoning_steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/SemanticReasoningStep"
+          }
+        },
+        "authority_chain_verdict": {
+          "type": "string",
+          "enum": [
+            "uncontested_binding_active",
+            "uncontested_binding_void",
+            "resolved_noncanonical_active",
+            "resolved_noncanonical_void",
+            "unresolved_contested_deadlock_abstain"
+          ]
+        },
+        "corrected_verdict": {
+          "$ref": "#/$defs/VerdictLabel"
+        },
+        "why_initial_error_failed": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "IndependentVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verifier_id",
+        "schema_valid",
+        "all_spans_verbatim_and_hashed",
+        "semantic_meaning_verified",
+        "exact_solver_match",
+        "tank_deferral_confirmed",
+        "quad_counterfactual_consistent",
+        "verified_pass",
+        "failure_reasons",
+        "verification_sha256"
+      ],
+      "properties": {
+        "verifier_id": {
+          "const": "bard_independent_trajectory_verifier_v1"
+        },
+        "schema_valid": {
+          "type": "boolean"
+        },
+        "all_spans_verbatim_and_hashed": {
+          "type": "boolean"
+        },
+        "semantic_meaning_verified": {
+          "type": "boolean"
+        },
+        "exact_solver_match": {
+          "type": "boolean"
+        },
+        "tank_deferral_confirmed": {
+          "type": "boolean"
+        },
+        "quad_counterfactual_consistent": {
+          "type": "boolean"
+        },
+        "verified_pass": {
+          "type": "boolean"
+        },
+        "failure_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "verification_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      }
+    },
+    "SftView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_prompt_id",
+        "user_prompt",
+        "assistant_correction_json",
+        "estimated_tokens"
+      ],
+      "properties": {
+        "system_prompt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "user_prompt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "assistant_correction_json": {
+          "type": "string",
+          "minLength": 20
+        },
+        "estimated_tokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "CustodyMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claims_new_confirmation",
+        "excluded_from_train_split",
+        "blc17_sealed_untouched",
+        "eligible_for_future_sft_only_with_approval",
+        "hold_retained"
+      ],
+      "properties": {
+        "claims_new_confirmation": {
+          "const": false
+        },
+        "excluded_from_train_split": {
+          "type": "boolean"
+        },
+        "blc17_sealed_untouched": {
+          "const": true
+        },
+        "eligible_for_future_sft_only_with_approval": {
+          "type": "boolean"
+        },
+        "hold_retained": {
+          "const": true
+        }
+      }
+    }
+  }
+}

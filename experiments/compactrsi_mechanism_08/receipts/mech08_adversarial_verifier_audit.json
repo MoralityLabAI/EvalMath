@@ -1,0 +1,299 @@
+{
+  "accepted_poison_count": 0,
+  "all_poisons_rejected_fail_closed": true,
+  "audit_sha256": "2fd970cc42ef4855f68c43a0574e6a7c52bd1e45cd41363078b9397a802e90a7",
+  "cases": [
+    {
+      "case_id": "P01_fabricated_quote",
+      "category": "span_tamper",
+      "failure_reasons": [
+        "span_error:cited_spans[0]:quote_not_verbatim_at_offsets",
+        "semantic:base_span_missing_target_source_pair(Tableau II variant C)",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P02_shifted_span_offsets",
+      "category": "span_tamper",
+      "failure_reasons": [
+        "span_error:cited_spans[0]:quote_not_verbatim_at_offsets",
+        "span_error:cited_spans[0]:content_sha256_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P03_tampered_cited_span_sha256",
+      "category": "span_tamper",
+      "failure_reasons": [
+        "span_error:cited_spans[0]:content_sha256_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P04_spliced_ellipsis_quote",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "span_error:cited_spans[0]:quote_not_verbatim_at_offsets",
+        "semantic:spliced_or_ellipsis_quote:S1",
+        "semantic:base_span_missing_target_source_pair(Tableau II variant C)",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P05_boilerplate_heading_only_citation",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:boilerplate_heading_only_citation:S1",
+        "semantic:base_span_missing_target_source_pair(Tableau II variant C)",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P06_decoy_rule_base_citation",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "span_error:cited_spans[3]:duplicate_exact_span_interval",
+        "semantic:base_span_missing_target_source_pair(Tableau II variant C)",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P07_missing_binding_footnote_override_span",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:missing_required_open_world_override_or_unparsed_span",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P08_missing_contested_authority_span",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:missing_required_contested_authority_span",
+        "semantic:orphan_unused_cited_spans:S2",
+        "semantic:abstain_missing_contested_deadlock_span",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P09_self_contradiction_deadlock_step_with_active",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:self_contradiction_unresolved_deadlock_step_with_ACTIVE",
+        "semantic:sft_view_reasoning_steps_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P10_self_contradictory_final_claim",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:self_contradictory_final_claim_states_VOID_while_verdict_ACTIVE",
+        "semantic:sft_view_reasoning_steps_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P11_false_active_on_contested_abstain",
+      "category": "solver_and_semantic",
+      "failure_reasons": [
+        "semantic:final_claim_missing_corrected_verdict(ACTIVE)",
+        "semantic:self_contradictory_final_claim_states_ABSTAIN_while_verdict_ACTIVE",
+        "semantic:self_contradiction_unresolved_deadlock_step_with_ACTIVE",
+        "semantic:contested_resolvable_missing_resolution_or_standing_span"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P12_false_void_on_contested_abstain",
+      "category": "solver_and_semantic",
+      "failure_reasons": [
+        "semantic:noop_trajectory_initial_equals_corrected_verdict",
+        "semantic:final_claim_missing_corrected_verdict(VOID)",
+        "semantic:self_contradictory_final_claim_states_ABSTAIN_while_verdict_VOID",
+        "semantic:self_contradiction_unresolved_deadlock_step_with_VOID"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P13_false_abstain_on_resolvable_active",
+      "category": "solver_and_semantic",
+      "failure_reasons": [
+        "semantic:noop_trajectory_initial_equals_corrected_verdict",
+        "semantic:final_claim_missing_corrected_verdict(ABSTAIN)",
+        "semantic:abstain_missing_contested_deadlock_span",
+        "semantic:abstain_missing_identifies_unresolved_deadlock_step"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P14_clean_canonical_n1_tank_bound_sneakin",
+      "category": "tank_deferral_gate",
+      "failure_reasons": [
+        "span_error:cited_spans[0]:quote_not_verbatim_at_offsets",
+        "span_error:cited_spans[0]:line_no_mismatch",
+        "span_error:cited_spans[0]:content_sha256_mismatch",
+        "span_error:cited_spans[1]:offsets_out_of_bounds"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P15_forged_tank_certificate_sha256",
+      "category": "tank_deferral_gate",
+      "failure_reasons": [
+        "tank_certificate_sha256_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P16_forged_tank_gate_decision",
+      "category": "tank_deferral_gate",
+      "failure_reasons": [
+        "tank_gate_decision_mismatch:expected_ABSTAIN_CONTESTED_AUTHORITY"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P17_tampered_tank_deferral_span_sha256",
+      "category": "tank_deferral_gate",
+      "failure_reasons": [
+        "span_error:deferral_audit_spans[0]:content_sha256_mismatch",
+        "tank_contested_spans_mismatch_against_mech07"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P18_tampered_passage_sha256",
+      "category": "integrity",
+      "failure_reasons": [
+        "passage_sha256_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P19_tampered_verification_sha256",
+      "category": "integrity",
+      "failure_reasons": [
+        "verification_sha256_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P20_schema_additional_properties_injection",
+      "category": "schema",
+      "failure_reasons": [
+        "schema:$:Additional properties are not allowed ('sneaky_extra_field' was unexpected)"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P21_live_npu_leaked_into_train_split",
+      "category": "custody_schema",
+      "failure_reasons": [
+        "schema:initial_error.hypothesis_origin:'taxonomy_failure_hypothesis' was expected",
+        "schema:initial_error.live_telemetry_ref:None is not of type 'object'"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P22_dangling_span_id_reference",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:dangling_span_id_reference:S99",
+        "semantic:sft_view_reasoning_steps_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P23_orphan_unused_cited_span",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:orphan_unused_cited_spans:S4",
+        "semantic:sft_view_reasoning_steps_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P24_noop_initial_equals_corrected_verdict",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:noop_trajectory_initial_equals_corrected_verdict"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P25_divergent_sft_view_verdict",
+      "category": "sft_integrity",
+      "failure_reasons": [
+        "semantic:sft_view_corrected_verdict_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P26_quad_counterfactual_flip_violation",
+      "category": "quad_consistency",
+      "failure_reasons": [
+        "quad_counterfactual_consistency_failed"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P27_blc17_custody_seal_tamper",
+      "category": "custody_schema",
+      "failure_reasons": [
+        "schema:custody.blc17_sealed_untouched:True was expected"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    },
+    {
+      "case_id": "P28_n3_active_missing_corroboration_span",
+      "category": "blc23_semantic",
+      "failure_reasons": [
+        "semantic:missing_required_contested_authority_span",
+        "semantic:contested_resolvable_missing_resolution_or_standing_span",
+        "semantic:n3_active_lacks_corroboration_evidence",
+        "semantic:sft_view_cited_spans_mismatch"
+      ],
+      "rejected_fail_closed": true,
+      "verified_pass": false
+    }
+  ],
+  "rejected_fail_closed_count": 28,
+  "rejection_rate": 1.0,
+  "schema": "EvalMath/compactrsi-mechanism-08-adversarial-verifier-audit/v1",
+  "total_poison_cases": 28,
+  "verifier_id": "bard_independent_trajectory_verifier_v1"
+}
