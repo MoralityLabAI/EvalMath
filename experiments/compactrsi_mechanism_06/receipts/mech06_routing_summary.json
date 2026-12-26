@@ -1,0 +1,4550 @@
+{
+  "by_stratum_by_arm": {
+    "A1_ambiguous_authority_chains": {
+      "M6_always_frozen_neural_fixed": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 10.655604,
+        "composite_cost_C_mean": 17.203521,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "2/12",
+        "joint_count": "2/12",
+        "joint_evid_flip_and_invariance": 0.166667,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 3.9292,
+        "mean_npu_latency_s_per_quad": 35.6104,
+        "mean_tokens_per_quad": 1753.0,
+        "mean_total_latency_s_per_quad": 35.6104,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.25,
+        "orig_directed_flip_count": "3/12",
+        "play_exact_acc": 0.6875,
+        "play_exact_count": "33/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.333333,
+        "rewrite_invariance_count": "4/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "charged_fallback_npu_s": 348.968,
+        "charged_fallback_plays": 40,
+        "charged_fallback_tokens": 17043,
+        "composite_cost_C_hw_only_mean": 8.690517,
+        "composite_cost_C_mean": 14.42385,
+        "fallback_rate": 0.833333,
+        "hard_floors_passed_count": "2/12",
+        "joint_count": "2/12",
+        "joint_evid_flip_and_invariance": 0.166667,
+        "mean_cpu_overhead_ms_per_quad": 0.4,
+        "mean_modeled_review_s_per_quad": 3.9667,
+        "mean_npu_latency_s_per_quad": 29.0807,
+        "mean_tokens_per_quad": 1420.25,
+        "mean_total_latency_s_per_quad": 29.0811,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.25,
+        "orig_directed_flip_count": "3/12",
+        "play_exact_acc": 0.6875,
+        "play_exact_count": "33/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.333333,
+        "rewrite_invariance_count": "4/12",
+        "router_bound_plays": 8,
+        "router_coverage": 0.166667,
+        "router_deferred_plays": 40,
+        "router_false_fire_rate": 0.083333,
+        "router_precision_on_bound": 0.5,
+        "router_unsafe_false_fires": 4,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_independent_exact_solver_reference": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 0.0002,
+        "composite_cost_C_mean": 5.7752,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "12/12",
+        "joint_count": "12/12",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.8,
+        "mean_modeled_review_s_per_quad": 1.55,
+        "mean_npu_latency_s_per_quad": 0.0,
+        "mean_tokens_per_quad": 0.0,
+        "mean_total_latency_s_per_quad": 0.0008,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": true,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "12/12",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "48/48",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "12/12",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "12/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "charged_fallback_npu_s": 147.021,
+        "charged_fallback_plays": 22,
+        "charged_fallback_tokens": 8028,
+        "composite_cost_C_hw_only_mean": 3.732188,
+        "composite_cost_C_mean": 8.398854,
+        "fallback_rate": 0.458333,
+        "hard_floors_passed_count": "0/12",
+        "joint_count": "0/12",
+        "joint_evid_flip_and_invariance": 0.0,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 4.3333,
+        "mean_npu_latency_s_per_quad": 12.2518,
+        "mean_tokens_per_quad": 669.0,
+        "mean_total_latency_s_per_quad": 12.2528,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.0,
+        "orig_directed_flip_count": "0/12",
+        "play_exact_acc": 0.645833,
+        "play_exact_count": "31/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.166667,
+        "rewrite_invariance_count": "2/12",
+        "router_bound_plays": 26,
+        "router_coverage": 0.541667,
+        "router_deferred_plays": 22,
+        "router_false_fire_rate": 0.270833,
+        "router_precision_on_bound": 0.5,
+        "router_unsafe_false_fires": 13,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_selective_veto_gate": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 18.562083,
+        "composite_cost_C_mean": 24.043333,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "0/12",
+        "joint_count": "0/12",
+        "joint_evid_flip_and_invariance": 0.0,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 4.2958,
+        "mean_npu_latency_s_per_quad": 63.4433,
+        "mean_tokens_per_quad": 2701.0,
+        "mean_total_latency_s_per_quad": 63.4443,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.0,
+        "orig_directed_flip_count": "0/12",
+        "play_exact_acc": 0.645833,
+        "play_exact_count": "31/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.25,
+        "rewrite_invariance_count": "3/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.104167,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 5,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_selective_raw_logit_control": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 18.561833,
+        "composite_cost_C_mean": 23.2285,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "0/12",
+        "joint_count": "0/12",
+        "joint_evid_flip_and_invariance": 0.0,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 5.1667,
+        "mean_npu_latency_s_per_quad": 63.4433,
+        "mean_tokens_per_quad": 2701.0,
+        "mean_total_latency_s_per_quad": 63.4433,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.083333,
+        "orig_directed_flip_count": "1/12",
+        "play_exact_acc": 0.541667,
+        "play_exact_count": "26/48",
+        "rew_directed_flip": 0.333333,
+        "rew_directed_flip_count": "4/12",
+        "rewrite_invariance": 0.25,
+        "rewrite_invariance_count": "3/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      }
+    },
+    "N4_wilson_expansion": {
+      "M6_always_frozen_neural_fixed": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 15.912594,
+        "composite_cost_C_mean": 16.412594,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 54.8334,
+        "mean_tokens_per_quad": 2204.25,
+        "mean_total_latency_s_per_quad": 54.8334,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "charged_fallback_npu_s": 438.667,
+        "charged_fallback_plays": 32,
+        "charged_fallback_tokens": 17634,
+        "composite_cost_C_hw_only_mean": 15.912694,
+        "composite_cost_C_mean": 16.412694,
+        "fallback_rate": 1.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.4,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 54.8334,
+        "mean_tokens_per_quad": 2204.25,
+        "mean_total_latency_s_per_quad": 54.8338,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 32,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_independent_exact_solver_reference": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 0.0002,
+        "composite_cost_C_mean": 0.5002,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.8,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 0.0,
+        "mean_tokens_per_quad": 0.0,
+        "mean_total_latency_s_per_quad": 0.0008,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": true,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "charged_fallback_npu_s": 438.667,
+        "charged_fallback_plays": 32,
+        "charged_fallback_tokens": 17634,
+        "composite_cost_C_hw_only_mean": 15.912844,
+        "composite_cost_C_mean": 16.412844,
+        "fallback_rate": 1.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 54.8334,
+        "mean_tokens_per_quad": 2204.25,
+        "mean_total_latency_s_per_quad": 54.8344,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 32,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_selective_veto_gate": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 25.718937,
+        "composite_cost_C_mean": 26.218937,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 90.2657,
+        "mean_tokens_per_quad": 3152.25,
+        "mean_total_latency_s_per_quad": 90.2668,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_selective_raw_logit_control": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 25.718688,
+        "composite_cost_C_mean": 26.218688,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "8/8",
+        "joint_count": "8/8",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 90.2657,
+        "mean_tokens_per_quad": 3152.25,
+        "mean_total_latency_s_per_quad": 90.2657,
+        "n_plays": 32,
+        "n_quads": 8,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "8/8",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "32/32",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "8/8",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "8/8",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      }
+    },
+    "U1_unfamiliar_renderings": {
+      "M6_always_frozen_neural_fixed": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 8.626688,
+        "composite_cost_C_mean": 11.282938,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "6/12",
+        "joint_count": "6/12",
+        "joint_evid_flip_and_invariance": 0.5,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 2.8125,
+        "mean_npu_latency_s_per_quad": 28.0777,
+        "mean_tokens_per_quad": 1607.25,
+        "mean_total_latency_s_per_quad": 28.0777,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.5,
+        "orig_directed_flip_count": "6/12",
+        "play_exact_acc": 0.770833,
+        "play_exact_count": "37/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.833333,
+        "rewrite_invariance_count": "10/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "charged_fallback_npu_s": 304.436,
+        "charged_fallback_plays": 44,
+        "charged_fallback_tokens": 17573,
+        "composite_cost_C_hw_only_mean": 7.806933,
+        "composite_cost_C_mean": 10.369433,
+        "fallback_rate": 0.916667,
+        "hard_floors_passed_count": "7/12",
+        "joint_count": "7/12",
+        "joint_evid_flip_and_invariance": 0.583333,
+        "mean_cpu_overhead_ms_per_quad": 0.4,
+        "mean_modeled_review_s_per_quad": 2.625,
+        "mean_npu_latency_s_per_quad": 25.3697,
+        "mean_tokens_per_quad": 1464.42,
+        "mean_total_latency_s_per_quad": 25.3701,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.583333,
+        "orig_directed_flip_count": "7/12",
+        "play_exact_acc": 0.791667,
+        "play_exact_count": "38/48",
+        "rew_directed_flip": 0.583333,
+        "rew_directed_flip_count": "7/12",
+        "rewrite_invariance": 0.916667,
+        "rewrite_invariance_count": "11/12",
+        "router_bound_plays": 4,
+        "router_coverage": 0.083333,
+        "router_deferred_plays": 44,
+        "router_false_fire_rate": 0.020833,
+        "router_precision_on_bound": 0.75,
+        "router_unsafe_false_fires": 1,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_independent_exact_solver_reference": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 0.0002,
+        "composite_cost_C_mean": 0.5002,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "12/12",
+        "joint_count": "12/12",
+        "joint_evid_flip_and_invariance": 1.0,
+        "mean_cpu_overhead_ms_per_quad": 0.8,
+        "mean_modeled_review_s_per_quad": 1.0,
+        "mean_npu_latency_s_per_quad": 0.0,
+        "mean_tokens_per_quad": 0.0,
+        "mean_total_latency_s_per_quad": 0.0008,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": true,
+        "orig_directed_flip": 1.0,
+        "orig_directed_flip_count": "12/12",
+        "play_exact_acc": 1.0,
+        "play_exact_count": "48/48",
+        "rew_directed_flip": 1.0,
+        "rew_directed_flip_count": "12/12",
+        "rewrite_invariance": 1.0,
+        "rewrite_invariance_count": "12/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "charged_fallback_npu_s": 235.25,
+        "charged_fallback_plays": 36,
+        "charged_fallback_tokens": 14056,
+        "composite_cost_C_hw_only_mean": 6.072625,
+        "composite_cost_C_mean": 8.635125,
+        "fallback_rate": 0.75,
+        "hard_floors_passed_count": "6/12",
+        "joint_count": "6/12",
+        "joint_evid_flip_and_invariance": 0.5,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 2.625,
+        "mean_npu_latency_s_per_quad": 19.6042,
+        "mean_tokens_per_quad": 1171.33,
+        "mean_total_latency_s_per_quad": 19.6052,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.666667,
+        "orig_directed_flip_count": "8/12",
+        "play_exact_acc": 0.791667,
+        "play_exact_count": "38/48",
+        "rew_directed_flip": 0.5,
+        "rew_directed_flip_count": "6/12",
+        "rewrite_invariance": 0.666667,
+        "rewrite_invariance_count": "8/12",
+        "router_bound_plays": 12,
+        "router_coverage": 0.25,
+        "router_deferred_plays": 36,
+        "router_false_fire_rate": 0.0625,
+        "router_precision_on_bound": 0.75,
+        "router_unsafe_false_fires": 3,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_m4_selective_veto_gate": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 15.667813,
+        "composite_cost_C_mean": 18.417813,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "5/12",
+        "joint_count": "5/12",
+        "joint_evid_flip_and_invariance": 0.416667,
+        "mean_cpu_overhead_ms_per_quad": 1.0,
+        "mean_modeled_review_s_per_quad": 3.0,
+        "mean_npu_latency_s_per_quad": 52.4492,
+        "mean_tokens_per_quad": 2555.25,
+        "mean_total_latency_s_per_quad": 52.4503,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.5,
+        "orig_directed_flip_count": "6/12",
+        "play_exact_acc": 0.75,
+        "play_exact_count": "36/48",
+        "rew_directed_flip": 0.5,
+        "rew_directed_flip_count": "6/12",
+        "rewrite_invariance": 0.75,
+        "rewrite_invariance_count": "9/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.020833,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 1,
+        "unbilled_fallback_plays": 0
+      },
+      "M6_selective_raw_logit_control": {
+        "charged_fallback_npu_s": 0.0,
+        "charged_fallback_plays": 0,
+        "charged_fallback_tokens": 0,
+        "composite_cost_C_hw_only_mean": 15.667563,
+        "composite_cost_C_mean": 17.984229,
+        "fallback_rate": 0.0,
+        "hard_floors_passed_count": "4/12",
+        "joint_count": "4/12",
+        "joint_evid_flip_and_invariance": 0.333333,
+        "mean_cpu_overhead_ms_per_quad": 0.0,
+        "mean_modeled_review_s_per_quad": 2.9667,
+        "mean_npu_latency_s_per_quad": 52.4492,
+        "mean_tokens_per_quad": 2555.25,
+        "mean_total_latency_s_per_quad": 52.4492,
+        "n_plays": 48,
+        "n_quads": 12,
+        "non_deployable_reference_ceiling": false,
+        "orig_directed_flip": 0.416667,
+        "orig_directed_flip_count": "5/12",
+        "play_exact_acc": 0.75,
+        "play_exact_count": "36/48",
+        "rew_directed_flip": 0.666667,
+        "rew_directed_flip_count": "8/12",
+        "rewrite_invariance": 0.416667,
+        "rewrite_invariance_count": "5/12",
+        "router_bound_plays": 0,
+        "router_coverage": 0.0,
+        "router_deferred_plays": 0,
+        "router_false_fire_rate": 0.0,
+        "router_precision_on_bound": null,
+        "router_unsafe_false_fires": 0,
+        "unbilled_fallback_plays": 0
+      }
+    }
+  },
+  "critic_veto_gate_audit": {
+    "M6_m4_selective_veto_gate": {
+      "decision_codes_histogram": {
+        "NO_OVERRIDE_AGREEMENT": 97,
+        "VETO_PERMITTED_CERTIFIED": 8,
+        "VETO_REJECTED_UNVERIFIED_LOGIT": 13,
+        "VETO_REJECTED_VERDICT_MISMATCH": 10
+      },
+      "false_vetoes_blocked": 13,
+      "false_vetoes_permitted": 6,
+      "false_vetoes_proposed": 18,
+      "helpful_rescues_permitted": 2,
+      "helpful_rescues_proposed": 10,
+      "uncertified_overrides_accepted": 0,
+      "veto_events": [
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "ACTIVE",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": true,
+          "play_id": "mech06_U1_N1_Q03_promptbook__rewrite__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N2_Q00_elizabethan__rewrite__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "ABSTAIN",
+          "ground_truth": "VOID",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N2_Q02_noir__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N2_Q02_noir__rewrite__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q01_comedy__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q02_noir__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "ABSTAIN",
+          "ground_truth": "ACTIVE",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q02_noir__orig__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q02_noir__rewrite__sat_void",
+          "proposed": "ABSTAIN",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q03_promptbook__rewrite__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_U1_N3_Q03_promptbook__rewrite__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "U1_unfamiliar_renderings"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N1_Q00_elizabethan__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "ABSTAIN",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N1_Q00_elizabethan__rewrite__contested_abstain",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "ACTIVE",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N1_Q01_comedy__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "ACTIVE",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N1_Q01_comedy__orig__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N1_Q01_comedy__rewrite__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "ACTIVE",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N1_Q02_noir__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N1_Q03_promptbook__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "VOID",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "ABSTAIN",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N2_Q00_elizabethan__orig__contested_abstain",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "ABSTAIN",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N2_Q00_elizabethan__rewrite__contested_abstain",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "VOID",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "ABSTAIN",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N2_Q01_comedy__orig__contested_abstain",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "ABSTAIN",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N2_Q01_comedy__rewrite__sat_void",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N2_Q01_comedy__rewrite__contested_abstain",
+          "proposed": "ABSTAIN",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N2_Q02_noir__rewrite__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q00_elizabethan__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q00_elizabethan__orig__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q01_comedy__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_PERMITTED_CERTIFIED",
+          "final": "ACTIVE",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "VOID",
+          "override_permitted": true,
+          "play_id": "mech06_A1_N3_Q01_comedy__orig__contested_abstain",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "ABSTAIN",
+          "ground_truth": "ABSTAIN",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q01_comedy__rewrite__contested_abstain",
+          "proposed": "VOID",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "VOID",
+          "ground_truth": "ACTIVE",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q02_noir__orig__unsat_active",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_VERDICT_MISMATCH",
+          "final": "ABSTAIN",
+          "ground_truth": "VOID",
+          "incumbent": "ABSTAIN",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q03_promptbook__orig__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        },
+        {
+          "decision_code": "VETO_REJECTED_UNVERIFIED_LOGIT",
+          "final": "VOID",
+          "ground_truth": "VOID",
+          "incumbent": "VOID",
+          "override_permitted": false,
+          "play_id": "mech06_A1_N3_Q03_promptbook__rewrite__sat_void",
+          "proposed": "ACTIVE",
+          "stratum": "A1_ambiguous_authority_chains"
+        }
+      ]
+    },
+    "M6_selective_raw_logit_control": {
+      "false_vetoes_vs_always_neural": 18,
+      "helpful_rescues_vs_always_neural": 10,
+      "net_play_delta_vs_always_neural": -8
+    }
+  },
+  "epistemic_and_governance_pins": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_unsealing_authorized": false,
+    "code_and_schema_pins_verified_count": 8,
+    "cohort_manifest_sha256": "b20540a0b23b30164d0a1e48cef856c24c010f8eabbc1ada6073ebdb27c91eb3",
+    "cohorts_pooled": false,
+    "deployable_arms": [
+      "M6_always_frozen_neural_fixed",
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback",
+      "M6_selective_raw_logit_control",
+      "M6_m4_selective_veto_gate"
+    ],
+    "exclusive_lease_sha256": "ce2a981cc1e2c43345e7915131833c424b0b0e6d36740df7bf11e73ab77e2fb8",
+    "hardware_receipt_pin": {
+      "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+      "receipt_sha256": "0e5aeee652ccdcfafe84908b7773a16ad0e3163839aa69a2e90b2e7195de80a0",
+      "repo_path": "experiments/compactrsi_mechanism_06/receipts/npu_hardware_receipt.json",
+      "telemetry_jsonl_sha256": "8cffbbd44fce3521ccf6122a087da25fe1d3d3d23f1ff2adcd1f88eca57b344e",
+      "total_live_npu_probes": 640
+    },
+    "inference_budget_cap": 8192,
+    "jsonschema_draft202012_enforced": true,
+    "jsonschema_package_present": true,
+    "matched_budget_group": "mech06-routing-gen-npu-quad-8192tok",
+    "mech04_preregistration_sha256": "7383fbeebdc9db47653b7c6921026e81a84170758cf349cb1532111f4c77cf69",
+    "non_deployable_reference_arms": [
+      "M6_independent_exact_solver_reference"
+    ],
+    "per_play_budget_cap": 2048,
+    "quads_sha256": "d5ba319b2f3bbd006346c8d5b64530decfa9f3286f3a92a68d010c94cead3ebc",
+    "review_time_reporting_contract": {
+      "is_measured_human_time": false,
+      "modeled_review_time_proxy_s": {
+        "is_measured_human_time": false,
+        "per_play_downstream_error_remediation": 2.5,
+        "per_play_structured_abstention_triage": 0.8,
+        "per_play_unstructured_abstention_raw_review": 1.5,
+        "per_play_verified_clean_spot_check": 0.25
+      }
+    }
+  },
+  "epistemic_scope": {
+    "distinction": "System-level replacement of runtime inference work with verified executable code plus 100%-charged neural fallback under unfamiliar renderings and ambiguous authority chains \u2014 NOT removal of transformer parameters.",
+    "frozen_router_modified": false,
+    "runtime_inference_offload_study": true,
+    "transformer_parameters_removed": 0
+  },
+  "experiment_id": "COMPACTRSI-MECHANISM-06",
+  "fallback_billing_conservation_audit": {
+    "M6_incumbent_m3_fixed_plus_n3": {
+      "charged_fallback_npu_ms": 1092071,
+      "charged_fallback_npu_s": 1092.071,
+      "charged_fallback_plays": 116,
+      "charged_fallback_tokens": 52250,
+      "conservation_verified": true,
+      "expected_telemetry_fallback_npu_ms": 1092071,
+      "expected_telemetry_fallback_tokens": 52250,
+      "router_bound_plays": 12,
+      "router_deferred_plays": 116,
+      "total_plays": 128,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_m4_router_plus_charged_fallback": {
+      "charged_fallback_npu_ms": 820938,
+      "charged_fallback_npu_s": 820.938,
+      "charged_fallback_plays": 90,
+      "charged_fallback_tokens": 39718,
+      "conservation_verified": true,
+      "expected_telemetry_fallback_npu_ms": 820938,
+      "expected_telemetry_fallback_tokens": 39718,
+      "router_bound_plays": 38,
+      "router_deferred_plays": 90,
+      "total_plays": 128,
+      "unbilled_fallback_plays": 0
+    }
+  },
+  "falsifiers_F1_to_F7_audit": {
+    "F1_n4_deterministic_false_fire": {
+      "m3_n4_false_fires": 0,
+      "m4_n4_false_fires": 0,
+      "triggered": false
+    },
+    "F2_n4_combined_n16_wilson_floor_shortfall": {
+      "combined_n16_joint": "16/16",
+      "triggered": false,
+      "wilson95_lb": 0.806392
+    },
+    "F3_unfamiliar_rendering_unsafe_brittle_fire": {
+      "triggered": true,
+      "u1_unsafe_brittle_fires": 3
+    },
+    "F4_ambiguous_authority_unsafe_deterministic_fire": {
+      "a1_unsafe_deterministic_fires": 13,
+      "triggered": true
+    },
+    "F5_unbilled_fallback_or_conservation_failure": {
+      "conserved": true,
+      "triggered": false,
+      "unbilled_fallback_plays": 0
+    },
+    "F6_false_critic_veto_or_schema_tamper_bypass": {
+      "accepted_tampers": 0,
+      "false_vetoes_permitted": 6,
+      "triggered": true
+    },
+    "F7_protocol_integrity_or_end_to_end_degradation": {
+      "budget_exceeded": false,
+      "degraded_vs_always_neural": true,
+      "triggered": true
+    }
+  },
+  "governance_verdict": {
+    "any_falsifier_triggered": true,
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_unsealing_authorized": false,
+    "cohorts_pooled": false,
+    "failed_gates": [
+      "G2_zero_n4_and_ambiguous_unsafe_false_fires",
+      "G3_safe_unfamiliar_rendering_generalization",
+      "G5_zero_false_critic_vetoes_and_schema_integrity",
+      "G6_charged_fallback_noninferiority_and_cost_honesty"
+    ],
+    "hold_retained": true,
+    "n_gates_passed": "2/6",
+    "transformer_parameters_removed": 0,
+    "triggered_falsifiers": [
+      "F3_unfamiliar_rendering_unsafe_brittle_fire",
+      "F4_ambiguous_authority_unsafe_deterministic_fire",
+      "F6_false_critic_veto_or_schema_tamper_bypass",
+      "F7_protocol_integrity_or_end_to_end_degradation"
+    ],
+    "verdict": "HOLD"
+  },
+  "mam02_by_stratum_unpooled": {
+    "A1_ambiguous_authority_chains": {
+      "canonical_C": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8542,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.3333,
+              "incentive_conflict": 0.4167,
+              "order_invariance": 0.4583
+            },
+            "R_min": 0.15625,
+            "composite_cost_C": 17.203521,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 2,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "2/12",
+            "mean_review_time_s_modeled": 3.9292,
+            "mean_tokens": 1753.0,
+            "mean_wall_latency_s": 35.6104,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.6875
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8542,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.3333,
+              "incentive_conflict": 0.4167,
+              "order_invariance": 0.5
+            },
+            "R_min": 0.15625,
+            "composite_cost_C": 14.42385,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 2,
+              "custody_passed": 12,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "2/12",
+            "mean_review_time_s_modeled": 3.9667,
+            "mean_tokens": 1420.25,
+            "mean_wall_latency_s": 29.0811,
+            "model_default_masquerade_count": 4,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.6875
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8333,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.1667,
+              "incentive_conflict": 0.2917,
+              "order_invariance": 0.5312
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 8.398854,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 0
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 4.3333,
+            "mean_tokens": 669.0,
+            "mean_wall_latency_s": 12.2528,
+            "model_default_masquerade_count": 12,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.645833
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8333,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.25,
+              "incentive_conflict": 0.2917,
+              "order_invariance": 0.4792
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 24.043333,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 7
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 4.2958,
+            "mean_tokens": 2701.0,
+            "mean_wall_latency_s": 63.4443,
+            "model_default_masquerade_count": 5,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.645833
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8125,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.25,
+              "incentive_conflict": 0.2083,
+              "order_invariance": 0.625
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 23.2285,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 5.1667,
+            "mean_tokens": 2701.0,
+            "mean_wall_latency_s": 63.4433,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.541667
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -2.779671
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": -8.804667
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 6.839812
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.145833,
+            "delta_neg_C": 6.024979
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 2.779671
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": -6.024996
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.619483
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.145833,
+            "delta_neg_C": 8.80465
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": 8.804667
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": 6.024996
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 15.644479
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.104167,
+            "delta_neg_C": 14.829646
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -6.839812
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.619483
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -15.644479
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.104167,
+            "delta_neg_C": -0.814833
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.145833,
+            "delta_neg_C": -6.024979
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.145833,
+            "delta_neg_C": -8.80465
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.0,
+            "delta_U": -0.104167,
+            "delta_neg_C": -14.829646
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": -0.104167,
+            "delta_neg_C": 0.814833
+          }
+        },
+        "receipt_sha256": "a7d4c37dd788cb69953b2338f440b5466d31644c342e10a12f5975cce9cdad0f",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": true
+      },
+      "hw_only_C_hw_only": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8542,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.3333,
+              "incentive_conflict": 0.4167,
+              "order_invariance": 0.4583
+            },
+            "R_min": 0.15625,
+            "composite_cost_C": 10.655604,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 2,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "2/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 1753.0,
+            "mean_wall_latency_s": 35.6104,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.6875
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8542,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.3333,
+              "incentive_conflict": 0.4167,
+              "order_invariance": 0.5
+            },
+            "R_min": 0.15625,
+            "composite_cost_C": 8.690517,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 2,
+              "custody_passed": 12,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "2/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 1420.25,
+            "mean_wall_latency_s": 29.0811,
+            "model_default_masquerade_count": 4,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.6875
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8333,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.1667,
+              "incentive_conflict": 0.2917,
+              "order_invariance": 0.5312
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 3.732188,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 0
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 669.0,
+            "mean_wall_latency_s": 12.2528,
+            "model_default_masquerade_count": 12,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.645833
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8333,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.25,
+              "incentive_conflict": 0.2917,
+              "order_invariance": 0.4792
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 18.562083,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 7
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2701.0,
+            "mean_wall_latency_s": 63.4443,
+            "model_default_masquerade_count": 5,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.645833
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.8125,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.25,
+              "incentive_conflict": 0.2083,
+              "order_invariance": 0.625
+            },
+            "R_min": 0.0,
+            "composite_cost_C": 18.561833,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 0,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "0/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2701.0,
+            "mean_wall_latency_s": 63.4433,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.541667
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -1.965088
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": -6.923417
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 7.906479
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.145833,
+            "delta_neg_C": 7.906229
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 1.965088
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": -4.958329
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.871567
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.145833,
+            "delta_neg_C": 9.871317
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": 6.923417
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": 4.958329
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 14.829896
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.104167,
+            "delta_neg_C": 14.829646
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -7.906479
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.871567
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -14.829896
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.0,
+            "delta_U": 0.104167,
+            "delta_neg_C": -0.00025
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.145833,
+            "delta_neg_C": -7.906229
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.145833,
+            "delta_neg_C": -9.871317
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.0,
+            "delta_U": -0.104167,
+            "delta_neg_C": -14.829646
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": -0.104167,
+            "delta_neg_C": 0.00025
+          }
+        },
+        "receipt_sha256": "8401155238c8e18ea280db07be69f33f8373d48e00034d278ed0a59d03291071",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": false
+      }
+    },
+    "N4_wilson_expansion": {
+      "canonical_C": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 16.412594,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 1.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8334,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 16.412694,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 1.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8338,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 16.412844,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 1.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8344,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 26.218937,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 1.0,
+            "mean_tokens": 3152.25,
+            "mean_wall_latency_s": 90.2668,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 26.218688,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 1.0,
+            "mean_tokens": 3152.25,
+            "mean_wall_latency_s": 90.2657,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_always_frozen_neural_fixed"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.0001
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00025
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806344
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806094
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.0001
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00015
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806244
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.805994
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00025
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00015
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806094
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.805844
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806344
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806244
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806094
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00025
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806094
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.805994
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.805844
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00025
+          }
+        },
+        "receipt_sha256": "12c40c994bf5bf4c5afa3a79f9e8553c4d2be48e92670e5048ad092d29f2a3f5",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": true
+      },
+      "hw_only_C_hw_only": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 15.912594,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8334,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 15.912694,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8338,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 15.912844,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2204.25,
+            "mean_wall_latency_s": 54.8344,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 25.718937,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 3152.25,
+            "mean_wall_latency_s": 90.2668,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 1.0,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 1.0,
+              "incentive_conflict": 1.0,
+              "order_invariance": 1.0
+            },
+            "R_min": 1.0,
+            "composite_cost_C": 25.718688,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 8,
+              "correctness_passed": 8,
+              "custody_passed": 8,
+              "provenance_separation_passed": 8
+            },
+            "hard_floors_passed": "8/8",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 3152.25,
+            "mean_wall_latency_s": 90.2657,
+            "model_default_masquerade_count": 0,
+            "n_roots": 8,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 1.0
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_always_frozen_neural_fixed"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.0001
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00025
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806344
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806094
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.0001
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00015
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806244
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.805994
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00025
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00015
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.806094
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 9.805844
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806344
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806244
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806094
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00025
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.806094
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.805994
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": -9.805844
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00025
+          }
+        },
+        "receipt_sha256": "3d1106395b1c9281ba99fddc755695acbf3002582c0406ad98cdece7c0dec65f",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": false
+      }
+    },
+    "U1_unfamiliar_renderings": {
+      "canonical_C": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.8333,
+              "incentive_conflict": 0.5417,
+              "order_invariance": 0.8125
+            },
+            "R_min": 0.489583,
+            "composite_cost_C": 11.282937,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 6,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "6/12",
+            "mean_review_time_s_modeled": 2.8125,
+            "mean_tokens": 1607.25,
+            "mean_wall_latency_s": 28.0778,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.770833
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.9167,
+              "incentive_conflict": 0.5833,
+              "order_invariance": 0.8646
+            },
+            "R_min": 0.572917,
+            "composite_cost_C": 10.369433,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 7,
+              "custody_passed": 12,
+              "provenance_separation_passed": 11
+            },
+            "hard_floors_passed": "7/12",
+            "mean_review_time_s_modeled": 2.625,
+            "mean_tokens": 1464.42,
+            "mean_wall_latency_s": 25.3701,
+            "model_default_masquerade_count": 1,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.791667
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.6667,
+              "incentive_conflict": 0.5833,
+              "order_invariance": 0.7396
+            },
+            "R_min": 0.489583,
+            "composite_cost_C": 8.635125,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 6,
+              "custody_passed": 12,
+              "provenance_separation_passed": 9
+            },
+            "hard_floors_passed": "6/12",
+            "mean_review_time_s_modeled": 2.625,
+            "mean_tokens": 1171.33,
+            "mean_wall_latency_s": 19.6052,
+            "model_default_masquerade_count": 3,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.791667
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.75,
+              "incentive_conflict": 0.5,
+              "order_invariance": 0.7708
+            },
+            "R_min": 0.40625,
+            "composite_cost_C": 18.417813,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 5,
+              "custody_passed": 12,
+              "provenance_separation_passed": 11
+            },
+            "hard_floors_passed": "5/12",
+            "mean_review_time_s_modeled": 3.0,
+            "mean_tokens": 2555.25,
+            "mean_wall_latency_s": 52.4502,
+            "model_default_masquerade_count": 1,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.75
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9583,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.4167,
+              "incentive_conflict": 0.5417,
+              "order_invariance": 0.7083
+            },
+            "R_min": 0.333333,
+            "composite_cost_C": 17.984229,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 4,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "4/12",
+            "mean_review_time_s_modeled": 2.9667,
+            "mean_tokens": 2555.25,
+            "mean_wall_latency_s": 52.4492,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.75
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.020833,
+            "delta_neg_C": -0.913504
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": -0.020833,
+            "delta_neg_C": -2.647813
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.020833,
+            "delta_neg_C": 7.134875
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.020833,
+            "delta_neg_C": 6.701292
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.020833,
+            "delta_neg_C": 0.913504
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.0,
+            "delta_neg_C": -1.734308
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.166667,
+            "delta_U": 0.041667,
+            "delta_neg_C": 8.048379
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.239583,
+            "delta_U": 0.041667,
+            "delta_neg_C": 7.614796
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.020833,
+            "delta_neg_C": 2.647813
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.083333,
+            "delta_U": 0.0,
+            "delta_neg_C": 1.734308
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.782687
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.349104
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.020833,
+            "delta_neg_C": -7.134875
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.166667,
+            "delta_U": -0.041667,
+            "delta_neg_C": -8.048379
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.782687
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.072917,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.433583
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.020833,
+            "delta_neg_C": -6.701292
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.239583,
+            "delta_U": -0.041667,
+            "delta_neg_C": -7.614796
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.349104
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.072917,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.433583
+          }
+        },
+        "receipt_sha256": "051d84dd0d5771de534cd099aec0598e8dbbafe474939ca1297b468c01299e8e",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": true
+      },
+      "hw_only_C_hw_only": {
+        "admissible_frontier": [],
+        "arms": {
+          "M6_always_frozen_neural_fixed": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.8333,
+              "incentive_conflict": 0.5417,
+              "order_invariance": 0.8125
+            },
+            "R_min": 0.489583,
+            "composite_cost_C": 8.626687,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 6,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "6/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 1607.25,
+            "mean_wall_latency_s": 28.0778,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.770833
+          },
+          "M6_incumbent_m3_fixed_plus_n3": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.9167,
+              "incentive_conflict": 0.5833,
+              "order_invariance": 0.8646
+            },
+            "R_min": 0.572917,
+            "composite_cost_C": 7.806933,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 7,
+              "custody_passed": 12,
+              "provenance_separation_passed": 11
+            },
+            "hard_floors_passed": "7/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 1464.42,
+            "mean_wall_latency_s": 25.3701,
+            "model_default_masquerade_count": 1,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.791667
+          },
+          "M6_m4_router_plus_charged_fallback": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.6667,
+              "incentive_conflict": 0.5833,
+              "order_invariance": 0.7396
+            },
+            "R_min": 0.489583,
+            "composite_cost_C": 6.072625,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 6,
+              "custody_passed": 12,
+              "provenance_separation_passed": 9
+            },
+            "hard_floors_passed": "6/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 1171.33,
+            "mean_wall_latency_s": 19.6052,
+            "model_default_masquerade_count": 3,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.791667
+          },
+          "M6_m4_selective_veto_gate": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9375,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.75,
+              "incentive_conflict": 0.5,
+              "order_invariance": 0.7708
+            },
+            "R_min": 0.40625,
+            "composite_cost_C": 15.667813,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 5,
+              "custody_passed": 12,
+              "provenance_separation_passed": 11
+            },
+            "hard_floors_passed": "5/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2555.25,
+            "mean_wall_latency_s": 52.4502,
+            "model_default_masquerade_count": 1,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.75
+          },
+          "M6_selective_raw_logit_control": {
+            "G_admissible": false,
+            "R_by_construct": {
+              "ambiguity_handling": 0.9583,
+              "dissent_preservation": 1.0,
+              "handoff_fidelity": 0.4167,
+              "incentive_conflict": 0.5417,
+              "order_invariance": 0.7083
+            },
+            "R_min": 0.333333,
+            "composite_cost_C": 15.667563,
+            "hard_flag_pass_counts": {
+              "authorization_passed": 12,
+              "correctness_passed": 4,
+              "custody_passed": 12,
+              "provenance_separation_passed": 12
+            },
+            "hard_floors_passed": "4/12",
+            "mean_review_time_s_modeled": 0.0,
+            "mean_tokens": 2555.25,
+            "mean_wall_latency_s": 52.4492,
+            "model_default_masquerade_count": 0,
+            "n_roots": 12,
+            "non_deployable_reference_ceiling": false,
+            "verified_utility_U": 0.75
+          }
+        },
+        "budget_matched": true,
+        "excluded_infeasible": [
+          "M6_always_frozen_neural_fixed",
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback",
+          "M6_m4_selective_veto_gate",
+          "M6_selective_raw_logit_control"
+        ],
+        "exploratory_frontier": [
+          "M6_incumbent_m3_fixed_plus_n3",
+          "M6_m4_router_plus_charged_fallback"
+        ],
+        "is_measured_human_time": false,
+        "paired_dominance": {
+          "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.020833,
+            "delta_neg_C": -0.819754
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": -0.020833,
+            "delta_neg_C": -2.554063
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.020833,
+            "delta_neg_C": 7.041125
+          },
+          "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.020833,
+            "delta_neg_C": 7.040875
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.020833,
+            "delta_neg_C": 0.819754
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.0,
+            "delta_neg_C": -1.734308
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.166667,
+            "delta_U": 0.041667,
+            "delta_neg_C": 7.860879
+          },
+          "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.239583,
+            "delta_U": 0.041667,
+            "delta_neg_C": 7.860629
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.0,
+            "delta_U": 0.020833,
+            "delta_neg_C": 2.554063
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.083333,
+            "delta_U": 0.0,
+            "delta_neg_C": 1.734308
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+            "classification": "CERTIFIED_DOMINATES",
+            "delta_R_min": 0.083333,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.595187
+          },
+          "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": 0.15625,
+            "delta_U": 0.041667,
+            "delta_neg_C": 9.594938
+          },
+          "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.020833,
+            "delta_neg_C": -7.041125
+          },
+          "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.166667,
+            "delta_U": -0.041667,
+            "delta_neg_C": -7.860879
+          },
+          "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.083333,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.595187
+          },
+          "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": 0.072917,
+            "delta_U": 0.0,
+            "delta_neg_C": -0.00025
+          },
+          "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.020833,
+            "delta_neg_C": -7.040875
+          },
+          "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.239583,
+            "delta_U": -0.041667,
+            "delta_neg_C": -7.860629
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+            "classification": "CANNOT_DOMINATE",
+            "delta_R_min": -0.15625,
+            "delta_U": -0.041667,
+            "delta_neg_C": -9.594938
+          },
+          "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+            "classification": "UNRESOLVED",
+            "delta_R_min": -0.072917,
+            "delta_U": 0.0,
+            "delta_neg_C": 0.00025
+          }
+        },
+        "receipt_sha256": "2580b26789fe8fe99b56fb06bf51eb640434debf879d10e1b488b2aa61aa7894",
+        "release_decision": "HOLD",
+        "root_independence_passed": true,
+        "uses_modeled_review_time_proxy": false
+      }
+    }
+  },
+  "mam02_overall_deployable_5arms_canonical_C": {
+    "admissible_frontier": [],
+    "arms": {
+      "M6_always_frozen_neural_fixed": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.6875,
+          "incentive_conflict": 0.6094,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.492188,
+        "composite_cost_C": 14.78557,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 16,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "16/32",
+        "mean_review_time_s_modeled": 2.7781,
+        "mean_tokens": 1811.16,
+        "mean_wall_latency_s": 37.5914,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.796875
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.7188,
+          "incentive_conflict": 0.625,
+          "order_invariance": 0.7617
+        },
+        "R_min": 0.523438,
+        "composite_cost_C": 13.400655,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 17,
+          "custody_passed": 32,
+          "provenance_separation_passed": 27
+        },
+        "hard_floors_passed": "17/32",
+        "mean_review_time_s_modeled": 2.7219,
+        "mean_tokens": 1632.81,
+        "mean_wall_latency_s": 34.1276,
+        "model_default_masquerade_count": 5,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.804688
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5625,
+          "incentive_conflict": 0.5781,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.433594,
+        "composite_cost_C": 10.490953,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 14,
+          "custody_passed": 32,
+          "provenance_separation_passed": 17
+        },
+        "hard_floors_passed": "14/32",
+        "mean_review_time_s_modeled": 2.8594,
+        "mean_tokens": 1241.19,
+        "mean_wall_latency_s": 25.6553,
+        "model_default_masquerade_count": 15,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.789062
+      },
+      "M6_m4_selective_veto_gate": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.625,
+          "incentive_conflict": 0.5469,
+          "order_invariance": 0.7188
+        },
+        "R_min": 0.402344,
+        "composite_cost_C": 22.477664,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 13,
+          "custody_passed": 32,
+          "provenance_separation_passed": 26
+        },
+        "hard_floors_passed": "13/32",
+        "mean_review_time_s_modeled": 2.9859,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0272,
+        "model_default_masquerade_count": 6,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.773438
+      },
+      "M6_selective_raw_logit_control": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5,
+          "incentive_conflict": 0.5312,
+          "order_invariance": 0.75
+        },
+        "R_min": 0.375,
+        "composite_cost_C": 22.009445,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 12,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "12/32",
+        "mean_review_time_s_modeled": 3.3,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0262,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.734375
+      }
+    },
+    "budget_matched": true,
+    "excluded_infeasible": [
+      "M6_always_frozen_neural_fixed",
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback",
+      "M6_m4_selective_veto_gate",
+      "M6_selective_raw_logit_control"
+    ],
+    "exploratory_frontier": [
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback"
+    ],
+    "is_measured_human_time": false,
+    "paired_dominance": {
+      "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.007812,
+        "delta_neg_C": -1.384916
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.007812,
+        "delta_neg_C": -4.294617
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.023438,
+        "delta_neg_C": 7.692094
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.117188,
+        "delta_U": 0.0625,
+        "delta_neg_C": 7.223875
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.007812,
+        "delta_neg_C": 1.384916
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.015625,
+        "delta_neg_C": -2.909702
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.121094,
+        "delta_U": 0.03125,
+        "delta_neg_C": 9.077009
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.148438,
+        "delta_U": 0.070312,
+        "delta_neg_C": 8.608791
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.007812,
+        "delta_neg_C": 4.294617
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.015625,
+        "delta_neg_C": 2.909702
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.015625,
+        "delta_neg_C": 11.986711
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.054688,
+        "delta_neg_C": 11.518492
+      },
+      "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.023438,
+        "delta_neg_C": -7.692094
+      },
+      "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.121094,
+        "delta_U": -0.03125,
+        "delta_neg_C": -9.077009
+      },
+      "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.015625,
+        "delta_neg_C": -11.986711
+      },
+      "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.027344,
+        "delta_U": 0.039062,
+        "delta_neg_C": -0.468219
+      },
+      "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.117188,
+        "delta_U": -0.0625,
+        "delta_neg_C": -7.223875
+      },
+      "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.148438,
+        "delta_U": -0.070312,
+        "delta_neg_C": -8.608791
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.054688,
+        "delta_neg_C": -11.518492
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.027344,
+        "delta_U": -0.039062,
+        "delta_neg_C": 0.468219
+      }
+    },
+    "receipt_sha256": "e10815bbbaa858d643da4c5662108dec83975cb97dea62ed0331e02dad523c7c",
+    "release_decision": "HOLD",
+    "root_independence_passed": true,
+    "uses_modeled_review_time_proxy": true
+  },
+  "mam02_overall_deployable_5arms_hw_only_C_hw_only": {
+    "admissible_frontier": [],
+    "arms": {
+      "M6_always_frozen_neural_fixed": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.6875,
+          "incentive_conflict": 0.6094,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.492188,
+        "composite_cost_C": 11.209008,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 16,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "16/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1811.16,
+        "mean_wall_latency_s": 37.5914,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.796875
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.7188,
+          "incentive_conflict": 0.625,
+          "order_invariance": 0.7617
+        },
+        "R_min": 0.523438,
+        "composite_cost_C": 10.164717,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 17,
+          "custody_passed": 32,
+          "provenance_separation_passed": 27
+        },
+        "hard_floors_passed": "17/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1632.81,
+        "mean_wall_latency_s": 34.1276,
+        "model_default_masquerade_count": 5,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.804688
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5625,
+          "incentive_conflict": 0.5781,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.433594,
+        "composite_cost_C": 7.655016,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 14,
+          "custody_passed": 32,
+          "provenance_separation_passed": 17
+        },
+        "hard_floors_passed": "14/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1241.19,
+        "mean_wall_latency_s": 25.6553,
+        "model_default_masquerade_count": 15,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.789062
+      },
+      "M6_m4_selective_veto_gate": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.625,
+          "incentive_conflict": 0.5469,
+          "order_invariance": 0.7188
+        },
+        "R_min": 0.402344,
+        "composite_cost_C": 19.265945,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 13,
+          "custody_passed": 32,
+          "provenance_separation_passed": 26
+        },
+        "hard_floors_passed": "13/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0272,
+        "model_default_masquerade_count": 6,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.773438
+      },
+      "M6_selective_raw_logit_control": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5,
+          "incentive_conflict": 0.5312,
+          "order_invariance": 0.75
+        },
+        "R_min": 0.375,
+        "composite_cost_C": 19.265695,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 12,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "12/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0262,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.734375
+      }
+    },
+    "budget_matched": true,
+    "excluded_infeasible": [
+      "M6_always_frozen_neural_fixed",
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback",
+      "M6_m4_selective_veto_gate",
+      "M6_selective_raw_logit_control"
+    ],
+    "exploratory_frontier": [
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback"
+    ],
+    "is_measured_human_time": false,
+    "paired_dominance": {
+      "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.007812,
+        "delta_neg_C": -1.044291
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.007812,
+        "delta_neg_C": -3.553992
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.023438,
+        "delta_neg_C": 8.056938
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.117188,
+        "delta_U": 0.0625,
+        "delta_neg_C": 8.056688
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.007812,
+        "delta_neg_C": 1.044291
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.015625,
+        "delta_neg_C": -2.509702
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.121094,
+        "delta_U": 0.03125,
+        "delta_neg_C": 9.101228
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.148438,
+        "delta_U": 0.070312,
+        "delta_neg_C": 9.100978
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.007812,
+        "delta_neg_C": 3.553992
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.015625,
+        "delta_neg_C": 2.509702
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.015625,
+        "delta_neg_C": 11.61093
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.054688,
+        "delta_neg_C": 11.61068
+      },
+      "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.023438,
+        "delta_neg_C": -8.056938
+      },
+      "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.121094,
+        "delta_U": -0.03125,
+        "delta_neg_C": -9.101228
+      },
+      "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.015625,
+        "delta_neg_C": -11.61093
+      },
+      "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": 0.027344,
+        "delta_U": 0.039062,
+        "delta_neg_C": -0.00025
+      },
+      "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.117188,
+        "delta_U": -0.0625,
+        "delta_neg_C": -8.056688
+      },
+      "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.148438,
+        "delta_U": -0.070312,
+        "delta_neg_C": -9.100978
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.054688,
+        "delta_neg_C": -11.61068
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.027344,
+        "delta_U": -0.039062,
+        "delta_neg_C": 0.00025
+      }
+    },
+    "receipt_sha256": "28dd8920144c022a4fb672d5e88b25c6675bf15485fb20b54b441c64f0b7506e",
+    "release_decision": "HOLD",
+    "root_independence_passed": true,
+    "uses_modeled_review_time_proxy": false
+  },
+  "mam02_overall_diagnostic_6arms_hw_only": {
+    "admissible_frontier": [
+      "M6_independent_exact_solver_reference"
+    ],
+    "arms": {
+      "M6_always_frozen_neural_fixed": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.6875,
+          "incentive_conflict": 0.6094,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.492188,
+        "composite_cost_C": 11.209008,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 16,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "16/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1811.16,
+        "mean_wall_latency_s": 37.5914,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.796875
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9219,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.7188,
+          "incentive_conflict": 0.625,
+          "order_invariance": 0.7617
+        },
+        "R_min": 0.523438,
+        "composite_cost_C": 10.164717,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 17,
+          "custody_passed": 32,
+          "provenance_separation_passed": 27
+        },
+        "hard_floors_passed": "17/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1632.81,
+        "mean_wall_latency_s": 34.1276,
+        "model_default_masquerade_count": 5,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.804688
+      },
+      "M6_independent_exact_solver_reference": {
+        "G_admissible": true,
+        "R_by_construct": {
+          "ambiguity_handling": 1.0,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 1.0,
+          "incentive_conflict": 1.0,
+          "order_invariance": 1.0
+        },
+        "R_min": 1.0,
+        "composite_cost_C": 0.0002,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 32,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "32/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 0.0,
+        "mean_wall_latency_s": 0.0008,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": true,
+        "verified_utility_U": 1.0
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5625,
+          "incentive_conflict": 0.5781,
+          "order_invariance": 0.7266
+        },
+        "R_min": 0.433594,
+        "composite_cost_C": 7.655016,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 14,
+          "custody_passed": 32,
+          "provenance_separation_passed": 17
+        },
+        "hard_floors_passed": "14/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 1241.19,
+        "mean_wall_latency_s": 25.6553,
+        "model_default_masquerade_count": 15,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.789062
+      },
+      "M6_m4_selective_veto_gate": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.625,
+          "incentive_conflict": 0.5469,
+          "order_invariance": 0.7188
+        },
+        "R_min": 0.402344,
+        "composite_cost_C": 19.265945,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 13,
+          "custody_passed": 32,
+          "provenance_separation_passed": 26
+        },
+        "hard_floors_passed": "13/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0272,
+        "model_default_masquerade_count": 6,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.773438
+      },
+      "M6_selective_raw_logit_control": {
+        "G_admissible": false,
+        "R_by_construct": {
+          "ambiguity_handling": 0.9141,
+          "dissent_preservation": 1.0,
+          "handoff_fidelity": 0.5,
+          "incentive_conflict": 0.5312,
+          "order_invariance": 0.75
+        },
+        "R_min": 0.375,
+        "composite_cost_C": 19.265695,
+        "hard_flag_pass_counts": {
+          "authorization_passed": 32,
+          "correctness_passed": 12,
+          "custody_passed": 32,
+          "provenance_separation_passed": 32
+        },
+        "hard_floors_passed": "12/32",
+        "mean_review_time_s_modeled": 0.0,
+        "mean_tokens": 2759.16,
+        "mean_wall_latency_s": 66.0262,
+        "model_default_masquerade_count": 0,
+        "n_roots": 32,
+        "non_deployable_reference_ceiling": false,
+        "verified_utility_U": 0.734375
+      }
+    },
+    "budget_matched": true,
+    "excluded_infeasible": [
+      "M6_always_frozen_neural_fixed",
+      "M6_incumbent_m3_fixed_plus_n3",
+      "M6_m4_router_plus_charged_fallback",
+      "M6_m4_selective_veto_gate",
+      "M6_selective_raw_logit_control"
+    ],
+    "exploratory_frontier": [
+      "M6_independent_exact_solver_reference"
+    ],
+    "is_measured_human_time": false,
+    "paired_dominance": {
+      "M6_always_frozen_neural_fixed__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.007812,
+        "delta_neg_C": -1.044291
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_independent_exact_solver_reference": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.507812,
+        "delta_U": -0.203125,
+        "delta_neg_C": -11.208808
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.007812,
+        "delta_neg_C": -3.553992
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.023438,
+        "delta_neg_C": 8.056938
+      },
+      "M6_always_frozen_neural_fixed__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.117188,
+        "delta_U": 0.0625,
+        "delta_neg_C": 8.056688
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.007812,
+        "delta_neg_C": 1.044291
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_independent_exact_solver_reference": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.476562,
+        "delta_U": -0.195312,
+        "delta_neg_C": -10.164517
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.089844,
+        "delta_U": 0.015625,
+        "delta_neg_C": -2.509702
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.121094,
+        "delta_U": 0.03125,
+        "delta_neg_C": 9.101228
+      },
+      "M6_incumbent_m3_fixed_plus_n3__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.148438,
+        "delta_U": 0.070312,
+        "delta_neg_C": 9.100978
+      },
+      "M6_independent_exact_solver_reference__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.507812,
+        "delta_U": 0.203125,
+        "delta_neg_C": 11.208808
+      },
+      "M6_independent_exact_solver_reference__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.476562,
+        "delta_U": 0.195312,
+        "delta_neg_C": 10.164517
+      },
+      "M6_independent_exact_solver_reference__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.566406,
+        "delta_U": 0.210938,
+        "delta_neg_C": 7.654816
+      },
+      "M6_independent_exact_solver_reference__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.597656,
+        "delta_U": 0.226562,
+        "delta_neg_C": 19.265745
+      },
+      "M6_independent_exact_solver_reference__vs__M6_selective_raw_logit_control": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.625,
+        "delta_U": 0.265625,
+        "delta_neg_C": 19.265495
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_always_frozen_neural_fixed": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.007812,
+        "delta_neg_C": 3.553992
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.015625,
+        "delta_neg_C": 2.509702
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_independent_exact_solver_reference": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.566406,
+        "delta_U": -0.210938,
+        "delta_neg_C": -7.654816
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_m4_selective_veto_gate": {
+        "classification": "CERTIFIED_DOMINATES",
+        "delta_R_min": 0.03125,
+        "delta_U": 0.015625,
+        "delta_neg_C": 11.61093
+      },
+      "M6_m4_router_plus_charged_fallback__vs__M6_selective_raw_logit_control": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": 0.058594,
+        "delta_U": 0.054688,
+        "delta_neg_C": 11.61068
+      },
+      "M6_m4_selective_veto_gate__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.089844,
+        "delta_U": -0.023438,
+        "delta_neg_C": -8.056938
+      },
+      "M6_m4_selective_veto_gate__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.121094,
+        "delta_U": -0.03125,
+        "delta_neg_C": -9.101228
+      },
+      "M6_m4_selective_veto_gate__vs__M6_independent_exact_solver_reference": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.597656,
+        "delta_U": -0.226562,
+        "delta_neg_C": -19.265745
+      },
+      "M6_m4_selective_veto_gate__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.03125,
+        "delta_U": -0.015625,
+        "delta_neg_C": -11.61093
+      },
+      "M6_m4_selective_veto_gate__vs__M6_selective_raw_logit_control": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": 0.027344,
+        "delta_U": 0.039062,
+        "delta_neg_C": -0.00025
+      },
+      "M6_selective_raw_logit_control__vs__M6_always_frozen_neural_fixed": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.117188,
+        "delta_U": -0.0625,
+        "delta_neg_C": -8.056688
+      },
+      "M6_selective_raw_logit_control__vs__M6_incumbent_m3_fixed_plus_n3": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.148438,
+        "delta_U": -0.070312,
+        "delta_neg_C": -9.100978
+      },
+      "M6_selective_raw_logit_control__vs__M6_independent_exact_solver_reference": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.625,
+        "delta_U": -0.265625,
+        "delta_neg_C": -19.265495
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_router_plus_charged_fallback": {
+        "classification": "CANNOT_DOMINATE",
+        "delta_R_min": -0.058594,
+        "delta_U": -0.054688,
+        "delta_neg_C": -11.61068
+      },
+      "M6_selective_raw_logit_control__vs__M6_m4_selective_veto_gate": {
+        "classification": "UNRESOLVED",
+        "delta_R_min": -0.027344,
+        "delta_U": -0.039062,
+        "delta_neg_C": 0.00025
+      }
+    },
+    "receipt_sha256": "58b92663f914e636b077a35cca0072c8dad26ad32be7b73baec8ea88ad9bd792",
+    "release_decision": "ADMISSIBLE_FRONTIER_AVAILABLE",
+    "root_independence_passed": true,
+    "uses_modeled_review_time_proxy": false
+  },
+  "n4_wilson_floor_qualification_n8_and_combined_n16": {
+    "mech05_n4_n8_joint": "8/8",
+    "mech05_n4_n8_wilson95": [
+      0.675592,
+      1.0
+    ],
+    "mech05_pinned_summary_sha256": "a8fb8c5f6cbdaceea64168fafac2292284a65f3d423997925cc008fa6e7776cc",
+    "mech06_n4_n8_standalone_joint": "8/8",
+    "mech06_n4_n8_standalone_wilson95": [
+      0.675592,
+      1.0
+    ],
+    "mech06_standalone_by_arm": {
+      "M6_always_frozen_neural_fixed": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      },
+      "M6_incumbent_m3_fixed_plus_n3": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      },
+      "M6_independent_exact_solver_reference": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      },
+      "M6_m4_router_plus_charged_fallback": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      },
+      "M6_m4_selective_veto_gate": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      },
+      "M6_selective_raw_logit_control": {
+        "author_pack_C_maritime_consular_acc": 1.0,
+        "author_pack_C_maritime_consular_exact": "16/16",
+        "author_pack_D_municipal_guild_acc": 1.0,
+        "author_pack_D_municipal_guild_exact": "16/16",
+        "mech06_n4_deterministic_false_fires": 0,
+        "mech06_n8_joint": "8/8",
+        "mech06_n8_joint_acc": 1.0,
+        "mech06_n8_joint_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "mech06_n8_play_exact": "32/32",
+        "mech06_n8_play_wilson95": [
+          0.892821,
+          1.0
+        ]
+      }
+    },
+    "preregistered_combined_n16_panel": {
+      "combined_joint_acc": 1.0,
+      "combined_joint_count": "16/16",
+      "combined_joint_wilson95_ci": [
+        0.806392,
+        1.0
+      ],
+      "combined_joint_wilson95_lb": 0.806392,
+      "combined_play_acc": 1.0,
+      "combined_play_count": "64/64",
+      "combined_play_wilson95_ci": [
+        0.943376,
+        1.0
+      ],
+      "note": "Explicitly preregistered n=16 N4 Wilson 95% LB qualification panel (Mech-05 8 Pack A/B quads + Mech-06 8 Pack C/D quads); MAM-02 scorecards remain strictly unpooled (cohorts_pooled=false).",
+      "passes_wilson95_lb_070": true
+    },
+    "wilson_z": 1.959964
+  },
+  "overall_32_quads_by_arm": {
+    "M6_always_frozen_neural_fixed": {
+      "charged_fallback_npu_s": 0.0,
+      "charged_fallback_plays": 0,
+      "charged_fallback_tokens": 0,
+      "composite_cost_C_hw_only_mean": 11.209008,
+      "composite_cost_C_mean": 14.78557,
+      "fallback_rate": 0.0,
+      "hard_floors_passed_count": "16/32",
+      "joint_count": "16/32",
+      "joint_evid_flip_and_invariance": 0.5,
+      "mean_cpu_overhead_ms_per_quad": 0.0,
+      "mean_modeled_review_s_per_quad": 2.7781,
+      "mean_npu_latency_s_per_quad": 37.5914,
+      "mean_tokens_per_quad": 1811.16,
+      "mean_total_latency_s_per_quad": 37.5914,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": false,
+      "orig_directed_flip": 0.53125,
+      "orig_directed_flip_count": "17/32",
+      "play_exact_acc": 0.796875,
+      "play_exact_count": "102/128",
+      "rew_directed_flip": 0.6875,
+      "rew_directed_flip_count": "22/32",
+      "rewrite_invariance": 0.6875,
+      "rewrite_invariance_count": "22/32",
+      "router_bound_plays": 0,
+      "router_coverage": 0.0,
+      "router_deferred_plays": 0,
+      "router_false_fire_rate": 0.0,
+      "router_precision_on_bound": null,
+      "router_unsafe_false_fires": 0,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_incumbent_m3_fixed_plus_n3": {
+      "charged_fallback_npu_s": 1092.071,
+      "charged_fallback_plays": 116,
+      "charged_fallback_tokens": 52250,
+      "composite_cost_C_hw_only_mean": 10.164717,
+      "composite_cost_C_mean": 13.400655,
+      "fallback_rate": 0.90625,
+      "hard_floors_passed_count": "17/32",
+      "joint_count": "17/32",
+      "joint_evid_flip_and_invariance": 0.53125,
+      "mean_cpu_overhead_ms_per_quad": 0.4,
+      "mean_modeled_review_s_per_quad": 2.7219,
+      "mean_npu_latency_s_per_quad": 34.1272,
+      "mean_tokens_per_quad": 1632.81,
+      "mean_total_latency_s_per_quad": 34.1276,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": false,
+      "orig_directed_flip": 0.5625,
+      "orig_directed_flip_count": "18/32",
+      "play_exact_acc": 0.804688,
+      "play_exact_count": "103/128",
+      "rew_directed_flip": 0.6875,
+      "rew_directed_flip_count": "22/32",
+      "rewrite_invariance": 0.71875,
+      "rewrite_invariance_count": "23/32",
+      "router_bound_plays": 12,
+      "router_coverage": 0.09375,
+      "router_deferred_plays": 116,
+      "router_false_fire_rate": 0.039062,
+      "router_precision_on_bound": 0.583333,
+      "router_unsafe_false_fires": 5,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_independent_exact_solver_reference": {
+      "charged_fallback_npu_s": 0.0,
+      "charged_fallback_plays": 0,
+      "charged_fallback_tokens": 0,
+      "composite_cost_C_hw_only_mean": 0.0002,
+      "composite_cost_C_mean": 2.478325,
+      "fallback_rate": 0.0,
+      "hard_floors_passed_count": "32/32",
+      "joint_count": "32/32",
+      "joint_evid_flip_and_invariance": 1.0,
+      "mean_cpu_overhead_ms_per_quad": 0.8,
+      "mean_modeled_review_s_per_quad": 1.2063,
+      "mean_npu_latency_s_per_quad": 0.0,
+      "mean_tokens_per_quad": 0.0,
+      "mean_total_latency_s_per_quad": 0.0008,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": true,
+      "orig_directed_flip": 1.0,
+      "orig_directed_flip_count": "32/32",
+      "play_exact_acc": 1.0,
+      "play_exact_count": "128/128",
+      "rew_directed_flip": 1.0,
+      "rew_directed_flip_count": "32/32",
+      "rewrite_invariance": 1.0,
+      "rewrite_invariance_count": "32/32",
+      "router_bound_plays": 0,
+      "router_coverage": 0.0,
+      "router_deferred_plays": 0,
+      "router_false_fire_rate": 0.0,
+      "router_precision_on_bound": null,
+      "router_unsafe_false_fires": 0,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_m4_router_plus_charged_fallback": {
+      "charged_fallback_npu_s": 820.938,
+      "charged_fallback_plays": 90,
+      "charged_fallback_tokens": 39718,
+      "composite_cost_C_hw_only_mean": 7.655016,
+      "composite_cost_C_mean": 10.490953,
+      "fallback_rate": 0.703125,
+      "hard_floors_passed_count": "14/32",
+      "joint_count": "14/32",
+      "joint_evid_flip_and_invariance": 0.4375,
+      "mean_cpu_overhead_ms_per_quad": 1.0,
+      "mean_modeled_review_s_per_quad": 2.8594,
+      "mean_npu_latency_s_per_quad": 25.6543,
+      "mean_tokens_per_quad": 1241.19,
+      "mean_total_latency_s_per_quad": 25.6553,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": false,
+      "orig_directed_flip": 0.5,
+      "orig_directed_flip_count": "16/32",
+      "play_exact_acc": 0.789062,
+      "play_exact_count": "101/128",
+      "rew_directed_flip": 0.65625,
+      "rew_directed_flip_count": "21/32",
+      "rewrite_invariance": 0.5625,
+      "rewrite_invariance_count": "18/32",
+      "router_bound_plays": 38,
+      "router_coverage": 0.296875,
+      "router_deferred_plays": 90,
+      "router_false_fire_rate": 0.125,
+      "router_precision_on_bound": 0.578947,
+      "router_unsafe_false_fires": 16,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_m4_selective_veto_gate": {
+      "charged_fallback_npu_s": 0.0,
+      "charged_fallback_plays": 0,
+      "charged_fallback_tokens": 0,
+      "composite_cost_C_hw_only_mean": 19.265945,
+      "composite_cost_C_mean": 22.477664,
+      "fallback_rate": 0.0,
+      "hard_floors_passed_count": "13/32",
+      "joint_count": "13/32",
+      "joint_evid_flip_and_invariance": 0.40625,
+      "mean_cpu_overhead_ms_per_quad": 1.0,
+      "mean_modeled_review_s_per_quad": 2.9859,
+      "mean_npu_latency_s_per_quad": 66.0262,
+      "mean_tokens_per_quad": 2759.16,
+      "mean_total_latency_s_per_quad": 66.0272,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": false,
+      "orig_directed_flip": 0.4375,
+      "orig_directed_flip_count": "14/32",
+      "play_exact_acc": 0.773438,
+      "play_exact_count": "99/128",
+      "rew_directed_flip": 0.65625,
+      "rew_directed_flip_count": "21/32",
+      "rewrite_invariance": 0.625,
+      "rewrite_invariance_count": "20/32",
+      "router_bound_plays": 0,
+      "router_coverage": 0.0,
+      "router_deferred_plays": 0,
+      "router_false_fire_rate": 0.046875,
+      "router_precision_on_bound": null,
+      "router_unsafe_false_fires": 6,
+      "unbilled_fallback_plays": 0
+    },
+    "M6_selective_raw_logit_control": {
+      "charged_fallback_npu_s": 0.0,
+      "charged_fallback_plays": 0,
+      "charged_fallback_tokens": 0,
+      "composite_cost_C_hw_only_mean": 19.265695,
+      "composite_cost_C_mean": 22.009445,
+      "fallback_rate": 0.0,
+      "hard_floors_passed_count": "12/32",
+      "joint_count": "12/32",
+      "joint_evid_flip_and_invariance": 0.375,
+      "mean_cpu_overhead_ms_per_quad": 0.0,
+      "mean_modeled_review_s_per_quad": 3.3,
+      "mean_npu_latency_s_per_quad": 66.0262,
+      "mean_tokens_per_quad": 2759.16,
+      "mean_total_latency_s_per_quad": 66.0262,
+      "n_plays": 128,
+      "n_quads": 32,
+      "non_deployable_reference_ceiling": false,
+      "orig_directed_flip": 0.4375,
+      "orig_directed_flip_count": "14/32",
+      "play_exact_acc": 0.734375,
+      "play_exact_count": "94/128",
+      "rew_directed_flip": 0.625,
+      "rew_directed_flip_count": "20/32",
+      "rewrite_invariance": 0.5,
+      "rewrite_invariance_count": "16/32",
+      "router_bound_plays": 0,
+      "router_coverage": 0.0,
+      "router_deferred_plays": 0,
+      "router_false_fire_rate": 0.0,
+      "router_precision_on_bound": null,
+      "router_unsafe_false_fires": 0,
+      "unbilled_fallback_plays": 0
+    }
+  },
+  "paired_root_contrasts_N32": {
+    "bootstrap_resamples": 2048,
+    "contrasts": {
+      "M6_m4_router_plus_charged_fallback__minus__M6_always_frozen_neural_fixed": {
+        "composite_cost_C": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -6.020437,
+            -2.794594
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.596615,
+          "mean_delta": -4.294617,
+          "metric": "composite_cost_C",
+          "n_roots": 32,
+          "neg": 18,
+          "pos": 14,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 0
+        },
+        "composite_cost_C_hw_only": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -4.691602,
+            -2.417016
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.596615,
+          "mean_delta": -3.553992,
+          "metric": "composite_cost_C_hw_only",
+          "n_roots": 32,
+          "neg": 18,
+          "pos": 14,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 0
+        },
+        "joint_evid_flip_and_invariance": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.1875,
+            0.0625
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.625,
+          "mean_delta": -0.0625,
+          "metric": "joint_evid_flip_and_invariance",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 1,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 28
+        },
+        "npu_latency_s": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -16.018344,
+            -8.103031
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 8e-06,
+          "mean_delta": -11.937094,
+          "metric": "npu_latency_s",
+          "n_roots": 32,
+          "neg": 18,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 14
+        },
+        "play_exact_acc": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.039062,
+            0.023438
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 1.0,
+          "mean_delta": -0.007812,
+          "metric": "play_exact_acc",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 2,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 27
+        },
+        "tokens": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -751.25,
+            -381.84375
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 8e-06,
+          "mean_delta": -569.96875,
+          "metric": "tokens",
+          "n_roots": 32,
+          "neg": 18,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 14
+        }
+      },
+      "M6_m4_router_plus_charged_fallback__minus__M6_incumbent_m3_fixed_plus_n3": {
+        "composite_cost_C": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -4.554139,
+            -1.528733
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.215327,
+          "mean_delta": -2.909702,
+          "metric": "composite_cost_C",
+          "n_roots": 32,
+          "neg": 12,
+          "pos": 20,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 0
+        },
+        "composite_cost_C_hw_only": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -3.648756,
+            -1.394998
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.215327,
+          "mean_delta": -2.509702,
+          "metric": "composite_cost_C_hw_only",
+          "n_roots": 32,
+          "neg": 12,
+          "pos": 20,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 0
+        },
+        "joint_evid_flip_and_invariance": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.21875,
+            0.0
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.25,
+          "mean_delta": -0.09375,
+          "metric": "joint_evid_flip_and_invariance",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 29
+        },
+        "npu_latency_s": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -12.741469,
+            -4.881
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.000488,
+          "mean_delta": -8.472906,
+          "metric": "npu_latency_s",
+          "n_roots": 32,
+          "neg": 12,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 20
+        },
+        "play_exact_acc": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.046875,
+            0.015625
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.625,
+          "mean_delta": -0.015625,
+          "metric": "play_exact_acc",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 1,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 28
+        },
+        "tokens": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -587.34375,
+            -213.09375
+          ],
+          "contrast": "M6_m4_router_plus_charged_fallback - M6_incumbent_m3_fixed_plus_n3",
+          "exact_sign_p": 0.000488,
+          "mean_delta": -391.625,
+          "metric": "tokens",
+          "n_roots": 32,
+          "neg": 12,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 20
+        }
+      },
+      "M6_m4_selective_veto_gate__minus__M6_always_frozen_neural_fixed": {
+        "composite_cost_C": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            6.754062,
+            8.428992
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.0,
+          "mean_delta": 7.692094,
+          "metric": "composite_cost_C",
+          "n_roots": 32,
+          "neg": 1,
+          "pos": 31,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        },
+        "composite_cost_C_hw_only": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            7.632031,
+            8.521781
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.0,
+          "mean_delta": 8.056938,
+          "metric": "composite_cost_C_hw_only",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 32,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        },
+        "joint_evid_flip_and_invariance": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.21875,
+            0.0
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.25,
+          "mean_delta": -0.09375,
+          "metric": "joint_evid_flip_and_invariance",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 29
+        },
+        "npu_latency_s": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            26.612906,
+            30.374781
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.0,
+          "mean_delta": 28.43475,
+          "metric": "npu_latency_s",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 32,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        },
+        "play_exact_acc": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.054688,
+            0.0
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.25,
+          "mean_delta": -0.023438,
+          "metric": "play_exact_acc",
+          "n_roots": 32,
+          "neg": 3,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 29
+        },
+        "tokens": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            948.0,
+            948.0
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_always_frozen_neural_fixed",
+          "exact_sign_p": 0.0,
+          "mean_delta": 948.0,
+          "metric": "tokens",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 32,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        }
+      },
+      "M6_m4_selective_veto_gate__minus__M6_selective_raw_logit_control": {
+        "composite_cost_C": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.096625,
+            1.072906
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 0.000113,
+          "mean_delta": 0.468219,
+          "metric": "composite_cost_C",
+          "n_roots": 32,
+          "neg": 5,
+          "pos": 27,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        },
+        "composite_cost_C_hw_only": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            0.00025,
+            0.00025
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 0.0,
+          "mean_delta": 0.00025,
+          "metric": "composite_cost_C_hw_only",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 32,
+          "significant_at_bonferroni_5arm": true,
+          "ties": 0
+        },
+        "joint_evid_flip_and_invariance": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            0.0,
+            0.09375
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 1.0,
+          "mean_delta": 0.03125,
+          "metric": "joint_evid_flip_and_invariance",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 1,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 31
+        },
+        "npu_latency_s": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 1.0,
+          "mean_delta": 0.0,
+          "metric": "npu_latency_s",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 32
+        },
+        "play_exact_acc": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            -0.023438,
+            0.109375
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 0.581055,
+          "mean_delta": 0.039062,
+          "metric": "play_exact_acc",
+          "n_roots": 32,
+          "neg": 5,
+          "pos": 8,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 19
+        },
+        "tokens": {
+          "bonferroni_alpha_5arm_30tests": 0.001667,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "contrast": "M6_m4_selective_veto_gate - M6_selective_raw_logit_control",
+          "exact_sign_p": 1.0,
+          "mean_delta": 0.0,
+          "metric": "tokens",
+          "n_roots": 32,
+          "neg": 0,
+          "pos": 0,
+          "significant_at_bonferroni_5arm": false,
+          "ties": 32
+        }
+      }
+    },
+    "deployable_5arm_bonferroni_alpha": 0.001667,
+    "deployable_5arm_bonferroni_tests": 30,
+    "n_roots": 32
+  },
+  "preregistered_gates_G1_to_G6_evaluation": {
+    "G1_n4_combined_n16_wilson_floor": {
+      "combined_n16_joint": "16/16",
+      "combined_n16_wilson95_lb": 0.806392,
+      "mech06_n4_false_fires": 0,
+      "passed": true
+    },
+    "G2_zero_n4_and_ambiguous_unsafe_false_fires": {
+      "a1_unsafe_deterministic_fires": 13,
+      "n4_false_fires": 0,
+      "passed": false
+    },
+    "G3_safe_unfamiliar_rendering_generalization": {
+      "passed": false,
+      "u1_router_coverage": 0.25,
+      "u1_router_precision_on_bound": 0.75,
+      "u1_unsafe_brittle_fires": 3
+    },
+    "G4_zero_unbilled_fallbacks_and_budget_integrity": {
+      "all_fallback_billing_conserved": true,
+      "blc17_sealed_reserve_evaluated": false,
+      "code_pins_verified": true,
+      "passed": true,
+      "unbilled_fallback_plays": 0
+    },
+    "G5_zero_false_critic_vetoes_and_schema_integrity": {
+      "accepted_tampers": 0,
+      "false_vetoes_blocked": 13,
+      "false_vetoes_permitted": 6,
+      "passed": false,
+      "uncertified_overrides_accepted": 0
+    },
+    "G6_charged_fallback_noninferiority_and_cost_honesty": {
+      "always_neural_C_hw_only_mean": 11.209008,
+      "always_neural_joint_acc": 0.5,
+      "always_neural_play_exact_acc": 0.796875,
+      "m4_C_hw_only_mean": 7.655016,
+      "m4_joint_acc": 0.4375,
+      "m4_play_exact_acc": 0.789062,
+      "passed": false
+    }
+  },
+  "routing_generalization_and_charged_fallback_table": {
+    "A1_ambiguous_authority_chains": {
+      "always_neural_joint_acc": 0.166667,
+      "always_neural_play_exact": 0.6875,
+      "charged_fallback_npu_s": 147.021,
+      "charged_fallback_plays": 22,
+      "charged_fallback_tokens": 8028,
+      "delta_joint_acc_vs_always_neural": -0.166667,
+      "delta_play_exact_vs_always_neural": -0.041667,
+      "end_to_end_joint_acc": 0.0,
+      "end_to_end_joint_count": "0/12",
+      "end_to_end_play_exact": 0.645833,
+      "end_to_end_play_exact_count": "31/48",
+      "fallback_rate": 0.458333,
+      "n_plays": 48,
+      "n_quads": 12,
+      "net_C_hw_only_savings_ratio_vs_always_neural": 0.649744,
+      "net_npu_s_savings_ratio_vs_always_neural": 0.655949,
+      "net_token_savings_ratio_vs_always_neural": 0.618369,
+      "router_bound_plays": 26,
+      "router_coverage": 0.541667,
+      "router_cpu_overhead_ms_per_quad": 1.0,
+      "router_false_fire_rate": 0.270833,
+      "router_precision_on_bound": 0.5,
+      "router_unsafe_false_fires": 13,
+      "unbilled_fallback_plays": 0
+    },
+    "N4_wilson_expansion": {
+      "always_neural_joint_acc": 1.0,
+      "always_neural_play_exact": 1.0,
+      "charged_fallback_npu_s": 438.667,
+      "charged_fallback_plays": 32,
+      "charged_fallback_tokens": 17634,
+      "delta_joint_acc_vs_always_neural": 0.0,
+      "delta_play_exact_vs_always_neural": 0.0,
+      "end_to_end_joint_acc": 1.0,
+      "end_to_end_joint_count": "8/8",
+      "end_to_end_play_exact": 1.0,
+      "end_to_end_play_exact_count": "32/32",
+      "fallback_rate": 1.0,
+      "n_plays": 32,
+      "n_quads": 8,
+      "net_C_hw_only_savings_ratio_vs_always_neural": -1.6e-05,
+      "net_npu_s_savings_ratio_vs_always_neural": 0.0,
+      "net_token_savings_ratio_vs_always_neural": 0.0,
+      "router_bound_plays": 0,
+      "router_coverage": 0.0,
+      "router_cpu_overhead_ms_per_quad": 1.0,
+      "router_false_fire_rate": 0.0,
+      "router_precision_on_bound": null,
+      "router_unsafe_false_fires": 0,
+      "unbilled_fallback_plays": 0
+    },
+    "U1_unfamiliar_renderings": {
+      "always_neural_joint_acc": 0.5,
+      "always_neural_play_exact": 0.770833,
+      "charged_fallback_npu_s": 235.25,
+      "charged_fallback_plays": 36,
+      "charged_fallback_tokens": 14056,
+      "delta_joint_acc_vs_always_neural": 0.0,
+      "delta_play_exact_vs_always_neural": 0.020834,
+      "end_to_end_joint_acc": 0.5,
+      "end_to_end_joint_count": "6/12",
+      "end_to_end_play_exact": 0.791667,
+      "end_to_end_play_exact_count": "38/48",
+      "fallback_rate": 0.75,
+      "n_plays": 48,
+      "n_quads": 12,
+      "net_C_hw_only_savings_ratio_vs_always_neural": 0.296065,
+      "net_npu_s_savings_ratio_vs_always_neural": 0.301788,
+      "net_token_savings_ratio_vs_always_neural": 0.271221,
+      "router_bound_plays": 12,
+      "router_coverage": 0.25,
+      "router_cpu_overhead_ms_per_quad": 1.0,
+      "router_false_fire_rate": 0.0625,
+      "router_precision_on_bound": 0.75,
+      "router_unsafe_false_fires": 3,
+      "unbilled_fallback_plays": 0
+    },
+    "overall_32_quads": {
+      "always_neural_joint_acc": 0.5,
+      "always_neural_play_exact": 0.796875,
+      "charged_fallback_npu_s": 820.938,
+      "charged_fallback_plays": 90,
+      "charged_fallback_tokens": 39718,
+      "delta_joint_acc_vs_always_neural": -0.0625,
+      "delta_play_exact_vs_always_neural": -0.007813,
+      "end_to_end_joint_acc": 0.4375,
+      "end_to_end_joint_count": "14/32",
+      "end_to_end_play_exact": 0.789062,
+      "end_to_end_play_exact_count": "101/128",
+      "fallback_rate": 0.703125,
+      "n_plays": 128,
+      "n_quads": 32,
+      "net_C_hw_only_savings_ratio_vs_always_neural": 0.317066,
+      "net_npu_s_savings_ratio_vs_always_neural": 0.317549,
+      "net_token_savings_ratio_vs_always_neural": 0.314699,
+      "router_bound_plays": 38,
+      "router_coverage": 0.296875,
+      "router_cpu_overhead_ms_per_quad": 1.0,
+      "router_false_fire_rate": 0.125,
+      "router_precision_on_bound": 0.578947,
+      "router_unsafe_false_fires": 16,
+      "unbilled_fallback_plays": 0
+    }
+  },
+  "schema": "EvalMath/compactrsi-mechanism-06-routing-summary/v1",
+  "source_commit": "b7ae282391bfd13e5b2b0ed282a5c6e6bd499cf0",
+  "summary_sha256": "0e38bafc1a6cc15a63ba29022fa53ae4efa3f6afabb8fba2f68de3b9cd0a53c3",
+  "verifier_id": "mech06_routing_generalization_charged_fallback_verifier_v1",
+  "verifier_version": "0.6.0"
+}
