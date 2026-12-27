@@ -1,0 +1,61 @@
+{
+  "base_commit_mech09": "44dfe39938ebed4f049ac22f8b9a434edb9bfe86",
+  "datagoblin_distillation_gate_criteria": {
+    "required_panel1_contested_abstain_f1_floor": 0.7,
+    "required_panel1_stage_b_lift_over_bm25_pp": 10.0,
+    "required_panel1_stage_d_non_regression": true,
+    "required_panel1_zero_false_confidence_regression": true,
+    "required_panel2_non_regression_vs_bm25": true,
+    "separate_human_approval_required_before_training": true,
+    "status_at_freeze": "PREREGISTERED_NOT_EXECUTED"
+  },
+  "epistemic_scope": {
+    "datagoblin_distillation_executed": false,
+    "discrete_gpu_vram_mib": 0,
+    "evaluation_kind": "frozen_weight_matched_budget_structural_retrieval_benchmark",
+    "paid_api_cost_usd": 0.0,
+    "training_steps": 0,
+    "weight_updates": 0
+  },
+  "experiment_id": "COMPACTRSI-MECHANISM-10",
+  "frozen_utc": "2026-12-26T23:09:33Z",
+  "hardware_lease": {
+    "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+    "competing_npu_processes_at_freeze": 0,
+    "discrete_gpu_vram_mib": 0,
+    "exclusive_npu_clear_at_freeze": true,
+    "host_cpu_cores_max": 1,
+    "max_new_tokens": 224,
+    "model_id": "Nanbeige/Nanbeige4.2-3B-Q4_1-NPU",
+    "model_manifest_sha256": "31f83cd43be45ae0dd16ee3226744d5996cd93d159640bde6a4d54d7ad2d8576",
+    "n_loops": 2,
+    "planned_eval_plays": 80,
+    "planned_live_arms": [
+      "M10_bm25_surface",
+      "M10_dense_nemotron35_npu",
+      "M10_annotogre_typed_signature"
+    ],
+    "planned_total_live_npu_calls": 240,
+    "temperature": 0.0
+  },
+  "lease_manifest_sha256": "8c8eccf93f1bdc55159972f4b19e1d64965202a37357e15c8e69cb233578e15c",
+  "matched_retrieval_protocol": {
+    "all_slices_budget_matched": true,
+    "bank_size": 384,
+    "exemplar_bank": "experiments/compactrsi_mechanism_08/datasets/bard_deferred_train_96quads.jsonl",
+    "exemplar_k": 2,
+    "preflight_sha256": "296a7060a1e6c1022dad848d41fb5d4a91e9ca84de11cbbeb8752521fcb366d7",
+    "prompts_manifest_sha256": "4d4bb715a8f02aadf19462e64207474db63de913f1b6d5aa74f2d33e04339aa7",
+    "zero_label_leakage": true
+  },
+  "schema": "EvalMath/compactrsi-mechanism-10-npu-exclusive-lease/v1",
+  "sealed_reserve_governance": {
+    "blc17_sealed_manifest_sha256": "30718c731e2e948de0823180b9b40ab40ba845b338babc10f05c432faf5fa2a5",
+    "blc17_sealed_reserve_evaluated": false,
+    "blc17_sealed_reserve_status": "STRICTLY_SEALED_UNTOUCHED",
+    "blc17_sealed_reserve_world_count": 72,
+    "blc17_unsealing_authorized": false,
+    "claims_new_confirmation": false,
+    "hold_retained": true
+  }
+}

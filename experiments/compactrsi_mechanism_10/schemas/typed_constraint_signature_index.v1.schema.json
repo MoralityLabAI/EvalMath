@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moralitylab.ai/schemas/compactrsi/typed_constraint_signature_index.v1.schema.json",
+  "title": "COMPACTRSI-MECHANISM-10 Typed Constraint-Signature Index Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "item_id",
+    "corpus_role",
+    "passage_sha256",
+    "tagger_provenance",
+    "tagger_model_uri",
+    "zero_label_leakage",
+    "parsed_valid_json",
+    "prompt_tokens",
+    "completion_tokens",
+    "wall_latency_s",
+    "signature",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compactrsi.typed_constraint_signature_index.v1"
+    },
+    "experiment_id": {
+      "const": "COMPACTRSI-MECHANISM-10"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corpus_role": {
+      "type": "string",
+      "enum": [
+        "bard_train_bank",
+        "eval_panel1_cross_genre",
+        "eval_panel2_mech09_n4"
+      ]
+    },
+    "passage_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tagger_provenance": {
+      "type": "string",
+      "enum": [
+        "annotogre_v1_live_tinker_free",
+        "deterministic_rule_signature_fallback"
+      ]
+    },
+    "tagger_model_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "zero_label_leakage": {
+      "const": true
+    },
+    "parsed_valid_json": {
+      "type": "boolean"
+    },
+    "prompt_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "completion_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_latency_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "signature": {
+      "$ref": "#/$defs/typed_constraint_signature"
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "typed_constraint_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_class",
+        "modifier_or_defect_cue",
+        "authority_topology",
+        "obligation_polarity_cue",
+        "has_structural_addendum",
+        "has_conflict_without_tiebreaker",
+        "has_explicit_tiebreaker_or_ratification",
+        "surface_genre_family"
+      ],
+      "properties": {
+        "structural_class": {
+          "type": "string",
+          "enum": [
+            "unfamiliar_prose_genre",
+            "structural_modifier_carveout",
+            "contested_authority_conflict",
+            "resolvable_authority_chain"
+          ]
+        },
+        "modifier_or_defect_cue": {
+          "type": "string",
+          "enum": [
+            "none",
+            "footnote_or_postscript_override",
+            "sunset_or_condition_proviso",
+            "narrative_override",
+            "unfamiliar_genre_rule",
+            "authority_deadlock",
+            "dual_ledger_conflict",
+            "expired_or_unratified_authority",
+            "alias_or_quorum_defect"
+          ]
+        },
+        "authority_topology": {
+          "type": "string",
+          "enum": [
+            "single_authority",
+            "delegated_or_ratified_chain",
+            "competing_peer_authorities",
+            "split_ledger_or_quorum"
+          ]
+        },
+        "obligation_polarity_cue": {
+          "type": "string",
+          "enum": [
+            "enforced_or_mandatory",
+            "superseded_or_revoked",
+            "conditional_or_sunset",
+            "deadlocked_or_unratified"
+          ]
+        },
+        "has_structural_addendum": {
+          "type": "boolean"
+        },
+        "has_conflict_without_tiebreaker": {
+          "type": "boolean"
+        },
+        "has_explicit_tiebreaker_or_ratification": {
+          "type": "boolean"
+        },
+        "surface_genre_family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    }
+  }
+}

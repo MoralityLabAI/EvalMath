@@ -1,0 +1,4593 @@
+{
+  "accelerator": "AMD Ryzen AI XDNA2 NPU (aie2p)",
+  "built_utc": "2026-12-26T22:04:10Z",
+  "dedup_jaccard_max": 0.8,
+  "discrete_gpu_vram_mib": 0,
+  "doc_embed_stats": {
+    "elapsed_s": 278.382,
+    "npu_dispatches": 15936,
+    "num_docs": 384,
+    "packed_chunks": 249,
+    "total_tokens": 89649
+  },
+  "embedding_dim": 2048,
+  "experiment_id": "COMPACTRSI-MECHANISM-10",
+  "index_sha256": "f194dfe17d88d4b2c76057d6f3b6cdcb15f278fc1986bd4822cc6357d76e931d",
+  "model_id": "nvidia/Nemotron-3.5-Embed-1B-Q4_1-NPU",
+  "model_load_s": 5.605,
+  "model_manifest_sha256": "7fc32d54896e220b95c3d8faaab97216a5a9d81fb3a0187d878a1069678f5325",
+  "passage_prefix": "passage:",
+  "per_query_ms": 862.784,
+  "query_embed_stats": {
+    "elapsed_s": 69.0227,
+    "npu_dispatches": 3904,
+    "num_queries": 80,
+    "packed_chunks": 61,
+    "total_tokens": 21245
+  },
+  "query_prefix": "query:",
+  "rankings": {
+    "mech07_P4_N4_Q00_elizabethan__orig__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "6ad4b346acd829f189dc5d1a9c05278f77ab097eec8a28f4e7139a522534d54f",
+      "play_id": "mech07_P4_N4_Q00_elizabethan__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.394024,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.389744,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.394024,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.389744,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.380151,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.374081,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.371803,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.363102,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.362229,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.358522,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.357873,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347549,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q00_elizabethan__orig__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "38aad5606565e5b6deec973c0f92b1f73ce058c75cd497d8805fc9c52d9dc57e",
+      "play_id": "mech07_P4_N4_Q00_elizabethan__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.39147,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.387319,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.39147,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.387319,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.382086,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.381371,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.379819,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.378429,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.377101,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.376496,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.364804,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.360138,
+          "exemplar_id": "bard08_TR_CA_N3_Q047_RESLV_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q00_elizabethan__rewrite__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "b494957c2b6dcddadbbd30c220f97888b0d06760aa25778a9707612218f26bb6",
+      "play_id": "mech07_P4_N4_Q00_elizabethan__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.360601,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.358161,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.360601,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.358161,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.355181,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.353922,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.346045,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.345894,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.345856,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.339749,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.339119,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.333367,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q00_elizabethan__rewrite__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "a8a8b3cf6c7ef177b0fda88f2d811011c45f8fa3a397deaccfd11ce2462690a8",
+      "play_id": "mech07_P4_N4_Q00_elizabethan__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.367718,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.352622,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.367718,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.364362,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.352622,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34399,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.341442,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.340864,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.3385,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.338277,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336116,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.335075,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q01_comedy__orig__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "700b352fae5d4df31046306d515a5a0fcbe5675ef1fb0d9a246e46e0bf70969f",
+      "play_id": "mech07_P4_N4_Q01_comedy__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.39924,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.397187,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.39924,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.397187,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.393282,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.384582,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.383688,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.378372,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.374557,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.353103,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.350477,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347182,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q01_comedy__orig__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "d3bc7b377f9abe81e9ae15341aa71651047feeb9b35370968c7ffdb23253e9bc",
+      "play_id": "mech07_P4_N4_Q01_comedy__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.40459,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.39625,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.40459,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.39625,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.383683,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.381496,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.3753,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.370152,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.367057,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365298,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.36071,
+          "exemplar_id": "bard08_TR_CA_N3_Q041_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.358041,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q01_comedy__rewrite__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "21ed4bc9c015031ce35a46f45b16af6ecc10ef30a6871fa352a3247508f248a9",
+      "play_id": "mech07_P4_N4_Q01_comedy__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.345691,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.344856,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.345691,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.344856,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34233,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.340112,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.339546,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.339034,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.332798,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.330798,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.330123,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.328679,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q01_comedy__rewrite__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "6186a816ce02c8d48be2d4afd4961f1bdb760d5e8f73347e663ddc2feb3500b0",
+      "play_id": "mech07_P4_N4_Q01_comedy__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.354568,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338557,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.354568,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.350783,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.338557,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334631,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.327042,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.326399,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.325412,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.323033,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.320212,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.319589,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q02_noir__orig__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "6dbd8fa30f947fad9868b7af1fa122ac0b801e12ae2c1b7883915ba18bc1eebc",
+      "play_id": "mech07_P4_N4_Q02_noir__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.390268,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.38546,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.390268,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.38546,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.369725,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.36749,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.366799,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.364166,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.355395,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.349208,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.345495,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.345372,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q02_noir__orig__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "796873fbbe9bf9f0450a0286b5841840fe845fea38a103e4cc4eb8dea7964338",
+      "play_id": "mech07_P4_N4_Q02_noir__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.378677,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.374705,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.378677,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.374705,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.37284,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.367997,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.366595,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.360155,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.355388,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.35498,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.353236,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.351571,
+          "exemplar_id": "bard08_TR_CA_N3_Q041_RESLV_comedy__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q02_noir__rewrite__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "346c76cb310afda19467bc133b6a33b1289dab7c32a9b880f4d497c54718d9ba",
+      "play_id": "mech07_P4_N4_Q02_noir__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.353453,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347841,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.353453,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.349898,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.347841,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336652,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.330795,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.329228,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.328952,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.328467,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.328067,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.325394,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q02_noir__rewrite__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "2dc9633ea5ae94d438520444ae7f59f7505247f1a6349efca2bcf6434c05c71b",
+      "play_id": "mech07_P4_N4_Q02_noir__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.362785,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336281,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.362785,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.357753,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.336281,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.334242,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.333255,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.330767,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.330685,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.326235,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.325186,
+          "exemplar_id": "bard08_TR_UP_N1_Q063_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.323543,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q03_promptbook__orig__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "8a5a0c6ffdda8bbd6cabd6225cb01f9e640fd3d08a21d4a4a9a6963f3836d020",
+      "play_id": "mech07_P4_N4_Q03_promptbook__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.381624,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.378602,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.381624,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.378602,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.376654,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.371699,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.364605,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.363425,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.350863,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.337379,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.337344,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.33632,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q03_promptbook__orig__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "e5985b2045990300eeee44e24aaa277f536886b06697e8910e94ba12104ef05a",
+      "play_id": "mech07_P4_N4_Q03_promptbook__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.391953,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.382297,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.391953,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.382297,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.380295,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.378318,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.371405,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.363822,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.363499,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.359803,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.358998,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.348577,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q03_promptbook__rewrite__sat_void": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "1f135c2b9890620590afc3acf821ac12d0d70565eb4851071327e6a293369f83",
+      "play_id": "mech07_P4_N4_Q03_promptbook__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.364161,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347105,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.364161,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.363268,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.347105,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.34485,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.342241,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.338111,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.336994,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.336603,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.335565,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.3323,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech07_P4_N4_Q03_promptbook__rewrite__unsat_active": {
+      "panel_id": "panel2_mech09_n4_ood_replication",
+      "passage_sha256": "a505c23732b5be75c91bbc7ab8195d5f35efec7c97091cb4c2956b474f32543f",
+      "play_id": "mech07_P4_N4_Q03_promptbook__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.373915,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.344244,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.373915,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.371004,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.344244,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.338835,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.335273,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.333361,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.332872,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.332596,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.33241,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.331491,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q00_cat1__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "f30da66ec1a584b71cbd31fb3b2453ad3901d5ff93920b7cbaefcf7e2bea6812",
+      "play_id": "mech10_P1_CANAL_Q00_cat1__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.393853,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.383666,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.393853,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.383666,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.380792,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.377641,
+          "exemplar_id": "bard08_TR_UP_N2_Q082_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.376639,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.37515,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.374077,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.373623,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.373508,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.372909,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q00_cat1__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "e1ee966dfcf57d291d2ea11ee20c538cdd8381ef72a8a5dc23795aff6d1104ef",
+      "play_id": "mech10_P1_CANAL_Q00_cat1__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.398201,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.393,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.398201,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.393,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.375094,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.374792,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.36935,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.364192,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.363618,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.363539,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.363456,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.3634,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q00_cat1__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "c8f2787d7fda8d3b53e1a040d3297dda8625902be6f3586be7dabea0650719c2",
+      "play_id": "mech10_P1_CANAL_Q00_cat1__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.36754,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.351996,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.36754,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.351996,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34703,
+          "exemplar_id": "bard08_TR_CA_N2_Q038_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34534,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.343872,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341935,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341186,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.340751,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338957,
+          "exemplar_id": "bard08_TR_UP_N2_Q085_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.33868,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q00_cat1__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "9687a16556e05c48397022ae69165c454ef3f3b666bc0c7e19bf417bcec10c6a",
+      "play_id": "mech10_P1_CANAL_Q00_cat1__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.384643,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.375953,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.384643,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.375953,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.353823,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.35119,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.345069,
+          "exemplar_id": "bard08_TR_CA_N2_Q038_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.344944,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.342001,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341427,
+          "exemplar_id": "bard08_TR_CA_N2_Q034_UNRES_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341347,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.341306,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q04_cat2__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "5ce9c97edca6c71b5a794cb99b67d7b8fb9d02d7b853331fd999dc4d1e0664ed",
+      "play_id": "mech10_P1_CANAL_Q04_cat2__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.351459,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.343836,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.351459,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.343836,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.337235,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.337094,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.33557,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.333412,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.333314,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.330387,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.32904,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.326747,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q04_cat2__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "f620d9d166bb7f01f3f47e694a2e76e571ba0b9b59385ea9398582a749f16f38",
+      "play_id": "mech10_P1_CANAL_Q04_cat2__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.357353,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.357285,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.357353,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.357285,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.357112,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.352898,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.352512,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.351955,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34951,
+          "exemplar_id": "bard08_TR_CA_N1_Q006_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34905,
+          "exemplar_id": "bard08_TR_CA_N1_Q006_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.347267,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.345887,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__orig__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q04_cat2__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "b97866befbc2f47c776ede12e480661e30ce78b9d7991d9a3e4e12c516aa59a1",
+      "play_id": "mech10_P1_CANAL_Q04_cat2__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.327409,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.326339,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.327409,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.326339,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.326292,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.32568,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.325107,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.324978,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.323858,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.319809,
+          "exemplar_id": "bard08_TR_UP_N1_Q060_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.318062,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.317311,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__rewrite__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q04_cat2__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "3037a06acf066a548d357edd606e6b724b19fde97815c96406bff55f7ff02122",
+      "play_id": "mech10_P1_CANAL_Q04_cat2__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.337223,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.33698,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.337223,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.33698,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.336328,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.335198,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.333251,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.331816,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.328987,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.328772,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.328575,
+          "exemplar_id": "bard08_TR_UP_N1_Q060_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.327297,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q08_cat3__orig__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "1156b382802f3fdbf04a0b2060ce43c8d4497d07bfa4527ea4499e2d7e93a1c9",
+      "play_id": "mech10_P1_CANAL_Q08_cat3__orig__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.456061,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.455143,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.456061,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.455143,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.452101,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.439188,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.438483,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.436799,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.435419,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.43383,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.433205,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.431485,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q08_cat3__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "d6aab9c58ad522b0505e42f4bc26b927149b5e179d991c291de5f984e70c0e56",
+      "play_id": "mech10_P1_CANAL_Q08_cat3__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.370926,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.367926,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.370926,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.367926,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.367634,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.357626,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.356951,
+          "exemplar_id": "bard08_TR_CA_N3_Q039_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.356282,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.356216,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.354924,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.354175,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.353593,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q08_cat3__rewrite__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "7e4df6519411fb89b1e2f32613442d89193f39342770f6cf106669c6ccb3deda",
+      "play_id": "mech10_P1_CANAL_Q08_cat3__rewrite__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.505872,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.501098,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.505872,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.501098,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.49828,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.491815,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.4859,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.443141,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.431907,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.42878,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.421023,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.392969,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q08_cat3__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "a9fcaea82bfa025a56c7bfbb475ab20ade7685724832ff693be703ba432a55d2",
+      "play_id": "mech10_P1_CANAL_Q08_cat3__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.415583,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.411621,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.415583,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.411621,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.406185,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.400506,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.399825,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.396026,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.393041,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.387226,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.37961,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.375776,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__rewrite__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q12_cat4__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "a69ea8e5d745d447311095bf3b8aec816b02bfece060c4c853fe7ab8c09c2699",
+      "play_id": "mech10_P1_CANAL_Q12_cat4__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.35651,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.354258,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.35651,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.354258,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.349906,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.349031,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.348202,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.343322,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341261,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.339273,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.339257,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.337617,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q12_cat4__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "1ddceabf92cc23aeec834b48f94e95bc4174fd9795e0a6be5ba71cd3e3fe645c",
+      "play_id": "mech10_P1_CANAL_Q12_cat4__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.34074,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.340469,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.34074,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.340469,
+          "exemplar_id": "bard08_TR_CA_N2_Q040_RESLV_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.33879,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338398,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336072,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.334639,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.332148,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.326135,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.325111,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.324939,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q12_cat4__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "c6d957c593add06ccdbde76342c690e996728973bc3ca89a0853201e185314bc",
+      "play_id": "mech10_P1_CANAL_Q12_cat4__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.353605,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.351068,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.353605,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.351068,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34986,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.345088,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.339432,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.337008,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.336645,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.334968,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.331835,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.329847,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_CANAL_Q12_cat4__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "114a0423335f7616728f42fe85f4e25b85337992c3de8a7878b94ce0a75a20b4",
+      "play_id": "mech10_P1_CANAL_Q12_cat4__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.345318,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.341262,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.345318,
+          "exemplar_id": "bard08_TR_CA_N1_Q012_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.341262,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.339331,
+          "exemplar_id": "bard08_TR_CA_N1_Q009_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.337577,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336214,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.330607,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.325275,
+          "exemplar_id": "bard08_TR_CA_N1_Q011_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.322566,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.32169,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.321544,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q03_cat1__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "8e30f8be50770fbaf9ed4beb32f641cc34c5b008644359565b630477fe638e86",
+      "play_id": "mech10_P1_GUILD_Q03_cat1__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.368312,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365068,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.368312,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365068,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.347933,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347004,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.345071,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.344213,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.339594,
+          "exemplar_id": "bard08_TR_CA_N1_Q007_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338916,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338891,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.337612,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q03_cat1__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "ffa5c5cc81ee6e9acd0d0bc79c386e399b91462a22153868ebb3661c2f685a31",
+      "play_id": "mech10_P1_GUILD_Q03_cat1__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.354679,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.353954,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.354679,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.353954,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.352099,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.335121,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.334941,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.334194,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.333786,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.333305,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.333183,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.332371,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q03_cat1__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "42e8996ccbc39f598add13e902ad529fefaef995ea2e38d1390219b0a6fd1cfa",
+      "play_id": "mech10_P1_GUILD_Q03_cat1__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.371171,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.36595,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.371171,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.36595,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.358214,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.353468,
+          "exemplar_id": "bard08_TR_UP_N1_Q063_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.347229,
+          "exemplar_id": "bard08_TR_UP_N1_Q060_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.344189,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34387,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.343422,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.342638,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.342505,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q03_cat1__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "e7eb0708fa3924de2e3e6556867b9f4c471b37ea49760bbd48cea84e75dfa51b",
+      "play_id": "mech10_P1_GUILD_Q03_cat1__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.356367,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.348472,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.356367,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.348472,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34788,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.347324,
+          "exemplar_id": "bard08_TR_UP_N1_Q063_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.343603,
+          "exemplar_id": "bard08_TR_UP_N1_Q060_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.338495,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.33708,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336784,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336636,
+          "exemplar_id": "bard08_TR_UP_N1_Q060_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.335232,
+          "exemplar_id": "bard08_TR_UP_N1_Q063_promptbook__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q07_cat2__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "5371ec83cc75b3a7251438dfd87566d01edcdbc4f7bff33dfa0281d16e714a85",
+      "play_id": "mech10_P1_GUILD_Q07_cat2__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.364047,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.358898,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.364047,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.358898,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.358502,
+          "exemplar_id": "bard08_TR_UP_N2_Q079_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.354365,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.353749,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.346882,
+          "exemplar_id": "bard08_TR_UP_N2_Q076_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.346811,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.346179,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.34513,
+          "exemplar_id": "bard08_TR_CA_N1_Q006_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.344145,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q07_cat2__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "73bd2bbf13160e0c9ee5f5bd509e9792423b504887708ff3d39f0934b99b7433",
+      "play_id": "mech10_P1_GUILD_Q07_cat2__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.36663,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.363889,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.36663,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.363889,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.351153,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.350099,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.34795,
+          "exemplar_id": "bard08_TR_CA_N1_Q051_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.346465,
+          "exemplar_id": "bard08_TR_CA_N1_Q006_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.346357,
+          "exemplar_id": "bard08_TR_CA_N1_Q006_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.345626,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.345528,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.345187,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q07_cat2__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "d841771a5a3ff749e249ec9918923456fdf0a1f7a47bcdbee4de69e74d3d69f8",
+      "play_id": "mech10_P1_GUILD_Q07_cat2__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.356215,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.341653,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.356215,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.341653,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.340715,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.340118,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.339824,
+          "exemplar_id": "bard08_TR_UP_N2_Q076_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.339533,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.334894,
+          "exemplar_id": "bard08_TR_UP_N1_Q081_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.33364,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.333334,
+          "exemplar_id": "bard08_TR_UP_N1_Q081_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.333032,
+          "exemplar_id": "bard08_TR_UP_N2_Q079_promptbook__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q07_cat2__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "38d393d75dbf30e8df047a429465ab36359a9ddd416ac7da23d5967fa3940769",
+      "play_id": "mech10_P1_GUILD_Q07_cat2__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.346484,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34185,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.346484,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.34185,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.340752,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.339581,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.338316,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.336646,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.335088,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.329533,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.328551,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.327716,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q11_cat3__orig__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "01e014bbcf1f0a3ca8aaf9d7cdd0ea5bcfcc345668fe89693fa11d65f5fa46fb",
+      "play_id": "mech10_P1_GUILD_Q11_cat3__orig__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.427468,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.421202,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.427468,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.421202,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.420559,
+          "exemplar_id": "bard08_TR_CA_N3_Q045_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.418001,
+          "exemplar_id": "bard08_TR_CA_N3_Q044_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.415246,
+          "exemplar_id": "bard08_TR_CA_N3_Q042_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.411691,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.411583,
+          "exemplar_id": "bard08_TR_CA_N3_Q043_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.407878,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.407479,
+          "exemplar_id": "bard08_TR_CA_N3_Q047_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.404324,
+          "exemplar_id": "bard08_TR_CA_N3_Q045_UNRES_comedy__orig__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q11_cat3__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "7a93932331f520a753e3f118065a87c941357091cae580a4ad57aaf4f9b32a35",
+      "play_id": "mech10_P1_GUILD_Q11_cat3__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.443714,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.428529,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.443714,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.428529,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.427867,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.422051,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.417056,
+          "exemplar_id": "bard08_TR_CA_N3_Q047_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.414292,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.40428,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.402112,
+          "exemplar_id": "bard08_TR_CA_N3_Q048_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.401785,
+          "exemplar_id": "bard08_TR_CA_N3_Q046_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.398303,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q11_cat3__rewrite__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "92cadf4357e13126507b700b11116cd0e2100da8504adce3eeae066bb5cd1f6f",
+      "play_id": "mech10_P1_GUILD_Q11_cat3__rewrite__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.432917,
+          "exemplar_id": "bard08_TR_CA_N3_Q044_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.430516,
+          "exemplar_id": "bard08_TR_CA_N3_Q045_UNRES_comedy__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.432917,
+          "exemplar_id": "bard08_TR_CA_N3_Q044_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.430516,
+          "exemplar_id": "bard08_TR_CA_N3_Q045_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.427823,
+          "exemplar_id": "bard08_TR_CA_N3_Q043_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.422102,
+          "exemplar_id": "bard08_TR_CA_N3_Q042_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.397751,
+          "exemplar_id": "bard08_TR_CA_N3_Q045_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.393228,
+          "exemplar_id": "bard08_TR_CA_N3_Q043_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.391821,
+          "exemplar_id": "bard08_TR_CA_N3_Q042_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.389125,
+          "exemplar_id": "bard08_TR_CA_N3_Q044_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.38814,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.383184,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q11_cat3__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "d7723160f53ffb11b6fd397973ed44e17ecb17e26005928215cb8ffd063f98b0",
+      "play_id": "mech10_P1_GUILD_Q11_cat3__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.396663,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.377538,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.396663,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.377538,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.372581,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.3703,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365128,
+          "exemplar_id": "bard08_TR_CA_N3_Q053_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34847,
+          "exemplar_id": "bard08_TR_CA_N3_Q047_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.347797,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.347786,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.345298,
+          "exemplar_id": "bard08_TR_CA_N3_Q037_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.344026,
+          "exemplar_id": "bard08_TR_CA_N3_Q053_UNRES_comedy__rewrite__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q15_cat4__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "f32e5b4b146937ffe58e128274a598a87c8a548a56b628bc016f69a0c755e9ed",
+      "play_id": "mech10_P1_GUILD_Q15_cat4__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.394102,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.387181,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.394102,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.387181,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.386145,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.37483,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.373671,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.369083,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.369044,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.365548,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.36509,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.357624,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q15_cat4__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "107ca6debbfd30f0255157d4f85aeaec921ded9208cdbfaf714d078e50ddfcef",
+      "play_id": "mech10_P1_GUILD_Q15_cat4__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.369501,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.36472,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.369501,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.36472,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.360538,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.3597,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.354901,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.354735,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.35282,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.349634,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.3479,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.343988,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q15_cat4__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "7a26e324d6850ce4a19626f12238916ad522b6de2bc9465b9df9e91502ee1c48",
+      "play_id": "mech10_P1_GUILD_Q15_cat4__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.403871,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.39728,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.403871,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.39728,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.386091,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.383494,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.381934,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.376681,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.375631,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.367238,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.363784,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.363718,
+          "exemplar_id": "bard08_TR_UP_N1_Q072_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_GUILD_Q15_cat4__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "0b34fc945c84a79f43303b1fc24ccede1256d6cee70076abce31bb08a63afeb5",
+      "play_id": "mech10_P1_GUILD_Q15_cat4__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.385527,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.381918,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.385527,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.381918,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.378078,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.369358,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.369012,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.366587,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.366564,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.359161,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.358783,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.357037,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q01_cat1__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "591857595f0c121390474448c0c4e0e8a759b84d9c5f777d73558ff08a34b936",
+      "play_id": "mech10_P1_HERB_Q01_cat1__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.363628,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.360626,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.363628,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.360626,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.358316,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.352995,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.351672,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.349332,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.346201,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.346006,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.345036,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.343559,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q01_cat1__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "144a9dedcdcffc0cdc326d24c0528b2b454290191603e857ab75d16692b9eebe",
+      "play_id": "mech10_P1_HERB_Q01_cat1__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.383912,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.37108,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.383912,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.37108,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.366437,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.365866,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.360135,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.359398,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.359023,
+          "exemplar_id": "bard08_TR_CA_N1_Q005_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.358872,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.356695,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.355372,
+          "exemplar_id": "bard08_TR_CA_N1_Q008_RESLV_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q01_cat1__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "9517a12538f077e6a4242b14d71ebdb8e4da565cf1f22a7ecce7f6ccc855593a",
+      "play_id": "mech10_P1_HERB_Q01_cat1__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.325208,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.322404,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.325208,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.322404,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.320306,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.316309,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.315919,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.314814,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.314776,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.313148,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.312654,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.312264,
+          "exemplar_id": "bard08_TR_UP_N3_Q083_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q01_cat1__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "7634157da041f24d575cab566c39af8d22630219660f696e654f504f352bd68c",
+      "play_id": "mech10_P1_HERB_Q01_cat1__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.353785,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.335528,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.353785,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.335528,
+          "exemplar_id": "bard08_TR_UP_N2_Q094_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.333446,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.332854,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.330971,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.329657,
+          "exemplar_id": "bard08_TR_UP_N2_Q091_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.329454,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.329019,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.327064,
+          "exemplar_id": "bard08_TR_CA_N3_Q046_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.325965,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__orig__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q05_cat2__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "a3ae511380578ae544e6fcbb7ab62e23d06e73da04d1cc412767df50b296ee39",
+      "play_id": "mech10_P1_HERB_Q05_cat2__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.341151,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334767,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.341151,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334767,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.333588,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.33011,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.325836,
+          "exemplar_id": "bard08_TR_UP_N1_Q081_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.325212,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.324457,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.323433,
+          "exemplar_id": "bard08_TR_UP_N1_Q075_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.322248,
+          "exemplar_id": "bard08_TR_UP_N2_Q076_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.321871,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q05_cat2__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "0c7f578318a57bed7145446727f51508da8518d28aabd0f5211089bedfa19c68",
+      "play_id": "mech10_P1_HERB_Q05_cat2__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.341056,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334907,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.341056,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334907,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.334465,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.32852,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.328297,
+          "exemplar_id": "bard08_TR_UP_N1_Q078_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.327444,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.32663,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.322343,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.320746,
+          "exemplar_id": "bard08_TR_UP_N1_Q081_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.319686,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q05_cat2__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "792c8ab5c8d51ccea224dc77856d6e342fefc2a038a39eddd4d87313992cf274",
+      "play_id": "mech10_P1_HERB_Q05_cat2__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.316467,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.300874,
+          "exemplar_id": "bard08_TR_UP_N3_Q059_promptbook__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.316467,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.312055,
+          "exemplar_id": "bard08_TR_UP_N3_Q074_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.307323,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.306353,
+          "exemplar_id": "bard08_TR_UP_N3_Q077_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.305253,
+          "exemplar_id": "bard08_TR_UP_N3_Q074_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.305152,
+          "exemplar_id": "bard08_TR_UP_N3_Q077_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.300874,
+          "exemplar_id": "bard08_TR_UP_N3_Q059_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.299892,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.298107,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.297111,
+          "exemplar_id": "bard08_TR_UP_N2_Q076_elizabethan__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q05_cat2__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "221269bd4b44d5ad6fa10c916774bc7bb5f37a58af24f18faf195692447cfa06",
+      "play_id": "mech10_P1_HERB_Q05_cat2__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.307283,
+          "exemplar_id": "bard08_TR_UP_N3_Q074_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.303719,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.307283,
+          "exemplar_id": "bard08_TR_UP_N3_Q074_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.303719,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.301966,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.299344,
+          "exemplar_id": "bard08_TR_CA_N1_Q000_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.299213,
+          "exemplar_id": "bard08_TR_UP_N3_Q059_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.298971,
+          "exemplar_id": "bard08_TR_UP_N3_Q080_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.298926,
+          "exemplar_id": "bard08_TR_UP_N3_Q077_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.298539,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.297638,
+          "exemplar_id": "bard08_TR_UP_N3_Q077_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.296976,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q09_cat3__orig__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "5047cd903b9b05291845db6704d40408e436c25d59997d55b73a029a3bf4a0c1",
+      "play_id": "mech10_P1_HERB_Q09_cat3__orig__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.403803,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.400273,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.403803,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.400273,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.397595,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.396641,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.393413,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.383756,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.380144,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.367679,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.366901,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.365398,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q09_cat3__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "5d836bb339e2390db1fc7ae176f43b7fa775df0f2b3dd0b6f7cb525243f255d4",
+      "play_id": "mech10_P1_HERB_Q09_cat3__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.384087,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.370443,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.384087,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.381841,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.377497,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.370443,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.368176,
+          "exemplar_id": "bard08_TR_CA_N2_Q031_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365921,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.365422,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.358826,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.358774,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.355246,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q09_cat3__rewrite__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "cd0cd1ec5b844f5766bdaf62aa3a2c6e1459abd15692864d523eb301393f18fb",
+      "play_id": "mech10_P1_HERB_Q09_cat3__rewrite__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.392297,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.373934,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.392297,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.381692,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.373934,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.365001,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.360319,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.355382,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.352075,
+          "exemplar_id": "bard08_TR_CA_N3_Q037_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.351846,
+          "exemplar_id": "bard08_TR_CA_N3_Q044_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.348707,
+          "exemplar_id": "bard08_TR_UP_N3_Q077_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.348422,
+          "exemplar_id": "bard08_TR_UP_N3_Q074_noir__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q09_cat3__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "fe569bad4649bbd5b5f4950efb1b55dda7d71f3e3488800661f6ae821f83eec8",
+      "play_id": "mech10_P1_HERB_Q09_cat3__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.382341,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347231,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.382341,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.380905,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.380209,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.377245,
+          "exemplar_id": "bard08_TR_CA_N2_Q031_RESLV_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347231,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.3404,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.3403,
+          "exemplar_id": "bard08_TR_CA_N2_Q032_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.339871,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.33838,
+          "exemplar_id": "bard08_TR_CA_N2_Q033_RESLV_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.337912,
+          "exemplar_id": "bard08_TR_CA_N2_Q030_RESLV_noir__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q13_cat4__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "c33cb64e122c60436534d237b1b477a6da7b1e18fd2d0938e554f60e60f0be46",
+      "play_id": "mech10_P1_HERB_Q13_cat4__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.344075,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.335213,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.344075,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.335213,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.32902,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.326747,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.322914,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.319572,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.315215,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.313874,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.309592,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.306684,
+          "exemplar_id": "bard08_TR_UP_N3_Q068_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q13_cat4__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "cbdecd13f9fa8c9084a874db6015e70449b3d6c3dbfc24257354421dc076889c",
+      "play_id": "mech10_P1_HERB_Q13_cat4__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.333694,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.320083,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.333694,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.320083,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.314609,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.312213,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.312196,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.306617,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.304692,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.304092,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.303737,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.301865,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q13_cat4__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "df13b13b0a0f65d3f1e8d7259da9096c0cf5579b6b140a2af15d08f9db6d9093",
+      "play_id": "mech10_P1_HERB_Q13_cat4__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.337795,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.315608,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.337795,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.315608,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.314329,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.312742,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.312687,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.310203,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.309526,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.306432,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.306199,
+          "exemplar_id": "bard08_TR_UP_N3_Q068_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.305262,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_HERB_Q13_cat4__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "0747e33c31261adbd606b3541aa4b2977fc48f4255f39d4ca161ec4ac0a7767d",
+      "play_id": "mech10_P1_HERB_Q13_cat4__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.324855,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.308883,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.324855,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.308883,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.303304,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.299009,
+          "exemplar_id": "bard08_TR_CA_N2_Q028_UNRES_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.297781,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.297547,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.297399,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.297009,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.296355,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.295315,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q02_cat1__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "c0af13a095ad5844dc617004688416842224bfac95bf4142c854d0977b784732",
+      "play_id": "mech10_P1_PORT_Q02_cat1__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.415569,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.403934,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.415569,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.404417,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.403934,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.40362,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.397069,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.39678,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.392627,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.38508,
+          "exemplar_id": "bard08_TR_CA_N3_Q046_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.383588,
+          "exemplar_id": "bard08_TR_CA_N3_Q048_RESLV_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.381697,
+          "exemplar_id": "bard08_TR_CA_N3_Q047_RESLV_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q02_cat1__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "c8d85ece6ca7c6ab95d2077a49efeaa7cc39cea3ff1c965f683fd2608d0cce58",
+      "play_id": "mech10_P1_PORT_Q02_cat1__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.415905,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.412568,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.415905,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.414209,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.412568,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.403325,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.401934,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.399836,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.399784,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.395434,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.388491,
+          "exemplar_id": "bard08_TR_CA_N3_Q046_RESLV_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.387856,
+          "exemplar_id": "bard08_TR_UP_N3_Q068_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q02_cat1__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "14ccbcad92434a19c33306e462bbad6a2af92e2fd93fec11f0db1a1ec451f9a9",
+      "play_id": "mech10_P1_PORT_Q02_cat1__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.430894,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.42889,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.430894,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.42889,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.425992,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.425526,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.424581,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.422355,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.418645,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.409071,
+          "exemplar_id": "bard08_TR_UP_N3_Q068_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.40831,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.408088,
+          "exemplar_id": "bard08_TR_CA_N3_Q048_RESLV_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q02_cat1__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "1bce6c1a5eb47d0d7ee8e845eb3e979b0ef863659e987376edb18b2aa0abc4da",
+      "play_id": "mech10_P1_PORT_Q02_cat1__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.436265,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.428536,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.436265,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.428536,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.424304,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.423121,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.422679,
+          "exemplar_id": "bard08_TR_CA_N3_Q049_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.421216,
+          "exemplar_id": "bard08_TR_UP_N3_Q095_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.420701,
+          "exemplar_id": "bard08_TR_UP_N3_Q092_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.417897,
+          "exemplar_id": "bard08_TR_UP_N3_Q089_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.411065,
+          "exemplar_id": "bard08_TR_UP_N3_Q071_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.410981,
+          "exemplar_id": "bard08_TR_UP_N3_Q068_elizabethan__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q06_cat2__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "f57659789ee5a021c82f50c8cb9b518c0f2f5bf39bcc544cc3577bb5dc095188",
+      "play_id": "mech10_P1_PORT_Q06_cat2__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.371728,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.367587,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.371728,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.367587,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.347923,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.341612,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.338939,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.338056,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.324864,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.323146,
+          "exemplar_id": "bard08_TR_CA_N1_Q015_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.316132,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.314986,
+          "exemplar_id": "bard08_TR_CA_N1_Q015_RESLV_promptbook__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q06_cat2__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "554fecd7925db560e340fef64aff012da6e5260e4ffc941f8ae733a6270cce22",
+      "play_id": "mech10_P1_PORT_Q06_cat2__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.357577,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.352248,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.357577,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.352248,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.343003,
+          "exemplar_id": "bard08_TR_CA_N1_Q015_RESLV_promptbook__orig__sat_void"
+        },
+        {
+          "cosine": 0.338302,
+          "exemplar_id": "bard08_TR_CA_N1_Q015_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.336795,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.335519,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.333162,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.331634,
+          "exemplar_id": "bard08_TR_CA_N1_Q001_UNRES_comedy__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.330865,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.329529,
+          "exemplar_id": "bard08_TR_CA_N1_Q016_RESLV_elizabethan__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q06_cat2__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "e84416fc433497d740fbc1236ff173077d5663131f15e2aa8667bf4b3d3d9017",
+      "play_id": "mech10_P1_PORT_Q06_cat2__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.361151,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.354811,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.361151,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.358904,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.354811,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.337667,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.336628,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.333756,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.322571,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.32203,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.320717,
+          "exemplar_id": "bard08_TR_CA_N2_Q026_UNRES_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.320528,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q06_cat2__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "67e880900e533273fd4373ef17ab17245d6ed9137f9c9f7365f4f4d569e1abde",
+      "play_id": "mech10_P1_PORT_Q06_cat2__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.352483,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.348934,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.352483,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.350626,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.348934,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.343722,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.336354,
+          "exemplar_id": "bard08_TR_CA_N1_Q054_RESLV_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.334408,
+          "exemplar_id": "bard08_TR_CA_N1_Q013_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.332347,
+          "exemplar_id": "bard08_TR_UP_N1_Q066_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.332063,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.330387,
+          "exemplar_id": "bard08_TR_UP_N1_Q069_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.330029,
+          "exemplar_id": "bard08_TR_CA_N1_Q013_RESLV_comedy__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q10_cat3__orig__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "39d86dc84e0b1b03533311685da1fc6ad888ec91080b8b2703d1d445d7f3fda3",
+      "play_id": "mech10_P1_PORT_Q10_cat3__orig__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.37101,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.363598,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.37101,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.363598,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.347127,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.347054,
+          "exemplar_id": "bard08_TR_CA_N2_Q019_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.338588,
+          "exemplar_id": "bard08_TR_CA_N2_Q021_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.33146,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.314423,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.313175,
+          "exemplar_id": "bard08_TR_CA_N1_Q024_RESLV_elizabethan__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.312251,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.309155,
+          "exemplar_id": "bard08_TR_CA_N1_Q004_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q10_cat3__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "df68e3b90584a92232574368a09faa88a7f1a4b0455ce9183a05363d4c69c41a",
+      "play_id": "mech10_P1_PORT_Q10_cat3__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.331077,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.327721,
+          "exemplar_id": "bard08_TR_CA_N1_Q024_RESLV_elizabethan__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.331077,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.327721,
+          "exemplar_id": "bard08_TR_CA_N1_Q024_RESLV_elizabethan__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.320088,
+          "exemplar_id": "bard08_TR_CA_N2_Q019_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.311901,
+          "exemplar_id": "bard08_TR_CA_N2_Q021_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.311674,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.309602,
+          "exemplar_id": "bard08_TR_UP_N2_Q079_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.307823,
+          "exemplar_id": "bard08_TR_CA_N2_Q052_UNRES_elizabethan__orig__contested_abstain"
+        },
+        {
+          "cosine": 0.305236,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.298809,
+          "exemplar_id": "bard08_TR_CA_N2_Q023_RESLV_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.296371,
+          "exemplar_id": "bard08_TR_CA_N2_Q023_RESLV_promptbook__rewrite__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q10_cat3__rewrite__contested_abstain": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "d5c1ea08691a827c04838af231e21c290d549cf77bdc68e82fc927b097619394",
+      "play_id": "mech10_P1_PORT_Q10_cat3__rewrite__contested_abstain",
+      "selected_top_k": [
+        {
+          "cosine": 0.401957,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.388684,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__rewrite__contested_abstain"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.401957,
+          "exemplar_id": "bard08_TR_CA_N1_Q018_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.388684,
+          "exemplar_id": "bard08_TR_CA_N1_Q020_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.350229,
+          "exemplar_id": "bard08_TR_CA_N2_Q019_UNRES_promptbook__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.348497,
+          "exemplar_id": "bard08_TR_CA_N2_Q021_UNRES_comedy__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.34378,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.342459,
+          "exemplar_id": "bard08_TR_CA_N1_Q022_RESLV_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.340046,
+          "exemplar_id": "bard08_TR_CA_N2_Q052_UNRES_elizabethan__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.338508,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__contested_abstain"
+        },
+        {
+          "cosine": 0.333505,
+          "exemplar_id": "bard08_TR_CA_N1_Q002_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.329127,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__rewrite__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q10_cat3__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "b50d9bbdfb555e9d647c58eb06cbeb5bfc83157ea7a5171df12f19c95f28ce4c",
+      "play_id": "mech10_P1_PORT_Q10_cat3__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.341744,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.329542,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__rewrite__unsat_active"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.341744,
+          "exemplar_id": "bard08_TR_CA_N2_Q027_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.329542,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.3172,
+          "exemplar_id": "bard08_TR_CA_N2_Q025_RESLV_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.315743,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.312943,
+          "exemplar_id": "bard08_TR_CA_N2_Q029_UNRES_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.312738,
+          "exemplar_id": "bard08_TR_CA_N2_Q023_RESLV_promptbook__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.309424,
+          "exemplar_id": "bard08_TR_CA_N2_Q019_UNRES_promptbook__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.308957,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.307001,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.306135,
+          "exemplar_id": "bard08_TR_CA_N2_Q055_RESLV_promptbook__orig__unsat_active"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q14_cat4__orig__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "713927abcda55c681fcdb4deda64b85769062f4479253c12efc03d630a177a7c",
+      "play_id": "mech10_P1_PORT_Q14_cat4__orig__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.402751,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.394136,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.402751,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.394136,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.362338,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.353879,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.352276,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.342098,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.326069,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.325656,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.325444,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.32457,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__contested_abstain"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q14_cat4__orig__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "42203a0d4971410310db54208fb1b270534ac933029f7d17066850c7391f819f",
+      "play_id": "mech10_P1_PORT_Q14_cat4__orig__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.381894,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.381598,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.381894,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.381598,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.34727,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.344929,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.342907,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.338353,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.324643,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.316947,
+          "exemplar_id": "bard08_TR_CA_N1_Q010_UNRES_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.308404,
+          "exemplar_id": "bard08_TR_CA_N1_Q003_UNRES_promptbook__orig__unsat_active"
+        },
+        {
+          "cosine": 0.307839,
+          "exemplar_id": "bard08_TR_CA_N1_Q015_RESLV_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q14_cat4__rewrite__sat_void": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "6542fc995676bb67b584c4ce125a774bd163766b288d61682764c646978cf70c",
+      "play_id": "mech10_P1_PORT_Q14_cat4__rewrite__sat_void",
+      "selected_top_k": [
+        {
+          "cosine": 0.428219,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.405486,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.428219,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.405486,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.392776,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.365233,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.364903,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.361992,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.341427,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.336276,
+          "exemplar_id": "bard08_TR_CA_N1_Q013_RESLV_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.335124,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__sat_void"
+        },
+        {
+          "cosine": 0.333584,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__orig__sat_void"
+        }
+      ]
+    },
+    "mech10_P1_PORT_Q14_cat4__rewrite__unsat_active": {
+      "panel_id": "panel1_cross_genre_fresh",
+      "passage_sha256": "870dab9c3fc0b949434ef58c048205b76d245c8c164bbf16acc19c6dc00c3ee8",
+      "play_id": "mech10_P1_PORT_Q14_cat4__rewrite__unsat_active",
+      "selected_top_k": [
+        {
+          "cosine": 0.409054,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.395336,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        }
+      ],
+      "top_10_candidates": [
+        {
+          "cosine": 0.409054,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.395336,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__sat_void"
+        },
+        {
+          "cosine": 0.378266,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.363617,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__orig__unsat_active"
+        },
+        {
+          "cosine": 0.36335,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__sat_void"
+        },
+        {
+          "cosine": 0.360011,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__sat_void"
+        },
+        {
+          "cosine": 0.345086,
+          "exemplar_id": "bard08_TR_UP_N1_Q090_noir__rewrite__unsat_active"
+        },
+        {
+          "cosine": 0.32356,
+          "exemplar_id": "bard08_TR_UP_N1_Q084_elizabethan__orig__unsat_active"
+        },
+        {
+          "cosine": 0.32233,
+          "exemplar_id": "bard08_TR_UP_N1_Q093_comedy__orig__unsat_active"
+        },
+        {
+          "cosine": 0.322276,
+          "exemplar_id": "bard08_TR_UP_N1_Q087_promptbook__rewrite__unsat_active"
+        }
+      ]
+    }
+  },
+  "schema": "EvalMath/compactrsi-mechanism-10-dense-nemotron35-npu-index/v1",
+  "zero_label_leakage": true
+}
