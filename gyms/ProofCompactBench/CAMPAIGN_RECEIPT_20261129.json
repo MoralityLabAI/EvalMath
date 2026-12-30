@@ -1,0 +1,145 @@
+{
+  "schema": "pcb-fable-pilot-campaign-receipt-v1",
+  "date": "2026-11-29",
+  "model": "claude-fable-5-2",
+  "effort": "high",
+  "max_tokens": 12000,
+  "api_version": "2026-10-21",
+  "price_per_million_usd": {
+    "input": 8,
+    "output": 40
+  },
+  "artifacts_sha256": {
+    "train_public_jsonl": "e4cb34f4dc90628d7b9e6fc26b084a5695a86a36b6c6ebde1e0170bd48e79d61",
+    "train_gold_jsonl": "199dbe58dbd5274b955b2a51e91bdfd88e87221dfea794fd093a0808f906dfe77",
+    "train_trace_public_jsonl": "4d4d10b16c9ad515e05f1c508f863910c5b1d81b2b92a656f8a48a4fa64af634",
+    "initial_system_sha256": "699807474b7ff213fa48b7060de370f81622d7b2156ddf421eb8a08cbee88197",
+    "repair_system_sha256": "05cb012a186e57700ba047e5be68d8e71025490dcb323f4cbab9ae305559ce52"
+  },
+  "preflight": {
+    "bench_self_test": "pass (576 public, 192 stress, 9 controls)",
+    "native_self_test": "pass (8 synthetic controls)",
+    "trace_self_test": "pass (15 tests)",
+    "fable_self_test": "pass (5 mock controls)",
+    "fable_repair_self_test": "pass (3 leakage controls)",
+    "gold_leakage_in_prompts": false,
+    "gold_exposed_during_repair": false
+  },
+  "initial_batch": {
+    "roots": ["pcb-0", "pcb-1", "pcb-2", "pcb-3"],
+    "selected": 24,
+    "attempted": 24,
+    "valid_json": 24,
+    "certificate_valid": 24,
+    "optimal": 24,
+    "explanation_complete": 24,
+    "alternative_ok": 24,
+    "calibration_ok": 24,
+    "accepted": 18,
+    "acceptance_rate": 0.75,
+    "rejection_cause_breakdown": {
+      "evidence_mismatch_allocation_weights_semantics": 6
+    },
+    "stop_reasons": {
+      "end_turn": 24
+    },
+    "input_tokens": 27301,
+    "output_tokens": 69040,
+    "thinking_tokens": 32364,
+    "visible_output_tokens": 36676,
+    "thinking_share_pct": 46.9,
+    "estimated_cost_usd": 2.980008,
+    "worst_case_reservation_usd": 11.831304,
+    "spend_cap_usd": 15,
+    "explanation_words": {
+      "min": 535,
+      "max": 786,
+      "mean": 617.8
+    },
+    "confidence_calibration": {
+      "mean_accepted_18": 0.929,
+      "mean_rejected_6": 0.788,
+      "min_rejected_6": 0.62
+    },
+    "by_family": {
+      "factoring": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 4, "mean_words": 596.0, "input_tokens": 5541, "output_tokens": 10899, "thinking_tokens": 4757, "cost_usd": 0.480288},
+      "scheduling": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 2, "mean_words": 644.8, "input_tokens": 4307, "output_tokens": 12425, "thinking_tokens": 6381, "cost_usd": 0.531456},
+      "repair": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 0, "mean_words": 570.2, "input_tokens": 4404, "output_tokens": 15696, "thinking_tokens": 9987, "cost_usd": 0.663072},
+      "retention": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 4, "mean_words": 615.5, "input_tokens": 4241, "output_tokens": 8984, "thinking_tokens": 2791, "cost_usd": 0.393288},
+      "uniform": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 4, "mean_words": 693.8, "input_tokens": 4276, "output_tokens": 9479, "thinking_tokens": 2827, "cost_usd": 0.413368},
+      "continuation": {"total": 4, "certificate_valid": 4, "optimal": 4, "accepted": 4, "mean_words": 586.8, "input_tokens": 4532, "output_tokens": 11557, "thinking_tokens": 5621, "cost_usd": 0.498536}
+    }
+  },
+  "repair_batch": {
+    "targeted_ids": [
+      "pcb-0-repair",
+      "pcb-1-repair",
+      "pcb-2-scheduling",
+      "pcb-2-repair",
+      "pcb-3-scheduling",
+      "pcb-3-repair"
+    ],
+    "targeted": 6,
+    "attempted": 6,
+    "valid_json": 4,
+    "certificate_valid": 4,
+    "optimal": 4,
+    "accepted": 4,
+    "repair_success_rate": 0.6667,
+    "stop_reasons": {
+      "end_turn": 4,
+      "refusal": 2
+    },
+    "refusal_ids": ["pcb-2-repair", "pcb-3-repair"],
+    "input_tokens": 16371,
+    "output_tokens": 9938,
+    "thinking_tokens": 3441,
+    "visible_output_tokens": 6497,
+    "estimated_cost_usd": 0.528488,
+    "worst_case_reservation_usd": 3.04948,
+    "spend_cap_usd": 5
+  },
+  "combined": {
+    "total_api_cost_usd": 3.508496,
+    "total_input_tokens": 43672,
+    "total_output_tokens": 78978,
+    "total_thinking_tokens": 35805,
+    "total_visible_output_tokens": 43173,
+    "initial_export_fable_candidates": 18,
+    "repaired_accepted_candidates": 4,
+    "final_accepted_optimal_candidates": 22,
+    "final_acceptance_rate": 0.9167
+  },
+  "datagoblin_smollm2_candidates": {
+    "tokenizer": "SmolLM2",
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "vocab_size": 49152,
+    "context_limit": 2048,
+    "holdout_roots_checked": 48,
+    "holdout_overlap_count": 0,
+    "full_decision_trace_view": {
+      "unique_records": 22,
+      "unique_prompt_tokens": 9264,
+      "unique_loss_bearing_response_tokens": 26241,
+      "unique_total_tokens": 35505,
+      "records_fitting_2048_context": 22
+    },
+    "verified_facts_only_view": {
+      "unique_records": 22,
+      "unique_prompt_tokens": 9264,
+      "unique_loss_bearing_response_tokens": 3223,
+      "unique_total_tokens": 12487,
+      "records_fitting_2048_context": 22
+    }
+  },
+  "scaling_estimate_384_train_tasks": {
+    "initial_pass_estimated_usd": 47.68,
+    "with_repair_pass_estimated_usd": 56.14,
+    "mean_initial_cost_per_task_usd": 0.1242,
+    "projected_384_unique_full_tokens": 568080
+  },
+  "provider_rights_status": "BLOCKED_PENDING_EXPLICIT_ANTHROPIC_WRITTEN_AUTHORIZATION",
+  "raw_artifacts_in_git": false,
+  "training_ready": false,
+  "admitted_tokens": 0
+}

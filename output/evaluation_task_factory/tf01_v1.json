@@ -1,0 +1,83 @@
+{
+  "checks": {
+    "early_tails_0": true,
+    "early_tails_1": true,
+    "early_tails_1/2": true,
+    "early_tails_1/4": true,
+    "early_tails_3/4": true,
+    "law_normalized_0": true,
+    "law_normalized_1": true,
+    "law_normalized_1/2": true,
+    "law_normalized_1/4": true,
+    "law_normalized_3/4": true,
+    "public_dev_only": true,
+    "unique_revision_ids": true,
+    "unique_root_ids": true,
+    "variant_gold_preserved": true
+  },
+  "evidence": "exact finite synthetic fixtures and Bernoulli law",
+  "model_attempts": 0,
+  "root_manifest_sha256": "a276bdef05a7265922b3e149b3e9437c59b8e3730a45a2cea56cd496d663cb92",
+  "roots": 128,
+  "schema": "TF-01/v1",
+  "screen_laws": {
+    "0": {
+      "expected_attempts": "8",
+      "mass": {
+        "16:retain_pilot": "0",
+        "16:tail_review": "0",
+        "4:easy_drop": "0",
+        "8:audit_zero": "1"
+      }
+    },
+    "1": {
+      "expected_attempts": "4",
+      "mass": {
+        "16:retain_pilot": "0",
+        "16:tail_review": "0",
+        "4:easy_drop": "1",
+        "8:audit_zero": "0"
+      }
+    },
+    "1/2": {
+      "expected_attempts": "487/32",
+      "mass": {
+        "16:retain_pilot": "30091/32768",
+        "16:tail_review": "501/32768",
+        "4:easy_drop": "1/16",
+        "8:audit_zero": "1/256"
+      }
+    },
+    "1/4": {
+      "expected_attempts": "124127/8192",
+      "mass": {
+        "16:retain_pilot": "1244917755/2147483648",
+        "16:tail_review": "679186437/2147483648",
+        "4:easy_drop": "1/256",
+        "8:audit_zero": "6561/65536"
+      }
+    },
+    "3/4": {
+      "expected_attempts": "99967/8192",
+      "mass": {
+        "16:retain_pilot": "1039093515/2147483648",
+        "16:tail_review": "428880117/2147483648",
+        "4:easy_drop": "81/256",
+        "8:audit_zero": "1/65536"
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/verify_evaluation_task_factory.py": "d65be35ad8ca3e5985b044edbf6b0e8b45f1946529fab91e50f79e29ec75fdac",
+    "src/spiral_ln/evaluation_task_factory.py": "cd57b2a95afc32c544ff13cec49348be03f1607dc0dba9f2bf12b358ac61c14a",
+    "tests/test_evaluation_task_factory.py": "030344d8d5186323d0900305c070cd64c09860c5d3f32dee7c345bab1eacc7a3"
+  },
+  "unique_base_payloads": 100,
+  "unique_payloads_by_family": {
+    "binary_nullspace": 8,
+    "boolean_repair": 28,
+    "pointer": 32,
+    "storyworld": 32
+  },
+  "variants": 128
+}

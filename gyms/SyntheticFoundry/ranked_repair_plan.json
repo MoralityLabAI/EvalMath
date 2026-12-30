@@ -1,0 +1,102 @@
+{
+  "pinned_evalmath_ref": "3c9afc089d4e3ef57b876d19952a270fe44944dc",
+  "repairs": [
+    {
+      "evidence": "172/251 (68.5%) exact divisor-embedding pairs straddle SHA-256 parameter_split(d) for d<=2000.",
+      "id": "ESF01-R01",
+      "rank": 1,
+      "status": "EMPIRICALLY_CONFIRMED_DEFECT",
+      "target": "src/spiral_ln/evaluation_collatz_basin.py",
+      "title": "COL-EVAL-01 split closure under divisor embeddings & divisor-signature baseline"
+    },
+    {
+      "evidence": "Fixed tuple vs dict comparison; all 67 ESF-01 pytest tests pass.",
+      "id": "ESF01-R02",
+      "rank": 2,
+      "status": "VERIFIED_FIXED",
+      "target": "src/spiral_ln/evaluation_synthetic_foundry.py",
+      "title": "Repair capacity family collision_counts_direct vs collision_counts_lattice integration mismatch"
+    },
+    {
+      "evidence": "Independent dual-verified triad_confound generator implemented; paper/module interval output still open.",
+      "id": "ESF01-R03",
+      "rank": 3,
+      "status": "V2_GENERATOR_IMPLEMENTED",
+      "target": "paper/gold_calibration_second_grader.md",
+      "title": "3-rater shared-difficulty non-identifiability (E1) & 4-rater Walsh-4/tetrad gate"
+    },
+    {
+      "evidence": "Independent dual-verified cpf_moment generator implemented with extremal 2-atom law check; CPF-04/06 arm open.",
+      "id": "ESF01-R04",
+      "rank": 4,
+      "status": "V2_GENERATOR_IMPLEMENTED",
+      "target": "paper/correlated_proof_fidelity.md",
+      "title": "Triple-critic exchangeable arm (m1,m2,m3) & persistent-blindspot plateau lemma"
+    },
+    {
+      "evidence": "F1-F3 fixtures locked in tests confirming Predicate A; v2 schema should split into two named flags.",
+      "id": "ESF01-R05",
+      "rank": 5,
+      "status": "LOCKED_IN_TESTS",
+      "target": "src/spiral_ln/evaluation_synthetic_foundry.py",
+      "title": "Disambiguate judge ceiling_reached predicate A (d>=c) vs B (d>=b) & a in {0,1} boundary"
+    },
+    {
+      "evidence": "Majority-of-3 has terminal 2-block regret 0 vs online 2-state automaton regret 1/8.",
+      "id": "ESF01-R06",
+      "rank": 6,
+      "status": "OPEN_HIGH_PRIORITY",
+      "target": "DG2-002-PLE / evaluation_synthetic_foundry.py",
+      "title": "Separate terminal set-partition width from online recurrent automaton state width"
+    },
+    {
+      "evidence": "3 held-out families yield minimum one-sided sign-test p=1/8 > 0.05.",
+      "id": "ESF01-R07",
+      "rank": 7,
+      "status": "OPEN_HIGH_PRIORITY",
+      "target": "paper/cpf03_semantic_mutations.md",
+      "title": "Expand held-out split to >=12 sealed mechanism families & add independent finite-model semantic gold"
+    },
+    {
+      "evidence": "CPU check confirmed direct_partition divides by q^|V|; split canonicalization remains open.",
+      "id": "ESF01-R08",
+      "rank": 8,
+      "status": "NORMALIZATION_VERIFIED",
+      "target": "paper/game_space_partition_bridge_2026_11.md",
+      "title": "Canonicalize UGCS splits by gauge orbit c ~ c+dp & state Z blind-spot/degree theorems"
+    },
+    {
+      "evidence": "Independent dual-verified faw_parity generator implemented confirming myopic suboptimality.",
+      "id": "ESF01-R09",
+      "rank": 9,
+      "status": "V2_GENERATOR_IMPLEMENTED",
+      "target": "paper/agency_persistence.md / agency_unknown_reliability.md",
+      "title": "FAW-02 even/odd parity plateau non-concavity & FAW-03 persistent-polarity gauge contrast"
+    },
+    {
+      "evidence": "Independent dual-verified f2_cover_gap generator implemented; BPD-01 XOR reversal control open.",
+      "id": "ESF01-R10",
+      "rank": 10,
+      "status": "V2_GENERATOR_IMPLEMENTED",
+      "target": "paper/active_quotient_fractional_information.md / bpd_interventional_separation.md",
+      "title": "QI-03/04 integral vs fractional regime labels & BPD-01 monotonicity hypothesis"
+    },
+    {
+      "evidence": "Top-q bound fails for b>=2 or beta>0; noisy-label memorizer exceeds 1-eta without independence.",
+      "id": "ESF01-R11",
+      "rank": 11,
+      "status": "OPEN_MEDIUM_PRIORITY",
+      "target": "paper/frc_harmonic_lean_targets.md / rl_training_signal_limits.md",
+      "title": "State FRC access-model tuple (b, beta) & noise-ceiling controller-noise independence"
+    },
+    {
+      "evidence": "All 4 v2 generators use dual independent solvers; two truncated Fable responses preserved honestly.",
+      "id": "ESF01-R12",
+      "rank": 12,
+      "status": "PARTIALLY_ADDRESSED",
+      "target": "scripts/check_receipts.py / runs/esf01/",
+      "title": "Require algorithmically independent dual oracles & recover truncated filtration / mechanisms-r2 panels"
+    }
+  ],
+  "schema": "evalmath.esf01.ranked_repair_plan.v1"
+}

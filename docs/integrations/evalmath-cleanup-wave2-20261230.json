@@ -1,0 +1,212 @@
+{
+  "base": "a8d945186b4ab4c163d619596843998425928197",
+  "original_heads": {
+    "112": "4e73a10ea3ce71aa9d14df577fc50bb2588614d9",
+    "113": "a5f90c7c1588244241977ffdbe05fe40812110c8",
+    "114": "c091082c59f2cbcfcd4a21a4d9643e5e30a686ca",
+    "127": "3e7ddfbcc08d32434c5ba4a3efbd646ba689a231",
+    "129": "a230b3e7a7e66892ddb5d93972b0883f858d4939",
+    "130": "ac0bcde393b57cf8dd61abe4a9a1576ae7ee03ae",
+    "137": "8305f5128dd623db6cc0e5e89da03f5be390683a",
+    "138": "25e43f6d86bc97fd0dbe8ee4ec6ebbde31226007",
+    "139": "9a688b1bc16877b703c7f565df7493db070115dc",
+    "140": "557490354cfbc3e5c5e1f10f8581351d303020fc",
+    "141": "12633b9e04e5c87fb01ce83e34b8c3a9c2e5bb6e",
+    "142": "19a1a83c471a199f42cba4e2d1dc398ff4778e51",
+    "143": "2c5200123318c7cda58c5cf4dff232d41547f363",
+    "48": "6aea4353ed2d7680119713bf8600a65d927c1f90",
+    "72": "804a051f130073a12a359c6e95438f54ef501a35",
+    "80": "578e40648b92bde80191c31a7cb50d02f63f0ba1",
+    "81": "cad2a708aa5c66b1850746b1bc909b4a00e8afed",
+    "84": "4f22e11bda10ad1e94e6528ab939fbfbbae72508"
+  },
+  "receipt_migrations": {
+    "adg05": {
+      "current_path": "output/evaluation_adg/adg_05_compact_integrated_preflight_v2.json",
+      "current_sha256": "3f97ce11fe90bb0a8959f85d5a1a7156445399ef571bb1fa722766735af8a20c",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/evaluation_adg/adg_05_compact.json",
+      "historic_sha256": "a7c6b1d50d85059ff0ef7e4406fb215634efb19c542a90e85dba90b0acdcfaab"
+    },
+    "adg06": {
+      "current_path": "output/evaluation_adg/adg_06_compact_integrated_preflight_v2.json",
+      "current_sha256": "711cecd7814efd60f6292c654856377d724e233bbe7213ae67598825e146003f",
+      "differences": [
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/evaluation_adg/adg_06_compact.json",
+      "historic_sha256": "c898d1773b6b611bd7debc3d89e1ec07d36afa9b884d753c685b53da37db76b1"
+    },
+    "gar01": {
+      "current_path": "output/evaluation_gar01/gar01_dev_v1_integrated_preflight_v2.json",
+      "current_sha256": "a4d870315c247bfabdf9f60b4aafe788818c0a02ce67fb163f07c9d6fcde2e5d",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/evaluation_gar01/gar01_dev_v1.json",
+      "historic_sha256": "178cf697c85d35ee8f72a2835986c8d490b7a596adef8b4113c1646c3e81086b"
+    },
+    "harness_acquire": {
+      "current_path": "output/harnessgym/hg_harness_03_integrated_preflight_v2.json",
+      "current_sha256": "cb05be65c9e0402c6813177c0c95974c51258aafa2cc6047fc60374dd9a3a4db",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_03.json",
+      "historic_sha256": "434caa03df90fbf3220070c324626a5f6b4b0a0e4b1dd43d46aafe9a4a77fbc3"
+    },
+    "harness_budget": {
+      "current_path": "output/harnessgym/hg_harness_04_integrated_preflight_v2.json",
+      "current_sha256": "326d030b36b6a454fa11ba3e50707f93ee73ac152de8148d4b8a06ee62545d10",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_04.json",
+      "historic_sha256": "12facd79e9b7c7d70078f0adbde399abf5484c43e054c7bcc02fc25d36a93e9e"
+    },
+    "harness_ledger": {
+      "current_path": "output/harnessgym/hg_harness_07_integrated_preflight_v2.json",
+      "current_sha256": "3a40f7a0ab6ae4a3b5d7ff4b8730d99fd99b0742e33e09db192da3abbe1c6aeb",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_07.json",
+      "historic_sha256": "918fae484d86d3bd083b7180c446533c9a12fcfe9bb4a279e9867cb20908fb20"
+    },
+    "harness_native": {
+      "current_path": "output/harnessgym/hg_harness_02_integrated_preflight_v2.json",
+      "current_sha256": "a1335c2752ceee1006e2fac5cd1e92ba3f7fba5b70ad5e28ed1c6119a0251d58",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_02.json",
+      "historic_sha256": "189e57d70736b4c81d57a840cefab1ff65cebc89d66e49a47b5d47ca994776f9"
+    },
+    "harness_risk": {
+      "current_path": "output/harnessgym/hg_harness_05_integrated_preflight_v2.json",
+      "current_sha256": "23d0d2c512c6c080acf0e083fa4f82aa814358112bd44e6fb6ab1b97357ef022",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_05.json",
+      "historic_sha256": "2b635d13e8953cce6195ed825b0825ff90732737224551efc4e0b34bbc81b2f7"
+    },
+    "harness_robust": {
+      "current_path": "output/harnessgym/hg_harness_06_integrated_preflight_v2.json",
+      "current_sha256": "2e47e9fd7350fa5ff81ce995c3555a4236409012f10c9b8ccd9fcf3f7b4d548b",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_06.json",
+      "historic_sha256": "6990a8af3434dfe828ac68ad24a7a9d38f2192bc36a90e1b5e7ed47e1427d9f1"
+    },
+    "harnessgym": {
+      "current_path": "output/harnessgym/hg_harness_01_integrated_preflight_v2.json",
+      "current_sha256": "02a03c5ea967d1cd79b9556a1113756c662600e4caba4f4f0765134ecdb2bead",
+      "differences": [
+        "/preflight/compute_allocation_evidence_ref (present on one side only)",
+        "/preflight/compute_allocation_reason (present on one side only)",
+        "/preflight/compute_allocation_verdict (present on one side only)",
+        "/preflight/confirmation_authorized (present on one side only)",
+        "/preflight/evaluation_phase (present on one side only)",
+        "/preflight/limits ('Normal-based power is planning only. A zero-effect zero-variance pilot cannot su' vs 'Pre-run development planning only (use confirm.py for preregistered, zero-refit ')",
+        "/preflight/next_action (present on one side only)",
+        "/preflight/pilot_observation (present on one side only)",
+        "/preflight/statistical_gate (present on one side only)",
+        "/preflight/verdict (present on one side only)",
+        "/source_sha256/skills/evalmath-mechinterp-power/scripts/preflight.py ('c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494' vs '5cf20e37bafba5e17f8c33d92108d903a29660b968f73f857ecdf1ccb9e08e14')"
+      ],
+      "historic_path": "output/harnessgym/hg_harness_01.json",
+      "historic_sha256": "21ea4b800608c8eff4a1e2d7dd95919b75a51e1619a4f399cff48b063548a4db"
+    }
+  },
+  "schema": "evalmath-cleanup-wave2-v1",
+  "scope": "Current preflight executable used; all legacy gate decisions, reasons, and evidence preserved; historic receipts unchanged. CFH01 finite arithmetic replay; CFH02-16 syntax check only (no external artifacts or empirical qualification); no sealed data, paid API or GPU.",
+  "security_permissions": [
+    ".github/workflows/vad13.yml",
+    ".github/workflows/vad13c.yml",
+    ".github/workflows/verify.yml"
+  ]
+}

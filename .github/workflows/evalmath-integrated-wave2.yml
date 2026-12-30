@@ -1,0 +1,32 @@
+name: Wave 2 exact public development integration
+
+on:
+  pull_request:
+    paths:
+      - 'gyms/CFH*/**'
+      - 'docs/integrations/evalmath-cleanup-wave2-20261230.json'
+      - 'tests/test_wave2_receipt_integration.py'
+      - '.github/workflows/evalmath-integrated-wave2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cfh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay CFH01 exact public development arithmetic
+        run: |
+          cd gyms/CFH01
+          python cfh01.py > "$RUNNER_TEMP/cfh01-audit.json"
+          python check_incidence.py
+      - name: Compile later CFH stages without external datasets or model calls
+        run: python -m compileall -q gyms/CFH*
