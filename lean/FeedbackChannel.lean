@@ -37,3 +37,9 @@ import FeedbackChannel.ProofDependencyRisk
 import FeedbackChannel.CollatzQuotient
 import FeedbackChannel.CertificateLift
 import FeedbackChannel.NFAS
+import FeedbackChannel.InstrumentTransfer
+import FeedbackChannel.CertifiedPrecision
+
+import FeedbackChannel.TheoremFidelity
+import FeedbackChannel.CertificateContext
+import FeedbackChannel.CertificateRisk

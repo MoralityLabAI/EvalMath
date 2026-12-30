@@ -1,0 +1,65 @@
+{
+  "base": "6f779b0839ae286bae93f588fd51826bd7e4778c",
+  "candidate_only": true,
+  "local_qualification": {
+    "Lean": "proof terms repaired from exact previous hosted diagnostics; local Lean unavailable, fresh hosted kernel and axiom checks mandatory",
+    "focused_tests": {
+      "failed": 1,
+      "failure": "MIT-13 Windows-only path on native Linux. Native pinned Lean support and required installation in hosted Python job added; original positive proof and wrong-proof rejection assertions unchanged; fresh hosted kernel required.",
+      "passed": 123,
+      "skipped": 3
+    },
+    "node_exact_source_pinned": {
+      "comparison": "byte-identical",
+      "passed": [
+        "srg02",
+        "srg03",
+        "srg04",
+        "srg05"
+      ],
+      "source": "MoralityLabAI/GPTStoryworld@ee1c6918db77d1e0924877f59eca819bae3f1c8c"
+    },
+    "node_public_smoke": {
+      "passed": [
+        "srg06",
+        "srg08",
+        "srg09"
+      ],
+      "remaining": "fresh hosted workflow required; no model endpoints",
+      "srg10": "bounded local timeout; fresh hosted replay required"
+    },
+    "registered_receipt_regeneration": {
+      "names": [
+        "srg01",
+        "mit09",
+        "mit07",
+        "mit01",
+        "mit01b_dev",
+        "ccf04",
+        "ccf01c",
+        "ccf01b",
+        "ccf01"
+      ],
+      "passed": 9
+    },
+    "theorem_fidelity": {
+      "integrated_receipt": "output/theorem_fidelity_integrated_v2.json",
+      "only_receipt_difference": "updated Lean proof-term Git blob pin; all witnesses and other source pins match",
+      "original_receipt": "output/theorem_fidelity.json",
+      "original_receipt_sha256": "c047fc505f5bd7eb49301be76918dc99103886f9ce4f91ce665c5a9d946a28c6",
+      "tests_passed": 2
+    }
+  },
+  "original_heads": {
+    "13": "7098990ef3de6109cd111b325b3e63d3ae2fe75e",
+    "71": "210ac82263e20f638e5e6e277350fb0f74cb850b",
+    "74": "4224e6b002b94b8d58467589c61a7f8edf2d89a3",
+    "79": "e9837a6e70b58da97016be26e5a8d5f3f6ffbe7a"
+  },
+  "schema": 1,
+  "scope": "CPU only public deterministic historical receipt qualification; not new neural validation, no paid runs or protected/sealed data.",
+  "security": {
+    "new_srg_workflow": "contents: read, persist-credentials: false",
+    "theorem_fidelity_workflow": "contents: read"
+  }
+}

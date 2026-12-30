@@ -1,0 +1,77 @@
+name: Wave 4 public storyworld source-pinned replays
+on:
+  pull_request:
+    paths:
+      - 'integrations/sweepweave-ts/**'
+      - 'scripts/verify_storyworld*'
+      - 'output/evaluation_storyworld_reasoning/**'
+      - '.github/workflows/wave4-public-srg.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-pinned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch only named immutable public source files
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/srg-source"
+          mkdir -p "$root"
+          git -C "$root" init -q
+          git -C "$root" fetch --depth=1 https://github.com/MoralityLabAI/GPTStoryworld.git ee1c6918db77d1e0924877f59eca819bae3f1c8c
+          test "$(git -C "$root" rev-parse FETCH_HEAD)" = ee1c6918db77d1e0924877f59eca819bae3f1c8c
+          git -C "$root" checkout FETCH_HEAD -- \
+            storyworlds/tsun01b_last_train_home/tsun01b.sweepweave.json \
+            storyworlds/tsun01b_last_train_home/tsun01b_env.py \
+            storyworlds/balance_of_reason/source_cards.json \
+            storyworlds/balance_of_reason/engine.mjs \
+            storyworlds/tsun01b_last_train_home/tsun01b.swmd.min.md \
+            storyworlds/bonsai27_reservoir_dogs/reservoir_dogs_bonsai27.swmd.min.md \
+            codex-skills/storyworld-building/scripts/json_to_swmd.py \
+            codex-skills/storyworld-building/scripts/swmd_patch_json.py \
+            storyworlds/bonsai27_reservoir_dogs/reservoir_dogs_bonsai27.json \
+            storyworld_reader.html
+      - name: Replay source-pinned exact historical receipts
+        run: |
+          for n in 02 03 04 05; do
+            case "$n" in
+              02|03) f="scripts/verify_storyworld_srg$n.mjs" ;;
+              *) f="integrations/sweepweave-ts/srg$n/verify.mjs" ;;
+            esac
+            node "$f" "$RUNNER_TEMP/srg-source" "$RUNNER_TEMP/srg$n.json"
+            cmp "$RUNNER_TEMP/srg$n.json" "output/evaluation_storyworld_reasoning/srg$n.json"
+          done
+  public-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        study: ['06', '08', '09', '10', '16', '17', '21', '22', '25']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Replay public smoke and exact synthetic receipts (no model calls)
+        env:
+          STUDY: ${{ matrix.study }}
+        shell: bash
+        run: |
+          f="integrations/sweepweave-ts/srg$STUDY/verify.mjs"
+          if [[ "$STUDY" == 06 ]]; then
+            node "$f" "$RUNNER_TEMP/srg06.json"
+            cmp "$RUNNER_TEMP/srg06.json" output/evaluation_storyworld_reasoning/srg06.json
+          else
+            node "$f"
+          fi

@@ -345,3 +345,31 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.NFAS.three_conflict_ceiling
 #print axioms FeedbackChannel.NFAS.three_binary_ceiling
 #print axioms FeedbackChannel.NFAS.two_action_threshold
+
+-- MIT-01 supporting lemma (local kernel rebuild 2026-11-25)
+#print axioms InstrumentTransfer.paid_gain_iff
+
+-- MIT-09/10 supporting lemmas
+#print axioms CertifiedPrecision.lrr_entry_close
+#print axioms CertifiedPrecision.tv_box_bound
+#print axioms CertifiedPrecision.ratio_box_mono
+#print axioms CertifiedPrecision.robust_dominance
+#print axioms CertifiedPrecision.approx_argmax_regret
+#print axioms CertifiedPrecision.path_bound_step
+
+-- TFAF independent semantic witnesses (research/theorem_fidelity/)
+#print axioms FeedbackChannel.TheoremFidelity.tf01_exists_bad_not_all_bad
+#print axioms FeedbackChannel.TheoremFidelity.tf02_universal_not_function
+#print axioms FeedbackChannel.TheoremFidelity.tf03_cycle_optimum_three
+#print axioms FeedbackChannel.TheoremFidelity.tf04_unsat_three_cnf
+#print axioms FeedbackChannel.TheoremFidelity.tf05_exponential_alphabet_unbounded
+#print axioms FeedbackChannel.TheoremFidelity.tf06_exponential_construction_example
+
+-- CCF: certificate interface and finite risk core
+#print axioms CertificateContext.exact_iff_separates
+#print axioms CertificateContext.policy_le_upper
+#print axioms CertificateContext.policy_attains_upper
+#print axioms CertificateContext.cell_mixture_upper
+#print axioms CertificateContext.finite_mixture_upper
+#print axioms CertificateContext.union_indicator_le_sum
+#print axioms CertificateContext.missingness_bounds

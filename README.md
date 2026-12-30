@@ -153,6 +153,9 @@ statement is separately audited in [draft PR #13](https://github.com/MoralityLab
 
 **New (PDI-07/08):** [Formal risk targets and proof-transfer pilot](paper/proof_dependency_transfer_pilot.md) adds seven Lean risk targets (pending CI) and an exact scorer for 160 paired family-arm receipts. The synthetic fixture verifies the plumbing only; an independently sealed pilot and model runs remain pending. Reproduce with `python scripts/check_receipts.py --only pdi_transfer`.
 
+**Theorem fidelity research:** [`research/theorem_fidelity/`](research/theorem_fidelity/README.md) contains exact Unique Games statement-mutation fixtures, independent Lean witnesses, an upstream source pin and a hashed receipt. Its status is a semantic benchmark seed, not an independent proof audit.
+
+
 ## Layout
 
 | Path | Contents |

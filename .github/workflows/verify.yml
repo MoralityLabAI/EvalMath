@@ -32,6 +32,12 @@ jobs:
           node-version: "22"
       - name: Install
         run: python -m pip install -e ".[test]"
+      - name: Install pinned core Lean for MIT-13 reference proof tests
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1
+          "$HOME/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean" --version
       - name: Tests
         run: python -m pytest -q
       - name: Fetch pinned DCF-16 receipt inputs

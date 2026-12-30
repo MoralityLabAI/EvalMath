@@ -1,0 +1,52 @@
+{
+  "evidence": {
+    "TF-01": "exact finite witness",
+    "TF-02": "exact finite witness in relaxed relation model",
+    "TF-03": "exact finite bipartite F2-translation witness",
+    "TF-04": "exhaustive one-variable three-slot 3CNF",
+    "TF-05": "symbolic unboundedness (Lean build required)",
+    "TF-06": "constructive binomial bound plus tested finite certificate"
+  },
+  "schema": 1,
+  "scope": "finite semantic cases and source-contract audit; no UGC hardness proof",
+  "source_blobs": {
+    "lean/FeedbackChannel/TheoremFidelity.lean": "3e05bf1f2512ae0a100e8bec6fba3848df57203c",
+    "research/theorem_fidelity/theorem_fidelity.py": "00d78c193d8e7dead08e75c735a0fb5dd4fe3349",
+    "research/theorem_fidelity/upstream_contract.py": "8962659a604f821f0703ee5bd450c54cd9b3b9e9",
+    "research/theorem_fidelity/upstream_pin.json": "6b76b0976d11fe794acc905c61e061dbfa23e025"
+  },
+  "upstream_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "witnesses": {
+    "TF-01": {
+      "actual_optimum": "1",
+      "valid_game": true,
+      "weak_existential_score": "0"
+    },
+    "TF-02": {
+      "universal_relation_optimum": "1",
+      "universal_relation_permutation": false
+    },
+    "TF-03": {
+      "all_translations": true,
+      "optimum": "3/4",
+      "simple_bipartite": true
+    },
+    "TF-04": {
+      "trivial_language_accepts": true,
+      "unsat_3cnf": true
+    },
+    "TF-05": {
+      "alphabet_n2": 4,
+      "alphabet_n3": 8,
+      "fixed_alphabet_false": true
+    },
+    "TF-06": {
+      "choose": 147440,
+      "coefficient": 2,
+      "degree": 2,
+      "k": 3,
+      "n": 97,
+      "scale": 48
+    }
+  }
+}
