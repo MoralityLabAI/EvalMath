@@ -1,0 +1,47 @@
+{
+  "all_checks_pass": true,
+  "campaign_id": "ACCOUNT-INKY-01",
+  "checks": {
+    "balanced_wrong_journal_rejected": true,
+    "counterfactual_flips_exact_close": true,
+    "eight_families_ten_inconsistency_codes": true,
+    "exact_rounding_and_fx": true,
+    "mam01_admits_oracle": true,
+    "oracle_dominates_rules_only": true,
+    "oracle_hits_100pct_full_close": true,
+    "oracle_zero_false_reconciliation": true,
+    "rewrite_preserves_exact_close": true,
+    "strict_split_disjointness": true
+  },
+  "evidence_level": "exact finite domain / deterministic engineering replay",
+  "generated_at_utc": "2026-12-28T11:07:32Z",
+  "metrics_dev_32": {
+    "mam01_recommended": "oracle",
+    "oracle_full_close": 1.0,
+    "oracle_vs_rules_paired": {
+      "baseline_only": 0,
+      "baseline_rate": 0.3125,
+      "candidate_only": 22,
+      "candidate_rate": 1.0,
+      "delta": 0.6875,
+      "discordant": 22,
+      "metric": "full_correct_close",
+      "n_paired_roots": 32,
+      "p_exact": 4.76837158203125e-07,
+      "p_exact_rational": "1/2097152",
+      "ties": 10
+    },
+    "rules_only_false_reconciliation": 0.0,
+    "rules_only_full_close": 0.3125
+  },
+  "note": "Exact synthetic ledger verification; model evaluation receipts are stored separately.",
+  "schema": "evalmath.account_inky_01.gym_verifier.v1",
+  "source_sha256": {
+    "scripts/verify_accounting_gym.py": "8f63d46459e3395c10c5f8217d8da07d26b200eaff9b4359d9db54ecf9304c33",
+    "src/spiral_ln/accounting_gym/__init__.py": "2642da052f4a9c55f00cb92f238bd1297020326727f28c7c78af9ffb25c2053f",
+    "src/spiral_ln/accounting_gym/distillfall_export.py": "19cbe1752666b3aded0e537a5702d06f6f840ba1f69db0581a95926b7bfd66bf",
+    "src/spiral_ln/accounting_gym/generator.py": "65b10d2ce8034112deadf9ef9da7e7ab2fd6303185cf782254219ef3e5b44b1b",
+    "src/spiral_ln/accounting_gym/ledger.py": "69efacb885312ae2c0670511efc93c23c159de69b37416bb9115c6dcd6bf7e01",
+    "src/spiral_ln/accounting_gym/verifier.py": "eb269b71768483423afb648540659512028fb2fc19aa9c6f9d3b7d6817070a7a"
+  }
+}

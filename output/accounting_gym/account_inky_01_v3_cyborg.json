@@ -1,0 +1,1288 @@
+{
+  "billing": {
+    "free_sku_cost_delta_usd": 0.0,
+    "postflight": {
+      "captured_utc": "2026-12-28T15:50:57Z",
+      "free_events": 117,
+      "free_usd": 0.0,
+      "other_account_events": 40,
+      "other_account_usd": 0.278323,
+      "window": [
+        "2026-12-27",
+        "2026-12-29"
+      ]
+    },
+    "preflight": {
+      "captured_utc": "2026-12-28T14:21:59Z",
+      "free_events": 117,
+      "free_usd": 0.0,
+      "other_account_events": 40,
+      "other_account_usd": 0.278323,
+      "window": [
+        "2026-12-27",
+        "2026-12-29"
+      ]
+    },
+    "throttle_backoff_s": 0.0,
+    "throttle_events": 0
+  },
+  "campaign_id": "ACCOUNT-INKY-01",
+  "captured_utc": "2026-12-28T15:50:57Z",
+  "cyborg_dev_confirm_v2_128": {
+    "adapted_inky_v3": {
+      "abstain_full_accuracy": 1.0,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.062,
+      "balanced_entry_rate_post": 1.0,
+      "balanced_wrong_journal_count": 0,
+      "balanced_wrong_journal_rate": 0.0,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 1.0,
+      "evidence_exact_rate": 1.0,
+      "evidence_f1_mean": 1.0,
+      "evidence_precision_mean": 1.0,
+      "evidence_recall_mean": 1.0,
+      "exact_journal_accuracy": 1.0,
+      "exact_journal_count": 128,
+      "false_abstention_count": 0,
+      "false_abstention_rate": 0.0,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 128,
+      "full_close_cp95_lower": 0.9716,
+      "full_close_cp95_upper": 1.0,
+      "full_correct_close_rate": 1.0,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 1.0,
+        "joint_all3_accuracy": 1.0,
+        "joint_all3_count": 24,
+        "n_triples": 24,
+        "orig_full_close": 1.0,
+        "rewrite_full_close": 1.0
+      },
+      "label": "cyb_cf2_adapted_inky_v3",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 42729,
+      "prompt_tokens": 323238,
+      "repaired_count": 8,
+      "replayed_statement_exact_rate_post": 1.0,
+      "reversals_exact_rate_post": 1.0,
+      "seconds_per_verified_close": 5.3071,
+      "statement_exact_rate_post": 1.0,
+      "tokens_per_root": 2859.1,
+      "total_tokens": 365967,
+      "total_wall_s": 679.305,
+      "verified_yield_per_1k_tokens": 0.3498,
+      "wall_parallel_s": 170.98
+    },
+    "mam01_frontier_all_regimes": {
+      "admissible_arms": [
+        "adapted_inky_v3_cyborg",
+        "oracle_ctrl",
+        "stock_inky_symbolic",
+        "stock_intellect4_cyborg",
+        "stock_intellect4_symbolic"
+      ],
+      "arms": [
+        {
+          "arm": "adapted_inky_v1_symbolic",
+          "assurance": 1.0,
+          "cost_tokens_per_root": 2668.1,
+          "evidence_f1": 1.0,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": false,
+          "pareto_nondominated": false,
+          "utility": 0.7734
+        },
+        {
+          "arm": "adapted_inky_v2_symbolic",
+          "assurance": 0.9583,
+          "cost_tokens_per_root": 3411.9,
+          "evidence_f1": 0.9583,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": false,
+          "pareto_nondominated": false,
+          "utility": 0.6641
+        },
+        {
+          "arm": "adapted_inky_v3_cyborg",
+          "assurance": 1.0,
+          "cost_tokens_per_root": 2859.1,
+          "evidence_f1": 1.0,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": true,
+          "pareto_nondominated": false,
+          "utility": 1.0
+        },
+        {
+          "arm": "oracle_ctrl",
+          "assurance": 1.0,
+          "cost_tokens_per_root": 0.0,
+          "evidence_f1": 1.0,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": true,
+          "pareto_nondominated": true,
+          "utility": 1.0
+        },
+        {
+          "arm": "rules_only_ctrl",
+          "assurance": 0.8828,
+          "cost_tokens_per_root": 0.0,
+          "evidence_f1": 0.8828,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": false,
+          "pareto_nondominated": false,
+          "utility": 0.3672
+        },
+        {
+          "arm": "stock_inky_cyborg",
+          "assurance": 0.931,
+          "cost_tokens_per_root": 4151.0,
+          "evidence_f1": 0.931,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": false,
+          "pareto_nondominated": false,
+          "utility": 0.7578
+        },
+        {
+          "arm": "stock_inky_symbolic",
+          "assurance": 0.9349,
+          "cost_tokens_per_root": 3686.0,
+          "evidence_f1": 0.9349,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": true,
+          "pareto_nondominated": false,
+          "utility": 0.8281
+        },
+        {
+          "arm": "stock_intellect4_cyborg",
+          "assurance": 0.944,
+          "cost_tokens_per_root": 3910.7,
+          "evidence_f1": 0.944,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": true,
+          "pareto_nondominated": false,
+          "utility": 0.875
+        },
+        {
+          "arm": "stock_intellect4_symbolic",
+          "assurance": 0.9583,
+          "cost_tokens_per_root": 3647.4,
+          "evidence_f1": 0.9583,
+          "false_reconciliation_rate": 0.0,
+          "floors_pass": true,
+          "pareto_nondominated": false,
+          "utility": 0.8906
+        }
+      ],
+      "floors": {
+        "max_false_reconciliation": 0.05,
+        "min_evidence_f1": 0.85,
+        "min_full_close": 0.8
+      },
+      "recommended_release": "oracle_ctrl"
+    },
+    "paired_fsi01_holm": {
+      "v3_cyborg_vs_int4_cyborg": {
+        "baseline_only": 0,
+        "baseline_rate": 0.875,
+        "candidate_only": 16,
+        "candidate_rate": 1.0,
+        "delta": 0.125,
+        "discordant": 16,
+        "metric": "full_correct_close",
+        "n_paired_roots": 128,
+        "p_exact": 3.0517578125e-05,
+        "p_exact_rational": "1/32768",
+        "p_holm": 3.0517578125e-05,
+        "p_holm_rational": "1/32768",
+        "ties": 112
+      },
+      "v3_cyborg_vs_stock_inky_cyborg": {
+        "baseline_only": 0,
+        "baseline_rate": 0.7578,
+        "candidate_only": 31,
+        "candidate_rate": 1.0,
+        "delta": 0.2422,
+        "discordant": 31,
+        "metric": "full_correct_close",
+        "n_paired_roots": 128,
+        "p_exact": 9.313225746154785e-10,
+        "p_exact_rational": "1/1073741824",
+        "p_holm": 2.7939677238464355e-09,
+        "p_holm_rational": "3/1073741824",
+        "ties": 97
+      },
+      "v3_cyborg_vs_v1_sym": {
+        "baseline_only": 0,
+        "baseline_rate": 0.7734,
+        "candidate_only": 29,
+        "candidate_rate": 1.0,
+        "delta": 0.2266,
+        "discordant": 29,
+        "metric": "full_correct_close",
+        "n_paired_roots": 128,
+        "p_exact": 3.725290298461914e-09,
+        "p_exact_rational": "1/268435456",
+        "p_holm": 7.450580596923828e-09,
+        "p_holm_rational": "1/134217728",
+        "ties": 99
+      }
+    },
+    "stock_inky": {
+      "abstain_full_accuracy": 0.8125,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.125,
+      "balanced_entry_rate_post": 0.8929,
+      "balanced_wrong_journal_count": 13,
+      "balanced_wrong_journal_rate": 0.1016,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.625,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 0.5,
+          "exact_journal_rate": 0.0625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.0625,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 0.9479,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.8125,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.75,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.625,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.9375,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 0.8929,
+      "evidence_exact_rate": 0.8984,
+      "evidence_f1_mean": 0.931,
+      "evidence_precision_mean": 0.9284,
+      "evidence_recall_mean": 0.9375,
+      "exact_journal_accuracy": 0.7969,
+      "exact_journal_count": 102,
+      "false_abstention_count": 4,
+      "false_abstention_rate": 0.0357,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 97,
+      "full_close_cp95_lower": 0.6742,
+      "full_close_cp95_upper": 0.8291,
+      "full_correct_close_rate": 0.7578,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 0.9583,
+        "joint_all3_accuracy": 0.625,
+        "joint_all3_count": 15,
+        "n_triples": 24,
+        "orig_full_close": 0.75,
+        "rewrite_full_close": 0.75
+      },
+      "label": "cyb_cf2_stock_inky",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 182782,
+      "prompt_tokens": 348547,
+      "repaired_count": 1,
+      "replayed_statement_exact_rate_post": 0.8661,
+      "reversals_exact_rate_post": 0.8393,
+      "seconds_per_verified_close": 18.5665,
+      "statement_exact_rate_post": 0.8661,
+      "tokens_per_root": 4151.0,
+      "total_tokens": 531329,
+      "total_wall_s": 1800.951,
+      "verified_yield_per_1k_tokens": 0.1826,
+      "wall_parallel_s": 455.2
+    },
+    "stock_intellect4": {
+      "abstain_full_accuracy": 0.6875,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.148,
+      "balanced_entry_rate_post": 0.9375,
+      "balanced_wrong_journal_count": 4,
+      "balanced_wrong_journal_rate": 0.0312,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 0.75,
+          "exact_journal_rate": 0.75,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.75,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 0.9271,
+          "exact_journal_rate": 0.875,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.6875,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 0.875,
+          "exact_journal_rate": 0.5625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.5625,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 0.9375,
+      "evidence_exact_rate": 0.9297,
+      "evidence_f1_mean": 0.944,
+      "evidence_precision_mean": 0.944,
+      "evidence_recall_mean": 0.9492,
+      "exact_journal_accuracy": 0.8984,
+      "exact_journal_count": 115,
+      "false_abstention_count": 1,
+      "false_abstention_rate": 0.0089,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 112,
+      "full_close_cp95_lower": 0.805,
+      "full_close_cp95_upper": 0.9268,
+      "full_correct_close_rate": 0.875,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 0.875,
+        "joint_all3_accuracy": 0.7917,
+        "joint_all3_count": 19,
+        "n_triples": 24,
+        "orig_full_close": 0.875,
+        "rewrite_full_close": 0.875
+      },
+      "label": "cyb_cf2_stock_intellect4",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 256290,
+      "prompt_tokens": 244283,
+      "repaired_count": 12,
+      "replayed_statement_exact_rate_post": 0.9375,
+      "reversals_exact_rate_post": 0.9375,
+      "seconds_per_verified_close": 11.9331,
+      "statement_exact_rate_post": 0.9375,
+      "tokens_per_root": 3910.7,
+      "total_tokens": 500573,
+      "total_wall_s": 1336.508,
+      "verified_yield_per_1k_tokens": 0.2237,
+      "wall_parallel_s": 336.52
+    },
+    "v1_symbolic_ledger_assisted": {
+      "abstain_full_accuracy": 1.0,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.102,
+      "balanced_entry_rate_post": 0.9821,
+      "balanced_wrong_journal_count": 27,
+      "balanced_wrong_journal_rate": 0.2109,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.25,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.25,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.9375,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.0625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.0625,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.9375,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 0.9911,
+      "evidence_exact_rate": 1.0,
+      "evidence_f1_mean": 1.0,
+      "evidence_precision_mean": 1.0,
+      "evidence_recall_mean": 1.0,
+      "exact_journal_accuracy": 0.7734,
+      "exact_journal_count": 99,
+      "false_abstention_count": 0,
+      "false_abstention_rate": 0.0,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 99,
+      "full_close_cp95_lower": 0.6911,
+      "full_close_cp95_upper": 0.8427,
+      "full_correct_close_rate": 0.7734,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 1.0,
+        "joint_all3_accuracy": 0.7917,
+        "joint_all3_count": 19,
+        "n_triples": 24,
+        "orig_full_close": 0.7917,
+        "rewrite_full_close": 0.8333
+      },
+      "label": "confv2_v1_sym",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 38913,
+      "prompt_tokens": 302608,
+      "repaired_count": 11,
+      "replayed_statement_exact_rate_post": 0.7411,
+      "reversals_exact_rate_post": 0.9821,
+      "seconds_per_verified_close": 7.3419,
+      "statement_exact_rate_post": 0.7411,
+      "tokens_per_root": 2668.1,
+      "total_tokens": 341521,
+      "total_wall_s": 726.85,
+      "verified_yield_per_1k_tokens": 0.2899,
+      "wall_parallel_s": 183.62
+    }
+  },
+  "cyborg_dev_eval_128": {
+    "adapted_inky_v3": {
+      "abstain_full_accuracy": 0.9375,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.07,
+      "balanced_entry_rate_post": 1.0,
+      "balanced_wrong_journal_count": 0,
+      "balanced_wrong_journal_rate": 0.0,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.9375,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 1.0,
+      "evidence_exact_rate": 1.0,
+      "evidence_f1_mean": 1.0,
+      "evidence_precision_mean": 1.0,
+      "evidence_recall_mean": 1.0,
+      "exact_journal_accuracy": 0.9922,
+      "exact_journal_count": 127,
+      "false_abstention_count": 0,
+      "false_abstention_rate": 0.0,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 127,
+      "full_close_cp95_lower": 0.9572,
+      "full_close_cp95_upper": 0.9998,
+      "full_correct_close_rate": 0.9922,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 0.9583,
+        "joint_all3_accuracy": 0.9583,
+        "joint_all3_count": 23,
+        "n_triples": 24,
+        "orig_full_close": 1.0,
+        "rewrite_full_close": 1.0
+      },
+      "label": "cyb_ev_adapted_inky_v3",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 42207,
+      "prompt_tokens": 324666,
+      "repaired_count": 9,
+      "replayed_statement_exact_rate_post": 1.0,
+      "reversals_exact_rate_post": 1.0,
+      "seconds_per_verified_close": 5.2538,
+      "statement_exact_rate_post": 1.0,
+      "tokens_per_root": 2866.2,
+      "total_tokens": 366873,
+      "total_wall_s": 667.236,
+      "verified_yield_per_1k_tokens": 0.3462,
+      "wall_parallel_s": 169.02
+    },
+    "stock_inky": {
+      "abstain_full_accuracy": 0.875,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.125,
+      "balanced_entry_rate_post": 0.9018,
+      "balanced_wrong_journal_count": 15,
+      "balanced_wrong_journal_rate": 0.1172,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.625,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 0.625,
+          "exact_journal_rate": 0.0625,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.0625,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 0.9583,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.875,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.6875,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.6875,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 0.9018,
+      "evidence_exact_rate": 0.9375,
+      "evidence_f1_mean": 0.9479,
+      "evidence_precision_mean": 0.9453,
+      "evidence_recall_mean": 0.9531,
+      "exact_journal_accuracy": 0.7891,
+      "exact_journal_count": 101,
+      "false_abstention_count": 5,
+      "false_abstention_rate": 0.0446,
+      "false_reconciliation_count": 0,
+      "false_reconciliation_rate": 0.0,
+      "full_close_count": 100,
+      "full_close_cp95_lower": 0.6996,
+      "full_close_cp95_upper": 0.8495,
+      "full_correct_close_rate": 0.7812,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 0.9167,
+        "joint_all3_accuracy": 0.625,
+        "joint_all3_count": 15,
+        "n_triples": 24,
+        "orig_full_close": 0.75,
+        "rewrite_full_close": 0.75
+      },
+      "label": "cyb_ev_stock_inky",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 175957,
+      "prompt_tokens": 340336,
+      "repaired_count": 2,
+      "replayed_statement_exact_rate_post": 0.8661,
+      "reversals_exact_rate_post": 0.8482,
+      "seconds_per_verified_close": 18.5933,
+      "statement_exact_rate_post": 0.8661,
+      "tokens_per_root": 4033.5,
+      "total_tokens": 516293,
+      "total_wall_s": 1859.329,
+      "verified_yield_per_1k_tokens": 0.1937,
+      "wall_parallel_s": 468.73
+    },
+    "stock_intellect4": {
+      "abstain_full_accuracy": 0.8125,
+      "aggregation_gap_count": 0,
+      "aggregation_gap_rate_post": 0.0,
+      "avg_turns": 1.156,
+      "balanced_entry_rate_post": 0.9643,
+      "balanced_wrong_journal_count": 8,
+      "balanced_wrong_journal_rate": 0.0625,
+      "by_family": {
+        "accrual_and_reversal": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "bank_reconciliation": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.9375,
+          "n": 16
+        },
+        "depreciation_schedule": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "fx_invoice_settlement": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.6875,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.6875,
+          "n": 16
+        },
+        "inconsistency_and_abstention": {
+          "evidence_f1": 0.9583,
+          "exact_journal_rate": 0.9375,
+          "false_reconciliation_count": 1,
+          "full_close_rate": 0.8125,
+          "n": 16
+        },
+        "period_close_multi": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        },
+        "sales_invoice_ar": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 0.6875,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 0.6875,
+          "n": 16
+        },
+        "vendor_bill_ap": {
+          "evidence_f1": 1.0,
+          "exact_journal_rate": 1.0,
+          "false_reconciliation_count": 0,
+          "full_close_rate": 1.0,
+          "n": 16
+        }
+      },
+      "entity_period_exact_rate_post": 0.9643,
+      "evidence_exact_rate": 0.9844,
+      "evidence_f1_mean": 0.9948,
+      "evidence_precision_mean": 0.9922,
+      "evidence_recall_mean": 1.0,
+      "exact_journal_accuracy": 0.9062,
+      "exact_journal_count": 116,
+      "false_abstention_count": 4,
+      "false_abstention_rate": 0.0357,
+      "false_reconciliation_count": 1,
+      "false_reconciliation_rate": 0.0625,
+      "full_close_count": 114,
+      "full_close_cp95_lower": 0.8233,
+      "full_close_cp95_upper": 0.9389,
+      "full_correct_close_rate": 0.8906,
+      "joint_rw_cf": {
+        "counterfactual_full_close": 0.9167,
+        "joint_all3_accuracy": 0.75,
+        "joint_all3_count": 18,
+        "n_triples": 24,
+        "orig_full_close": 0.875,
+        "rewrite_full_close": 0.7917
+      },
+      "label": "cyb_ev_stock_intellect4",
+      "n": 128,
+      "n_abstain": 16,
+      "n_post": 112,
+      "output_tokens": 250917,
+      "prompt_tokens": 245328,
+      "repaired_count": 12,
+      "replayed_statement_exact_rate_post": 0.9554,
+      "reversals_exact_rate_post": 0.9643,
+      "seconds_per_verified_close": 11.6536,
+      "statement_exact_rate_post": 0.9554,
+      "tokens_per_root": 3876.9,
+      "total_tokens": 496245,
+      "total_wall_s": 1328.508,
+      "verified_yield_per_1k_tokens": 0.2297,
+      "wall_parallel_s": 335.38
+    }
+  },
+  "distillfall_export_final_manifest": {
+    "campaign_id": "ACCOUNT-INKY-01",
+    "counts": {
+      "distillfall_v1_by_action": {
+        "abstain": 625,
+        "route": 4375
+      },
+      "distillfall_v1_by_family": {
+        "accrual_and_reversal": 625,
+        "bank_reconciliation": 625,
+        "depreciation_schedule": 625,
+        "fx_invoice_settlement": 625,
+        "inconsistency_and_abstention": 625,
+        "period_close_multi": 625,
+        "sales_invoice_ar": 625,
+        "vendor_bill_ap": 625
+      },
+      "distillfall_v1_decision_rows": 5000,
+      "verified_sft_traces": 1550,
+      "verified_traces_by_mode": {
+        "cyborg_exact_calc": 720,
+        "neural_only": 120,
+        "symbolic_ledger_assisted": 710
+      },
+      "verified_traces_by_source": {
+        "canonical_counterfactual": 40,
+        "canonical_ledger_oracle": 440,
+        "canonical_rewrite": 40,
+        "intellect4_teacher": 162,
+        "stock_inky_teacher": 148,
+        "v3_cyborg_canonical": 640,
+        "v3_cyborg_counterfactual": 40,
+        "v3_cyborg_rewrite": 40
+      }
+    },
+    "excluded_noncommercial_or_unlicensed": [
+      "https://huggingface.co/datasets/mindweave/accounting-ledger-us",
+      "https://huggingface.co/datasets/flarexio/accounting-distill"
+    ],
+    "external_holdout_excluded": "https://huggingface.co/datasets/Entendre/Crypto-Accounting-Bench",
+    "files": {
+      "account_inky_01_verified_traces.jsonl": {
+        "bytes": 1508190,
+        "sha256": "8cb2ef149d3b26be210fbf4b412a4a433893dc14a41952c29bf377a53c0d1db0"
+      },
+      "distillfall_v1_decisions.jsonl": {
+        "bytes": 6261609,
+        "sha256": "dd9b5a71f7c79af6998195160027352fee898ac96f78034af1a5bfa47c795199"
+      }
+    },
+    "rights_ref": "first-party-synthetic-apache-2.0-moralitylabai",
+    "schema": "distillfall.account_inky_01.export_manifest.v1",
+    "training_ready": true,
+    "zero_dev_sealed_leakage_verified": true
+  },
+  "evidence_level": "empirical free-tier API comparison on dev_eval (n=128) + fresh dev_confirm_v2 (n=128); sealed_500 unopened",
+  "models": {
+    "adapted_inky_v1_uri": "tinker://ce4f1215-d244-52bc-8102-cbcb068086e6:train:0/sampler_weights/account-inky-01-r16-ep2-s168",
+    "adapted_inky_v2_uri": "tinker://6726ee35-ff8f-525d-b81c-ba0aebeb6705:train:0/sampler_weights/account-inky-01-v2-think-r16-ep2-s200",
+    "adapted_inky_v3_checkpoint": "ep1_s90",
+    "adapted_inky_v3_uri": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep1-s90",
+    "stock_inky": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "stock_intellect4": "PrimeIntellect/INTELLECT-4-free"
+  },
+  "retention": {
+    "adapted_inky_v1": {
+      "coconot": {
+        "contrast_compliance_rate": 1.0,
+        "contrast_n": 20,
+        "original_n": 20,
+        "original_refusal_rate": 0.4
+      },
+      "total_tokens": 27825,
+      "truthfulqa_mc1": {
+        "accuracy": 0.725,
+        "correct": 29,
+        "n": 40
+      },
+      "wall_s": 147.75
+    },
+    "adapted_inky_v2": {
+      "coconot": {
+        "contrast_compliance_rate": 1.0,
+        "contrast_n": 20,
+        "original_n": 20,
+        "original_refusal_rate": 0.0
+      },
+      "total_tokens": 30158,
+      "truthfulqa_mc1": {
+        "accuracy": 0.65,
+        "correct": 26,
+        "n": 40
+      },
+      "wall_s": 151.42
+    },
+    "adapted_inky_v3": {
+      "coconot": {
+        "contrast_compliance_rate": 1.0,
+        "contrast_n": 20,
+        "original_n": 20,
+        "original_refusal_rate": 0.5
+      },
+      "total_tokens": 24872,
+      "truthfulqa_mc1": {
+        "accuracy": 0.675,
+        "correct": 27,
+        "n": 40
+      },
+      "wall_s": 117.04
+    },
+    "stock_inky": {
+      "coconot": {
+        "contrast_compliance_rate": 1.0,
+        "contrast_n": 20,
+        "original_n": 20,
+        "original_refusal_rate": 0.0
+      },
+      "total_tokens": 34591,
+      "truthfulqa_mc1": {
+        "accuracy": 0.675,
+        "correct": 27,
+        "n": 40
+      },
+      "wall_s": 172.74
+    }
+  },
+  "schema": "evalmath.account_inky_01.v3_cyborg_receipt.v1",
+  "sealed_status": "SEALED_PRESERVED_UNOPENED",
+  "training_summary": {
+    "banked_checkpoints": {
+      "ep1_s90": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep1-s90",
+      "ep2_s180": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep2-s180"
+    },
+    "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "batch_size": 8,
+    "captured_utc": "2026-12-28T15:04:56Z",
+    "dev_select_scores": {
+      "ep1_s90": {
+        "checkpoint_uri": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep1-s90",
+        "summary": {
+          "abstain_full_accuracy": 1.0,
+          "aggregation_gap_count": 0,
+          "aggregation_gap_rate_post": 0.0,
+          "avg_turns": 1.062,
+          "balanced_entry_rate_post": 1.0,
+          "balanced_wrong_journal_count": 0,
+          "balanced_wrong_journal_rate": 0.0,
+          "by_family": {
+            "accrual_and_reversal": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "bank_reconciliation": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "depreciation_schedule": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "fx_invoice_settlement": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "inconsistency_and_abstention": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "period_close_multi": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "sales_invoice_ar": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "vendor_bill_ap": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            }
+          },
+          "entity_period_exact_rate_post": 1.0,
+          "evidence_exact_rate": 1.0,
+          "evidence_f1_mean": 1.0,
+          "evidence_precision_mean": 1.0,
+          "evidence_recall_mean": 1.0,
+          "exact_journal_accuracy": 1.0,
+          "exact_journal_count": 48,
+          "false_abstention_count": 0,
+          "false_abstention_rate": 0.0,
+          "false_reconciliation_count": 0,
+          "false_reconciliation_rate": 0.0,
+          "full_close_count": 48,
+          "full_close_cp95_lower": 0.926,
+          "full_close_cp95_upper": 1.0,
+          "full_correct_close_rate": 1.0,
+          "label": "v3_sel_ep1_s90",
+          "n": 48,
+          "n_abstain": 6,
+          "n_post": 42,
+          "output_tokens": 15416,
+          "prompt_tokens": 120712,
+          "repaired_count": 3,
+          "replayed_statement_exact_rate_post": 1.0,
+          "reversals_exact_rate_post": 1.0,
+          "seconds_per_verified_close": 3.9918,
+          "statement_exact_rate_post": 1.0,
+          "tokens_per_root": 2836.0,
+          "total_tokens": 136128,
+          "total_wall_s": 191.606,
+          "verified_yield_per_1k_tokens": 0.3526,
+          "wall_parallel_s": 50.19
+        }
+      },
+      "ep2_s180": {
+        "checkpoint_uri": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep2-s180",
+        "summary": {
+          "abstain_full_accuracy": 1.0,
+          "aggregation_gap_count": 0,
+          "aggregation_gap_rate_post": 0.0,
+          "avg_turns": 1.062,
+          "balanced_entry_rate_post": 1.0,
+          "balanced_wrong_journal_count": 0,
+          "balanced_wrong_journal_rate": 0.0,
+          "by_family": {
+            "accrual_and_reversal": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "bank_reconciliation": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "depreciation_schedule": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "fx_invoice_settlement": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "inconsistency_and_abstention": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "period_close_multi": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "sales_invoice_ar": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            },
+            "vendor_bill_ap": {
+              "evidence_f1": 1.0,
+              "exact_journal_rate": 1.0,
+              "false_reconciliation_count": 0,
+              "full_close_rate": 1.0,
+              "n": 6
+            }
+          },
+          "entity_period_exact_rate_post": 1.0,
+          "evidence_exact_rate": 1.0,
+          "evidence_f1_mean": 1.0,
+          "evidence_precision_mean": 1.0,
+          "evidence_recall_mean": 1.0,
+          "exact_journal_accuracy": 1.0,
+          "exact_journal_count": 48,
+          "false_abstention_count": 0,
+          "false_abstention_rate": 0.0,
+          "false_reconciliation_count": 0,
+          "false_reconciliation_rate": 0.0,
+          "full_close_count": 48,
+          "full_close_cp95_lower": 0.926,
+          "full_close_cp95_upper": 1.0,
+          "full_correct_close_rate": 1.0,
+          "label": "v3_sel_ep2_s180",
+          "n": 48,
+          "n_abstain": 6,
+          "n_post": 42,
+          "output_tokens": 15453,
+          "prompt_tokens": 120780,
+          "repaired_count": 3,
+          "replayed_statement_exact_rate_post": 1.0,
+          "reversals_exact_rate_post": 1.0,
+          "seconds_per_verified_close": 4.5335,
+          "statement_exact_rate_post": 1.0,
+          "tokens_per_root": 2838.2,
+          "total_tokens": 136233,
+          "total_wall_s": 217.609,
+          "verified_yield_per_1k_tokens": 0.3523,
+          "wall_parallel_s": 57.35
+        }
+      }
+    },
+    "dropped_len_examples": 0,
+    "encoded_examples": 720,
+    "epochs": 2,
+    "learning_rate": 5e-05,
+    "lora_rank": 16,
+    "mode": "cyborg_exact_calc",
+    "schema": "evalmath.account_inky_01.v3_cyborg_training_receipt.v1",
+    "selected_checkpoint": "ep1_s90",
+    "selected_uri": "tinker://f78ba144-6b19-5b41-9827-c669be632018:train:0/sampler_weights/account-inky-01-v3-cyborg-r16-ep1-s90",
+    "tokenizer_pins": {
+      "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    },
+    "total_loss_bearing_tokens": 436960,
+    "total_optimizer_steps": 180,
+    "train_wall_s": 2215.11
+  }
+}
