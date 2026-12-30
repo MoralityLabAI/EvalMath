@@ -1,0 +1,136 @@
+{
+  "cache": {
+    "retention": 369,
+    "reuse": 671,
+    "order": 2465,
+    "strict": 194,
+    "noops": 175,
+    "rejectionWitness": {
+      "context": 3,
+      "stronger": 1,
+      "claim": 1
+    },
+    "unsafeCrossContext": {
+      "context": 1,
+      "other": 2,
+      "claim": 1
+    }
+  },
+  "potential": {
+    "splits": 52670,
+    "paths": 1536
+  },
+  "cover": {
+    "cases": 1372,
+    "strict": 222,
+    "maxGap": 1,
+    "witness": {
+      "sets": [
+        1,
+        1,
+        3
+      ],
+      "costs": [
+        1,
+        2,
+        3
+      ],
+      "target": 3,
+      "best": 3,
+      "mask": 4,
+      "greedy": 4,
+      "chosen": [
+        0,
+        2
+      ]
+    }
+  },
+  "planning": {
+    "cases": 4116,
+    "oracleChecks": 4116,
+    "roots": 16464,
+    "strictGreedy": 1764,
+    "strictElim": 3912,
+    "strictPrepare": 3816,
+    "delayedFirst": 168,
+    "means": {
+      "oracle": {
+        "total": 11.48688,
+        "correct": 0.809038,
+        "visits": 0.208455,
+        "verify": 1.677843,
+        "cost": 3.075802,
+        "strict": 1.677843
+      },
+      "greedy": {
+        "total": 10.683673,
+        "correct": 0.744898,
+        "visits": 0,
+        "verify": 1.612245,
+        "cost": 2.72449,
+        "strict": 1.612245
+      },
+      "elimination": {
+        "total": 9.954082,
+        "correct": 0.797376,
+        "visits": 1.042517,
+        "verify": 1.695335,
+        "cost": 4.363703,
+        "strict": 1.695335
+      },
+      "prepare": {
+        "total": 7.547133,
+        "correct": 0.62743,
+        "visits": 1.5,
+        "verify": 1.241497,
+        "cost": 3.746599,
+        "strict": 1.241497
+      },
+      "blind": {
+        "total": 4.5,
+        "correct": 0.25,
+        "visits": 0,
+        "verify": 0,
+        "cost": 0,
+        "strict": 0
+      }
+    },
+    "plateau": {
+      "model": {
+        "n": 4,
+        "H": 4,
+        "reward": 24,
+        "advance": 1,
+        "tests": [
+          {
+            "mask": 3,
+            "gate": 2,
+            "cost": 1
+          },
+          {
+            "mask": 5,
+            "gate": 2,
+            "cost": 1
+          }
+        ]
+      },
+      "oracle": {
+        "total": 80,
+        "correct": 4,
+        "visits": 8,
+        "verify": 8,
+        "cost": 16,
+        "strict": 8
+      },
+      "greedy": {
+        "total": 24,
+        "correct": 1,
+        "visits": 0,
+        "verify": 0,
+        "cost": 0,
+        "strict": 0
+      },
+      "first": 2
+    }
+  }
+}

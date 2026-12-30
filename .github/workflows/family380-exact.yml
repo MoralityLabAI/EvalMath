@@ -1,0 +1,177 @@
+name: Family380 exact research replay
+on:
+  pull_request:
+    paths:
+      - 'gyms/Family380/**'
+      - '.github/workflows/family380-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay latest exact structural and admission campaigns
+        run: |
+          set -eu
+          node --version
+          mkdir -p /tmp/family380
+          for job in frontier_scope_audit frontier_budget_stress frontier_admission frontier_horizon frontier_horizon_audit frontier_advantage frontier_gated_horizon frontier_compact_control frontier_compact_stress frontier_packed_audit frontier_packed_policy frontier_packed_repair_audit frontier_packed_repair_policy frontier_indexed_audit frontier_prepared_audit; do
+            node "gyms/Family380/${job}.mjs" --summary > "/tmp/family380/${job}.json"
+          done
+          node gyms/Family380/frontier_control.mjs --jsonl > /tmp/family380/frontier-control-public.jsonl
+          node gyms/Family380/frontier_horizon.mjs --jsonl > /tmp/family380/frontier-horizon-public.jsonl
+          node gyms/Family380/frontier_advantage.mjs --jsonl > /tmp/family380/frontier-advantage-public.jsonl
+          node gyms/Family380/frontier_gated_horizon.mjs --jsonl > /tmp/family380/frontier-gated-horizon-public.jsonl
+          node --expose-gc gyms/Family380/frontier_compact_bench.mjs > /tmp/family380/frontier_compact_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_compact_bench.json"); console.log("FAMILY380_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed}))}));'
+          node --expose-gc gyms/Family380/frontier_packed_bench.mjs > /tmp/family380/frontier_packed_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_packed_bench.json"); console.log("FAMILY380_PACKED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix}))}));'
+          node --expose-gc gyms/Family380/frontier_packed_repair_bench.mjs > /tmp/family380/frontier_packed_repair_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_packed_repair_bench.json"); console.log("FAMILY380_REPAIR_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,decoded_records,dirty_materializations,clean_records})),repair:r.repair.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,repairs,nodes,bytes}))}));'
+          node --expose-gc gyms/Family380/frontier_indexed_bench.mjs > /tmp/family380/frontier_indexed_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_indexed_bench.json"); console.log("FAMILY380_INDEXED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,actual_suffix_checks,memo_hits,peak_typed_index_bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,failed,actual_suffix_checks,memo_hits,peak_typed_index_bytes})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits,typed_bytes})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits,typed_bytes}))}));'
+          node --expose-gc gyms/Family380/frontier_prepared_bench.mjs > /tmp/family380/frontier_prepared_bench.json
+          node -e 'const r=require("/tmp/family380/frontier_prepared_bench.json"); console.log("FAMILY380_PREPARED_TIMING "+JSON.stringify({environment:r.environment,rows:r.rows.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,actual_suffix_checks,memo_hits})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,work,cache_bytes,actual_suffix_checks,memo_hits})),lookup:r.lookup.map(({id,median_ms,min_ms,max_ms,median_cpu_ms,median_prepare_ms,median_loop_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits})=>({id,median_ms,min_ms,max_ms,median_cpu_ms,median_prepare_ms,median_loop_ms,lookups,checks,suffix,actual_suffix_checks,memo_hits}))}));'
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import assert from "node:assert/strict";
+            const p = "/tmp/family380/";
+            const a = JSON.parse(fs.readFileSync(p+"frontier_admission.json","utf8"));
+            assert.equal(a.training.labels,1152);
+            assert.equal(a.summary.length,36);
+            for(const r of a.summary) {
+              assert.equal(r.correct,r.requests);
+              assert.ok(r.peak_bytes<=r.cap);
+            }
+            for(const r of a.audits) assert.equal(r.hard_false_reject,0);
+            const rows=fs.readFileSync(p+"frontier-control-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(rows.length,72);
+            assert.equal(new Set(rows.map(x=>JSON.stringify(x.input))).size,72);
+            assert.ok(rows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact));
+            const h=JSON.parse(fs.readFileSync(p+"frontier_horizon.json","utf8"));
+            assert.equal(h.training.states,931);
+            assert.equal(h.training.labels,3724);
+            assert.equal(h.summary.length,32);
+            assert.ok(h.summary.every(r=>r.correct===r.requests&&r.peak_bytes<=r.cap));
+            assert.ok(h.summary.filter(r=>r.arm==="DP").every(r=>r.regret===0));
+            const hrows=fs.readFileSync(p+"frontier-horizon-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(hrows.length,h.training.states);
+            assert.equal(new Set(hrows.map(x=>JSON.stringify(x.input))).size,hrows.length);
+            assert.ok(hrows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
+            const audit=JSON.parse(fs.readFileSync(p+"frontier_horizon_audit.json","utf8"));
+            assert.equal(audit.brute.action_sequences,512);
+            const adv=JSON.parse(fs.readFileSync(p+"frontier_advantage.json","utf8"));
+            assert.equal(adv.training.states,936);
+            assert.equal(adv.training.transitions,3744);
+            assert.equal(adv.summary.length,56);
+            assert.ok(adv.summary.every(r=>r.correct===r.requests&&r.peak_bytes<=r.cap));
+            assert.equal(adv.nullControl.actionSequenceMismatches,0);
+            assert.ok(adv.nullControl.maxScoreDifferenceError<1e-8);
+            for(const v of adv.invariance.filter(v=>v.equal_graphs)) {
+              assert.ok(v.pair.relative_sat.same_sequence&&v.pair.relative_sat.delta===0);
+              assert.ok(v.pair.pairwise_sat.same_sequence&&v.pair.pairwise_sat.delta===0);
+            }
+            const arows=fs.readFileSync(p+"frontier-advantage-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(arows.length,adv.training.states);
+            assert.equal(new Set(arows.map(x=>JSON.stringify(x.input))).size,arows.length);
+            assert.ok(arows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
+            const gh=JSON.parse(fs.readFileSync(p+"frontier_gated_horizon.json","utf8"));
+            assert.equal(gh.training.states,934);
+            assert.equal(gh.training.transitions,3736);
+            assert.equal(gh.training.size_labels,1868);
+            assert.equal(gh.summary.length,40);
+            assert.ok(gh.summary.every(r=>r.correct===r.requests&&r.peak_bytes<=r.cap&&r.augmented===r.work+r.counted_overhead));
+            assert.ok(gh.audits.every(r=>r.hard_false_reject_truecap===0));
+            for(const v of gh.invariance.filter(v=>v.equal_graphs)) {
+              for(const arm of ["ungated","hard","size","guarded"]) assert.ok(v.pair[arm].same_sequence&&v.pair[arm].delta===0);
+            }
+            const grows=fs.readFileSync(p+"frontier-gated-horizon-public.jsonl","utf8").trim().split("\n").map(JSON.parse);
+            assert.equal(grows.length,gh.training.states);
+            assert.equal(new Set(grows.map(x=>JSON.stringify(x.input))).size,grows.length);
+            assert.ok(grows.every(x=>x.split==="public_training"&&x.verification.all_actions_exact&&x.verification.all_retained_caps));
+            const co=JSON.parse(fs.readFileSync(p+"frontier_compact_control.json","utf8"));
+            assert.equal(co.codec.receipts,98);
+            assert.equal(co.codec.json_bytes,73424);
+            assert.equal(co.codec.binary_bytes,3749);
+            assert.equal(co.codec.malformed_rejects,23);
+            assert.equal(co.reference.epochs,192);
+            assert.equal(co.summary.length,48);
+            assert.ok(co.summary.every(r=>r.correct===r.requests&&r.cache_bytes<=r.cap));
+            assert.ok(co.summary.filter(r=>r.format==="binary").every(r=>r.build_failures===0));
+            const cs=JSON.parse(fs.readFileSync(p+"frontier_compact_stress.json","utf8"));
+            assert.equal(cs.incremental.transitions,48);
+            assert.equal(cs.incremental.cold_bytes,cs.incremental.incremental_bytes);
+            assert.ok(cs.rows.every(r=>r.exact&&r.peak_bytes<=r.cap&&r.cold_failures===r.gated_failures+r.avoided));
+            const bench=JSON.parse(fs.readFileSync(p+"frontier_compact_bench.json","utf8"));
+            assert.ok(bench.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=r.cap&&r.samples.length===bench.reps));
+            const pa=JSON.parse(fs.readFileSync(p+"frontier_packed_audit.json","utf8"));
+            assert.equal(pa.counts.receipts,144);
+            assert.equal(pa.counts.point+pa.counts.transport,3527);
+            assert.equal(pa.counts.forced_bigint,1798);
+            assert.equal(pa.counts.prefix_reject,144);
+            const pp=JSON.parse(fs.readFileSync(p+"frontier_packed_policy.json","utf8"));
+            assert.equal(pp.audit.epochs,768);
+            assert.equal(pp.audit.exact_classifications,25344);
+            assert.equal(pp.rows.length,16);
+            assert.ok(pp.rows.every(r=>r.expanded.work===r.packed.work&&r.expanded.work===r.bigint.work&&r.packed.packed_materializations===0&&r.bigint.packed_materializations===0));
+            const pb=JSON.parse(fs.readFileSync(p+"frontier_packed_bench.json","utf8"));
+            assert.ok(pb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===pb.reps));
+            assert.ok(pb.lookup.every(r=>r.lookups===pb.lookup[0].lookups&&r.checksum===pb.lookup[0].checksum&&r.samples.length===pb.reps));
+            const ra=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_audit.json","utf8"));
+            assert.equal(ra.counts.repairs,771);
+            assert.equal(ra.counts.payload_checks,771);
+            assert.equal(ra.counts.work_field_checks,6168);
+            assert.equal(ra.counts.duplicate_zero_graph,96);
+            assert.equal(ra.counts.scaled_history,96);
+            const rp=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_policy.json","utf8"));
+            assert.equal(rp.audit.epochs,576);
+            assert.equal(rp.audit.exact_classifications,25344);
+            assert.equal(rp.audit.payload_checks,1728);
+            assert.equal(rp.rows.length,12);
+            assert.ok(rp.rows.every(r=>r.expanded.work===r.packed.work&&r.expanded.work===r.repair.work&&r.expanded.work===r.repair_bigint.work&&r.repair.decoded_records===0&&r.repair_bigint.decoded_records===0));
+            const rb=JSON.parse(fs.readFileSync(p+"frontier_packed_repair_bench.json","utf8"));
+            assert.ok(rb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===rb.reps));
+            assert.ok(rb.repair.every(r=>r.repairs===rb.repair[0].repairs&&r.nodes===rb.repair[0].nodes&&r.bytes===rb.repair[0].bytes&&r.samples.length===rb.reps));
+            const ia=JSON.parse(fs.readFileSync(p+"frontier_indexed_audit.json","utf8"));
+            assert.equal(ia.lookupAudit.receipts,150);
+            assert.equal(ia.lookupAudit.parity_checks,10581);
+            assert.equal(ia.lookupAudit.status_only,10581);
+            assert.equal(ia.lookupAudit.actual_suffix_checks,489);
+            assert.equal(ia.lookupAudit.nomemo_actual_suffix_checks,8176);
+            assert.equal(ia.lookupAudit.view_isolation,144);
+            assert.equal(ia.audit.epochs,576);
+            assert.equal(ia.audit.exact_classifications,38016);
+            assert.equal(ia.audit.payload_checks,2880);
+            assert.ok(ia.rows.every(r=>r.expanded.work===r.streaming.work&&r.expanded.work===r.indexed.work&&r.expanded.work===r.memo.work&&r.expanded.work===r.memo_bigint.work&&r.expanded.work===r.memo_repair.work&&r.memo.packed_lookup_ints===0&&r.memo.packed_actual_suffix_checks<=r.indexed.packed_actual_suffix_checks&&r.memo_repair.decoded_records===0));
+            const ib=JSON.parse(fs.readFileSync(p+"frontier_indexed_bench.json","utf8"));
+            assert.equal(ib.rows.length,19);
+            assert.equal(ib.lookup.length,5);
+            assert.ok(ib.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===ib.reps));
+            assert.ok(ib.lookup.every(r=>r.lookups===ib.lookup[0].lookups&&r.checksum===ib.lookup[0].checksum&&r.samples.length===ib.reps));
+            const ea=JSON.parse(fs.readFileSync(p+"frontier_prepared_audit.json","utf8"));
+            assert.equal(ea.audit.receipts,149);
+            assert.equal(ea.audit.prepared_checks,6986);
+            assert.equal(ea.audit.status_only,6986);
+            assert.equal(ea.audit.actual_nomemo,8408);
+            assert.equal(ea.audit.actual_memo,515);
+            assert.equal(ea.policy.epochs,576);
+            assert.equal(ea.policy.exact_classifications,25344);
+            assert.equal(ea.policy.payload_checks,1728);
+            assert.ok(ea.rows.every(r=>r.reference.work===r.prepared.work&&r.reference.work===r.prepared_memo.work&&r.reference.work===r.sparse_memo.work&&r.prepared_memo.prepared_actual_suffix_checks<=r.prepared.prepared_actual_suffix_checks&&r.prepared_memo.prepared_actual_suffix_checks===r.sparse_memo.packed_actual_suffix_checks));
+            const eb=JSON.parse(fs.readFileSync(p+"frontier_prepared_bench.json","utf8"));
+            assert.equal(eb.rows.length,13);
+            assert.equal(eb.lookup.length,4);
+            assert.ok(eb.rows.every(r=>r.correct===r.requests&&r.cache_bytes<=128&&r.samples.length===eb.reps));
+            assert.ok(eb.lookup.every(r=>r.lookups===eb.lookup[0].lookups&&r.checksum===eb.lookup[0].checksum&&r.samples.length===eb.reps));
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: family380-exact-replay
+          path: /tmp/family380/
+          retention-days: 14

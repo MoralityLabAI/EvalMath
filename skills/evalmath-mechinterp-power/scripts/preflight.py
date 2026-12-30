@@ -84,7 +84,11 @@ def reporting_fields(spec, reasons, observed_mean, variation, minimum_sign_roots
     if diagnostics.get('invalid_splits'):
         verdict,action='RESAMPLE_SPLITS','Freeze a fresh disjoint split; retain the invalid receipt.'
     elif blockers & {'development_pilot_unverified','independence_unverified'}:
-        verdict,action='AUDIT_PROVENANCE','Verify development-only origin and independent root groups before choosing compute.'
+        if (spec.get('pilot_from_development_only') is False and spec.get('heldout_sealed') is True
+            and 'independence_unverified' not in blockers):
+            verdict,action='AUDIT_PROVENANCE','preflight.py is for pre-run development planning only. For a preregistered, zero-refit sealed confirmation cohort, run confirm.py; otherwise verify development-only origin before choosing compute.'
+        else:
+            verdict,action='AUDIT_PROVENANCE','Verify development-only origin and independent root groups before choosing compute.'
     elif diagnostics.get('delivery_failed'):
         verdict,action='REPAIR_INTERVENTION_DELIVERY','Verify delivered dose against a matched control before repeating the intervention.'
     elif observation=='NO_POSITIVE_PILOT_SIGNAL':
@@ -181,7 +185,8 @@ def preflight(spec):
         reasons.append('zero_variance_pilot_power_uninformative')
     if required is None or required>g:reasons.append('confirmation_underpowered')
     allocation,allocation_reason=compute_allocation(spec,reasons,min_sign_roots)
-    return {'schema':'EvalMath/mechinterp-power-preflight/v1','experiment_id':spec['experiment_id'],
+    return {'schema':'EvalMath/mechinterp-power-preflight/v1','evaluation_phase':'pre_run_planning',
+        'experiment_id':spec['experiment_id'],
         'decision':'REDESIGN_OR_PILOT_ONLY' if reasons else 'READY_FOR_CONFIRMATION',
         **reporting_fields(spec,reasons,observed_mean,variation,min_sign_roots),
         'compute_allocation_verdict':allocation,'compute_allocation_reason':allocation_reason,
@@ -195,7 +200,7 @@ def preflight(spec):
         'planned_comparisons':m,'minimum_exact_sign_test_roots':min_sign_roots,
         'approx_worlds_for_80pct_power':required,
         'approx_resolvable_effect':mde,
-        'limits':'Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.'}
+        'limits':'Pre-run development planning only (use confirm.py for preregistered, zero-refit post-run confirmation cohorts). Normal-based power uses target_effect minus mechanistic_variation_floor and is planning only; for 59 <= n <= 92 at q=0.95 and confidence=0.95, upper_sham_quantile equals the single sample maximum. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.'}
 
 
 def main():

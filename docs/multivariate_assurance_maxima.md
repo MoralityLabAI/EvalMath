@@ -89,3 +89,149 @@ The target is not more dimensions for their own sake but measurement of the cons
 ## 6. Next qualification (not completed)
 
 Implement an opt-in exact-rational checker for dominance, declared scalar and constrained rankings, complete/invalid pairs, and simultaneous-bound admission using synthetic benign examples. Include ties, empty feasible sets, missing measurements, a compensated floor failure, and a copied-root counterexample. Independently reproduce fixtures and generate source-hashed receipts before making a machine-checked claim. Extend the formal catalogue only after Lean replay. No existing benchmark scorer or historical receipt is changed by this note.
+
+
+## 7. MAM-02 — Frontier-first reporting (proposed, 2026-12-25)
+
+Replace the **headline** binary task-completion table with a two- or three-objective
+frontier and a claim-local evidence ledger. Preserve the historical exact completion
+metric and mandatory checks as separate fields. A research question is not a task
+checklist: a checked partial result, a decisive counterexample, and an unmeasured
+claim should not all collapse into a single failure bit. Conversely, an impressive
+partial construction must not be called a complete result.
+
+### 7.1 Default dimensionality
+
+Use two objectives at a genuinely matched resource budget, and three when efficiency
+varies:
+
+\[
+F_2(x)=(U(x),R(x)),\qquad F_3(x)=(U(x),R(x),-C(x)).
+\]
+
+- **Utility U:** independently verified, task-relevant outcome value, optionally
+  graded by preregistered substantive milestones. Credit only demonstrated partial
+  outcomes with a justified value scale. An exact solution remains separately recorded.
+- **Robustness R:** independent generalization or construct fidelity, measured on
+  fresh roots and required shifts; report each non-substitutable construct separately.
+  Do not reward repeated variants of the same root as independent evidence.
+- **Cost C:** measured complete cost in the declared budget unit (wall time, tokens,
+  bytes, or money). Include necessary precomputation, verification and amortization;
+  retain the raw cost vector when the exchange rates are not justified. Missing
+  costs are unknown, not zero.
+
+These are default axes, not a universal choice of objective. Specify two or three
+scientifically meaningful axes *before* comparing candidates, and keep all
+non-compensatory safety, authorization, correctness and custody requirements
+outside the reward as hard feasibility predicates. Mandatory construct floors
+also remain separate; a high R aggregate cannot replace them. Verified partial
+utility need not clear the release gate. A report should distinguish exploratory
+frontiers from admission-qualified frontiers.
+
+A weighted average can be supplied for a declared downstream decision, but is not
+the default scientific ranking. Changing units monotonically preserves exact
+Pareto dominance; it need not preserve gradient geometry, effect sizes or scalar
+ranking. Fix meaningful units and margins in advance.
+
+### 7.2 Local maxima are neighborhoods, not leaderboard positions
+
+Register an admissible neighborhood N(x) on the candidate design space: for
+example, one change to an evaluation recipe at equal resource budget, a nearby
+checkpoint, or a bounded change in an independently checkable proof artifact.
+Specify the relation, permitted changes and budget before optimizing. All compared
+points must satisfy the same hard constraints. For F oriented upward:
+
+\[
+y\succ x \iff (\forall j:F_j(y)\ge F_j(x))\land
+(\exists j:F_j(y)>F_j(x)).
+\]
+
+A locally Pareto-maximal point has no feasible dominating neighbor in N(x).
+Globally nondominated points require the same condition over the entire declared
+feasible set. Report **observed neighborhood nondominated** when only a sampled
+neighborhood was examined; an empty or incompletely measured neighborhood does not
+establish a meaningful local optimum. Report the examined neighborhood size and
+unknown comparisons. A point may be globally nondominated yet be inferior for a
+specific registered budget or use case.
+
+**Exact illustrative witness (algebraic, not empirical).** Let three feasible
+candidates with normalized U,R and cost units have
+
+| Candidate | U | R | C (lower better) |
+|---|---:|---:|---:|
+| A | 7/10 | 9/10 | 4 |
+| B | 8/10 | 7/10 | 3 |
+| D | 9/10 | 9/10 | 3 |
+
+Set N(A)={B}, N(B)={A,D}, N(D)={B}. A is locally maximal since B trades
+robustness for utility and cost. D dominates A globally and B locally. If all
+three clear the same completion threshold, a Y/N table makes them identical.
+If none clears the final exact-result condition, the same table also loses
+all distinctions. This is a finite hand-checkable counterexample to equating
+binary saturation or local nondominance with global optimality.
+
+### 7.3 Honest frontier under finite observations
+
+Use simultaneous paired intervals for the **differences** across independent
+roots, not independent intervals for every individual row. Let
+[L_j(y,x), H_j(y,x)] enclose F_j(y)-F_j(x) jointly under the registered
+sampling and multiplicity plan. Declare certified dominance only if all lower
+bounds are nonnegative and at least one is strictly positive. A predeclared
+practical effect floor may strengthen the strict-improvement condition.
+If the upper bound for any coordinate is negative, y cannot dominate x on that
+evidence. Otherwise mark unresolved unless the dominance condition is met.
+Do not infer equivalence from overlapping intervals or missing measurements.
+If all relevant neighbors have been measured and certified non-dominating, a
+local frontier claim is conditional on that neighborhood, those bounds and
+feasibility. No neural, causal or population-level claim follows from an exact
+synthetic witness.
+
+For practical reporting one may register tolerated noninferiority margins e_j
+and strictly positive meaningful gains d_j. Distinguish the resulting
+"practically preferable" rule (all L_j >= -e_j, some L_j >= d_j) from Pareto
+dominance; the relaxed rule need not be transitive. Never use it to waive a
+hard floor or to claim a mathematical maximum. The existing independent-root
+preflight and sealed-confirmation rules still govern empirical promotion.
+
+### 7.4 Report format and anti-Goodhart contract
+
+Headline: a 2D plot or 3D scatter/frontier, with uncertainty, candidate labels,
+feasibility flags and explicit unmatched budgets. A compact table is an accessible
+fallback. Every report also states:
+
+- the current frontier, dominated candidates, unresolved comparisons and which
+  candidate is preferred **for a stated budget and objective tradeoff**;
+- the independent roots, raw measures, frozen objective definitions, explored
+  neighborhood, measurement/seal exposure, and simultaneous bounds;
+- the substantive next experiment or missing evidence that could change the frontier;
+- a separate exact-check/claim ledger (CLV-01), with completion status,
+  mandatory gates, and claim-specific evidence class.
+
+Use independently justified subgoals for partial credit (e.g. verified evidence
+selection, decision correctness, calibrated abstention or valid symbolic
+subresult), not verbosity, number of unchecked steps, self-reported confidence,
+or a grader's unvalidated proxy. Deduplicate dependent milestones, retain
+invalid and abstained denominators, and measure shortcut and format-only
+baselines. A negative research finding can be high-value evidence about a
+hypothesis without earning task-success credit. No score may conceal an
+invalid authorization, incorrect exact proof, or untested required construct.
+
+For existing examples, use **West/Annotation** with verified label utility,
+swap/shift robustness and cost; **South/Agonist** with verified benign research
+outcomes, fresh-project transfer and cost; **Compactification** with retained
+verified utility, shifted-depth/generalization fidelity and measured resource
+usage. The official NDIF score remains untouched: show supplemental construct
+fidelity and cost alongside it, not as a replacement contest ranking. Model
+runtime and external tool behavior are separate measurements.
+
+### 7.5 Implementation boundary
+
+This is a reporting and evaluation-design amendment to MAM-01, not a new
+empirical result or an implemented scorer. A follow-on opt-in implementation
+should validate exact rational finite frontiers, incomparable points, local
+versus global maxima, empty/missing neighborhoods, practical noninferiority
+cycles, ties, copied-root inflation, simultaneous interval rules and hard-floor
+failures. Generate deterministic source-hashed receipts and independent tests;
+run the registered preflight on real development summaries before empirical
+confirmation. Existing score APIs, historical receipts and sealed data remain
+unchanged. Do not introduce a mandatory universal scalar score.

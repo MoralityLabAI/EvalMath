@@ -1,0 +1,180 @@
+{
+  "rank": {
+    "checks": 896,
+    "zero": 735
+  },
+  "entropy": {
+    "fullChecks": 11016,
+    "targetChecks": 11016,
+    "targetViolations": 280
+  },
+  "curriculum": {
+    "cases": 324,
+    "coverChecks": 3456,
+    "strictRisk": 30,
+    "strictTarget": 33,
+    "strictFull": 48,
+    "strictFixed": 92,
+    "means": {
+      "oracle": {
+        "risk": 0.09066,
+        "cost": 2.188272,
+        "information": 1.246557
+      },
+      "riskGreedy": {
+        "risk": 0.117884,
+        "cost": 2.17284,
+        "information": 1.170618
+      },
+      "targetIG": {
+        "risk": 0.119899,
+        "cost": 2.280864,
+        "information": 1.165952
+      },
+      "fullIG": {
+        "risk": 0.123914,
+        "cost": 2.685185,
+        "information": 1.147786
+      },
+      "fixed": {
+        "risk": 0.157315,
+        "cost": 3.055556,
+        "information": 1.050642
+      },
+      "blind": {
+        "risk": 0.437629,
+        "cost": 0,
+        "information": 0
+      }
+    },
+    "witness": {
+      "menu": [
+        {
+          "rows": [
+            1
+          ],
+          "cost": 1
+        },
+        {
+          "rows": [
+            2
+          ],
+          "cost": 1
+        },
+        {
+          "rows": [
+            4
+          ],
+          "cost": 1
+        },
+        {
+          "rows": [
+            3
+          ],
+          "cost": 3
+        },
+        {
+          "rows": [
+            5
+          ],
+          "cost": 3
+        },
+        {
+          "rows": [
+            6
+          ],
+          "cost": 3
+        }
+      ],
+      "w": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "targets": [
+        3
+      ],
+      "B": 2,
+      "selected": {
+        "oracle": 3,
+        "riskGreedy": 0,
+        "targetIG": 0,
+        "fullIG": 3,
+        "fixed": 3,
+        "blind": 0
+      },
+      "loss": {
+        "oracle": 0,
+        "riskGreedy": 0.5,
+        "targetIG": 0.5,
+        "fullIG": 0,
+        "fixed": 0,
+        "blind": 0.5
+      }
+    }
+  },
+  "student": {
+    "scope": "four input XOR fit, training support evaluation, no held-out neural transfer",
+    "affine": {
+      "accuracy": 0.5,
+      "nll": 0.69314718,
+      "weights": [
+        0,
+        0,
+        0
+      ]
+    },
+    "interaction": {
+      "accuracy": 1,
+      "nll": 0.00506639,
+      "weights": [
+        0,
+        0,
+        0,
+        5.28259199
+      ]
+    }
+  },
+  "trace": [
+    {
+      "mask": 0,
+      "cost": 0,
+      "risk": 0.5,
+      "targetBits": 0,
+      "mechanismBits": 0
+    },
+    {
+      "mask": 1,
+      "cost": 1,
+      "risk": 0.5,
+      "targetBits": 0,
+      "mechanismBits": 1
+    },
+    {
+      "mask": 3,
+      "cost": 2,
+      "risk": 0.5,
+      "targetBits": 0,
+      "mechanismBits": 1
+    },
+    {
+      "mask": 4,
+      "cost": 3,
+      "risk": 0,
+      "targetBits": 1,
+      "mechanismBits": 3
+    },
+    {
+      "mask": 5,
+      "cost": 4,
+      "risk": 0,
+      "targetBits": 1,
+      "mechanismBits": 3
+    }
+  ]
+}
