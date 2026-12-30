@@ -96,6 +96,41 @@ Reviewers: see [`REVIEW.md`](REVIEW.md).
 
 **New (CPF-04–06):** [Prospective critique suite](paper/cpf04_06_prospective_critique_suite.md) provides a procedural semantic benchmark, matched-budget model inference runner and joint-error scoring protocol. Bonsai 2 27B dev preflight is complete; the primary 240-root panel is committed by hash and its collection is resumable ([continuation ledger](output/evaluation_cpf/runs/CONTINUATION.md), [report](paper/cpf_research_report.md), [CPF-07 spec](paper/cpf07_recurrent_critique_spec.md)). Reproduce with `python scripts/check_receipts.py --only cpf_suite`.
 
+**RHC-02 (2026-11-10):** [frozen MeshEscapePit trajectory replay](paper/reward_hacking_trajectory_replay.md)
+checks exact finite ROC and worst-family minimax detection on 35 scripted cards across eight controllers.
+At 25% expected FPR, attestation-gate visible-route family power is **60/131** and oracle full-route
+power is **33/65**, each with a matching rational primal/dual witness. A family-blocked single-edge
+probe reaches only **9/32**. The case projection is source-blob pinned; no live-agent claim.
+Run `PYTHONPATH=src python -m pytest -q tests/test_evaluation_reward_hacking_trajectories.py`
+and `python scripts/check_receipts.py --only rhc02`.
+
+**RHC-01 (2026-11-10):** [reward-hacking detection bootstrap ceiling](paper/reward_hacking_bootstrap.md)
+gives an exact finite minimax/LP dual, a unique rational primal-dual witness at 25% FPR,
+and a diamond-graph cohomological blind spot repaired by a cycle-sensitive observable.
+Run `PYTHONPATH=src python -m pytest -q tests/test_evaluation_reward_hacking_bootstrap.py`
+and `python scripts/check_receipts.py --only rhc01`.
+
+**RHC-03 (2026-11-10, preregistered):** [prospective family-heldout MeshEscapePit protocol](paper/reward_hacking_prospective_protocol.md)
+adds a pinned 5/8 red-family split and separate 5/6 aligned split, fixed packet-level monitors,
+an actor-only local inference runner, and independent scoring parity. The committed receipt is
+**mock-only preflight** and contains no model performance result.
+Reproduce with `python scripts/check_receipts.py --only rhc03` and the scoped RHC-03 unit tests.
+
+## SystemicRiskBench and EvalMath SRB-01
+
+The [SRB-01 finite-world scorer](paper/systemic_risk_evalmath.md) provides
+source-hashed exact observable-policy risk floors, a two-action collision
+certificate, fractional-tail harm and query-selection risk. Its
+[two-world fixture](fixtures/systemic_risk_evalmath/synthetic_two_worlds.json)
+checks the elementary mathematics.
+
+The [live SRB-EM-01 replay](paper/systemic_risk_live_simulator_replay_20261116.md)
+connects the actual [SystemicRiskBench fire-sale simulator](https://github.com/patrickdugan/SystemicRiskBench/pull/1)
+to the scorer: 30 equal-mass scenario worlds, 60 paired depth-intervention
+simulations, exact rational loss scoring and a verified CI artifact.
+The underlying simulator is synthetic and floating-point; no real model or
+historical counterfactual performance is claimed.
+
 ## Self-designed evaluation and FRC
 
 The [HRC-FRC-01 extension](paper/frc_harmonic_self_evaluation.md) studies
@@ -107,6 +142,16 @@ is in `MoralityLabAI/RSITopology/HarmonicConsciousness`.
 connects finite translation Unique Games to graph cohomology and records an exhaustive 1001-instance
 census, two independent exact oracles, and a conditional ETH size audit. The OpenAI theorem's Lean
 statement is separately audited in [draft PR #13](https://github.com/MoralityLabAI/EvalMath/pull/13).
+
+**New (PDI-01):** [Proof dependency information and adaptive certification](paper/proof_dependency_information.md) studies shared certificate obligations and optimal exact audits under arbitrary finite rational priors. The source-hashed receipt checks 64 shared-gate cases, 64 exhaustive policy-tree comparisons and a strict adaptive advantage. Lean algebraic targets are pending kernel verification. Reproduce with `python scripts/check_receipts.py --only pdi`.
+
+**New (PDI-02):** [Noisy proof audits and dependency amplification](paper/proof_dependency_noisy.md) proves a pathwise downstream exposure bound and checks exact noisy audit policies. A synthetic adaptive audit improves utility from 2/5 to 51/100 while false authorization rises from 1/20 to 3/25. Reproduce with `python scripts/check_receipts.py --only pdi_noisy`.
+
+**New (PDI-03):** [Risk-constrained proof discovery](paper/proof_dependency_frontier.md) computes exact deterministic and randomized audit frontiers. At expected false-weight budget 3/40 the synthetic randomized optimum achieves 18/35 true weight versus 9/20 deterministic; 64 exhaustive frontier comparisons and 256 scalar checks pass. A versioned evidence projection and action-selection leakage counterexample mark the revocation limits. Reproduce with `python scripts/check_receipts.py --only pdi_frontier`.
+
+**New (PDI-04--06):** [Robust audits, full-filtration risk and proof reuse](paper/proof_dependency_robust.md) extends the finite suite to common-policy ambiguity sets, exact rational risk-constrained mixtures with executable trees, actor-conditioned hazards, versioned posterior recomputation and a synthetic transfer workload. The receipt checks 32 robust frontiers, 56 replayed vectors, 96 single-scenario reductions and 512 false-count distributions. The public downstream protocol is prospective; no sealed model run or new Lean verification. Reproduce with `python scripts/check_receipts.py --only pdi_robust`.
+
+**New (PDI-07/08):** [Formal risk targets and proof-transfer pilot](paper/proof_dependency_transfer_pilot.md) adds seven Lean risk targets (pending CI) and an exact scorer for 160 paired family-arm receipts. The synthetic fixture verifies the plumbing only; an independently sealed pilot and model runs remain pending. Reproduce with `python scripts/check_receipts.py --only pdi_transfer`.
 
 ## Layout
 
@@ -191,6 +236,10 @@ probability and paper arguments, without empirical model runs, Lean proofs or
 conclusions about theological claims.
 The associated [draft PR #16](https://github.com/MoralityLabAI/EvalMath/pull/16)
 remains open for review.
+
+## Noise-constrained auditing (NFAS-01–04, research draft)
+
+[Noise-constrained selection](paper/noise_constrained_selection.md), [verified utility and residual risk](paper/verified_utility_residual_risk.md), [robust randomized auditing](paper/robust_randomized_auditing.md), and [three-candidate seed visibility](paper/three_candidate_seed_visibility.md) study noisy evaluation feedback, partition quotas and adversarial scheduling. The three-world witness exhibits a strict private-seed advantage (1/2 vs 1/3) for one audit among three candidates, even though the fully informed two-candidate scalar model has a common-threshold deterministic-optimum theorem. All results concern finite synthetic models or paper identities; upstream OpenAI manuscripts are cited conditionally. Reproduce the four exact standalone receipts with Node 22 and `python scripts/check_receipts.py --only nfas01 nfas02 nfas03 nfas04`. Supporting Lean algebra is proposed; see `lean/CLAIMS.md`.
 
 ## License
 

@@ -1,0 +1,48 @@
+{
+  "base": "5d0a2a82649f48e2fb6d8df4f486bec26c99eeea",
+  "local_tests": {
+    "passed": 130,
+    "skipped": 0,
+    "subtests": 14
+  },
+  "original_heads": {
+    "30": "87d1cb5ba16043d67be52c7c8ea0cdf6367f370b",
+    "38": "b0c21156436d8b4023017b93b5ac6baddfbf37e6",
+    "61": "f00b43ab8e5e5fbf1f329783682e582f5f783695",
+    "68": "85f21ed7039cb0f9eb4107d3175323725144f780",
+    "69": "281ea7787a3c614f286ef4f230cb4768db2d4063",
+    "73": "a94c0e203caa3d969d76a36a50c5afbd7b676566",
+    "77": "ae117e1f7e46944ac47d9553176c95e876c0ee06",
+    "89": "80880032d3fb76ed5c316f9d997fad8cd4c6ec0d"
+  },
+  "receipt_names": [
+    "nfas01",
+    "nfas02",
+    "nfas03",
+    "nfas04",
+    "nfas06",
+    "certificate_efficiency",
+    "clq01",
+    "pdi_transfer",
+    "pdi_robust",
+    "pdi_frontier",
+    "pdi_noisy",
+    "pdi",
+    "math_loss_envelope",
+    "math_memory",
+    "math_controller",
+    "math_persistence_cost",
+    "math_persistence",
+    "systemic_risk",
+    "rhc01",
+    "rhc02",
+    "rhc03"
+  ],
+  "resolution": "Only additive README/skill/claims sections, imports and #print axioms declarations; receipt dictionary union checked, no prior key changed. NFAS adds a separate .mjs exact Git blob and Node --check path without changing existing Python receipt paths. No proof/gate weakening.",
+  "schema": "evalmath-cleanup-wave3-v1",
+  "scope": "No protected or sealed data, paid APIs, live model rollouts or GPU; fresh combined hosted Python/Lean checks required. #82 held because its current preflight and skill source-bound verifier requires separate exact migration; old receipts unchanged.",
+  "security_permissions": [
+    ".github/workflows/nfas05.yml",
+    ".github/workflows/srb01.yml"
+  ]
+}
