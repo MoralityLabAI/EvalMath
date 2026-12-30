@@ -1,0 +1,1402 @@
+{
+  "capacity": {
+    "cases": 1196,
+    "decoderChecks": 63642
+  },
+  "exposure": {
+    "cases": 18,
+    "sequences": 19978,
+    "p": 8,
+    "rows": [
+      {
+        "N": 0,
+        "meanRank": 0,
+        "targetError": 0.5,
+        "fullRank": 0
+      },
+      {
+        "N": 1,
+        "meanRank": 1,
+        "targetError": 0.49803922,
+        "fullRank": 0
+      },
+      {
+        "N": 2,
+        "meanRank": 1.99607843,
+        "targetError": 0.49413303,
+        "fullRank": 0
+      },
+      {
+        "N": 4,
+        "meanRank": 3.95713896,
+        "targetError": 0.471259,
+        "fullRank": 0
+      },
+      {
+        "N": 8,
+        "meanRank": 7.17125995,
+        "targetError": 0.19168105,
+        "fullRank": 0.29914044
+      },
+      {
+        "N": 12,
+        "meanRank": 7.94116668,
+        "targetError": 0.01469653,
+        "fullRank": 0.94171988
+      },
+      {
+        "N": 16,
+        "meanRank": 7.99634818,
+        "targetError": 0.00091627,
+        "fullRank": 0.99635026
+      },
+      {
+        "N": 24,
+        "meanRank": 7.99998617,
+        "targetError": 0.00000347,
+        "fullRank": 0.99998617
+      },
+      {
+        "N": 32,
+        "meanRank": 7.99999995,
+        "targetError": 1e-8,
+        "fullRank": 0.99999995
+      }
+    ]
+  },
+  "student": {
+    "fits": 54,
+    "updates": 16200,
+    "processedExamples": 907200,
+    "groups": [
+      {
+        "N": 8,
+        "w": 1,
+        "d": 1,
+        "params": 3,
+        "uniqueVisible": 3.333333,
+        "accuracy": 0.5,
+        "nll": 1.218904,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 8,
+        "w": 1,
+        "d": 3,
+        "params": 3,
+        "uniqueVisible": 6.666667,
+        "accuracy": 1,
+        "nll": 0.00004,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 8,
+        "w": 1,
+        "d": 5,
+        "params": 3,
+        "uniqueVisible": 7.666667,
+        "accuracy": 0.677083,
+        "nll": 5.47403,
+        "minAcc": 0.5625,
+        "maxAcc": 0.78125
+      },
+      {
+        "N": 8,
+        "w": 4,
+        "d": 1,
+        "params": 36,
+        "uniqueVisible": 3.333333,
+        "accuracy": 0.5,
+        "nll": 1.359871,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 8,
+        "w": 4,
+        "d": 3,
+        "params": 36,
+        "uniqueVisible": 6.666667,
+        "accuracy": 1,
+        "nll": 0.000001,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 8,
+        "w": 4,
+        "d": 5,
+        "params": 36,
+        "uniqueVisible": 7.666667,
+        "accuracy": 0.854167,
+        "nll": 33.594403,
+        "minAcc": 0.75,
+        "maxAcc": 1
+      },
+      {
+        "N": 32,
+        "w": 1,
+        "d": 1,
+        "params": 3,
+        "uniqueVisible": 4,
+        "accuracy": 0.5,
+        "nll": 0.719321,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 32,
+        "w": 1,
+        "d": 3,
+        "params": 3,
+        "uniqueVisible": 15,
+        "accuracy": 1,
+        "nll": 0.00007,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 32,
+        "w": 1,
+        "d": 5,
+        "params": 3,
+        "uniqueVisible": 28.666667,
+        "accuracy": 0.729167,
+        "nll": 0.488927,
+        "minAcc": 0.5625,
+        "maxAcc": 0.8125
+      },
+      {
+        "N": 32,
+        "w": 4,
+        "d": 1,
+        "params": 36,
+        "uniqueVisible": 4,
+        "accuracy": 0.5,
+        "nll": 0.719321,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 32,
+        "w": 4,
+        "d": 3,
+        "params": 36,
+        "uniqueVisible": 15,
+        "accuracy": 1,
+        "nll": 0,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 32,
+        "w": 4,
+        "d": 5,
+        "params": 36,
+        "uniqueVisible": 28.666667,
+        "accuracy": 1,
+        "nll": 0,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 128,
+        "w": 1,
+        "d": 1,
+        "params": 3,
+        "uniqueVisible": 4,
+        "accuracy": 0.5,
+        "nll": 0.693147,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 128,
+        "w": 1,
+        "d": 3,
+        "params": 3,
+        "uniqueVisible": 16,
+        "accuracy": 1,
+        "nll": 0.000082,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 128,
+        "w": 1,
+        "d": 5,
+        "params": 3,
+        "uniqueVisible": 64,
+        "accuracy": 0.770833,
+        "nll": 0.486301,
+        "minAcc": 0.6875,
+        "maxAcc": 0.8125
+      },
+      {
+        "N": 128,
+        "w": 4,
+        "d": 1,
+        "params": 36,
+        "uniqueVisible": 4,
+        "accuracy": 0.5,
+        "nll": 0.693147,
+        "minAcc": 0.5,
+        "maxAcc": 0.5
+      },
+      {
+        "N": 128,
+        "w": 4,
+        "d": 3,
+        "params": 36,
+        "uniqueVisible": 16,
+        "accuracy": 1,
+        "nll": 0,
+        "minAcc": 1,
+        "maxAcc": 1
+      },
+      {
+        "N": 128,
+        "w": 4,
+        "d": 5,
+        "params": 36,
+        "uniqueVisible": 64,
+        "accuracy": 1,
+        "nll": 0,
+        "minAcc": 1,
+        "maxAcc": 1
+      }
+    ],
+    "receipts": [
+      {
+        "w": 1,
+        "d": 1,
+        "N": 8,
+        "seed": 118,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.75,
+        "testAccuracy": 0.5,
+        "trainNll": 0.562335,
+        "testNll": 0.836988,
+        "coeff": [
+          0,
+          1.098613
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 8,
+        "seed": 120,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000007,
+        "testNll": 0.00001,
+        "coeff": [
+          0.001773,
+          0.103054,
+          1.996122,
+          12.888111
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 8,
+        "seed": 122,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 8,
+        "trainAccuracy": 0.875,
+        "testAccuracy": 0.6875,
+        "trainNll": 0.086661,
+        "testNll": 6.453423,
+        "coeff": [
+          4.710145,
+          20.691459,
+          36.358661,
+          31.944395,
+          14.03303,
+          2.465859
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 8,
+        "seed": 418,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.75,
+        "testAccuracy": 0.5,
+        "trainNll": 0.562335,
+        "testNll": 0.836988,
+        "coeff": [
+          0,
+          1.098612
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 8,
+        "seed": 420,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          0.360882,
+          3.015223,
+          -2.917684,
+          32.638246
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 8,
+        "seed": 422,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 8,
+        "trainAccuracy": 1,
+        "testAccuracy": 0.8125,
+        "trainNll": 0,
+        "testNll": 71.763665,
+        "coeff": [
+          19.195365,
+          243.40869,
+          560.648324,
+          630.891321,
+          346.474068,
+          76.116742
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 32,
+        "seed": 118,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.53125,
+        "testAccuracy": 0.5,
+        "trainNll": 0.691185,
+        "testNll": 0.695127,
+        "coeff": [
+          0.125657,
+          0.007874
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 32,
+        "seed": 120,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000079,
+        "testNll": 0.000079,
+        "coeff": [
+          0,
+          0.000142,
+          -0.063436,
+          9.447196
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 32,
+        "seed": 122,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 29,
+        "trainAccuracy": 0.8125,
+        "testAccuracy": 0.8125,
+        "trainNll": 0.379086,
+        "testNll": 0.385047,
+        "coeff": [
+          0.047115,
+          0.359485,
+          1.097133,
+          1.6742,
+          1.277397,
+          0.389856
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 32,
+        "seed": 418,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.53125,
+        "testAccuracy": 0.5,
+        "trainNll": 0.691185,
+        "testNll": 0.695127,
+        "coeff": [
+          0.125657,
+          0.007874
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 32,
+        "seed": 420,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          0.021584,
+          0.033992,
+          -3.728239,
+          23.131127
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 32,
+        "seed": 422,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 29,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.74759,
+          -9.882001,
+          -10.299287,
+          48.247547,
+          -8.628424,
+          -4.970721
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 128,
+        "seed": 118,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0,
+          0
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 128,
+        "seed": 120,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000081,
+        "testNll": 0.000081,
+        "coeff": [
+          0,
+          0,
+          -0.000001,
+          9.416995
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 128,
+        "seed": 122,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 0.8125,
+        "testAccuracy": 0.8125,
+        "trainNll": 0.382878,
+        "testNll": 0.382878,
+        "coeff": [
+          0.059054,
+          0.424463,
+          1.220364,
+          1.75432,
+          1.26095,
+          0.362533
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 128,
+        "seed": 418,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 128,
+        "seed": 420,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          0.01954,
+          0.575664,
+          -3.994587,
+          22.731195
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 128,
+        "seed": 422,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.457856,
+          -11.64216,
+          -6.309714,
+          50.155354,
+          -4.081508,
+          -5.583222
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 8,
+        "seed": 144,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 3,
+        "trainAccuracy": 0.625,
+        "testAccuracy": 0.5,
+        "trainNll": 0.659325,
+        "testNll": 0.732798,
+        "coeff": [
+          0.143841,
+          0.549306
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 8,
+        "seed": 146,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000037,
+        "testNll": 0.000031,
+        "coeff": [
+          -0.000491,
+          0.041458,
+          -1.167641,
+          10.961896
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 8,
+        "seed": 148,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 8,
+        "trainAccuracy": 1,
+        "testAccuracy": 0.78125,
+        "trainNll": 0,
+        "testNll": 9.27552,
+        "coeff": [
+          6.501989,
+          33.315086,
+          68.280338,
+          69.971373,
+          35.852144,
+          7.348012
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 8,
+        "seed": 444,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 3,
+        "trainAccuracy": 0.625,
+        "testAccuracy": 0.5,
+        "trainNll": 0.659325,
+        "testNll": 0.732798,
+        "coeff": [
+          0.143841,
+          0.549306
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 8,
+        "seed": 446,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000002,
+        "testNll": 0.000002,
+        "coeff": [
+          -0.108445,
+          1.881179,
+          -11.572825,
+          25.294945
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 8,
+        "seed": 448,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 8,
+        "trainAccuracy": 1,
+        "testAccuracy": 0.75,
+        "trainNll": 0,
+        "testNll": 29.019531,
+        "coeff": [
+          19.242033,
+          102.790492,
+          219.30946,
+          233.614934,
+          124.252303,
+          26.398357
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 32,
+        "seed": 144,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.59375,
+        "testAccuracy": 0.5,
+        "trainNll": 0.675393,
+        "testNll": 0.711262,
+        "coeff": [
+          0.38107,
+          -0.024395
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 32,
+        "seed": 146,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000054,
+        "testNll": 0.000055,
+        "coeff": [
+          0,
+          0.000114,
+          0.057919,
+          9.817869
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 32,
+        "seed": 148,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 29,
+        "trainAccuracy": 0.84375,
+        "testAccuracy": 0.8125,
+        "trainNll": 0.36521,
+        "testNll": 0.388587,
+        "coeff": [
+          0.083635,
+          0.555576,
+          1.476237,
+          1.961277,
+          1.302842,
+          0.346182
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 32,
+        "seed": 444,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.59375,
+        "testAccuracy": 0.5,
+        "trainNll": 0.675393,
+        "testNll": 0.711262,
+        "coeff": [
+          0.38107,
+          -0.024395
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 32,
+        "seed": 446,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          -0.020666,
+          0.569236,
+          -7.249829,
+          23.251094
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 32,
+        "seed": 448,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 29,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.651893,
+          -7.905536,
+          -14.292602,
+          46.865267,
+          -5.939919,
+          -5.531684
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 128,
+        "seed": 144,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0.000001,
+          0.000001
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 128,
+        "seed": 146,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000082,
+        "testNll": 0.000082,
+        "coeff": [
+          0,
+          0,
+          0,
+          9.408546
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 128,
+        "seed": 148,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 0.8125,
+        "testAccuracy": 0.8125,
+        "trainNll": 0.382878,
+        "testNll": 0.382878,
+        "coeff": [
+          0.059054,
+          0.424464,
+          1.220366,
+          1.754324,
+          1.260954,
+          0.362534
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 128,
+        "seed": 444,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 128,
+        "seed": 446,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          -0.009955,
+          -0.001776,
+          1.768897,
+          20.246147
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 128,
+        "seed": 448,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.856425,
+          -12.356814,
+          -10.277768,
+          52.669067,
+          -2.734771,
+          -5.20607
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 8,
+        "seed": 192,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 3,
+        "trainAccuracy": 0.75,
+        "testAccuracy": 0.5,
+        "trainNll": 0.477653,
+        "testNll": 2.086926,
+        "coeff": [
+          3.074124,
+          -3.767343
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 8,
+        "seed": 194,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 6,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.00008,
+        "testNll": 0.00008,
+        "coeff": [
+          0,
+          0,
+          -0.000069,
+          9.437463
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 8,
+        "seed": 196,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 0.25,
+        "testAccuracy": 0.5625,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0.000001,
+          0.000001,
+          0.000001,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 8,
+        "seed": 492,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 3,
+        "trainAccuracy": 0.75,
+        "testAccuracy": 0.5,
+        "trainNll": 0.477435,
+        "testNll": 2.509827,
+        "coeff": [
+          3.920962,
+          -4.613934
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 8,
+        "seed": 494,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 6,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          -0.023766,
+          -0.322618,
+          2.288772,
+          18.482583
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 8,
+        "seed": 496,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 2400,
+        "uniqueVisible": 7,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000001,
+        "testNll": 0.000013,
+        "coeff": [
+          1.991462,
+          -6.33107,
+          -7.380513,
+          29.794109,
+          -4.605089,
+          -1.627269
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 32,
+        "seed": 192,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.59375,
+        "testAccuracy": 0.5,
+        "trainNll": 0.655555,
+        "testNll": 0.751575,
+        "coeff": [
+          0.44276,
+          -0.53807
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 32,
+        "seed": 194,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000074,
+        "testNll": 0.000077,
+        "coeff": [
+          -0.000002,
+          0.001163,
+          -0.181986,
+          9.493085
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 32,
+        "seed": 196,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 28,
+        "trainAccuracy": 0.4375,
+        "testAccuracy": 0.5625,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0.000001,
+          0.000003,
+          0.000002,
+          0.000001,
+          0,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 32,
+        "seed": 492,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.59375,
+        "testAccuracy": 0.5,
+        "trainNll": 0.655555,
+        "testNll": 0.751575,
+        "coeff": [
+          0.44276,
+          -0.53807
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 32,
+        "seed": 494,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 15,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.074022,
+          1.5185,
+          2.386273,
+          18.116654
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 32,
+        "seed": 496,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 9600,
+        "uniqueVisible": 28,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000001,
+        "testNll": 0.000001,
+        "coeff": [
+          3.519483,
+          -11.021981,
+          -23.699561,
+          54.839133,
+          -1.063749,
+          -5.01175
+        ]
+      },
+      {
+        "w": 1,
+        "d": 1,
+        "N": 128,
+        "seed": 192,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0,
+          0
+        ]
+      },
+      {
+        "w": 1,
+        "d": 3,
+        "N": 128,
+        "seed": 194,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0.000082,
+        "testNll": 0.000082,
+        "coeff": [
+          0,
+          0,
+          0.000001,
+          9.407867
+        ]
+      },
+      {
+        "w": 1,
+        "d": 5,
+        "N": 128,
+        "seed": 196,
+        "params": 3,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 0.6875,
+        "testAccuracy": 0.6875,
+        "trainNll": 0.693146,
+        "testNll": 0.693146,
+        "coeff": [
+          0.000002,
+          0.000005,
+          0.000005,
+          0.000002,
+          0.000001,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 1,
+        "N": 128,
+        "seed": 492,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 4,
+        "trainAccuracy": 0.5,
+        "testAccuracy": 0.5,
+        "trainNll": 0.693147,
+        "testNll": 0.693147,
+        "coeff": [
+          0,
+          0
+        ]
+      },
+      {
+        "w": 4,
+        "d": 3,
+        "N": 128,
+        "seed": 494,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 16,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          -0.015626,
+          0.34107,
+          -3.418828,
+          21.402213
+        ]
+      },
+      {
+        "w": 4,
+        "d": 5,
+        "N": 128,
+        "seed": 496,
+        "params": 36,
+        "updates": 300,
+        "processedExamples": 38400,
+        "uniqueVisible": 64,
+        "trainAccuracy": 1,
+        "testAccuracy": 1,
+        "trainNll": 0,
+        "testNll": 0,
+        "coeff": [
+          1.770247,
+          -10.119919,
+          -12.040783,
+          45.869998,
+          -3.731639,
+          -5.452316
+        ]
+      }
+    ],
+    "gradients": {
+      "checks": 147,
+      "maxError": 4.786e-11
+    },
+    "constructive": [
+      {
+        "d": 3,
+        "coeff": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "d": 4,
+        "coeff": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "d": 5,
+        "coeff": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "d": 6,
+        "coeff": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

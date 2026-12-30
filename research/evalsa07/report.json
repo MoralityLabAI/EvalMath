@@ -1,0 +1,309 @@
+{
+  "graphs": {
+    "graphs": 770,
+    "subsets": 55892,
+    "distributionCases": 22868,
+    "assignmentChecks": 1114224,
+    "maxRank": 6
+  },
+  "cones": {
+    "staticChecks": 1686,
+    "routeChecks": 1686,
+    "scheduleChecks": 45045,
+    "rankChecks": 1686,
+    "rows": [
+      {
+        "n": 3,
+        "kind": "local",
+        "depth": 2,
+        "communicationEdges": 3
+      },
+      {
+        "n": 3,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 3
+      },
+      {
+        "n": 4,
+        "kind": "local",
+        "depth": 2,
+        "communicationEdges": 4
+      },
+      {
+        "n": 4,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 5
+      },
+      {
+        "n": 5,
+        "kind": "local",
+        "depth": 3,
+        "communicationEdges": 5
+      },
+      {
+        "n": 5,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 7
+      },
+      {
+        "n": 6,
+        "kind": "local",
+        "depth": 3,
+        "communicationEdges": 6
+      },
+      {
+        "n": 6,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 9
+      },
+      {
+        "n": 7,
+        "kind": "local",
+        "depth": 4,
+        "communicationEdges": 7
+      },
+      {
+        "n": 7,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 11
+      },
+      {
+        "n": 8,
+        "kind": "local",
+        "depth": 4,
+        "communicationEdges": 8
+      },
+      {
+        "n": 8,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 13
+      },
+      {
+        "n": 9,
+        "kind": "local",
+        "depth": 5,
+        "communicationEdges": 9
+      },
+      {
+        "n": 9,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 15
+      },
+      {
+        "n": 10,
+        "kind": "local",
+        "depth": 5,
+        "communicationEdges": 10
+      },
+      {
+        "n": 10,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 17
+      },
+      {
+        "n": 11,
+        "kind": "local",
+        "depth": 6,
+        "communicationEdges": 11
+      },
+      {
+        "n": 11,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 19
+      },
+      {
+        "n": 12,
+        "kind": "local",
+        "depth": 6,
+        "communicationEdges": 12
+      },
+      {
+        "n": 12,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 21
+      },
+      {
+        "n": 13,
+        "kind": "local",
+        "depth": 7,
+        "communicationEdges": 13
+      },
+      {
+        "n": 13,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 23
+      },
+      {
+        "n": 14,
+        "kind": "local",
+        "depth": 7,
+        "communicationEdges": 14
+      },
+      {
+        "n": 14,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 25
+      },
+      {
+        "n": 15,
+        "kind": "local",
+        "depth": 8,
+        "communicationEdges": 15
+      },
+      {
+        "n": 15,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 27
+      },
+      {
+        "n": 16,
+        "kind": "local",
+        "depth": 8,
+        "communicationEdges": 16
+      },
+      {
+        "n": 16,
+        "kind": "hub",
+        "depth": 2,
+        "communicationEdges": 29
+      }
+    ],
+    "example": [
+      {
+        "word": "B",
+        "visible": 2,
+        "visibleRank": 0
+      },
+      {
+        "word": "BB",
+        "visible": 4,
+        "visibleRank": 0
+      },
+      {
+        "word": "BBBBB",
+        "visible": 10,
+        "visibleRank": 0
+      },
+      {
+        "word": "BBBBBB",
+        "visible": 12,
+        "visibleRank": 1
+      },
+      {
+        "word": "IG",
+        "visible": 12,
+        "visibleRank": 1
+      },
+      {
+        "word": "GI",
+        "visible": 2,
+        "visibleRank": 0
+      },
+      {
+        "word": "IB",
+        "visible": 4,
+        "visibleRank": 0
+      },
+      {
+        "word": "BG",
+        "visible": 12,
+        "visibleRank": 1
+      },
+      {
+        "word": "GB",
+        "visible": 2,
+        "visibleRank": 0
+      }
+    ]
+  },
+  "spectral": {
+    "sameGraph": {
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "root": 0,
+      "shortDepth": 2,
+      "longDepth": 4
+    },
+    "diffusion": [
+      {
+        "n": 8,
+        "gatherDepth": 4,
+        "slowModeStepsToTenth": 15
+      },
+      {
+        "n": 16,
+        "gatherDepth": 8,
+        "slowModeStepsToTenth": 60
+      },
+      {
+        "n": 32,
+        "gatherDepth": 16,
+        "slowModeStepsToTenth": 239
+      },
+      {
+        "n": 64,
+        "gatherDepth": 32,
+        "slowModeStepsToTenth": 956
+      }
+    ]
+  },
+  "gymCounts": {
+    "train": 28,
+    "dev": 14,
+    "test": 21
+  }
+}

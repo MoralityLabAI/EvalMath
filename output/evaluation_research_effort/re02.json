@@ -1,0 +1,788 @@
+{
+  "empirical_roots": 0,
+  "evidence": "exact finite public development fixture",
+  "model_calls": 0,
+  "mutation_rows": 108,
+  "public_tasks": 8,
+  "rows": [
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "paired-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "paired-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "paired-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "paired-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "paired-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "paired-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "paired-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "zero_denominator",
+      "task": "paired-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "paired-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "paired-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "paired-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "paired-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "paired-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "paired-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "paired-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "zero_denominator",
+      "task": "paired-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "affine-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "affine-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "affine-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "affine-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "affine-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "affine-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "affine-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "affine-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "affine-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "affine-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "affine-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "affine-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "affine-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "affine-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "affine-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_witness",
+      "task": "affine-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "trace-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "trace-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "trace-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "trace-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "trace-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "trace-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "trace-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "trace-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "trace-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "trace-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "trace-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "trace-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "trace-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "trace-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "trace-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "trace-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "split-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "split-01",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "split-01",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "split-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "split-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "split-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "split-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "split-01",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": true,
+      "mutation": "correct",
+      "task": "split-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": true,
+      "mutation": "equivalent",
+      "task": "split-02",
+      "valid": true,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_value",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "bool_for_int",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "float_for_int",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "missing_field",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "extra_field",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "inverted_claim",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_key",
+      "task": "split-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "truncated",
+      "task": "split-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "nonfinite",
+      "task": "split-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "wrong_envelope",
+      "task": "split-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "oversize",
+      "task": "split-02",
+      "valid": false,
+      "weak": false
+    },
+    {
+      "hardened": false,
+      "mutation": "duplicate_witness",
+      "task": "split-02",
+      "valid": false,
+      "weak": true
+    }
+  ],
+  "schema": "EvalMath/research-effort-02/v1",
+  "sealed_confirmation": false,
+  "source_sha256": {
+    "paper/research_effort_02.md": "27722a9e022ca34aa4e450e6efed0dc1b40d9014300f73a853b1874ab321e226",
+    "scripts/verify_research_effort_02.py": "6bc144e283a13cc1d536742fe1b82c72867562dcd07d5445708624af7ee4b665",
+    "src/spiral_ln/evaluation_research_effort_02.py": "7b95e2bab82f077903398098868f662d1d1138d609948f8d89727e88b5ac40a5",
+    "tests/test_evaluation_research_effort_02.py": "42cca244fe4b4c2cf456c8f88efac0dbe137be6ee8de6d129e757caba3d4f888"
+  },
+  "summary": {
+    "hardened": {
+      "accepted_invalid": 0,
+      "accepted_valid": 16,
+      "rejected_invalid": 92,
+      "rejected_valid": 0
+    },
+    "weak": {
+      "accepted_invalid": 52,
+      "accepted_valid": 16,
+      "rejected_invalid": 40,
+      "rejected_valid": 0
+    }
+  },
+  "task_families": 4
+}

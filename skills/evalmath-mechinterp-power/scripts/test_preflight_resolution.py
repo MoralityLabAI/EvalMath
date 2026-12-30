@@ -183,5 +183,16 @@ class RootPowerGuardTests(unittest.TestCase):
                 self.assertEqual((legacy.returncode,report.returncode),(expected,expected))
                 self.assertEqual(json.loads(report.stdout),pf.report_view(json.loads(legacy.stdout)))
 
+    def test_sealed_postrun_manifest_stays_blocked_and_redirects_to_confirm(self):
+        p=pilot(effects=['1/4']*64,shams=['0']*64)
+        p['pilot_from_development_only']=False
+        p['heldout_sealed']=True
+        out=pf.preflight(p)
+        self.assertEqual(out['evaluation_phase'],'pre_run_planning')
+        self.assertEqual(out['verdict'],'AUDIT_PROVENANCE')
+        self.assertEqual(out['statistical_gate'],'BLOCKED')
+        self.assertIn('development_pilot_unverified',out['reasons'])
+        self.assertIn('confirm.py',out['next_action'])
+
 
 if __name__=='__main__':unittest.main()

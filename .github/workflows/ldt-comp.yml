@@ -1,0 +1,50 @@
+name: LDT-COMP exact replay
+on:
+  pull_request:
+    paths:
+      - 'src/spiral_ln/*ldt*'
+      - 'scripts/run_ldt_comp_02_10.mjs'
+      - 'output/evaluation_ldt/**'
+      - 'lean/FeedbackChannel/LDTComp.lean'
+      - '.github/workflows/ldt-comp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original Python campaign
+        run: |
+          python src/spiral_ln/evaluation_ldt_comp.py > /tmp/ldt01.json
+          python src/spiral_ln/ldt_comp_gym.py /tmp/ldt01
+          python -c "import json; a=json.load(open('/tmp/ldt01.json')); b=json.load(open('output/evaluation_ldt/ldt_comp_01.json')); assert a==b, (a,b)"
+      - name: Replay new receipts
+        run: node scripts/run_ldt_comp_02_10.mjs verify
+      - name: Exercise generator and scorer against exported gold
+        run: |
+          node scripts/run_ldt_comp_02_10.mjs generate /tmp/ldt-comp
+          node scripts/run_ldt_comp_02_10.mjs score heldout /tmp/ldt-comp/evaluator-only/heldout.jsonl > /tmp/ldt-score.json
+          python -c "import json; d=json.load(open('/tmp/ldt-score.json')); assert d['total']['n']==108 and d['total']['correct']==108"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay candidate lemmas
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake env lean FeedbackChannel/LDTComp.lean

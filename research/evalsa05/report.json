@@ -1,0 +1,285 @@
+{
+  "marginal": {
+    "pairs": 1300,
+    "conditionalChecks": 14382,
+    "covered": 300,
+    "uncovered": 1000
+  },
+  "certificates": [
+    {
+      "name": "three pair interactions, max bundle two",
+      "targets": [
+        3,
+        5,
+        6
+      ],
+      "probes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "costs": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "primal": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "dual": [
+        2,
+        2,
+        2
+      ],
+      "den": 1,
+      "fractional": 6,
+      "integer": 6
+    },
+    {
+      "name": "three pair interactions, full bundle allowed",
+      "targets": [
+        3,
+        5,
+        6
+      ],
+      "probes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "costs": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3
+      ],
+      "primal": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "dual": [
+        1,
+        1,
+        1
+      ],
+      "den": 1,
+      "fractional": 3,
+      "integer": 3
+    },
+    {
+      "name": "singleton alternatives, only pair bundles",
+      "targets": [
+        1,
+        2,
+        4
+      ],
+      "probes": [
+        3,
+        5,
+        6
+      ],
+      "costs": [
+        2,
+        2,
+        2
+      ],
+      "primal": [
+        1,
+        1,
+        1
+      ],
+      "dual": [
+        2,
+        2,
+        2
+      ],
+      "den": 2,
+      "fractional": 3,
+      "integer": 4
+    },
+    {
+      "name": "overlapping interactions with setup cost",
+      "targets": [
+        3,
+        6
+      ],
+      "probes": [
+        3,
+        6,
+        7
+      ],
+      "costs": [
+        4,
+        4,
+        5
+      ],
+      "primal": [
+        0,
+        0,
+        1
+      ],
+      "dual": [
+        2,
+        3
+      ],
+      "den": 1,
+      "fractional": 5,
+      "integer": 5
+    }
+  ],
+  "adaptive": {
+    "cases": 216,
+    "branchChecks": 39312,
+    "strictGreedy": 4,
+    "strictFixed": 7,
+    "firstFull": 7,
+    "firstStop": 196,
+    "mean": {
+      "blind": 10.333333,
+      "greedy": 10.207203,
+      "fixed": 10.210097,
+      "adaptive": 10.197944
+    },
+    "examples": [
+      {
+        "targets": [
+          1,
+          2,
+          4
+        ],
+        "costs": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          3
+        ],
+        "L": 64,
+        "w": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "firstProbe": 3,
+        "metrics": {
+          "blind": 32,
+          "greedy": 30.208333333333332,
+          "fixed": 30.333333333333332,
+          "adaptive": 29.833333333333332
+        }
+      },
+      {
+        "targets": [
+          1,
+          3,
+          7
+        ],
+        "costs": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          3
+        ],
+        "L": 64,
+        "w": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "firstProbe": 3,
+        "metrics": {
+          "blind": 32,
+          "greedy": 30.208333333333332,
+          "fixed": 30.333333333333332,
+          "adaptive": 30.083333333333332
+        }
+      },
+      {
+        "targets": [
+          3,
+          6
+        ],
+        "costs": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          3
+        ],
+        "L": 64,
+        "w": [
+          2,
+          1,
+          1
+        ],
+        "firstProbe": 7,
+        "metrics": {
+          "blind": 32,
+          "greedy": 30,
+          "fixed": 30,
+          "adaptive": 29
+        }
+      },
+      {
+        "targets": [
+          3,
+          6
+        ],
+        "costs": [
+          2,
+          2,
+          3,
+          2,
+          3,
+          3,
+          4
+        ],
+        "L": 64,
+        "w": [
+          2,
+          1,
+          1
+        ],
+        "firstProbe": 7,
+        "metrics": {
+          "blind": 32,
+          "greedy": 31,
+          "fixed": 31,
+          "adaptive": 30.5
+        }
+      }
+    ]
+  }
+}
