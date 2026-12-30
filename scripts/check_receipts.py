@@ -25,6 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "rh_compactification": ("scripts/verify_rh_compactification.py",
+                            "output/rh_compactification/gym_v2.json", [], False),
+    "rh_numerator": ("scripts/verify_rh_numerator.py",
+                     "output/rh_numerator/gym_v2.json", [], False),
     "reward_carryover": ("scripts/verify_reward_carryover.py",
                          "output/evaluation_reward_carryover/rht26_v2.json", [], False),
     "ccf04": ("scripts/verify_evaluation_ccf_scope.py",
