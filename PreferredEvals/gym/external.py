@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -44,6 +45,10 @@ def plan(profile, *, model, base_url, out, limit=4, rollouts=1, taskset=None,
     uri = urlparse(base_url)
     if uri.scheme not in ("http", "https") or not uri.hostname:
         raise ValueError("OpenAI-compatible base URL must be http(s)")
+    if uri.username is not None or uri.password is not None or uri.query or uri.fragment:
+        raise ValueError("base URL must not contain credentials, query parameters or fragments; use the API-key environment variable")
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", api_key_env):
+        raise ValueError("API key environment variable must be a variable name")
     if type(limit) is not int or not 1 <= limit <= 100000:
         raise ValueError("limit must be in 1..100000")
     if type(rollouts) is not int or not 1 <= rollouts <= 100:
@@ -128,7 +133,7 @@ def plan(profile, *, model, base_url, out, limit=4, rollouts=1, taskset=None,
         if not all(isinstance(a, str) for a in extra_args):
             raise ValueError("extra native arguments must be strings")
         command = command + list(extra_args)
-        notes.append("Extra native arguments appended verbatim: " + " ".join(extra_args))
+        notes.append("Extra native arguments supplied; values are not included in public reports.")
     return {"schema":"preferred-evals/native-plan-v1", "profile":profile, "model":model,
             "url_host":uri.hostname, "release":meta.get("release","pin upstream Inkling commit"), "runtime":runtime,
             "command":command, "prepare_command":prepare, "notes":notes,
@@ -160,6 +165,19 @@ def run(plan_data, *, workdir, execute=False, do_prepare=False, allow_paid=False
     after = subprocess.run(cmd, cwd=cwd, check=False)
     return {"executed":True,"stage":"run","returncode":after.returncode,
             "result_scoring":"inspect native saved traces and summary; CLI exit is not a task-success score"}
+
+def public_plan(profile, *, prepare_requested=False):
+    """Return a fixed-profile summary, never arbitrary invocation arguments.
+
+    Native argv stays in memory for execution. URLs, model names, user-supplied
+    argument values, paths, and environment names might contain credentials.
+    """
+    meta = SUPPORTED[profile]
+    command = ["vf-run"] if meta["type"] == "prime_v1" else [
+        "python", "-m", "inkling_verify.benchmarks." + meta["module"], "run"]
+    return {"schema": "preferred-evals/native-plan-v1", "profile": profile,
+            "command": command, "arguments_omitted": True,
+            "prepare_requested": bool(prepare_requested), "dry_run_only": True}
 
 
 def main():
@@ -207,11 +225,16 @@ def main():
            concurrency=args.concurrency,extra_args=args.native_arg)
     if args.write_plan:
         args.write_plan.parent.mkdir(parents=True,exist_ok=True)
-        args.write_plan.write_text(json.dumps(p,indent=2,sort_keys=True)+"\n")
+        args.write_plan.write_text(json.dumps(public_plan(args.profile, prepare_requested=args.prepare),indent=2,sort_keys=True)+"\n")
     result=run(p,workdir=args.workdir,execute=args.execute,do_prepare=args.prepare,
                allow_paid=args.allow_paid,allow_downloads=args.allow_downloads,
                allow_remote=args.allow_remote)
-    print(json.dumps(result,indent=2,sort_keys=True))
+    if args.execute:
+        report = {"executed": True, "returncode": int(result["returncode"]),
+                  "stage": "prepare" if result["stage"] == "prepare" else "run"}
+    else:
+        report = {"executed": False, "plan": public_plan(args.profile, prepare_requested=args.prepare)}
+    print(json.dumps(report,indent=2,sort_keys=True))
     if args.execute and result.get("returncode",0):
         raise SystemExit(result["returncode"])
 

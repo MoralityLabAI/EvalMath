@@ -100,7 +100,7 @@ python PreferredEvals/gym/external.py --profile inkling-niah \
   --workdir /path/to/inkling-verify --prepare --allow-downloads --execute
 ```
 
-Without `--execute`, `external.py` only prints a command plan. Remote inference requires `--allow-remote`; Prime paid runtimes require `--allow-paid`; downloading benchmark data through `prepare` requires `--allow-downloads`. A `vf-run` process return code indicates process success or failure and cannot substitute for task-level grading. Native `traces.jsonl` and `summary.json` must be kept and inspected, including dropped/error episodes.
+Without `--execute`, `external.py` prints a profile summary; CLI output and `--write-plan` intentionally omit argument values, URLs and paths to prevent sensitive information entering logs or receipts. The Python `plan()` function still constructs the full in-memory native argv for execution; do not serialize or log it. Pass API credentials in the named environment variable, not in URLs or arguments. Remote inference requires `--allow-remote`; Prime paid runtimes require `--allow-paid`; downloading benchmark data through `prepare` requires `--allow-downloads`. A `vf-run` process return code indicates process success or failure and cannot substitute for task-level grading. Native `traces.jsonl` and `summary.json` must be kept and inspected, including dropped/error episodes.
 
 The DeepSWE example requires Linux x86-64 with rootless Podman. WSL on Windows needs a reachable host endpoint; verify its URL with `curl` from *inside WSL*. Prime packages and environment versions must be installed explicitly at the pinned release. HLE may use a self-judge by default, so record a separate judge when making score claims.
 

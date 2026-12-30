@@ -1,4 +1,7 @@
 import sys
+import json
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -42,6 +45,26 @@ class NativePlans(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'download'):
             run(r,workdir='.',execute=True,do_prepare=True)
         self.assertIn('inkling-hle',SUPPORTED)
+    def test_cli_does_not_serialize_arbitrary_argument_values(self):
+        fake = "NONSECRET_TEST_SENTINEL"
+        script = Path(__file__).resolve().parents[1] / "external.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "plan.json"
+            p = subprocess.run([sys.executable, str(script), "--profile", "prime-v041",
+                "--taskset", "gsm8k", "--harness", "null", "--model", fake,
+                "--native-arg=" + fake, "--write-plan", str(out)],
+                capture_output=True, text=True, check=True)
+            self.assertNotIn(fake, p.stdout + p.stderr + out.read_text())
+            self.assertTrue(json.loads(p.stdout)["plan"]["arguments_omitted"])
+            self.assertEqual(json.loads(out.read_text())["command"][0], "vf-run")
+
+    def test_base_url_credentials_rejected_without_echo(self):
+        for url in ("https://user:NONSECRET_TEST_SENTINEL@example.com/v1",
+                    "https://example.com/v1?key=NONSECRET_TEST_SENTINEL"):
+            with self.assertRaisesRegex(ValueError, "must not contain credentials") as err:
+                plan("inkling-deepswe", model="m", base_url=url, out="out")
+            self.assertNotIn("NONSECRET_TEST_SENTINEL", str(err.exception))
+
     def test_cost_and_endpoint_safety(self):
         r=plan('prime-v041',model='m',base_url='https://example.com/v1',out='out',
                taskset='gsm8k',runtime='prime',harness='null')
