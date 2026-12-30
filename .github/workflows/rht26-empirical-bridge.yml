@@ -1,0 +1,56 @@
+name: RHT-26 empirical math bridge (CPU)
+on:
+  push:
+    paths:
+      - 'src/spiral_ln/evaluation_reward_carryover_bridge.py'
+      - 'tests/test_evaluation_reward_carryover_bridge.py'
+      - 'docs/rht26_empirical_math_review.md'
+      - 'skills/evalmath-mechinterp-power/scripts/preflight.py'
+      - 'skills/evalmath-mechinterp-power/scripts/preflight_fsi.py'
+      - 'skills/evalmath-mechinterp-power/scripts/test_preflight_fsi_integrated.py'
+      - 'skills/evalmath-mechinterp-power/scripts/test_preflight_resolution.py'
+      - '.github/workflows/rht26-empirical-bridge.yml'
+  pull_request:
+    paths:
+      - 'src/spiral_ln/evaluation_reward_carryover_bridge.py'
+      - 'tests/test_evaluation_reward_carryover_bridge.py'
+      - 'docs/rht26_empirical_math_review.md'
+      - 'skills/evalmath-mechinterp-power/scripts/preflight.py'
+      - 'skills/evalmath-mechinterp-power/scripts/preflight_fsi.py'
+      - 'skills/evalmath-mechinterp-power/scripts/test_preflight_fsi_integrated.py'
+      - 'skills/evalmath-mechinterp-power/scripts/test_preflight_resolution.py'
+      - '.github/workflows/rht26-empirical-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-math:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile pure-stdlib model and preflight
+        run: |
+          python -m compileall -q src/spiral_ln/evaluation_reward_carryover_bridge.py skills/evalmath-mechinterp-power/scripts/preflight.py tests/test_evaluation_reward_carryover_bridge.py
+      - name: Exact empirical bridge tests
+        run: python -m unittest discover -s tests -p 'test_evaluation_reward_carryover_bridge.py' -v
+      - name: Generic mechanistic-resolution and signed-FSI regressions
+        run: python -m unittest discover -s skills/evalmath-mechinterp-power/scripts -p 'test_*.py' -v
+      - uses: actions/checkout@v4
+        with:
+          ref: "728fe18c44887ae8a1cd0ffbb64a18feda1b1ecc"
+          path: .rht26-historical-56
+          persist-credentials: false
+      - name: Re-run all unchanged original signed-FSI and root tests
+        working-directory: .rht26-historical-56
+        run: |
+          python -m unittest discover -s skills/evalmath-mechinterp-power/scripts -p 'test_*.py' -v
+          PYTHONPATH=src python scripts/check_receipts.py --only reward_carryover

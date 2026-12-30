@@ -25,12 +25,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "noninterference": ("scripts/verify_evaluation_noninterference.py",
+                        "output/evaluation_noninterference/rht27_v1.json", [], False),
+    "contamination_composition": ("scripts/verify_evaluation_contamination_composition.py",
+                                  "output/evaluation_contamination_composition/rht28_v1.json", [], False),
+    "reward_carryover_count": ("scripts/verify_reward_carryover_count.py",
+                               "output/evaluation_reward_carryover_count/rht26_count_v1.json", [], False),
     "rh_compactification": ("scripts/verify_rh_compactification.py",
                             "output/rh_compactification/gym_v2.json", [], False),
     "rh_numerator": ("scripts/verify_rh_numerator.py",
                      "output/rh_numerator/gym_v2.json", [], False),
     "reward_carryover": ("scripts/verify_reward_carryover.py",
-                         "output/evaluation_reward_carryover/rht26_v2.json", [], False),
+                         "output/evaluation_reward_carryover/rht26_v3.json", [], False),
     "ccf04": ("scripts/verify_evaluation_ccf_scope.py",
               "output/evaluation_ccf/ccf04.json", [], False),
     "ccf01c": ("scripts/verify_evaluation_ccf_robust.py",
