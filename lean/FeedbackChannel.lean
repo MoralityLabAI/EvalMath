@@ -30,3 +30,10 @@ import FeedbackChannel.CPFAudit
 import FeedbackChannel.CFH07
 
 import FeedbackChannel.CFH16
+import FeedbackChannel.MathReasoningBounds
+import FeedbackChannel.ProofDependency
+import FeedbackChannel.ProofDependencyRisk
+
+import FeedbackChannel.CollatzQuotient
+import FeedbackChannel.CertificateLift
+import FeedbackChannel.NFAS

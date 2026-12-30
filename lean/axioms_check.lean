@@ -300,3 +300,48 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.CFH16.checkpoint_safe
 #print axioms FeedbackChannel.CFH16.interrupt_safe
 #print axioms FeedbackChannel.CFH16.observation_safe
+
+-- EM-MPT supporting lemmas (candidate until CI passes)
+#print axioms FeedbackChannel.MathReasoningBounds.oneSlackExchange
+#print axioms FeedbackChannel.MathReasoningBounds.oneSlackMonotone
+#print axioms FeedbackChannel.MathReasoningBounds.pairDenomDelta
+#print axioms FeedbackChannel.MathReasoningBounds.equalLossWitness
+#print axioms FeedbackChannel.MathReasoningBounds.affineEndpoints
+#print axioms FeedbackChannel.MathReasoningBounds.gapTelescopes
+
+-- PDI-01 algebraic targets
+#print axioms FeedbackChannel.ProofDependency.shared_floor
+#print axioms FeedbackChannel.ProofDependency.shared_two_gap
+#print axioms FeedbackChannel.ProofDependency.shared_two_dominates
+#print axioms FeedbackChannel.ProofDependency.two_event_bounds
+
+-- PDI-07 risk targets (pending CI)
+#print axioms FeedbackChannel.ProofDependencyRisk.conditional_hazard_floor
+#print axioms FeedbackChannel.ProofDependencyRisk.conditional_hazard_cap
+#print axioms FeedbackChannel.ProofDependencyRisk.spending_cap
+#print axioms FeedbackChannel.ProofDependencyRisk.exposure_cap
+#print axioms FeedbackChannel.ProofDependencyRisk.charge_bound
+#print axioms FeedbackChannel.ProofDependencyRisk.robust_two_upper
+#print axioms FeedbackChannel.ProofDependencyRisk.robust_two_attained
+
+-- CLQ draft arithmetic gates (verification pending)
+#print axioms FeedbackChannel.CollatzQuotient.oddNumerator_four
+#print axioms FeedbackChannel.CollatzQuotient.odd_bound
+#print axioms FeedbackChannel.CollatzQuotient.strict_descent
+#print axioms FeedbackChannel.CollatzQuotient.closed_region
+#print axioms FeedbackChannel.CollatzQuotient.finite_entry
+#print axioms FeedbackChannel.CollatzQuotient.gate_range
+#print axioms FeedbackChannel.CollatzQuotient.gate_unique
+
+-- ZKL-20: bulk lifting and context lookup (unbounded syntax)
+#print axioms FeedbackChannel.CertificateLift.lift_add
+#print axioms FeedbackChannel.CertificateLift.lookup_bulk
+
+-- ZKL-21: structural raw lookup jumps
+#print axioms FeedbackChannel.CertificateLift.rawLookup_drop
+#print axioms FeedbackChannel.CertificateLift.rawLookup_jump
+
+-- NFAS: supporting algebra for the two-action identity and three-world ceilings
+#print axioms FeedbackChannel.NFAS.three_conflict_ceiling
+#print axioms FeedbackChannel.NFAS.three_binary_ceiling
+#print axioms FeedbackChannel.NFAS.two_action_threshold

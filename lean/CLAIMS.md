@@ -297,3 +297,39 @@ Every theorem below is listed in `axioms_check.lean` with standard axioms only. 
 ## CFH-16 abstract budget and checkpoint candidates (CI pending)
 
 `FeedbackChannel.CFH16.charge_preserves`, `charge_reject`, `merge_sound`, `merge_preserves`, `checkpoint_safe`, `interrupt_safe`, and `observation_safe` model abstract ledger charges, independently sound cache entries, and authenticated observation restriction. External verifier soundness and reply authentication are hypotheses. These are not a Lean refinement of Python, physical runtime limits, or a proof that independent reference generation is cheap. All seven statements are included in the axiom audit; kernel status pending.
+
+## PDI-01 and PDI-07 (risk targets)
+
+PDI-01: `FeedbackChannel.ProofDependency.shared_floor`, `shared_two_gap`, `shared_two_dominates`, `two_event_bounds` are algebraic supporting lemmas under declared assumptions. See `paper/proof_dependency_information.md`.
+
+PDI-07 targets in `FeedbackChannel/ProofDependencyRisk.lean`, **pending kernel/axiom CI**:
+
+- `FeedbackChannel.ProofDependencyRisk.conditional_hazard_floor` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.conditional_hazard_cap` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.spending_cap` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.exposure_cap` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.charge_bound` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.robust_two_upper` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+- `FeedbackChannel.ProofDependencyRisk.robust_two_attained` (supporting lemma or explicit rational witness; see `paper/proof_dependency_transfer_pilot.md`).
+
+No formalized probability-space or general robust LP optimality claim is made.
+
+## ZKL-20 certificate lifting (`paper/certificate_lift_bulk.md`)
+
+| Claim | Mathematical statement | Lean declaration | File | Fidelity | Scope |
+|---|---|---|---|---|---|
+| Bulk shifts compose | L(k,b)(L(k,a)t)=L(k,a+b)t | `FeedbackChannel.CertificateLift.lift_add` | FeedbackChannel/CertificateLift.lean | full | unbounded annotated syntax, nonnegative natural distances |
+| Raw lookup with bulk shift | recursive lookup equals raw lookup mapped by L(0,i+1) | `FeedbackChannel.CertificateLift.lookup_bulk` | FeedbackChannel/CertificateLift.lean | full | includes missing binders; no cryptographic implementation claim |
+
+| Lookup after dropping context entries | rawLookup (drop d Γ) i = rawLookup Γ (d+i) | `FeedbackChannel.CertificateLift.rawLookup_drop` | FeedbackChannel/CertificateLift.lean | full | unbounded context lists; missing binders included |
+| Binary jumps | specialize d to 2^e | `FeedbackChannel.CertificateLift.rawLookup_jump` | FeedbackChannel/CertificateLift.lean | full | semantic abbreviation; public metadata admission and R1CS separately audited |
+
+## NFAS noise-constrained selection (supporting arithmetic)
+
+| Paper claim | Lean theorem | Fidelity |
+|---|---|---|
+| NFAS-03 common-threshold equality | FeedbackChannel.NFAS.two_action_threshold | Exact scalar two-action rational identity; the scheduler and policy embedding is a paper argument |
+| NFAS-04 randomized ceiling | FeedbackChannel.NFAS.three_conflict_ceiling | Supporting arithmetic under pairwise constraints |
+| NFAS-04 deterministic ceiling | FeedbackChannel.NFAS.three_binary_ceiling | Supporting arithmetic under binary success and pairwise constraints |
+
+These are proposed Lean formalizations pending kernel/CI confirmation. They do not formalize the stopping game, prove the upstream OpenAI manuscripts, or establish an empirical claim.

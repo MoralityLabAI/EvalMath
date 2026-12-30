@@ -25,6 +25,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "nfas01": ("scripts/verify_nfas01.mjs", "output/nfas01.json", [], False),
+    "nfas02": ("scripts/verify_nfas02.mjs", "output/nfas02.json", [], False),
+    "nfas03": ("scripts/verify_nfas03.mjs", "output/nfas03.json", [], False),
+    "nfas04": ("scripts/verify_nfas04.mjs", "output/nfas04.json", [], False),
+    "nfas06": ("scripts/verify_nfas06.mjs", "output/nfas06.json", [], False),
+    "certificate_efficiency": ("scripts/verify_certificate_efficiency.py",
+                               "output/certificate_efficiency/zkl_efficiency_v1.json", [], False),
+    "clq01": ("scripts/verify_collatz_quotient.py",
+              "output/collatz_quotient/clq01.json", [], False),
+    "pdi_transfer": ("scripts/verify_evaluation_pdi_transfer.py", "output/evaluation_pdi/pdi_08.json", [], False),
+    "pdi_robust": ("scripts/verify_evaluation_pdi_robust.py", "output/evaluation_pdi/pdi_04_06.json", [], False),
+    "pdi_frontier": ("scripts/verify_evaluation_pdi_frontier.py", "output/evaluation_pdi/pdi_03.json", [], False),
+    "pdi_noisy": ("scripts/verify_evaluation_pdi_noisy.py", "output/evaluation_pdi/pdi_02.json", [], False),
+    "pdi": ("scripts/verify_evaluation_pdi.py", "output/evaluation_pdi/pdi_01.json", [], False),
+    "math_loss_envelope": ("scripts/verify_math_loss_envelope.py",
+                           "output/evaluation_math_loss_envelope/em_mpt_07_v0_1.json", [], False),
+    "math_memory": ("scripts/verify_math_memory.py",
+                    "output/evaluation_math_memory/em_mpt_04_06_v0_1.json", [], False),
+    "math_controller": ("scripts/verify_math_controller.py",
+                        "output/evaluation_math_controller/em_mpt_03_v0_1.json", [], False),
+    "math_persistence_cost": ("scripts/verify_math_persistence_cost.py",
+                              "output/evaluation_math_persistence_cost/em_mpt_02_v0_1.json", [], False),
+    "math_persistence": ("scripts/verify_math_persistence.py",
+                         "output/evaluation_math_persistence/em_mpt_01_v0_1.json", [], False),
+    "systemic_risk": ("scripts/verify_evaluation_systemic_risk.py",
+                      "output/evaluation_systemic_risk/srb01.json", [], False),
     "adg06": ("scripts/verify_archival_lineage.py",
               "output/evaluation_adg/adg_06_compact_integrated_preflight_v2.json", ["--compact"], False),
     "adg05": ("scripts/verify_archival_provenance.py",
@@ -95,6 +121,12 @@ RECEIPTS = {
                       "output/agency_worlds/agency_v1.json", [], False),
     "ugc_topology": ("scripts/verify_unique_games_topology.py",
                      "output/unique_games_topology/ugc_pt_01.json", [], False),
+    "rhc01": ("scripts/verify_reward_hacking_bootstrap.py",
+              "output/reward_hacking_bootstrap/rhc01_v0_1.json", [], False),
+    "rhc02": ("scripts/verify_reward_hacking_trajectories.py",
+              "output/reward_hacking_bootstrap/rhc02_v0_1.json", [], False),
+    "rhc03": ("scripts/verify_reward_hacking_prospective.py",
+              "output/reward_hacking_bootstrap/rhc03_v0_1.json", [], False),
     "design_calculus": ("scripts/verify_evaluation_design_calculus.py",
                         "output/evaluation_design_calculus/v0_verification.json", [], False),
     "prime_atlas": ("scripts/verify_prime_eval_atlas.py",
@@ -204,6 +236,36 @@ def main() -> int:
     for name in names:
         verifier, receipt_path, extra, _ = RECEIPTS[name]
         committed = json.loads((ROOT / receipt_path).read_text(encoding="utf-8"))
+        # NFAS exact JavaScript oracles embed rational certificates and compare
+        # their complete JSON receipt. Git blob hashes include the byte count.
+        if verifier.endswith(".mjs"):
+            source = ROOT / verifier
+            payload = source.read_bytes()
+            digest = hashlib.sha1(b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload).hexdigest()
+            hash_ok = committed.get("source_git_blob_sha") == digest
+            ok_checks, _ = all_checks_true(committed)
+            reproduced = True
+            detail = ""
+            if not args.no_regenerate and hash_ok and ok_checks:
+                try:
+                    run = subprocess.run(["node", str(source), "--check"],
+                                         cwd=ROOT, env=env, capture_output=True, text=True)
+                    reproduced = run.returncode == 0
+                    if not reproduced:
+                        detail = "; " + run.stderr.strip()[-300:]
+                except OSError as exc:
+                    reproduced = False
+                    detail = "; Node runtime unavailable: " + str(exc)
+            ok = hash_ok and ok_checks and reproduced
+            line = f"{name:17s} Git blob {'matches' if hash_ok else 'STALE'}"
+            if not args.no_regenerate:
+                line += "; exact receipt " + ("verified" if ok else "FAILED")
+            line += detail
+            if not ok:
+                annotate("error", f"receipt {name}", line)
+            failures += not ok
+            print(("ok   " if ok else "FAIL ") + line, flush=True)
+            continue
         ok_checks, n_checks = all_checks_true(committed)
         hashes = source_hashes(committed)
         stale = [rel for rel, digest in hashes.items()
