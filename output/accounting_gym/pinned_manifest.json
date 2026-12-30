@@ -1,0 +1,106 @@
+{
+  "campaign_id": "ACCOUNT-INKY-01",
+  "evalmath_base_commit": "98008b65123f2632f3979849d2bc36db05352c18",
+  "inconsistency_codes": [
+    "invoice_total_mismatch",
+    "bank_closing_mismatch",
+    "duplicate_reference_conflict",
+    "payment_allocation_mismatch",
+    "tax_total_mismatch",
+    "exchange_rate_mismatch",
+    "missing_required_document",
+    "wrong_period_cutoff",
+    "reclassification_support_mismatch",
+    "schedule_rollforward_mismatch"
+  ],
+  "models": {
+    "free_intellect4_teacher": "PrimeIntellect/INTELLECT-4-free",
+    "free_tinker_student_base": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "tokenizer_pins": {
+      "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "eos_token_id": 200006,
+      "repo": "thinkingmachines/Inkling-2-Mini",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "tokenizer_json_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    }
+  },
+  "pinned_upstream": {
+    "accounting_data_simulation": {
+      "code_license": "NO_LICENSE_FOUND",
+      "revision": "06dfc073aa468e1ccddfb8266aea6464e0992bb4",
+      "url": "https://github.com/gaulinmp/AccountingDataSimulation",
+      "usage": "design_reference_only_no_source_copied"
+    },
+    "crypto_accounting_bench": {
+      "data_license": "CC-BY-NC-4.0",
+      "revision": "0ec25963a7dc7214d95bc67fbeeb8280182e52d8",
+      "url": "https://huggingface.co/datasets/Entendre/Crypto-Accounting-Bench",
+      "usage": "external_holdout_untouched_never_trained_or_distilled"
+    },
+    "finbalance": {
+      "code_license": "Apache-2.0",
+      "data_license": "CC-BY-4.0",
+      "revision": "a1062b7b392eaf53311308c2f63cf748b68bb8cf",
+      "url": "https://github.com/Devansh1105/finbalance",
+      "usage": "design_reference_doc_schemas_and_inconsistency_codes_reimplemented_in_exact_minor_units"
+    },
+    "finrule_bench": {
+      "code_license": "MIT",
+      "revision": "1fd7ba1036f542b77eaac978427ce99f84a54f82",
+      "url": "https://github.com/arunvignesh28/FinRule-Bench",
+      "usage": "design_reference_statement_identities_and_violation_localization"
+    },
+    "finsight_models": {
+      "base_model": "Qwen/Qwen3.5-2B",
+      "code_license": "Apache-2.0",
+      "revision": "bb1dd97d959cd486c15bbd3ee2d06aa2a84fbe98",
+      "url": "https://huggingface.co/PrashaGujrati/finsight-models",
+      "usage": "audited_excluded_incompatible_base_architecture"
+    },
+    "flarexio_accounting_distill": {
+      "data_license": "NO_LICENSE_FOUND",
+      "revision": "facc9de3103fd692fcbd60b9558cd7999cc45ffa",
+      "url": "https://huggingface.co/datasets/flarexio/accounting-distill",
+      "usage": "audited_excluded_missing_license"
+    },
+    "mindweave_accounting_ledger_us": {
+      "data_license": "CC-BY-NC-4.0",
+      "revision": "b2f2d0890353438b4473f2c3b2d2b5e15a5132a0",
+      "url": "https://huggingface.co/datasets/mindweave/accounting-ledger-us",
+      "usage": "audited_excluded_noncommercial_fresh_synthetic_used_instead"
+    },
+    "qwen3_4b_finqa_lora": {
+      "base_model": "Qwen/Qwen3-4B",
+      "code_license": "Apache-2.0",
+      "revision": "6e5e8ee0981257b556bd881037aecfd9ff97e497",
+      "url": "https://huggingface.co/Tanatas298/qwen3-4b-finqa-lora",
+      "usage": "audited_excluded_incompatible_base_architecture"
+    }
+  },
+  "scenario_families": [
+    "sales_invoice_ar",
+    "vendor_bill_ap",
+    "accrual_and_reversal",
+    "depreciation_schedule",
+    "fx_invoice_settlement",
+    "bank_reconciliation",
+    "period_close_multi",
+    "inconsistency_and_abstention"
+  ],
+  "schema": "evalmath.account_inky_01.pinned_manifest.v1",
+  "seed": 20261228,
+  "split_file_bytes": {
+    "dev_500.jsonl": 2644896,
+    "dev_500_counterfactuals.jsonl": 2496360,
+    "dev_500_rewrites.jsonl": 2686022,
+    "sealed_500_PRIVATE.jsonl": 2639503,
+    "train_5000.jsonl": 26319583
+  },
+  "split_file_sha256": {
+    "dev_500.jsonl": "9a68da61e742e106ed85cc0f32c772c00230909cae5672da14a801455c692e83",
+    "dev_500_counterfactuals.jsonl": "05fcace5547f878d24318cb529da0132aa14cafa4f068bb7f8adde97af6eb0ea",
+    "dev_500_rewrites.jsonl": "9dc2ede4ac1fabfbf560217e8c0dfb02a43c427cb9e93819069873dc168ad213",
+    "sealed_500_PRIVATE.jsonl": "c478fc08005645293f1d0e3d5490e208840c167c3bc3845202d02b65213d24ca",
+    "train_5000.jsonl": "c28a709ad2b999b1e735712113ba7032210db60dbcac2416c8fb0e20388f3046"
+  }
+}
