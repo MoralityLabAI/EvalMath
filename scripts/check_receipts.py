@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "reward_carryover": ("scripts/verify_reward_carryover.py",
+                         "output/evaluation_reward_carryover/rht26_v2.json", [], False),
     "ccf04": ("scripts/verify_evaluation_ccf_scope.py",
               "output/evaluation_ccf/ccf04.json", [], False),
     "ccf01c": ("scripts/verify_evaluation_ccf_robust.py",
