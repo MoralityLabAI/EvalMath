@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1",
+  "evidence": "exact finite synthetic",
+  "checks": {
+    "bayes_enumeration": true,
+    "roc_enumeration": true,
+    "parity_all_projections": true,
+    "rank_reversal": true,
+    "calibration_sharp": true,
+    "zero_false_alarm": true
+  },
+  "all_passed": true,
+  "case_counts": {
+    "bayes": 25,
+    "roc": 45,
+    "parity": 510
+  },
+  "rank_reversal": {
+    "true": [
+      "3/4",
+      "2/3"
+    ],
+    "reported": [
+      "5/8",
+      "3/4"
+    ]
+  },
+  "calibration_interval": [
+    "1/2",
+    "5/6"
+  ],
+  "source_sha256": {
+    "src/spiral_ln/evaluation_efficacy.py": "4d3193e811685b9de67b599f1fefce80e308138254bf247265a63cab9e648dde",
+    "tests/test_evaluation_efficacy.py": "ad8380a5ce8449232cfb734c61ec6026800273f18e72ca772a6434533f2a74b7",
+    "scripts/verify_evaluation_efficacy.py": "bffc23ea848bf6323ac8bf7bd47bbbdfba7ae6ddad7bcdbd387e6e3a6a9c5a69"
+  }
+}

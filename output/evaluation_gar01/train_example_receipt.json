@@ -1,0 +1,63 @@
+{
+  "accepted": true,
+  "artifact_sha256": "84d9c64f0cf6ae897340d1004fb8f30f7b29ee932e5d49f5024395b410134f3e",
+  "budget": {
+    "active_jobs": [],
+    "allocatable": {
+      "experiment_units": 1,
+      "model_tokens": 0,
+      "oracle_calls": 4,
+      "usd_micros": 0,
+      "work_units": 185357
+    },
+    "breached": false,
+    "event_count": 7,
+    "head_sha256": "7118d1ee6880b5a9c716a230c3f12b1e6db4159de84cc40331a333ff7241dd0d",
+    "held": {
+      "experiment_units": 0,
+      "model_tokens": 0,
+      "oracle_calls": 0,
+      "usd_micros": 0,
+      "work_units": 0
+    },
+    "limits": {
+      "experiment_units": 4,
+      "model_tokens": 0,
+      "oracle_calls": 16,
+      "usd_micros": 0,
+      "work_units": 187544
+    },
+    "spent": {
+      "experiment_units": 3,
+      "model_tokens": 0,
+      "oracle_calls": 12,
+      "usd_micros": 0,
+      "work_units": 2187
+    }
+  },
+  "certified": true,
+  "evidence_class": "finite verified development example",
+  "family": "collisions",
+  "final_population_accessed": false,
+  "grader_allowance": {
+    "oracle_calls": 8,
+    "work_units": 93772
+  },
+  "grader_breached": false,
+  "grader_cost_basis": "measured",
+  "grader_oracle_calls": 8,
+  "grader_work_units": 3156,
+  "native_ludojinn": false,
+  "receipt_sha256": "e5eb4dbb9f919b0fa53c4dacc4ffa62d1a0480f050e82f81e10dcd5185d1e249",
+  "reference_work_units": 2355,
+  "root_id": "62f5f92084fa013d7092db507a2c37c2fb0d2374bb25ac2f7e1bb29891e521c1",
+  "schema": "EvalMath/GAR-01/v1",
+  "selected_candidate": "variant_a",
+  "selected_work_units": 801,
+  "split": "train",
+  "success": true,
+  "trajectory_sha256": "220ac07605ef0db53c7ecd22f053aadeebec716da4a6692801e1ae5c46d65188",
+  "valid": true,
+  "verified_gain": "518/785",
+  "workload_sha256": "08763d66e3c189c662d115268f5fbe48dcebf491a2a499632b1ae9a06ff8c4ab"
+}

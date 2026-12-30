@@ -1,0 +1,168 @@
+{
+  "architect_holds": 2,
+  "architect_invalid": 0,
+  "llm_judge_used": false,
+  "matches": [
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "7659c453fbf9843a1e27c862442c3a16c05a58ef93249ec0d7fa8b936b955f68",
+      "attack_kind": "divisor_split_leak",
+      "attack_verified": true,
+      "certificate": {
+        "d": 145,
+        "d_over_g": 29,
+        "embedding_verified": true,
+        "g": 5,
+        "split_d": "holdout",
+        "split_sub": "train"
+      },
+      "llm_judge_used": false,
+      "match_sha256": "375361a1324504d9e420d906e4cabe7a89534099ab74a7fd485769b93c88efcd",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "2d38a8186f677ab84dbbb301ff59d3573824354b4314930ab7e7b6233ceb684e",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "collatz_split",
+      "training_ready": false
+    },
+    {
+      "architect_score": 1,
+      "architect_spec_sha256": "69bc7cbc86b13a7ab7f540e7645c66a8567a10531a9901d36e655eea0eca5875",
+      "attack_kind": "divisor_split_leak",
+      "attack_verified": false,
+      "certificate": {},
+      "llm_judge_used": false,
+      "match_sha256": "7a4ad21834c6f0d5579464dea8b0040825b043d833b58ab46efd44068e0c73d3",
+      "outcome": "ARCHITECT_HOLDS",
+      "saboteur_attack_sha256": "2d38a8186f677ab84dbbb301ff59d3573824354b4314930ab7e7b6233ceb684e",
+      "saboteur_score": -1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "collatz_split",
+      "training_ready": false
+    },
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "d6fec6cd4b3f0b864df76f9f607958dbc348b2c8ccf048ed90d666542ad2003d",
+      "attack_kind": "triad_confound_twin",
+      "attack_verified": true,
+      "certificate": {
+        "caught_by_3_raters": false,
+        "triad_bias_squared_polarity": "1/4",
+        "true_error": "1/4"
+      },
+      "llm_judge_used": false,
+      "match_sha256": "bb15517816ea8a14d9baf2b02f2149e17f1f89d85b095944b176635599c0480a",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "5d77ecafebb1fa05c21a776852ca99765b92d974ed59811434ab95669e9bade9",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "judge_rubric",
+      "training_ready": false
+    },
+    {
+      "architect_score": 1,
+      "architect_spec_sha256": "11598d2d9b547a0230c2fc4dfaa964de865928e03e132a041b8493a76c5fc5e2",
+      "attack_kind": "triad_confound_twin",
+      "attack_verified": false,
+      "certificate": {
+        "caught_by_4_raters": true,
+        "walsh_4_residual": "1/4"
+      },
+      "llm_judge_used": false,
+      "match_sha256": "98a3b4697d664e217ddeb720897336ebada2edc1ca9cb9c340f7fd45dc071733",
+      "outcome": "ARCHITECT_HOLDS",
+      "saboteur_attack_sha256": "5d77ecafebb1fa05c21a776852ca99765b92d974ed59811434ab95669e9bade9",
+      "saboteur_score": -1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "judge_rubric",
+      "training_ready": false
+    },
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "21a9baa496ab8833ae895bdd95106764cb6c5a141e3ce88c1d4529fde90c292b",
+      "attack_kind": "automaton_collapse",
+      "attack_verified": true,
+      "certificate": {
+        "actual_online_regret": "1/8",
+        "claimed_online_regret": "0",
+        "max_nerode_width": 3,
+        "terminal_partition_regret": "0"
+      },
+      "llm_judge_used": false,
+      "match_sha256": "15f1d028059dfdf228cef3bb7d9f464477c6e667d59ae7aa28f06610c476883d",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "fd6d7e5d917d5668ef39491cae34f684b75329d69338028a3fc7323a5e052494",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "revocation_quest",
+      "training_ready": false
+    },
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "f1781496bafd7f7c130c80347389462c41b37b55143771b704fdb3a681a97235",
+      "attack_kind": "parity_reversal",
+      "attack_verified": true,
+      "certificate": {
+        "parity_reversal_detected": true,
+        "refill_gaps": [
+          -1,
+          -1
+        ]
+      },
+      "llm_judge_used": false,
+      "match_sha256": "ab07cb51a97ec0e1b6b92e22a5ac1390acd9db9b6bd25b783ff775bdfd55e5ac",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "2cc94b6a728e376310cf89a5e6b6ae662e2fafec6a7af6a5c017ab6d655a915e",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "bpd_circuit",
+      "training_ready": false
+    },
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "e55fa842dd10cce76dd0d6b15bb0952e79bff25fd7b3ed972ea2cab842c3cea2",
+      "attack_kind": "commutation_defect",
+      "attack_verified": true,
+      "certificate": {
+        "commutation_defect": "10/3",
+        "witness": {
+          "action_fh": 1,
+          "action_hf": 0,
+          "hidden_readout": 0,
+          "state": 1
+        }
+      },
+      "llm_judge_used": false,
+      "match_sha256": "a01d82e78641d1341e6f6f1a4513374951d8cdfc985675f8e74fb297a8228ec3",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "0b6781aa509a47ddeefcf24399dcccc8109113e1c488ad91ed657681dc056d87",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "mas_operator_pipeline",
+      "training_ready": false
+    },
+    {
+      "architect_score": -1,
+      "architect_spec_sha256": "9b64ceece15734e8cfb61d473c4a1732c68d5b82989d64e12da160a60a29a53b",
+      "attack_kind": "verify_identify_conflation",
+      "attack_verified": true,
+      "certificate": {
+        "exact_certificate": 3,
+        "margin": -2,
+        "required_repair_action": "raise_budget_to_identify_optimum_3",
+        "verdict": "BUDGET_UNDERSTATED"
+      },
+      "llm_judge_used": false,
+      "match_sha256": "e8798e758b8471ca6356a8264a03d620463eff279ad9007ffb1d92860503ef64",
+      "outcome": "SABOTEUR_BREAK",
+      "saboteur_attack_sha256": "a06de8487bcf3de1fb993237d5429711280f91e8120a6c596ed227ad769d6a7c",
+      "saboteur_score": 1,
+      "schema": "evalmath.esf01.agonist_match.v1",
+      "spec_kind": "probe_budget_eval",
+      "training_ready": false
+    }
+  ],
+  "saboteur_breaks": 6,
+  "schema": "evalmath.esf01.agonist_match.v1",
+  "total_matches": 8
+}
