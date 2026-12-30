@@ -333,3 +333,32 @@ No formalized probability-space or general robust LP optimality claim is made.
 | NFAS-04 deterministic ceiling | FeedbackChannel.NFAS.three_binary_ceiling | Supporting arithmetic under binary success and pairwise constraints |
 
 These are proposed Lean formalizations pending kernel/CI confirmation. They do not formalize the stopping game, prove the upstream OpenAI manuscripts, or establish an empirical claim.
+
+## Instrument transfer and certified precision (`paper/certified_instrument_transfer.md`)
+
+Built natively with Lean 4.34.1 (WSL direct build, 2026-11-25); `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for all seven. No `sorry`, added axioms or `native_decide`.
+
+| Setting | Claim | Lean theorem | Fidelity |
+|---|---|---|---|
+| MIT-01 paid shortlist, 0 < n, 0 < k, 0 < B - c | B/N < (B-c)q/K iff q > BK/(N(B-c)) | `InstrumentTransfer.paid_gain_iff` | Supporting lemma: the algebraic equivalence; optimality of the shortlist-first allocation (H = B - c) is proved in the note, not in Lean |
+| Largest-remainder rounding at grid 1/U | A raised entry has positive fractional part, so every entry is within one grid unit: `|xU - q| < 1` | `CertifiedPrecision.lrr_entry_close` | Full for one entry (scaled); the normalization `sum q = U` is checked in Python |
+| Zero-sum perturbation bounded entrywise by u | `2 * sum max(d, 0) <= card * u`, i.e. TV <= m u / 2 | `CertifiedPrecision.tv_box_bound` | Supporting lemma: the note's envelope uses the sharper floor(m/2) u and the mass bounds, verified in Python |
+| Box bound for posterior TV | `a/(a+b) <= A/(A+B)` for `a <= A`, `B <= b` | `CertifiedPrecision.ratio_box_mono` | Supporting lemma for the subset formula; the formula's equality with the vertex maximum is tested exhaustively in Python |
+| Robust action dominance | Interval radii and the certified-gap inequality imply `Q a - g <= Q a*` for every action | `CertifiedPrecision.robust_dominance` | Full for one decision; that MIT-08 coupling gives valid radii is the note's argument |
+| Approximate argmax | Policy-specific radii bound regret by `rad p + rad phat` | `CertifiedPrecision.approx_argmax_regret` | Full over a finite policy set (gives 2D with uniform radii) |
+| Path bound on certified gaps | Induction step `W g + sum S_c <= W (g + M)` | `CertifiedPrecision.path_bound_step` | Supporting lemma: the performance-difference identity and the tree induction are in the note |
+
+## Theorem Fidelity Under Adversarial Formalization (TFAF)
+
+The following independent toy theorems formalize semantic mutation witnesses from `research/theorem_fidelity/`. They are deliberately **not** claims that OpenAI's full Unique Games proof compiles, that its transitive dependency graph is axiom-free, or that these finite examples prove NP-hardness. The upstream commit and comparison sources are pinned in `research/theorem_fidelity/upstream_pin.json`.
+
+| Fixture | Lean declaration | Fidelity | Scope |
+|---|---|---|---|
+| TF-01 soundness quantifier | `FeedbackChannel.TheoremFidelity.tf01_exists_bad_not_all_bad` | full finite witness | A bad labeling can coexist with a satisfiable edge |
+| TF-02 permutation | `FeedbackChannel.TheoremFidelity.tf02_universal_not_function` | full finite witness | A universal relation cannot be a function |
+| TF-03 gap | `FeedbackChannel.TheoremFidelity.tf03_cycle_optimum_three` | full finite witness | Inconsistent bipartite F2 translation cycle has optimum 3/4 |
+| TF-04 3SAT domain | `FeedbackChannel.TheoremFidelity.tf04_unsat_three_cnf` | full finite witness | Repeated-literal contradiction in three-slot 3CNF |
+| TF-05 fixed alphabet | `FeedbackChannel.TheoremFidelity.tf05_exponential_alphabet_unbounded` | supporting lemma | Symbolic non-uniformity of 2^n alphabet family |
+| TF-06 runtime | `FeedbackChannel.TheoremFidelity.tf06_exponential_construction_example` | special case | Single finite exponential-vs-quadratic witness; general asymptotic argument remains outside Lean |
+
+The new declarations appear in `lean/axioms_check.lean`, where the existing axiom whitelist checker must accept their reports. A CI build of the pinned EvalMath Lean toolchain is required before treating these declarations as independently kernel verified.
