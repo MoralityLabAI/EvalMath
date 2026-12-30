@@ -906,7 +906,7 @@ def main() -> None:
     bill_pre = snapshot_tinker_billing(tinker, tracker)
     prime = PrimeFreeClient(prime_key, cache, tracker, concurrency=args.concurrency)
 
-    print(f"[preflight] OK free_usd={bill_pre['free_usd']} prime={prime.meta['id']} is_free={prime.meta['is_free']}", flush=True)
+    print("[preflight] Billing and free-model checks passed; details retained in the receipt.", flush=True)
     if args.stage == "preflight":
         _write_json(args.run_dir / "preflight.json", {"billing_pre": bill_pre, "prime_meta": prime.meta, "tok_pins": tok_pins})
         cache.close()
@@ -1286,13 +1286,7 @@ def main() -> None:
             _write_json(out_fp, summary_receipt)
             _write_json(args.run_dir / "account_inky_01_comparison_v1.json", summary_receipt)
             print(f"[DONE] Saved paired comparison receipt -> {out_fp}", flush=True)
-            print(json.dumps({
-                "free_sku_delta_usd": summary_receipt["billing"]["free_sku_cost_delta_usd"],
-                "adapted_sym_full_close": adapted_res["symbolic_ledger_assisted"]["summary"]["full_correct_close_rate"],
-                "stock_inky_sym_full_close": baselines["arms"]["stock_inky"]["symbolic_ledger_assisted"]["summary"]["full_correct_close_rate"],
-                "int4_sym_full_close": baselines["arms"]["stock_intellect4"]["symbolic_ledger_assisted"]["summary"]["full_correct_close_rate"],
-                "mam01_recommended": frontier["recommended_release"],
-            }, indent=2), flush=True)
+            print("Verified summary written to the receipt; provider billing details omitted from console output.", flush=True)
     except Exception:
         close_status = "errored"
         raise

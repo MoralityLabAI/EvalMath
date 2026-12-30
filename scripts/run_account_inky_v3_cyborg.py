@@ -442,7 +442,7 @@ def main() -> None:
     cache = R.SQLiteCache(args.run_dir / "api_cache.sqlite")
     bill_pre = R.snapshot_tinker_billing(tinker, tracker)
     prime = R.PrimeFreeClient(prime_key, cache, tracker, concurrency=args.concurrency)
-    print(f"[v3 preflight] OK free_usd={bill_pre['free_usd']} prime_free={prime.meta['is_free']}", flush=True)
+    print("[v3 preflight] Billing and free-model checks passed; details retained in the receipt.", flush=True)
 
     v1_comp = json.loads((args.receipt_dir / "account_inky_01_comparison_v1.json").read_text(encoding="utf-8"))
     v2_comp = json.loads((args.receipt_dir / "account_inky_01_v2_comparison.json").read_text(encoding="utf-8"))
@@ -695,15 +695,7 @@ def main() -> None:
         out_fp = args.receipt_dir / "account_inky_01_v3_cyborg.json"
         R._write_json(out_fp, receipt_v3)
         print(f"[v3 DONE] Saved -> {out_fp}", flush=True)
-        print(json.dumps({
-            "free_sku_delta_usd": receipt_v3["billing"]["free_sku_cost_delta_usd"],
-            "confirm_v2_v1_sym": v1_conf_sum["full_correct_close_rate"],
-            "confirm_v2_int4_cyb": cyb_conf["stock_intellect4"]["full_correct_close_rate"],
-            "confirm_v2_stock_inky_cyb": cyb_conf["stock_inky"]["full_correct_close_rate"],
-            "confirm_v2_adapted_v3_cyb": cyb_conf["adapted_inky_v3"]["full_correct_close_rate"],
-            "confirm_v2_v3_yield_per_1k": cyb_conf["adapted_inky_v3"]["verified_yield_per_1k_tokens"],
-            "admissible": frontier_conf["admissible_arms"],
-        }, indent=2), flush=True)
+        print("Verified summary written to the receipt; provider billing details omitted from console output.", flush=True)
     except Exception:
         close_status = "errored"
         raise

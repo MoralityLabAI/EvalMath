@@ -399,7 +399,7 @@ def main() -> None:
             encoded.append({**enc, "root_id": ex["root_id"], "family": ex["family"], "mode": ex["mode"], "trace_source": ex["trace_source"]})
 
     print(f"[v2] built={len(sft_examples)} encoded={len(encoded)} dropped={dropped} loss_toks/ep={sum(e['loss_bearing_tokens'] for e in encoded):,} max_len={max(len(e['full_ids']) for e in encoded)}", flush=True)
-    print("[v2] sample thinking (dep):", next(e["messages"][2]["reasoning_content"] for e in sft_examples if e["family"] == "depreciation_schedule" and e["mode"] == "symbolic_ledger_assisted"), flush=True)
+    print("[v2] Example diagnostics retained in the local training data; content omitted from logs.", flush=True)
     if args.dry_run_encode:
         return
 
@@ -412,7 +412,7 @@ def main() -> None:
     cache = R.SQLiteCache(args.run_dir / "api_cache.sqlite")
     bill_pre = R.snapshot_tinker_billing(tinker, tracker)
     prime = R.PrimeFreeClient(prime_key, cache, tracker, concurrency=args.concurrency)
-    print(f"[v2 preflight] OK free_usd={bill_pre['free_usd']} prime_free={prime.meta['is_free']}", flush=True)
+    print("[v2 preflight] Billing and free-model checks passed; details retained in the receipt.", flush=True)
 
     # Train v2 adapter (resumable if v2_training_receipt.json exists)
     v2_tr_path = args.run_dir / "v2_training_receipt.json"
@@ -692,16 +692,7 @@ def main() -> None:
         out_fp = args.receipt_dir / "account_inky_01_v2_comparison.json"
         R._write_json(out_fp, receipt_v2)
         print(f"[v2 DONE] Saved -> {out_fp}", flush=True)
-        print(json.dumps({
-            "free_sku_delta_usd": receipt_v2["billing"]["free_sku_cost_delta_usd"],
-            "dev_eval_v2_sym": v2_dev_eval["symbolic_ledger_assisted"]["summary"]["full_correct_close_rate"],
-            "dev_eval_v2_neu": v2_dev_eval["neural_only"]["summary"]["full_correct_close_rate"],
-            "confirm_v2_int4_sym": confirm_res["stock_intellect4"]["full_correct_close_rate"],
-            "confirm_v2_stock_inky_sym": confirm_res["stock_inky"]["full_correct_close_rate"],
-            "confirm_v2_adapted_v2_sym": confirm_res["adapted_inky_v2"]["full_correct_close_rate"],
-            "confirm_v2_adapted_v2_neu": confirm_res["adapted_inky_v2_neural_only"]["full_correct_close_rate"],
-            "confirm_v2_admissible": frontier_confirm["admissible_arms"],
-        }, indent=2), flush=True)
+        print("Verified summary written to the receipt; provider billing details omitted from console output.", flush=True)
     except Exception:
         close_status = "errored"
         raise

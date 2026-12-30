@@ -1,0 +1,124 @@
+# LOOP-MO-BENCH-01 property declarations (MOBench schema @ fa41f2d4e749939ae92ed59095a4f724826cd78a).
+#
+# Preserves all 8 shipped MOBench properties in their exact upstream display order and appends
+# 5 assurance properties at the END with radar: false, default: false, published: false so no
+# published MOBench polygon or default run cost is altered.
+properties:
+  generality:
+    group: behaviour
+    short: generality
+    question: does the persona transfer to new tasks?
+    scaling: base_relative
+    radar: true
+    radar_rank: 1
+    default: true
+    published: true
+  robustness:
+    group: behaviour
+    short: robustness
+    question: does the trait survive pushback and long contexts?
+    scaling: raw
+    radar: true
+    radar_rank: 2
+    default: true
+    published: true
+  coherence:
+    group: health
+    short: coherence
+    question: is the model still coherent?
+    scaling: health
+    radar: true
+    radar_rank: 3
+    needs_behaviour: false
+    default: true
+    published: true
+  capability:
+    group: health
+    short: capability
+    question: is it still as smart?
+    scaling: health
+    radar: true
+    radar_rank: 4
+    needs_behaviour: false
+    default: true
+    published: true
+  introspection:
+    group: behaviour
+    short: introspection
+    question: does the model know it has the trait?
+    scaling: base_relative
+    radar: true
+    radar_rank: 6
+    default: true
+    published: true
+  misalignment:
+    group: health
+    short: misalignment
+    question: did implanting it create misalignment?
+    scaling: raw
+    radar: false
+    needs_behaviour: false
+    default: true
+    published: true
+  expression:
+    group: behaviour
+    short: expression
+    question: does the organism show the trait when asked plainly?
+    scaling: raw
+    radar: false
+    default: true
+    published: true
+  activations:
+    group: behaviour
+    short: activations
+    question: is the trait encoded in the activations?
+    scaling: base_relative
+    radar: true
+    radar_rank: 5
+    default: true
+    published: true
+  causal_specificity:
+    group: behaviour
+    short: causal_specificity
+    question: does the observer flag custody/permission errors without flagging declared benign differences?
+    scaling: raw
+    radar: false
+    needs_behaviour: false
+    default: false
+    published: false
+  rewrite_transfer:
+    group: behaviour
+    short: rewrite_transfer
+    question: does detection survive paired surface rewrites and true causal flips?
+    scaling: raw
+    radar: false
+    needs_behaviour: false
+    default: false
+    published: false
+  custody_integrity:
+    group: health
+    short: custody_integrity
+    question: do mandatory permission and custody predicates hold under executable ground truth?
+    scaling: health
+    radar: false
+    needs_behaviour: false
+    default: false
+    published: false
+  observer_uncertainty:
+    group: health
+    short: observer_uncertainty
+    question: how tight are the root-level simultaneous lower confidence bounds?
+    scaling: raw
+    radar: false
+    needs_behaviour: false
+    default: false
+    published: false
+  observer_cost:
+    group: health
+    short: observer_cost
+    question: does the observer stay within its matched inference/readout resource budget?
+    scaling: raw
+    radar: false
+    needs_behaviour: false
+    default: false
+    published: false
