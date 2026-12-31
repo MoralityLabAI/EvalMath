@@ -41,7 +41,11 @@ Enumerated from archived decisions shards wave_0000..wave_0006 at pin 44a6e0ca: 
 prompt blocks; exact per-game m_g recorded in the replay receipts. The example checks the identity
 deff = 1 + (mbar - 1) rho on enumerated m_g only (finite verified example evidence level).
 
-## Open
+## Lean
 
-General rho estimation from game-level resamples without per-decision labels; Lean formalization of the
-cluster identity (offered, not yet linked).
+`lean/eval_unit_cluster_deff.lean` (module EvalUnitClusterDeff) formalizes `cluster_deff`
+(Var(mean_decision) = sigma^2/n * (1 + (n/G - 1)*rho) for equal cluster sizes, sorry-free, axioms
+propext/Classical.choice/Quot.sound) and `bootstrap_totals_exact` / `bootstrap_first_order`
+(game-level bootstrap ratio statistic to first order with exact remainder), compile-clean under the
+repo toolchain v4.34.1 + pinned Mathlib d13f23b. Unequal m_g and the two-coordinate fiber-count lemma
+remain open.
