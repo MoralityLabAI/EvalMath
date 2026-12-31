@@ -432,3 +432,20 @@ here; the expected output is only `propext`, `Classical.choice` and `Quot.sound`
 #print axioms FeedbackChannel.TrainingParanoia.chain_le_budget
 #print axioms FeedbackChannel.TrainingParanoia.chain_le_weighted
 #print axioms FeedbackChannel.TrainingParanoia.chain_le_clipped
+
+-- SBC-01: semantic boundary calculus and filtration efficacy
+#print axioms FeedbackChannel.SemanticBoundary.conditional_tag_enforcement_pointwise
+#print axioms FeedbackChannel.SemanticBoundary.conditional_tag_enforcement
+#print axioms FeedbackChannel.SemanticBoundary.tag_only_fa_le_mismatch
+#print axioms FeedbackChannel.SemanticBoundary.no_bound_without_tag_validity
+#print axioms FeedbackChannel.SemanticBoundary.redteam_mismatch_witness
+#print axioms FeedbackChannel.SemanticBoundary.fa_implies_three_defects
+#print axioms FeedbackChannel.SemanticBoundary.end_to_end_fa_bound
+#print axioms FeedbackChannel.SemanticBoundary.end_to_end_fa_bound_sharp
+#print axioms FeedbackChannel.SemanticBoundary.premise_drop_defeats_bound
+#print axioms FeedbackChannel.SemanticBoundary.mam_hard_gate_non_compensatory
+#print axioms FeedbackChannel.SemanticBoundary.linear_scalarization_defeated
+#print axioms FeedbackChannel.SemanticBoundary.linear_scalarization_rational_witness
+#print axioms FeedbackChannel.SemanticBoundary.filtration_retraining_bound
+#print axioms FeedbackChannel.SemanticBoundary.actor_retraining_coverage_lift
+#print axioms FeedbackChannel.SemanticBoundary.evasion_shift_counterexample

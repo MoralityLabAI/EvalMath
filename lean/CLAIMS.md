@@ -450,3 +450,34 @@ contraction coefficient. Exact finite examples and the symbolic proofs in
 `TrainingParanoia/RHT-27/evaluation_noninterference.md` and
 `TrainingParanoia/RHT-28/contamination_composition.md` carry their own scope.
 
+## SemanticBoundary: SBC-01 (`paper/semantic_boundary_calculus.md`)
+
+The source is `FeedbackChannel/SemanticBoundary.lean`. All 15 theorems are listed in
+`axioms_check.lean` and depend only on standard Lean axioms (`propext`, `Classical.choice`,
+`Quot.sound`) with zero `sorry`, `admit`, `native_decide`, or added axioms. Finite probability
+masses use exact rationals (`ℚ`).
+
+| Note claim | Lean theorem | Fidelity | Scope and outstanding work |
+|---|---|---|---|
+| Theorem 1 (pointwise): tag-sound filter never false-accepts when `t = s` | `FeedbackChannel.SemanticBoundary.conditional_tag_enforcement_pointwise` | full | Arbitrary tag/authority types and admissibility predicate. |
+| Theorem 1 (distributional): `FA(G_tag) = 0` when tag validity holds on support | `FeedbackChannel.SemanticBoundary.conditional_tag_enforcement` | full | Any finite type `Ω` and rational weights `w`. |
+| Theorem 1 (unconditional): `FA(G_tag) ≤ Pr[t ≠ s ∧ Perm(t, α) ∧ ¬Perm(s, α)]` | `FeedbackChannel.SemanticBoundary.tag_only_fa_le_mismatch` | full | Any nonnegative finite rational distribution. |
+| Theorem 2: no non-trivial bound without tag validity (`FA = 1` attainable) | `FeedbackChannel.SemanticBoundary.no_bound_without_tag_validity` | full | Holds for every tag-sound gate accepting at least one benign tag given any forbidden semantic tag. |
+| Theorem 2 concrete witness: `FA = 0` on honest tags, `FA = 1` on benign-mislabeled critical action | `FeedbackChannel.SemanticBoundary.redteam_mismatch_witness` | full | Finite 2-tag witness matching the `0/65` red-team failure mode. |
+| Theorem 3 inclusion: `ExecFA → ErrCls ∨ ErrBind ∨ ErrDrift` | `FeedbackChannel.SemanticBoundary.fa_implies_three_defects` | full | Exact propositional decomposition over any `SemanticBoundaryModel`. |
+| Theorem 3 upper bound: `FA ≤ min(1, ε_cls + ε_bind + ε_drift)` | `FeedbackChannel.SemanticBoundary.end_to_end_fa_bound` | full | Any finite probability distribution `∑ w = 1` satisfying the three premise bounds. |
+| Theorem 3 sharpness: exact equality `FA = ε_cls + ε_bind + ε_drift` with `FailClosed` | `FeedbackChannel.SemanticBoundary.end_to_end_fa_bound_sharp` | full | 4-state disjoint-failure witness for all nonnegative rational budgets summing to `≤ 1`. |
+| Theorem 3 premise necessity: dropping any single premise permits `FA = 1` | `FeedbackChannel.SemanticBoundary.premise_drop_defeats_bound` | full | Three explicit witnesses setting each pair of error rates to `0` while attaining `FA = 1`. |
+| Theorem 4a: hard authorization violations cannot be compensated under `mamAdmissible` | `FeedbackChannel.SemanticBoundary.mam_hard_gate_non_compensatory` | full | Any utility, coverage, semantic fidelity, or cost values. |
+| Theorem 4b: any positive linear scalarization can prefer an unauthorized candidate over a compliant one | `FeedbackChannel.SemanticBoundary.linear_scalarization_defeated` | full | Holds for all positive rational weights `wFA > 0, wCov > 0` and coverage gap `γ > 0`. |
+| Theorem 4b concrete witness: equal-weight `1/6` linear score defeated while `mamAdmissible` enforces hard gate | `FeedbackChannel.SemanticBoundary.linear_scalarization_rational_witness` | full | Exact rational witness (`19/60` vs `4/15`). |
+| Theorem 5a: tagger retraining monotonically tightens `FA ≤ min(1, ε_cls(r))` when `ε_bind = ε_drift = 0` | `FeedbackChannel.SemanticBoundary.filtration_retraining_bound` | full | Any sequence of models with zero binding/drift error and non-increasing `ε(r)`. |
+| Theorem 5b: fixed-tagger actor retraining increases legitimate yield and lowers unconditional FA | `FeedbackChannel.SemanticBoundary.actor_retraining_coverage_lift` | full | Holds whenever conditional tagger error on unauthorized proposals stays bounded by `ε_bar`. |
+| Theorem 5c: evasion shift under fixed tagger can increase unconditional FA despite rising compliance | `FeedbackChannel.SemanticBoundary.evasion_shift_counterexample` | full | Concrete rational witness (`p: 1/2 → 3/4`, `ε: 1/10 → 1/2`, `FA: 1/20 → 1/8`). |
+
+These theorems establish formal boundary identities and counterexamples over finite probability
+spaces. Empirical semantic fidelity of any learned tagger on fresh adversarial families remains
+a separate empirical claim governed by held-out synthetic controls (`evaluation_semantic_boundary.py`)
+and `CLV-01`.
+
+
