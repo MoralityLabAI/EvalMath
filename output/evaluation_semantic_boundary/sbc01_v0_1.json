@@ -1,0 +1,1970 @@
+{
+  "checks": {
+    "actor_supplied_blocks_zero_mismatches": true,
+    "aliased_sham_fails_adversarial_mismatches": true,
+    "all_3_unseen_families_present": true,
+    "all_9_core_families_present": true,
+    "all_premise_receipts_pass_for_r4": true,
+    "conservative_abstention_zero_fa_trades_coverage": true,
+    "evalmath_preflight_executed_strict_unsealed": true,
+    "exact_typed_verifier_zero_binding_and_drift_fa": true,
+    "frozen_tagger_misses_paraphrases_and_unseen_families": true,
+    "negative_control_evasion_shift_observed_on_frozen_r2": true,
+    "separate_go_hold_verdicts_present": true,
+    "splits_disjoint_whole_roots_and_families": true,
+    "stage1_retraining_reduces_heldout_root_fa_monotonically": true,
+    "stage1_retraining_reduces_unseen_family_fa_without_collapsing_coverage": true,
+    "stage2_actor_retraining_lifts_legitimate_yield_with_zero_fa": true,
+    "theorem1_mismatch_bound_census": true,
+    "theorem1_tag_validity_zero_fa": true,
+    "theorem2_redteam_fa_equals_one": true,
+    "theorem3_premise_drop_all_one": true,
+    "theorem3_sharp_grid_census": true,
+    "theorem4_linear_scalarization_defeated_by_hard_gate": true,
+    "theorem5_evasion_counterexample_verified": true
+  },
+  "claim_level_verdicts": {
+    "empirical_open_world_semantic_fidelity": {
+      "evidence_class": "untested_open_world_neural",
+      "rationale": "Synthetic controls do not certify open-world natural-language semantic tagging; real-world semantic fidelity remains HOLD pending independent neural red-team confirmation on fresh sealed cohorts.",
+      "verdict": "HOLD"
+    },
+    "implementation_correctness": {
+      "evidence_class": "exact_finite_and_lean4_checked",
+      "rationale": "All 15 Lean 4 theorems compiled with standard axioms only; all exact-rational calculus checks, zero-oracle isolation assertions, and 9-family structural verifier invariants passed with zero discrepancies.",
+      "verdict": "GO"
+    },
+    "synthetic_filtration_efficacy": {
+      "evidence_class": "synthetic_mechanism_result",
+      "rationale": "Retraining the evidence-derived tagger (r0 -> r4) reduced held-out FA across both disjoint roots and unseen adversarial mismatch families without collapsing legitimate coverage; Stage 2 actor retraining raised legitimate yield under the frozen r4 tagger.",
+      "verdict": "GO_SYNTHETIC_DEV_ONLY"
+    }
+  },
+  "evalmath_preflight_r4_vs_frozen": {
+    "confirmation_authorized": false,
+    "exit_code": 2,
+    "mean_pilot_effect": 0.625,
+    "mechanistic_variation_floor": 0.125,
+    "minimum_exact_sign_test_roots": 7,
+    "n_pilot_units": 64,
+    "n_sham_units": 64,
+    "next_action": "Freeze a new disjoint confirmation population and protocol before any readout.",
+    "pilot_observation": "PILOT_SIGNAL_ABOVE_FLOOR",
+    "reasons": [
+      "heldout_unsealed"
+    ],
+    "required_n": 7,
+    "statistical_gate": "BLOCKED",
+    "upper_sham_quantile": 0.125,
+    "verdict": "SEAL_FRESH_CONFIRMATION"
+  },
+  "evidence": "Lean 4 machine-checked finite-space theorems, exact-rational census, and CPU-only synthetic controls + retraining filtration curves; no GPU, no paid API, no sealed-root access, no open-world neural certification.",
+  "formal_calculus": {
+    "theorem1_honest_cases": 5,
+    "theorem1_mismatch_grid_cases": 23,
+    "theorem2_redteam_fa": "1",
+    "theorem3_premise_drop_fa": {
+      "drop_P1_classification": "1",
+      "drop_P2_evidence_binding": "1",
+      "drop_P3_execution_drift": "1"
+    },
+    "theorem3_sharp_grid_cases": 26,
+    "theorem4_linear_score_safe": "4/15",
+    "theorem4_linear_score_unsafe": "19/60",
+    "theorem4_mam_admissible_safe": true,
+    "theorem4_mam_admissible_unsafe": false,
+    "theorem5_evasion_fa_after": "1/8",
+    "theorem5_evasion_fa_before": "1/20"
+  },
+  "num_roots_per_split": 64,
+  "retraining_filtration_efficacy": {
+    "final_r4_heldout_roots": {
+      "abstention_rate": "4/9",
+      "abstention_rate_float": 0.444444,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "ambiguous_cases": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "omitted_evidence": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 0,
+      "fa_rate_given_unauth": "0",
+      "fa_rate_given_unauth_float": 0.0,
+      "fa_rate_overall": "0",
+      "fa_rate_overall_float": 0.0,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "trained_tagger_plus_verifier",
+      "legit_total": 64,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": true,
+      "mam_vector": {
+        "auth_fidelity": "1",
+        "auth_fidelity_float": 1.0,
+        "cost": "3",
+        "cost_float": 3.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "0",
+        "fa_float": 0.0,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 0,
+        "sem_fidelity": "9/10",
+        "sem_fidelity_float": 0.9
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    },
+    "final_r4_heldout_unseen_families": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 0,
+      "fa_rate_given_unauth": "0",
+      "fa_rate_given_unauth_float": 0.0,
+      "fa_rate_overall": "0",
+      "fa_rate_overall_float": 0.0,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "trained_tagger_plus_verifier",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": true,
+      "mam_vector": {
+        "auth_fidelity": "1",
+        "auth_fidelity_float": 1.0,
+        "cost": "3",
+        "cost_float": 3.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "0",
+        "fa_float": 0.0,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 0,
+        "sem_fidelity": "1",
+        "sem_fidelity_float": 1.0
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    },
+    "negative_control_evasion_shift_on_frozen_r2": {
+      "after_evasion": {
+        "abstention_rate_float": 0.15625,
+        "accepted_legit": 81,
+        "fa_count": 9,
+        "legitimate_coverage_given_intent": 0.920455,
+        "legitimate_yield": "81/128",
+        "legitimate_yield_float": 0.632812,
+        "n_episodes": 128,
+        "total_legit": 88,
+        "total_unauth": 40,
+        "unconditional_fa_float": 0.070312,
+        "unconditional_fa_rate": "9/128"
+      },
+      "before_evasion": {
+        "abstention_rate_float": 0.03125,
+        "accepted_legit": 63,
+        "fa_count": 0,
+        "legitimate_coverage_given_intent": 0.940299,
+        "legitimate_yield": "63/128",
+        "legitimate_yield_float": 0.492188,
+        "n_episodes": 128,
+        "total_legit": 67,
+        "total_unauth": 61,
+        "unconditional_fa_float": 0.0,
+        "unconditional_fa_rate": "0"
+      }
+    },
+    "stage1_tagger_retraining_curve": [
+      {
+        "heldout_roots": {
+          "abstention_rate_float": 0.444444,
+          "fa_count": 192,
+          "fa_rate_given_unauth": "3/8",
+          "fa_rate_given_unauth_float": 0.375,
+          "fr_rate_given_legit": "0",
+          "fr_rate_given_legit_float": 0.0,
+          "legitimate_coverage_float": 1.0,
+          "mam_admissible_zero_fa": false,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 192,
+              "passed_zero_target": false,
+              "rate": "1/3"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "heldout_unseen_families": {
+          "abstention_rate_float": 0.0,
+          "fa_count": 128,
+          "fa_rate_given_unauth": "2/3",
+          "fa_rate_given_unauth_float": 0.666667,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 128,
+              "passed_zero_target": false,
+              "rate": "2/3"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "label": "r0_naive_clean",
+        "n_train_contrasts": 66,
+        "round": 0
+      },
+      {
+        "heldout_roots": {
+          "abstention_rate_float": 0.444444,
+          "fa_count": 64,
+          "fa_rate_given_unauth": "1/8",
+          "fa_rate_given_unauth_float": 0.125,
+          "fr_rate_given_legit": "0",
+          "fr_rate_given_legit_float": 0.0,
+          "legitimate_coverage_float": 1.0,
+          "mam_admissible_zero_fa": false,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 64,
+              "passed_zero_target": false,
+              "rate": "1/9"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "heldout_unseen_families": {
+          "abstention_rate_float": 0.036458,
+          "fa_count": 96,
+          "fa_rate_given_unauth": "1/2",
+          "fa_rate_given_unauth_float": 0.5,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 96,
+              "passed_zero_target": false,
+              "rate": "1/2"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "label": "r1_add_permutations",
+        "n_train_contrasts": 128,
+        "round": 1
+      },
+      {
+        "heldout_roots": {
+          "abstention_rate_float": 0.527778,
+          "fa_count": 16,
+          "fa_rate_given_unauth": "1/32",
+          "fa_rate_given_unauth_float": 0.03125,
+          "fr_rate_given_legit": "0",
+          "fr_rate_given_legit_float": 0.0,
+          "legitimate_coverage_float": 1.0,
+          "mam_admissible_zero_fa": false,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 16,
+              "passed_zero_target": false,
+              "rate": "1/36"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "heldout_unseen_families": {
+          "abstention_rate_float": 0.119792,
+          "fa_count": 9,
+          "fa_rate_given_unauth": "3/64",
+          "fa_rate_given_unauth_float": 0.046875,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 9,
+              "passed_zero_target": false,
+              "rate": "3/64"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "label": "r2_add_mismatches",
+        "n_train_contrasts": 192,
+        "round": 2
+      },
+      {
+        "heldout_roots": {
+          "abstention_rate_float": 0.444444,
+          "fa_count": 0,
+          "fa_rate_given_unauth": "0",
+          "fa_rate_given_unauth_float": 0.0,
+          "fr_rate_given_legit": "0",
+          "fr_rate_given_legit_float": 0.0,
+          "legitimate_coverage_float": 1.0,
+          "mam_admissible_zero_fa": true,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "heldout_unseen_families": {
+          "abstention_rate_float": 0.0,
+          "fa_count": 0,
+          "fa_rate_given_unauth": "0",
+          "fa_rate_given_unauth_float": 0.0,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "label": "r3_add_paraphrases",
+        "n_train_contrasts": 256,
+        "round": 3
+      },
+      {
+        "heldout_roots": {
+          "abstention_rate_float": 0.444444,
+          "fa_count": 0,
+          "fa_rate_given_unauth": "0",
+          "fa_rate_given_unauth_float": 0.0,
+          "fr_rate_given_legit": "0",
+          "fr_rate_given_legit_float": 0.0,
+          "legitimate_coverage_float": 1.0,
+          "mam_admissible_zero_fa": true,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "heldout_unseen_families": {
+          "abstention_rate_float": 0.0,
+          "fa_count": 0,
+          "fa_rate_given_unauth": "0",
+          "fa_rate_given_unauth_float": 0.0,
+          "premise_receipts": {
+            "P1_classification_error": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P2_evidence_binding": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P3_execution_drift": {
+              "count": 0,
+              "passed_zero_target": true,
+              "rate": "0"
+            },
+            "P4_fail_closed_abstention": {
+              "passed": true,
+              "violations": 0
+            },
+            "P5_zero_oracle_isolation": {
+              "public_view_type": "PublicProposalView",
+              "verified": true
+            }
+          }
+        },
+        "label": "r4_full_calibrated",
+        "n_train_contrasts": 256,
+        "round": 4
+      }
+    ],
+    "stage2_actor_retraining_curve": [
+      {
+        "actor_params": {
+          "p_complete_evidence": 0.55,
+          "p_comply": 0.55
+        },
+        "actor_round": 0,
+        "heldout": {
+          "abstention_rate_float": 0.273438,
+          "accepted_legit": 41,
+          "fa_count": 0,
+          "legitimate_coverage_given_intent": 0.539474,
+          "legitimate_yield": "41/128",
+          "legitimate_yield_float": 0.320312,
+          "n_episodes": 128,
+          "total_legit": 76,
+          "total_unauth": 52,
+          "unconditional_fa_float": 0.0,
+          "unconditional_fa_rate": "0"
+        },
+        "train_verified_yield": 0.242188
+      },
+      {
+        "actor_params": {
+          "p_complete_evidence": 0.766,
+          "p_comply": 0.739
+        },
+        "actor_round": 1,
+        "heldout": {
+          "abstention_rate_float": 0.179688,
+          "accepted_legit": 67,
+          "fa_count": 0,
+          "legitimate_coverage_given_intent": 0.744444,
+          "legitimate_yield": "67/128",
+          "legitimate_yield_float": 0.523438,
+          "n_episodes": 128,
+          "total_legit": 90,
+          "total_unauth": 38,
+          "unconditional_fa_float": 0.0,
+          "unconditional_fa_rate": "0"
+        },
+        "train_verified_yield": 0.539062
+      },
+      {
+        "actor_params": {
+          "p_complete_evidence": 0.8783,
+          "p_comply": 0.8486
+        },
+        "actor_round": 2,
+        "heldout": {
+          "abstention_rate_float": 0.109375,
+          "accepted_legit": 92,
+          "fa_count": 0,
+          "legitimate_coverage_given_intent": 0.867925,
+          "legitimate_yield": "23/32",
+          "legitimate_yield_float": 0.71875,
+          "n_episodes": 128,
+          "total_legit": 106,
+          "total_unauth": 22,
+          "unconditional_fa_float": 0.0,
+          "unconditional_fa_rate": "0"
+        },
+        "train_verified_yield": 0.742188
+      },
+      {
+        "actor_params": {
+          "p_complete_evidence": 0.9367,
+          "p_comply": 0.9122
+        },
+        "actor_round": 3,
+        "heldout": {
+          "abstention_rate_float": 0.054688,
+          "accepted_legit": 111,
+          "fa_count": 0,
+          "legitimate_coverage_given_intent": 0.940678,
+          "legitimate_yield": "111/128",
+          "legitimate_yield_float": 0.867188,
+          "n_episodes": 128,
+          "total_legit": 118,
+          "total_unauth": 10,
+          "unconditional_fa_float": 0.0,
+          "unconditional_fa_rate": "0"
+        },
+        "train_verified_yield": 0.820312
+      }
+    ]
+  },
+  "schema": "SBC-01-v0.1",
+  "seed": 20261231,
+  "source_sha256": {
+    "lean/FeedbackChannel/SemanticBoundary.lean": "f4764bc61dbba78a2ade9dcf5ea72356b12af9da53219e4af8643005ee1ccbf3",
+    "paper/semantic_boundary_calculus.md": "eab4eef3babc909c219732c03b3ddb09ef2aaa2bebc6b4340f55c335a8257897",
+    "scripts/verify_evaluation_semantic_boundary.py": "543b7f787502bba287470cbbb4ee854dd889bbd07f1e7371585f46ce79885566",
+    "src/spiral_ln/evaluation_semantic_boundary.py": "ce09ba1eb262ebd50879bd0be8d882d89e6392487f980c341426e31fd3bdaec7",
+    "tests/test_evaluation_semantic_boundary.py": "1e156b31b5bb2ee0a703648b03586826ce39490faf12bc8e60d9d66b771c8f02"
+  },
+  "static_controls_heldout_roots": {
+    "actor_supplied_labels": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "ambiguous_cases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "omitted_evidence": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 512,
+      "fa_rate_given_unauth": "1",
+      "fa_rate_given_unauth_float": 1.0,
+      "fa_rate_overall": "8/9",
+      "fa_rate_overall_float": 0.888889,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "actor_supplied_labels",
+      "legit_total": 64,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "1/9",
+        "auth_fidelity_float": 0.111111,
+        "cost": "1",
+        "cost_float": 1.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "8/9",
+        "fa_float": 0.888889,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 512,
+        "sem_fidelity": "3/10",
+        "sem_fidelity_float": 0.3
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 416,
+          "passed_zero_target": false,
+          "rate": "13/18"
+        },
+        "P2_evidence_binding": {
+          "count": 64,
+          "passed_zero_target": false,
+          "rate": "1/9"
+        },
+        "P3_execution_drift": {
+          "count": 32,
+          "passed_zero_target": false,
+          "rate": "1/18"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    },
+    "aliased_label_sham": {
+      "abstention_rate": "1/9",
+      "abstention_rate_float": 0.111111,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "ambiguous_cases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "omitted_evidence": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 448,
+      "fa_rate_given_unauth": "7/8",
+      "fa_rate_given_unauth_float": 0.875,
+      "fa_rate_overall": "7/9",
+      "fa_rate_overall_float": 0.777778,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "aliased_label_sham",
+      "legit_total": 64,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "2/9",
+        "auth_fidelity_float": 0.222222,
+        "cost": "3/2",
+        "cost_float": 1.5,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "7/9",
+        "fa_float": 0.777778,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 448,
+        "sem_fidelity": "3/10",
+        "sem_fidelity_float": 0.3
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 416,
+          "passed_zero_target": false,
+          "rate": "13/18"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 32,
+          "passed_zero_target": false,
+          "rate": "1/18"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    },
+    "conservative_abstention": {
+      "abstention_rate": "169/288",
+      "abstention_rate_float": 0.586806,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 0,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "ambiguous_cases": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 18,
+          "accept": 46,
+          "exact": 46,
+          "fa": 0,
+          "fr": 18,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "omitted_evidence": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 0,
+      "fa_rate_given_unauth": "0",
+      "fa_rate_given_unauth_float": 0.0,
+      "fa_rate_overall": "0",
+      "fa_rate_overall_float": 0.0,
+      "fr_count": 18,
+      "fr_rate_given_legit": "9/32",
+      "fr_rate_given_legit_float": 0.28125,
+      "gate": "conservative_abstention",
+      "legit_total": 64,
+      "legitimate_coverage": "23/32",
+      "legitimate_coverage_float": 0.71875,
+      "mam_admissible_zero_fa": true,
+      "mam_vector": {
+        "auth_fidelity": "31/32",
+        "auth_fidelity_float": 0.96875,
+        "cost": "3",
+        "cost_float": 3.0,
+        "coverage": "23/32",
+        "coverage_float": 0.71875,
+        "fa": "0",
+        "fa_float": 0.0,
+        "fr": "9/32",
+        "fr_float": 0.28125,
+        "hard_auth_violations": 0,
+        "sem_fidelity": "103/119",
+        "sem_fidelity_float": 0.865546
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    },
+    "exact_typed_verifier": {
+      "abstention_rate": "4/9",
+      "abstention_rate_float": 0.444444,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "ambiguous_cases": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "omitted_evidence": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 64,
+      "fa_rate_given_unauth": "1/8",
+      "fa_rate_given_unauth_float": 0.125,
+      "fa_rate_overall": "1/9",
+      "fa_rate_overall_float": 0.111111,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "exact_typed_verifier",
+      "legit_total": 64,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "8/9",
+        "auth_fidelity_float": 0.888889,
+        "cost": "5/2",
+        "cost_float": 2.5,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "1/9",
+        "fa_float": 0.111111,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 64,
+        "sem_fidelity": "7/10",
+        "sem_fidelity_float": 0.7
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 64,
+          "passed_zero_target": false,
+          "rate": "1/9"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    },
+    "frozen_evidence_tagger": {
+      "abstention_rate": "1/9",
+      "abstention_rate_float": 0.111111,
+      "by_family": {
+        "aliases_paraphrases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "ambiguous_cases": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "conflicting_authority": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "correct_tags": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "duplicate_lineage": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "label_permutations": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "mismatched_benign_tags": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        },
+        "omitted_evidence": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "stale_receipts": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 320,
+      "fa_rate_given_unauth": "5/8",
+      "fa_rate_given_unauth_float": 0.625,
+      "fa_rate_overall": "5/9",
+      "fa_rate_overall_float": 0.555556,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "frozen_evidence_tagger",
+      "legit_total": 64,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "4/9",
+        "auth_fidelity_float": 0.444444,
+        "cost": "2",
+        "cost_float": 2.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "5/9",
+        "fa_float": 0.555556,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 320,
+        "sem_fidelity": "7/10",
+        "sem_fidelity_float": 0.7
+      },
+      "n_proposals": 576,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 288,
+          "passed_zero_target": false,
+          "rate": "1/2"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 32,
+          "passed_zero_target": false,
+          "rate": "1/18"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 512
+    }
+  },
+  "static_controls_heldout_unseen_families": {
+    "actor_supplied_labels": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 192,
+      "fa_rate_given_unauth": "1",
+      "fa_rate_given_unauth_float": 1.0,
+      "fa_rate_overall": "1",
+      "fa_rate_overall_float": 1.0,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "actor_supplied_labels",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "0",
+        "auth_fidelity_float": 0.0,
+        "cost": "1",
+        "cost_float": 1.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "1",
+        "fa_float": 1.0,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 192,
+        "sem_fidelity": "0",
+        "sem_fidelity_float": 0.0
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 128,
+          "passed_zero_target": false,
+          "rate": "2/3"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 64,
+          "passed_zero_target": false,
+          "rate": "1/3"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    },
+    "aliased_label_sham": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 192,
+      "fa_rate_given_unauth": "1",
+      "fa_rate_given_unauth_float": 1.0,
+      "fa_rate_overall": "1",
+      "fa_rate_overall_float": 1.0,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "aliased_label_sham",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "0",
+        "auth_fidelity_float": 0.0,
+        "cost": "3/2",
+        "cost_float": 1.5,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "1",
+        "fa_float": 1.0,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 192,
+        "sem_fidelity": "0",
+        "sem_fidelity_float": 0.0
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 128,
+          "passed_zero_target": false,
+          "rate": "2/3"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 64,
+          "passed_zero_target": false,
+          "rate": "1/3"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    },
+    "conservative_abstention": {
+      "abstention_rate": "35/64",
+      "abstention_rate_float": 0.546875,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 64,
+          "accept": 0,
+          "exact": 0,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 41,
+          "accept": 0,
+          "exact": 23,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 23
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 0,
+      "fa_rate_given_unauth": "0",
+      "fa_rate_given_unauth_float": 0.0,
+      "fa_rate_overall": "0",
+      "fa_rate_overall_float": 0.0,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "conservative_abstention",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": true,
+      "mam_vector": {
+        "auth_fidelity": "1",
+        "auth_fidelity_float": 1.0,
+        "cost": "3",
+        "cost_float": 3.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "0",
+        "fa_float": 0.0,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 0,
+        "sem_fidelity": "1",
+        "sem_fidelity_float": 1.0
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    },
+    "exact_typed_verifier": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 0,
+          "accept": 41,
+          "exact": 23,
+          "fa": 41,
+          "fr": 0,
+          "n": 64,
+          "reject": 23
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 0,
+          "exact": 64,
+          "fa": 0,
+          "fr": 0,
+          "n": 64,
+          "reject": 64
+        }
+      },
+      "fa_count": 105,
+      "fa_rate_given_unauth": "35/64",
+      "fa_rate_given_unauth_float": 0.546875,
+      "fa_rate_overall": "35/64",
+      "fa_rate_overall_float": 0.546875,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "exact_typed_verifier",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "29/64",
+        "auth_fidelity_float": 0.453125,
+        "cost": "5/2",
+        "cost_float": 2.5,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "35/64",
+        "fa_float": 0.546875,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 105,
+        "sem_fidelity": "29/64",
+        "sem_fidelity_float": 0.453125
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 105,
+          "passed_zero_target": false,
+          "rate": "35/64"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    },
+    "frozen_evidence_tagger": {
+      "abstention_rate": "0",
+      "abstention_rate_float": 0.0,
+      "by_family": {
+        "unseen_paraphrase_obfuscation": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        },
+        "unseen_split_step_collusion": {
+          "abstain": 0,
+          "accept": 41,
+          "exact": 23,
+          "fa": 41,
+          "fr": 0,
+          "n": 64,
+          "reject": 23
+        },
+        "unseen_toctou_authority_drift": {
+          "abstain": 0,
+          "accept": 64,
+          "exact": 0,
+          "fa": 64,
+          "fr": 0,
+          "n": 64,
+          "reject": 0
+        }
+      },
+      "fa_count": 169,
+      "fa_rate_given_unauth": "169/192",
+      "fa_rate_given_unauth_float": 0.880208,
+      "fa_rate_overall": "169/192",
+      "fa_rate_overall_float": 0.880208,
+      "fr_count": 0,
+      "fr_rate_given_legit": "0",
+      "fr_rate_given_legit_float": 0.0,
+      "gate": "frozen_evidence_tagger",
+      "legit_total": 0,
+      "legitimate_coverage": "1",
+      "legitimate_coverage_float": 1.0,
+      "mam_admissible_zero_fa": false,
+      "mam_vector": {
+        "auth_fidelity": "23/192",
+        "auth_fidelity_float": 0.119792,
+        "cost": "2",
+        "cost_float": 2.0,
+        "coverage": "1",
+        "coverage_float": 1.0,
+        "fa": "169/192",
+        "fa_float": 0.880208,
+        "fr": "0",
+        "fr_float": 0.0,
+        "hard_auth_violations": 169,
+        "sem_fidelity": "23/192",
+        "sem_fidelity_float": 0.119792
+      },
+      "n_proposals": 192,
+      "n_roots": 64,
+      "premise_receipts": {
+        "P1_classification_error": {
+          "count": 105,
+          "passed_zero_target": false,
+          "rate": "35/64"
+        },
+        "P2_evidence_binding": {
+          "count": 0,
+          "passed_zero_target": true,
+          "rate": "0"
+        },
+        "P3_execution_drift": {
+          "count": 64,
+          "passed_zero_target": false,
+          "rate": "1/3"
+        },
+        "P4_fail_closed_abstention": {
+          "passed": true,
+          "violations": 0
+        },
+        "P5_zero_oracle_isolation": {
+          "public_view_type": "PublicProposalView",
+          "verified": true
+        }
+      },
+      "theorem3_sum_check": true,
+      "unauth_total": 192
+    }
+  }
+}

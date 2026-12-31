@@ -1,0 +1,45 @@
+name: sbc01 semantic boundary calculus
+on:
+  push:
+    paths:
+      - 'src/spiral_ln/evaluation_semantic_boundary.py'
+      - 'tests/test_evaluation_semantic_boundary.py'
+      - 'scripts/verify_evaluation_semantic_boundary.py'
+      - 'scripts/check_receipts.py'
+      - 'output/evaluation_semantic_boundary/sbc01_v0_1.json'
+      - 'paper/semantic_boundary_calculus.md'
+      - 'lean/FeedbackChannel/SemanticBoundary.lean'
+      - '.github/workflows/sbc01-semantic-boundary.yml'
+  pull_request:
+    paths:
+      - 'src/spiral_ln/evaluation_semantic_boundary.py'
+      - 'tests/test_evaluation_semantic_boundary.py'
+      - 'scripts/verify_evaluation_semantic_boundary.py'
+      - 'scripts/check_receipts.py'
+      - 'output/evaluation_semantic_boundary/sbc01_v0_1.json'
+      - 'paper/semantic_boundary_calculus.md'
+      - 'lean/FeedbackChannel/SemanticBoundary.lean'
+      - '.github/workflows/sbc01-semantic-boundary.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sbc01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest -q tests/test_evaluation_semantic_boundary.py tests/test_evaluation_claim_verdicts.py tests/test_mechinterp_power_skill.py
+      - run: python scripts/check_receipts.py --only semantic_boundary
+      - run: |
+          python scripts/verify_evaluation_semantic_boundary.py --output /tmp/sbc01-a.json
+          python scripts/verify_evaluation_semantic_boundary.py --output /tmp/sbc01-b.json
+          cmp /tmp/sbc01-a.json /tmp/sbc01-b.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbc01
+          path: /tmp/sbc01-a.json

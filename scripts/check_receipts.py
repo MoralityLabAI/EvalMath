@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (verifier, committed receipt, extra arguments, slow)
 RECEIPTS = {
+    "semantic_boundary": ("scripts/verify_evaluation_semantic_boundary.py",
+                          "output/evaluation_semantic_boundary/sbc01_v0_1.json", [], False),
     "noninterference": ("scripts/verify_evaluation_noninterference.py",
                         "output/evaluation_noninterference/rht27_v1.json", [], False),
     "contamination_composition": ("scripts/verify_evaluation_contamination_composition.py",
