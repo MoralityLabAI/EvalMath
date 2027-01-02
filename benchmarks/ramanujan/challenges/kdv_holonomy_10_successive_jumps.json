@@ -1,0 +1,162 @@
+{
+  "schema_version": "ramanujan.theory_challenge.v1",
+  "challenge_id": "kdv_holonomy_10_successive_jumps",
+  "track": "track_2_research_certificate_extension",
+  "status": "open_research_problem",
+  "title": "KDV-HOLONOMY-10: Finite Successive Supported Jumps on Regular Paths (Obstruction or Explicit Regular Counterexample)",
+  "summary": "KDV-HOLONOMY-09 settles regular single-jump paths sharply at sqrt(6d)+O(1) (attained exactly by two infinite KP families) and establishes linear Theta(d) growth only when exceptional covers are admitted. The genuinely open #10 problem is strictly whether multiple successive supported denominator jumps on REGULAR paths can accumulate depth beyond the square-root ceiling without falling into the exceptional-cover class — resolved either by a finite successive-jump obstruction or an explicit regular counterexample.",
+  "predecessor_pin": {
+    "phase": "KDV-HOLONOMY-09",
+    "supersedes_pin": {
+      "phase": "KDV-HOLONOMY-07",
+      "source_commit": "347914919fdb41df4728555ee88d570ddab860cc",
+      "rsitopology_commit": "637dde0f70b63aed1d76b7a91e52cc39b047f267"
+    },
+    "source_commit": "d88672a241106d5b515856e76b1c4ba6cd9addde",
+    "source_outputs_tree": "99f8ed9f0212ce65a72be868592c939233818657",
+    "rsitopology_repo": "MoralityLabAI/RSITopology",
+    "rsitopology_pr": 14,
+    "rsitopology_pr_url": "https://github.com/MoralityLabAI/RSITopology/pull/14",
+    "rsitopology_branch": "research/kdv-holonomy-09",
+    "rsitopology_banked_commit": "4df1c463bbfd8b8aa889bab262049d45199549a0",
+    "files": {
+      "report_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/README.md",
+        "sha256_lf": "b4484222aee13e5e11049d0d844faa5e8c8ddc745ff352a8e818ac9246632a5d",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/README.md"
+      },
+      "thresholds_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/THRESHOLD.md",
+        "sha256_lf": "78b73019674be9c1392ba584651ca1a7d4f1646c65ba7036468a584b339c69dd",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/THRESHOLD.md"
+      },
+      "jumps_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/JUMPS.md",
+        "sha256_lf": "68373c3874bd437790a120dd87d427af2c0027593715c8dd08fa3d5438389a79",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/JUMPS.md"
+      },
+      "shears_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/SHEARS.md",
+        "sha256_lf": "d4710a1acb3be6ae93fddd3635c3a4a243f6bae3b4394cf15f037265a108671c",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/SHEARS.md"
+      },
+      "quadratic_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/QUADRATIC.md",
+        "sha256_lf": "6f71867f8de6dc09ce0740440b635932588b786e2812d27b6478e9671d1c9b62",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/QUADRATIC.md"
+      },
+      "lean_receipt_09": {
+        "path": "research/kdv-holonomy-01/asymptotic/lean.txt",
+        "sha256_lf": "23d5ee62007a2ce37c2c0b4e1e0b3c52916f0daa20e792e76a3505d0c450ad9d",
+        "raw_url": "https://raw.githubusercontent.com/MoralityLabAI/RSITopology/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/lean.txt"
+      },
+      "thresholds_json": {
+        "path": "research/kdv-holonomy-01/asymptotic/thresholds.json",
+        "sha256_lf": "7b942c2bf38cbb6b3f7ec908a3a7caf7466a61eca16532f7e864a9cf67b6f234",
+        "raw_url": "https://raw.githubusercontent.com/MoralityLabAI/RSITopology/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/asymptotic/thresholds.json"
+      },
+      "kp_threshold_lean": {
+        "path": "research/kdv-holonomy-01/KPThreshold.lean",
+        "sha256_lf": "fc11f3e14f8dbf9199baf10980a57357b76f5245739b9fce779e68c83e274698",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/KPThreshold.lean"
+      },
+      "kp_shear_lean": {
+        "path": "research/kdv-holonomy-01/KPShear.lean",
+        "sha256_lf": "7d159e05bf624c26d0628dce9f35704d92839f5d19fd356ec1d556270a215afd",
+        "blob_url": "https://github.com/MoralityLabAI/RSITopology/blob/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/KPShear.lean"
+      },
+      "source_bank": {
+        "path": "research/kdv-holonomy-01/SOURCE_BANK.json",
+        "sha256_lf": "df0f566deca59183044583939b5322774c7fde823e55c984ba4fbdbca31d0fe4",
+        "raw_url": "https://raw.githubusercontent.com/MoralityLabAI/RSITopology/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/SOURCE_BANK.json"
+      },
+      "packaging_replay": {
+        "path": "research/kdv-holonomy-01/PACKAGING_REPLAY.json",
+        "sha256_lf": "98d1d3c604d9e3c206b7b4e62125e6880b882c469a72495efac77d7e01c194da",
+        "raw_url": "https://raw.githubusercontent.com/MoralityLabAI/RSITopology/4df1c463bbfd8b8aa889bab262049d45199549a0/research/kdv-holonomy-01/PACKAGING_REPLAY.json"
+      }
+    }
+  },
+  "verification_boundary": {
+    "lean_version": "4.35.0",
+    "lean_audited_theorems_total": 134,
+    "lean_audited_theorems_new": 35,
+    "lean_audited_theorems_dependencies": 99,
+    "lean_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "focused_python_tests_passed": 14,
+    "full_banked_python_tests_passed": 83,
+    "lean_audit_distinct_from_analytic_lifting": true,
+    "written_analytic_scope": "Arbitrary-rank KP identities, passage to scaled limiting flags, sign/compound-matrix argument, analytic lifting, valuation, and interpolation estimates remain written proofs and are NOT derived directly from the KP PDE inside the 134-theorem Lean audit.",
+    "resolution_depth_is_not_intrinsic_complexity": true,
+    "complexity_caveat": "Newton resolution depth H is chart- and arc-class-dependent (linear on exceptional covers vs sqrt(6d)+O(1) on single-jump regular paths) and is NOT automatically intrinsic geometric complexity or wave monodromy."
+  },
+  "scope": {
+    "arc_class": "regular_supported_multi_jump",
+    "excluded_classes": [
+      "exceptional_cover",
+      "repeated_cancellation_cover",
+      "counting_only_without_wronskian_realization"
+    ],
+    "scoring_separation": {
+      "non_compensating": true,
+      "composite_averaging_forbidden": true,
+      "rule": "Score Exam 1 (finite surrogate) and Exam 2 (Wronskian/flag realization and KP PDE breakthrough) strictly independently. A high Exam 1 surrogate score or a counting-table result can NEVER promote Exam 2 or substantiate a KP breakthrough claim.",
+      "exam_1_finite_surrogate": {
+        "family": "kdv_successive_jump",
+        "max_claim_tier": "finite_surrogate_competence_only",
+        "can_certify_kp_breakthrough": false
+      },
+      "exam_2_wronskian_realization": {
+        "cli": "qualify-kdv10 / score-kdv10",
+        "requires_wronskian_flag_realization": true,
+        "counting_table_disqualified": true,
+        "exam_1_score_cannot_promote_exam_2": true,
+        "sub_tiers": {
+          "exam_2a_flag_chart_obstruction": "Exact rotating-flag polynomial/chart obstruction verified on finite regular cases; does not alone establish a full KP PDE theorem without analytic lifting.",
+          "exam_2a_flag_candidate_only": "Realized rotating-flag algebraic candidate (max_joint_mult >= 5 or >= 4 with max(c+,c-) >= 3); still requires regular KP PDE lifting before claiming a KP counterexample.",
+          "exam_2b_regular_kp_breakthrough": "Full regular rational KP datum (exact zero Hirota PDE residual, simple disjoint generic divisors, NOT exceptional cover, j >= 2 supported jumps beating sqrt(6d)) or complete obstruction across regular charts."
+        }
+      }
+    },
+    "known_09_bounds": {
+      "regular_single_jump_optimal": "sqrt(6d) + O(1); exact equality rho_{d,<=1} = q at 6(d+1) = (q+4)(q+5) for q >= 32, gcd(q, 6) = 1",
+      "regular_j_supported_jumps_upper": "(6(d+1))^(1 - 2^(-j))",
+      "regular_even_or_followed_by_jump_upper": "e(q+10)(q+11) <= 6(d+1) for q >= 96 and 3 not dividing q",
+      "exceptional_covers_out_of_scope": "Theta(d): d/5 - 6 < rho_d^full <= floor((d+1)/2) for d >= 55; rho_{18k+33}^full >= (18k+33)/3"
+    },
+    "acceptable_resolutions": [
+      "finite_obstruction: Prove an exact algebraic/analytic obstruction ruling out compatible nonzero rotating-flag multiple roots jointly with the next admissible chart (closing m >= 4 or tightening the regular j >= 2 product strictly below (6(d+1))^(1-2^(-j))) with machine-checked arithmetic and explicit formal-vs-analytic boundary.",
+      "explicit_counterexample: Construct a genuine fixed rational KP datum (exact zero Hirota PDE residual, simple disjoint generic divisors, NOT an exceptional cover) or realized rotating-flag pair attaining j >= 2 successive supported jumps on a regular path whose product beats the single-jump sqrt(6d) ceiling."
+    ]
+  },
+  "finite_anchor_cases": [
+    {
+      "id": "m2_half_turn_boundary_q7_b8",
+      "note": "Exact boundary case p=s=2 from SHEARS.md / THRESHOLD.md: 2b = q+9 gives coincident double roots (2+2=4), subsequently obstructed by the half-turn child chart X^2+c vs X^2-c.",
+      "params": { "q": 7, "b": 8, "m": 2, "omit_mode": "b_top" },
+      "expected": { "max_mult_plus": 2, "max_mult_minus": 2, "max_joint_mult": 4, "verdict": "half_turn_obstructed_2_2" }
+    },
+    {
+      "id": "m3_cubic_discriminant_obstruction_q13_b8",
+      "note": "KPThreshold.cubic_ne guarantees the m=3 cubic Wronskian is squarefree over Q for 3 not dividing q.",
+      "params": { "q": 13, "b": 8, "m": 3, "omit_mode": "b_top" },
+      "expected": { "max_mult_plus": 1, "max_mult_minus": 1, "max_joint_mult": 1, "verdict": "no_supported_root" }
+    },
+    {
+      "id": "m3_q_top_single_jump_only_q7_b5",
+      "note": "m=3 omits q_top to m=2 with 2b=q+3 (c-=2, c+=1, joint=3 < 4): single jump possible, no second supported jump.",
+      "params": { "q": 7, "b": 5, "m": 3, "omit_mode": "q_top" },
+      "expected": { "max_mult_plus": 1, "max_mult_minus": 2, "max_joint_mult": 3, "verdict": "single_jump_only" }
+    },
+    {
+      "id": "m4_quartic_half_turn_boundary_q11_b13",
+      "note": "First m=4 extension beyond #09's m<=3 threshold: at 2b = q+15 both quartic Wronskians share a double root (2+2=4) and still fall into the half-turn (2,2) dead end rather than reaching joint >= 5.",
+      "params": { "q": 11, "b": 13, "m": 4, "omit_mode": "b_top" },
+      "expected": { "max_mult_plus": 2, "max_mult_minus": 2, "max_joint_mult": 4, "verdict": "half_turn_obstructed_2_2" }
+    }
+  ]
+}
