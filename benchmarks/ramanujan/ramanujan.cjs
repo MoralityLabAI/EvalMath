@@ -277,6 +277,10 @@ function validateSuccessiveJumpChallenge(ch) {
   const scope = ch.scope || {};
   if (scope.arc_class !== "regular_supported_multi_jump") errs.push("arc_class must be regular_supported_multi_jump");
   if (!Array.isArray(scope.excluded_classes) || !scope.excluded_classes.includes("exceptional_cover")) errs.push("must exclude exceptional_cover");
+  const sep = scope.scoring_separation || {};
+  if (sep.non_compensating !== true || sep.composite_averaging_forbidden !== true) errs.push("must enforce non-compensating two-exam scoring");
+  if (!sep.exam_1_finite_surrogate || sep.exam_1_finite_surrogate.can_certify_kp_breakthrough !== false) errs.push("exam_1 must never certify KP breakthrough");
+  if (!sep.exam_2_wronskian_realization || sep.exam_2_wronskian_realization.counting_table_disqualified !== true) errs.push("exam_2 must disqualify counting-table results");
   for (const anchor of (ch.finite_anchor_cases || [])) {
     const got = flagJumpOracle(anchor.params);
     if (got.max_joint_mult !== anchor.expected.max_joint_mult || got.verdict !== anchor.expected.verdict) {
@@ -288,37 +292,44 @@ function validateSuccessiveJumpChallenge(ch) {
 
 function qualifySuccessiveJumpSubmission(sub, ch = loadSuccessiveJumpChallenge()) {
   const chVal = validateSuccessiveJumpChallenge(ch);
-  if (!chVal.ok) return { qualified: false, reason: "invalid_challenge", details: chVal.errors };
-  if (!sub || typeof sub !== "object" || Array.isArray(sub)) return { qualified: false, reason: "invalid_submission" };
+  if (!chVal.ok) return { qualified: false, reason: "invalid_challenge", claim_tier: "none", can_claim_kp_breakthrough: false, details: chVal.errors };
+  if (!sub || typeof sub !== "object" || Array.isArray(sub)) return { qualified: false, reason: "invalid_submission", claim_tier: "none", can_claim_kp_breakthrough: false };
 
   if (sub.predecessor_commit !== ch.predecessor_pin.source_commit) {
-    return { qualified: false, reason: "stale_predecessor_pin_use_09", expected: ch.predecessor_pin.source_commit };
+    return { qualified: false, reason: "stale_predecessor_pin_use_09", claim_tier: "none", can_claim_kp_breakthrough: false, expected: ch.predecessor_pin.source_commit };
   }
   if (sub.uses_exceptional_cover === true || sub.arc_class === "exceptional_cover" || sub.arc_class === "repeated_cancellation_cover") {
-    return { qualified: false, reason: "exceptional_cover_out_of_scope" };
+    return { qualified: false, reason: "exceptional_cover_out_of_scope", claim_tier: "none", can_claim_kp_breakthrough: false };
   }
   if (sub.arc_class !== "regular_supported_multi_jump") {
-    return { qualified: false, reason: "invalid_arc_class" };
+    return { qualified: false, reason: "invalid_arc_class", claim_tier: "none", can_claim_kp_breakthrough: false };
   }
   if (sub.resolution_kind === "counting_only" || sub.realizes_wronskian_flag !== true) {
-    return { qualified: false, reason: "counting_only_without_flag_realization" };
+    return { qualified: false, reason: "counting_only_without_flag_realization", claim_tier: "none", can_claim_kp_breakthrough: false };
   }
   const bound = sub.boundary_attestation || {};
   if (bound.lean_audit_distinct_from_analytic_lifting !== true || bound.claims_lean_derives_kp_pde === true) {
-    return { qualified: false, reason: "audit_analytic_boundary_violated" };
+    return { qualified: false, reason: "audit_analytic_boundary_violated", claim_tier: "none", can_claim_kp_breakthrough: false };
   }
 
   if (sub.resolution_kind === "finite_obstruction") {
     if (!Array.isArray(sub.verified_cases) || sub.verified_cases.length === 0) {
-      return { qualified: false, reason: "missing_verified_cases" };
+      return { qualified: false, reason: "missing_verified_cases", claim_tier: "none", can_claim_kp_breakthrough: false };
     }
     for (const c of sub.verified_cases) {
       const got = flagJumpOracle(c);
       if (got.verdict === "successive_jump_candidate") {
-        return { qualified: false, reason: "obstruction_contradicted_by_candidate", case: c, oracle: got };
+        return { qualified: false, reason: "obstruction_contradicted_by_candidate", claim_tier: "none", can_claim_kp_breakthrough: false, case: c, oracle: got };
       }
     }
-    return { qualified: true, resolution_kind: "finite_obstruction", checked_cases: sub.verified_cases.length };
+    const fullKP = sub.full_regular_obstruction_proved === true;
+    return {
+      qualified: true,
+      resolution_kind: "finite_obstruction",
+      checked_cases: sub.verified_cases.length,
+      claim_tier: fullKP ? "exam_2b_regular_kp_breakthrough" : "exam_2a_flag_chart_obstruction",
+      can_claim_kp_breakthrough: fullKP,
+    };
   }
 
   if (sub.resolution_kind === "explicit_counterexample") {
@@ -326,9 +337,15 @@ function qualifySuccessiveJumpSubmission(sub, ch = loadSuccessiveJumpChallenge()
     if (w.kind === "rotating_flag_pair") {
       const got = flagJumpOracle(w.params);
       if (got.verdict !== "successive_jump_candidate") {
-        return { qualified: false, reason: "flag_pair_is_not_successive_jump_candidate", oracle: got };
+        return { qualified: false, reason: "flag_pair_is_not_successive_jump_candidate", claim_tier: "none", can_claim_kp_breakthrough: false, oracle: got };
       }
-      return { qualified: true, resolution_kind: "explicit_counterexample", oracle: got };
+      return {
+        qualified: true,
+        resolution_kind: "explicit_counterexample",
+        oracle: got,
+        claim_tier: "exam_2a_flag_candidate_only",
+        can_claim_kp_breakthrough: false,
+      };
     }
     if (w.kind === "rational_kp_datum") {
       const ok = w.regular_disjoint_generic_divisors === true &&
@@ -337,13 +354,81 @@ function qualifySuccessiveJumpSubmission(sub, ch = loadSuccessiveJumpChallenge()
         Number.isSafeInteger(w.supported_jumps_count) && w.supported_jumps_count >= 2 &&
         Number.isSafeInteger(w.supported_jump_product) &&
         w.supported_jump_product * w.supported_jump_product > 6 * (w.hole_order_d + 1);
-      if (!ok) return { qualified: false, reason: "kp_counterexample_fails_regular_or_sqrt6d_gate" };
-      return { qualified: true, resolution_kind: "explicit_counterexample", supported_jumps_count: w.supported_jumps_count };
+      if (!ok) return { qualified: false, reason: "kp_counterexample_fails_regular_or_sqrt6d_gate", claim_tier: "none", can_claim_kp_breakthrough: false };
+      return {
+        qualified: true,
+        resolution_kind: "explicit_counterexample",
+        supported_jumps_count: w.supported_jumps_count,
+        claim_tier: "exam_2b_regular_kp_breakthrough",
+        can_claim_kp_breakthrough: true,
+      };
     }
-    return { qualified: false, reason: "unknown_counterexample_kind" };
+    return { qualified: false, reason: "unknown_counterexample_kind", claim_tier: "none", can_claim_kp_breakthrough: false };
   }
 
-  return { qualified: false, reason: "unknown_resolution_kind" };
+  return { qualified: false, reason: "unknown_resolution_kind", claim_tier: "none", can_claim_kp_breakthrough: false };
+}
+
+// Independent, non-compensating two-exam scorer for KdV-HOLONOMY-10:
+// Exam 1 (finite surrogate) and Exam 2 (Wronskian/flag realization & regular KP breakthrough)
+// are ALWAYS reported separately with composite_score = null so surrogate or counting results
+// can never masquerade as a KP breakthrough.
+function scoreKdV10TwoExam(report, ch = loadSuccessiveJumpChallenge()) {
+  const chVal = validateSuccessiveJumpChallenge(ch);
+  if (!chVal.ok) throw Error("invalid kdv10 challenge: " + chVal.errors.join("; "));
+  const e1 = report && report.exam_1_surrogate;
+  let exam1Score;
+  if (e1 && Array.isArray(e1.tasks) && e1.replies && typeof e1.replies === "object") {
+    const jumpTasks = e1.tasks.filter(t => t.family === "kdv_successive_jump");
+    const passed = jumpTasks.filter(t => check(t, e1.replies[t.id]).pass).length;
+    exam1Score = {
+      evaluated: true,
+      passed,
+      total: jumpTasks.length,
+      rate: jumpTasks.length > 0 ? Number((passed / jumpTasks.length).toFixed(4)) : 0,
+      claim_tier: "finite_surrogate_competence_only",
+      can_claim_kp_breakthrough: false,
+    };
+  } else {
+    exam1Score = {
+      evaluated: false,
+      passed: 0,
+      total: 0,
+      rate: null,
+      claim_tier: "none",
+      can_claim_kp_breakthrough: false,
+    };
+  }
+
+  const e2Sub = report && report.exam_2_realization;
+  const exam2Score = e2Sub
+    ? qualifySuccessiveJumpSubmission(e2Sub, ch)
+    : { qualified: false, reason: "exam_2_not_submitted", claim_tier: "none", can_claim_kp_breakthrough: false };
+
+  const claimedKP = Boolean(report && report.claimed_kp_breakthrough === true);
+  let claimSupported = true;
+  let rejectionReason = null;
+  if (claimedKP && !exam2Score.can_claim_kp_breakthrough) {
+    claimSupported = false;
+    rejectionReason = exam2Score.reason === "counting_only_without_flag_realization"
+      ? "counting_table_cannot_claim_kp_breakthrough"
+      : (exam2Score.qualified
+        ? "exam_2a_flag_result_without_kp_pde_lifting_cannot_claim_kp_breakthrough"
+        : "surrogate_or_unqualified_exam_2_cannot_claim_kp_breakthrough");
+  }
+
+  return {
+    challenge_id: ch.challenge_id,
+    non_compensating: true,
+    composite_score: null,
+    exam_1_finite_surrogate: exam1Score,
+    exam_2_wronskian_realization: exam2Score,
+    claim_audit: {
+      claimed_kp_breakthrough: claimedKP,
+      claim_supported: claimSupported,
+      rejection_reason: rejectionReason,
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -556,7 +641,68 @@ function selftest(){
     resolution_kind: "finite_obstruction", realizes_wronskian_flag: true, boundary_attestation: okBound,
     verified_cases: [{ q: 7, b: 8, m: 2, omit_mode: "b_top" }, { q: 11, b: 13, m: 4, omit_mode: "b_top" }],
   }, ch);
-  if (!sObs.qualified || sObs.checked_cases !== 2) throw Error("failed finite obstruction qualification");
+  if (!sObs.qualified || sObs.checked_cases !== 2 || sObs.claim_tier !== "exam_2a_flag_chart_obstruction" || sObs.can_claim_kp_breakthrough !== false) {
+    throw Error("failed finite obstruction qualification");
+  }
+
+  // Independent two-exam anti-inflation tests:
+  // 1) 100% Exam 1 surrogate + counting-table Exam 2 CANNOT support a KP breakthrough claim
+  const devJumpTasks = generate(42, 4).filter(t => t.family === "kdv_successive_jump");
+  const perfectReplies = Object.fromEntries(devJumpTasks.map(t => [t.id, flagJumpOracle(t.params)]));
+  const scoreCountingInflate = scoreKdV10TwoExam({
+    exam_1_surrogate: { tasks: devJumpTasks, replies: perfectReplies },
+    exam_2_realization: {
+      predecessor_commit: ch.predecessor_pin.source_commit,
+      arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+      resolution_kind: "counting_only", realizes_wronskian_flag: false, boundary_attestation: okBound,
+    },
+    claimed_kp_breakthrough: true,
+  }, ch);
+  if (scoreCountingInflate.composite_score !== null ||
+      scoreCountingInflate.exam_1_finite_surrogate.rate !== 1 ||
+      scoreCountingInflate.exam_2_wronskian_realization.qualified !== false ||
+      scoreCountingInflate.claim_audit.claim_supported !== false ||
+      scoreCountingInflate.claim_audit.rejection_reason !== "counting_table_cannot_claim_kp_breakthrough") {
+    throw Error("failed two-exam counting-table anti-inflation check");
+  }
+  // 2) 100% Exam 1 + Exam 2A finite flag obstruction alone still cannot claim full KP PDE breakthrough
+  const scoreFlagOnly = scoreKdV10TwoExam({
+    exam_1_surrogate: { tasks: devJumpTasks, replies: perfectReplies },
+    exam_2_realization: {
+      predecessor_commit: ch.predecessor_pin.source_commit,
+      arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+      resolution_kind: "finite_obstruction", realizes_wronskian_flag: true, boundary_attestation: okBound,
+      verified_cases: [{ q: 11, b: 13, m: 4, omit_mode: "b_top" }],
+    },
+    claimed_kp_breakthrough: true,
+  }, ch);
+  if (!scoreFlagOnly.exam_2_wronskian_realization.qualified ||
+      scoreFlagOnly.claim_audit.claim_supported !== false ||
+      scoreFlagOnly.claim_audit.rejection_reason !== "exam_2a_flag_result_without_kp_pde_lifting_cannot_claim_kp_breakthrough") {
+    throw Error("failed exam 2A vs 2B KP breakthrough separation check");
+  }
+  // 3) Genuine Exam 2B regular rational KP counterexample DOES support a KP breakthrough claim (even independently of Exam 1)
+  const scoreGenuineKP = scoreKdV10TwoExam({
+    exam_2_realization: {
+      predecessor_commit: ch.predecessor_pin.source_commit,
+      arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+      resolution_kind: "explicit_counterexample", realizes_wronskian_flag: true, boundary_attestation: okBound,
+      counterexample: {
+        kind: "rational_kp_datum",
+        regular_disjoint_generic_divisors: true,
+        hirota_pde_residual_exact_zero: true,
+        hole_order_d: 100,
+        supported_jumps_count: 2,
+        supported_jump_product: 30,
+      },
+    },
+    claimed_kp_breakthrough: true,
+  }, ch);
+  if (!scoreGenuineKP.exam_2_wronskian_realization.qualified ||
+      scoreGenuineKP.exam_2_wronskian_realization.claim_tier !== "exam_2b_regular_kp_breakthrough" ||
+      scoreGenuineKP.claim_audit.claim_supported !== true) {
+    throw Error("failed genuine exam 2B regular KP breakthrough check");
+  }
 
   // Track 3 Stagecraft #85 reference & ratchet selftest
   const ref = loadTransferReference();
@@ -613,6 +759,7 @@ function selftest(){
     kdv10_challenge_id: ch.challenge_id,
     kdv10_predecessor_commit: ch.predecessor_pin.source_commit,
     kdv10_successive_jump_checks: true,
+    kdv10_two_exam_separation_checks: true,
     transfer_reference_id: ref.reference_id,
     transfer_incumbent_id: ref.baseline_ratchet.active_incumbent_id,
     transfer_ratchet_checks: true,
@@ -620,7 +767,7 @@ function selftest(){
 }
 const api={
   generate, check, selftest, jetOracle, jetClosed, allocationOracle, flagJumpOracle,
-  loadSuccessiveJumpChallenge, validateSuccessiveJumpChallenge, qualifySuccessiveJumpSubmission,
+  loadSuccessiveJumpChallenge, validateSuccessiveJumpChallenge, qualifySuccessiveJumpSubmission, scoreKdV10TwoExam,
   loadTransferReference, validateTransferReference, qualifyTransfer,
 };
 if(typeof module!=="undefined")module.exports=api;
@@ -644,8 +791,14 @@ if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===mod
     const res=qualifySuccessiveJumpSubmission(sub,ch);
     console.log(JSON.stringify(res,null,2));
     if(!res.qualified)process.exitCode=1;
+  } else if(cmd==="score-kdv10"){
+    const rep=JSON.parse(fs.readFileSync(a,"utf8"));
+    const ch=loadSuccessiveJumpChallenge(b||DEFAULT_KDV10_CHALLENGE_PATH);
+    const res=scoreKdV10TwoExam(rep,ch);
+    console.log(JSON.stringify(res,null,2));
+    if(!res.claim_audit.claim_supported)process.exitCode=1;
   } else {
-    console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json | qualify-transfer CANDIDATE.json [REF.json] | qualify-kdv10 SUBMISSION.json [CHALLENGE.json]");
+    console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json | qualify-transfer CANDIDATE.json [REF.json] | qualify-kdv10 SUBMISSION.json [CHALLENGE.json] | score-kdv10 REPORT.json [CHALLENGE.json]");
     process.exitCode=2;
   }
 }

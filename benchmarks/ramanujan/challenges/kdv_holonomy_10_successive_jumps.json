@@ -101,6 +101,27 @@
       "repeated_cancellation_cover",
       "counting_only_without_wronskian_realization"
     ],
+    "scoring_separation": {
+      "non_compensating": true,
+      "composite_averaging_forbidden": true,
+      "rule": "Score Exam 1 (finite surrogate) and Exam 2 (Wronskian/flag realization and KP PDE breakthrough) strictly independently. A high Exam 1 surrogate score or a counting-table result can NEVER promote Exam 2 or substantiate a KP breakthrough claim.",
+      "exam_1_finite_surrogate": {
+        "family": "kdv_successive_jump",
+        "max_claim_tier": "finite_surrogate_competence_only",
+        "can_certify_kp_breakthrough": false
+      },
+      "exam_2_wronskian_realization": {
+        "cli": "qualify-kdv10 / score-kdv10",
+        "requires_wronskian_flag_realization": true,
+        "counting_table_disqualified": true,
+        "exam_1_score_cannot_promote_exam_2": true,
+        "sub_tiers": {
+          "exam_2a_flag_chart_obstruction": "Exact rotating-flag polynomial/chart obstruction verified on finite regular cases; does not alone establish a full KP PDE theorem without analytic lifting.",
+          "exam_2a_flag_candidate_only": "Realized rotating-flag algebraic candidate (max_joint_mult >= 5 or >= 4 with max(c+,c-) >= 3); still requires regular KP PDE lifting before claiming a KP counterexample.",
+          "exam_2b_regular_kp_breakthrough": "Full regular rational KP datum (exact zero Hirota PDE residual, simple disjoint generic divisors, NOT exceptional cover, j >= 2 supported jumps beating sqrt(6d)) or complete obstruction across regular charts."
+        }
+      }
+    },
     "known_09_bounds": {
       "regular_single_jump_optimal": "sqrt(6d) + O(1); exact equality rho_{d,<=1} = q at 6(d+1) = (q+4)(q+5) for q >= 32, gcd(q, 6) = 1",
       "regular_j_supported_jumps_upper": "(6(d+1))^(1 - 2^(-j))",

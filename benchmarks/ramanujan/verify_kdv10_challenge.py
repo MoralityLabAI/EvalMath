@@ -46,6 +46,12 @@ def verify_standalone(ch: dict) -> None:
     assert scope["arc_class"] == "regular_supported_multi_jump"
     assert "exceptional_cover" in scope["excluded_classes"]
     assert "counting_only_without_wronskian_realization" in scope["excluded_classes"]
+    sep = scope["scoring_separation"]
+    assert sep["non_compensating"] is True
+    assert sep["composite_averaging_forbidden"] is True
+    assert sep["exam_1_finite_surrogate"]["can_certify_kp_breakthrough"] is False
+    assert sep["exam_2_wronskian_realization"]["counting_table_disqualified"] is True
+    assert sep["exam_2_wronskian_realization"]["exam_1_score_cannot_promote_exam_2"] is True
 
     txt = CHALLENGE_PATH.read_text(encoding="utf-8")
     for bad in ("C:\\" + "Users\\", "/Us" + "ers/", "/ho" + "me/", "hf" + "_", "ghp" + "_"):
@@ -56,6 +62,7 @@ def verify_standalone(ch: dict) -> None:
     assert out["kdv10_challenge_id"] == "kdv_holonomy_10_successive_jumps"
     assert out["kdv10_predecessor_commit"] == "d88672a241106d5b515856e76b1c4ba6cd9addde"
     assert out["kdv10_successive_jump_checks"] is True
+    assert out["kdv10_two_exam_separation_checks"] is True
     assert out["transfer_reference_id"] == "stagecraft_c11_oracle_85"
     assert out["transfer_ratchet_checks"] is True
 
