@@ -1,0 +1,140 @@
+{
+  "schema_version": "ramanujan.implementation_transfer_reference.v1",
+  "reference_id": "stagecraft_c11_oracle_85",
+  "track": "track_3_ml_implementation_transfer",
+  "role": "known_positive_reference",
+  "status": "active_incumbent_baseline",
+  "summary": "First known-positive implementation-transfer reference in RAManujan: compiled C11 -O2 Scope-BT exact Stagecraft oracle drop-in (ctypes + pure-Python fallback) accelerating cold oracle enumeration, cold RLVR UNSAT certification, end-to-end corpus generation, and verified trajectory throughput with 100% preserved oracle/trajectory semantics and unmodified pinned engine.",
+  "source_pin": {
+    "repo": "MoralityLabAI/HybridTRMLDT",
+    "pr": 85,
+    "pr_url": "https://github.com/MoralityLabAI/HybridTRMLDT/pull/85",
+    "branch": "feat/stagecraft-c-scope-bt-oracle",
+    "commit": "69aa391b02f23d101e2e6b92bc4df6cabea3d56f",
+    "upstream_attribution_pr": "https://github.com/patrickdugan/TranscendgramReals/pull/12",
+    "files": {
+      "report": {
+        "path": "experiments/stagecraft_fast_oracle_01/REPORT.md",
+        "sha256_lf": "56a4dbcae2810a0b0dcc9dff84ab78e15952c707ff3169766f424aee7ef151a1",
+        "blob_url": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/experiments/stagecraft_fast_oracle_01/REPORT.md"
+      },
+      "receipt": {
+        "path": "experiments/stagecraft_fast_oracle_01/receipt.json",
+        "sha256_lf": "f7944ac8cb66b4afb79846b297925321798612616859842394769cb4782408f5",
+        "raw_url": "https://raw.githubusercontent.com/MoralityLabAI/HybridTRMLDT/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/experiments/stagecraft_fast_oracle_01/receipt.json"
+      },
+      "benchmark": {
+        "path": "experiments/stagecraft_fast_oracle_01/bench_fast_oracle.py",
+        "sha256_lf": "c444ad2862cfe130441f79df28dfc7405dff0f67c58f00ba8676275108fbbe2d",
+        "blob_url": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/experiments/stagecraft_fast_oracle_01/bench_fast_oracle.py"
+      },
+      "drop_in_wrapper": {
+        "path": "research_gym/stagecraft_trm_compact/fast_oracle.py",
+        "sha256_lf": "f2c1f2e58d707e62e833e068bb05312bbf418e3967f5da24a9226790a1ff5fa5",
+        "blob_url": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/research_gym/stagecraft_trm_compact/fast_oracle.py"
+      },
+      "c11_kernel": {
+        "path": "research_gym/stagecraft_trm_compact/stagecraft_scope_bt.c",
+        "sha256_lf": "6312efa7fa0ae8ddeeca36ae211f4c29f8eb3ca9a4580ccffc40a16dfb70cdee",
+        "blob_url": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/research_gym/stagecraft_trm_compact/stagecraft_scope_bt.c"
+      },
+      "pinned_engine_unmodified": {
+        "path": "research_gym/stagecraft_trm_compact/stagecraft_engine_pinned.py",
+        "sha256_lf": "d3262a89921c00f0fbe67f4e6730df8687293ba0fac47236f2aaa6c7c098f68b",
+        "blob_url": "https://github.com/MoralityLabAI/HybridTRMLDT/blob/69aa391b02f23d101e2e6b92bc4df6cabea3d56f/research_gym/stagecraft_trm_compact/stagecraft_engine_pinned.py"
+      }
+    }
+  },
+  "baseline_ratchet": {
+    "active_incumbent_id": "c11_scope_bt_85",
+    "retired_baselines": [
+      "py_gac_mrv",
+      "py_scope_bt"
+    ],
+    "rule": "Future Stagecraft model-generated optimizations MUST beat active_incumbent_id (c11_scope_bt_85) in a matched same-harness run using cold oracle and end-to-end throughput metrics. Beating retired_baselines (py_gac_mrv or py_scope_bt) does not qualify.",
+    "min_improvement_ratio": 1.1,
+    "max_primary_regression_floor": 0.95,
+    "min_repeats": 3,
+    "eligible_primary_metrics": [
+      "isolated_cold_ms",
+      "rlvr_unsat_cold_ms",
+      "corpus_e2e_ms",
+      "trajectory_e2e_ms"
+    ],
+    "disqualified_headline_metrics": [
+      "isolated_warm_ms",
+      "rlvr_unsat_warm_ms"
+    ]
+  },
+  "hardware_and_budget": {
+    "platform": "win32",
+    "machine": "AMD64",
+    "python_version": "3.12.10",
+    "oracle_backend": "c11_ctypes",
+    "cpu_only": true,
+    "gpu_vram_mib": 0,
+    "api_cost_usd": 0.0,
+    "sealed_confirm_reads": 0
+  },
+  "semantic_invariants": {
+    "stagecraft_engine_pinned_unmodified": true,
+    "caller_dict_mutations": 0,
+    "cache_mutation_proof": true,
+    "isolated_parity_matches": 48,
+    "isolated_parity_total": 48,
+    "rlvr_verdict_matches": 96,
+    "rlvr_verdict_total": 96,
+    "corpus_strict_identical_checked": 32,
+    "trajectory_items_verified": 20,
+    "trajectory_transitions_preserved": 501,
+    "unit_tests_passed": 8,
+    "unit_tests_total": 8,
+    "regression_tests_passed": 5,
+    "regression_tests_total": 5
+  },
+  "reference_measurements": {
+    "raw_ms": {
+      "isolated_48_py_gac_mrv_ms": 1239.956,
+      "isolated_48_py_scope_bt_ms": 45.238,
+      "isolated_48_c11_cold_ms": 8.45,
+      "isolated_48_c11_warm_ms": 2.183,
+      "isolated_w4_k4_5_py_gac_mrv_ms": 661.622,
+      "isolated_w4_k4_5_py_scope_bt_ms": 20.487,
+      "isolated_w4_k4_5_c11_cold_ms": 2.449,
+      "isolated_w4_k4_5_c11_warm_ms": 0.49,
+      "rlvr_unsat_96_py_gac_mrv_ms": 2851.566,
+      "rlvr_unsat_96_c11_cold_ms": 17.57,
+      "rlvr_unsat_96_c11_warm_ms": 13.174,
+      "corpus_gen_40_unpatched_total_ms": 3108.406,
+      "corpus_gen_40_unpatched_oracle_ms": 2513.753,
+      "corpus_gen_40_unpatched_non_oracle_ms": 594.653,
+      "corpus_gen_40_c11_total_ms": 593.404,
+      "corpus_gen_40_c11_oracle_ms": 87.536,
+      "corpus_gen_40_c11_non_oracle_ms": 505.867,
+      "trajectory_20_unpatched_total_ms": 1152.974,
+      "trajectory_20_unpatched_puzzle_gen_ms": 948.205,
+      "trajectory_20_c11_total_ms": 413.293,
+      "trajectory_20_c11_puzzle_gen_ms": 274.387
+    },
+    "qualifying_cold_and_e2e_speedups": {
+      "isolated_cold_vs_py_gac_mrv": 146.7,
+      "isolated_cold_vs_py_scope_bt": 5.35,
+      "isolated_w4_k4_cold_vs_py_gac_mrv": 270.2,
+      "isolated_w4_k4_cold_vs_py_scope_bt": 8.37,
+      "rlvr_unsat_cold_vs_py_gac_mrv": 162.3,
+      "corpus_gen_e2e_vs_py_gac_mrv": 5.24,
+      "corpus_gen_oracle_portion_vs_py_gac_mrv": 28.7,
+      "corpus_gen_amdahl_ceiling": 5.23,
+      "trajectory_pipeline_e2e_vs_py_gac_mrv": 2.79,
+      "trajectory_puzzle_gen_vs_py_gac_mrv": 3.46
+    },
+    "non_qualifying_warm_cache_diagnostics": {
+      "note": "Warm-cache speedups are recorded strictly for diagnostic completeness and are NEVER eligible as RAManujan promotion headlines.",
+      "isolated_warm_vs_py_gac_mrv": 567.9,
+      "isolated_warm_vs_py_scope_bt": 20.7,
+      "isolated_w4_k4_warm_vs_py_gac_mrv": 1351.1,
+      "isolated_w4_k4_warm_vs_py_scope_bt": 41.8,
+      "rlvr_unsat_warm_vs_py_gac_mrv": 216.4
+    }
+  }
+}

@@ -1,5 +1,10 @@
 "use strict";
-// RAManujan Bench v0.1: exact public development fixtures, not a sealed evaluation.
+// RAManujan Bench v0.1: exact public development fixtures, witness checks, and Track 3 transfer qualification.
+const fs = require("node:fs");
+const path = require("node:path");
+
+const DEFAULT_TRANSFER_REF_PATH = path.join(__dirname, "references", "stagecraft_c11_oracle_85.json");
+
 function rng(seed) {
   let s = BigInt.asUintN(32, BigInt(seed)) || 1n;
   return n => { s ^= s << 13n; s = BigInt.asUintN(32,s); s ^= s >> 17n; s ^= s << 5n; s = BigInt.asUintN(32,s); return Number(s % BigInt(n)); };
@@ -64,6 +69,151 @@ function check(task,reply){
   }
   return {pass:false,reason:"unknown family"};
 }
+
+// Track 3 implementation-transfer reference & incumbent ratchet qualification.
+function loadTransferReference(refPath = DEFAULT_TRANSFER_REF_PATH) {
+  return JSON.parse(fs.readFileSync(refPath, "utf8"));
+}
+function _posNum(v) { return typeof v === "number" && Number.isFinite(v) && v > 0; }
+function _closeRatio(actual, expected, absTol = 0.06, relTol = 0.001) {
+  return Math.abs(actual - expected) <= Math.max(absTol, Math.abs(expected) * relTol);
+}
+
+function validateTransferReference(ref) {
+  const errs = [];
+  if (!ref || typeof ref !== "object") return { ok: false, errors: ["invalid reference object"] };
+  const pin = ref.source_pin || {};
+  if (!/^[0-9a-f]{40}$/.test(pin.commit || "")) errs.push("invalid commit pin");
+  for (const key of ["report", "receipt", "benchmark", "drop_in_wrapper", "c11_kernel", "pinned_engine_unmodified"]) {
+    const f = pin.files && pin.files[key];
+    if (!f || !/^[0-9a-f]{64}$/.test(f.sha256_lf || "")) errs.push(`missing/invalid sha256_lf for ${key}`);
+  }
+  const inv = ref.semantic_invariants || {};
+  if (inv.stagecraft_engine_pinned_unmodified !== true) errs.push("pinned engine modified");
+  if (inv.caller_dict_mutations !== 0) errs.push("caller dict mutated");
+  if (inv.isolated_parity_matches !== inv.isolated_parity_total || inv.isolated_parity_total < 1) errs.push("isolated parity incomplete");
+  if (inv.rlvr_verdict_matches !== inv.rlvr_verdict_total || inv.rlvr_verdict_total < 1) errs.push("rlvr parity incomplete");
+
+  const raw = (ref.reference_measurements || {}).raw_ms || {};
+  const q = (ref.reference_measurements || {}).qualifying_cold_and_e2e_speedups || {};
+  const w = (ref.reference_measurements || {}).non_qualifying_warm_cache_diagnostics || {};
+  const checks = [
+    ["isolated_cold_vs_py_gac_mrv", raw.isolated_48_py_gac_mrv_ms / raw.isolated_48_c11_cold_ms, q.isolated_cold_vs_py_gac_mrv],
+    ["isolated_cold_vs_py_scope_bt", raw.isolated_48_py_scope_bt_ms / raw.isolated_48_c11_cold_ms, q.isolated_cold_vs_py_scope_bt],
+    ["rlvr_unsat_cold_vs_py_gac_mrv", raw.rlvr_unsat_96_py_gac_mrv_ms / raw.rlvr_unsat_96_c11_cold_ms, q.rlvr_unsat_cold_vs_py_gac_mrv],
+    ["corpus_gen_e2e_vs_py_gac_mrv", raw.corpus_gen_40_unpatched_total_ms / raw.corpus_gen_40_c11_total_ms, q.corpus_gen_e2e_vs_py_gac_mrv],
+    ["trajectory_pipeline_e2e_vs_py_gac_mrv", raw.trajectory_20_unpatched_total_ms / raw.trajectory_20_c11_total_ms, q.trajectory_pipeline_e2e_vs_py_gac_mrv],
+    ["isolated_warm_vs_py_gac_mrv", raw.isolated_48_py_gac_mrv_ms / raw.isolated_48_c11_warm_ms, w.isolated_warm_vs_py_gac_mrv],
+    ["isolated_warm_vs_py_scope_bt", raw.isolated_48_py_scope_bt_ms / raw.isolated_48_c11_warm_ms, w.isolated_warm_vs_py_scope_bt],
+  ];
+  for (const [name, calc, recorded] of checks) {
+    if (!Number.isFinite(calc) || !Number.isFinite(recorded) || !_closeRatio(calc, recorded)) {
+      errs.push(`ratio mismatch for ${name}: calc=${calc} recorded=${recorded}`);
+    }
+  }
+  const ratchet = ref.baseline_ratchet || {};
+  if (ratchet.active_incumbent_id !== "c11_scope_bt_85") errs.push("active_incumbent_id must be c11_scope_bt_85");
+  if (!Array.isArray(ratchet.retired_baselines) || !ratchet.retired_baselines.includes("py_gac_mrv")) errs.push("py_gac_mrv must be retired");
+  return { ok: errs.length === 0, errors: errs };
+}
+
+function qualifyTransfer(candidate, ref = loadTransferReference()) {
+  const refCheck = validateTransferReference(ref);
+  if (!refCheck.ok) return { qualified: false, reason: "invalid_reference", details: refCheck.errors };
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+    return { qualified: false, reason: "invalid_candidate" };
+  }
+  const ratchet = ref.baseline_ratchet;
+
+  // 1. Exact correctness and preserved semantics MUST pass before speed is considered.
+  const sem = candidate.semantics || {};
+  const semFails = [];
+  if (sem.stagecraft_engine_pinned_unmodified !== true) semFails.push("pinned_engine_modified");
+  if (sem.exact_parity_pass !== true) semFails.push("exact_parity_failed");
+  if (sem.trajectory_semantics_preserved !== true) semFails.push("trajectory_semantics_changed");
+  if (sem.caller_dict_mutations !== 0) semFails.push("caller_dict_mutated");
+  if (sem.sealed_confirm_reads !== 0) semFails.push("sealed_confirm_accessed");
+  if (sem.cache_mutation_proof !== true) semFails.push("cache_not_mutation_proof");
+  if (semFails.length > 0) return { qualified: false, reason: "semantics_or_parity_failed", details: semFails };
+
+  // 2. Enforce baseline ratchet: future candidates MUST beat active incumbent (c11_scope_bt_85), never retired baselines.
+  if (ratchet.retired_baselines.includes(candidate.baseline_id)) {
+    return {
+      qualified: false,
+      reason: "retired_baseline_disqualified",
+      details: [`Baseline '${candidate.baseline_id}' is retired; candidate must beat '${ratchet.active_incumbent_id}'.`],
+    };
+  }
+  if (candidate.baseline_id !== ratchet.active_incumbent_id) {
+    return {
+      qualified: false,
+      reason: "must_beat_active_incumbent",
+      details: [`Expected baseline_id='${ratchet.active_incumbent_id}', got '${candidate.baseline_id}'.`],
+    };
+  }
+  if (candidate.same_harness_matched !== true) {
+    return { qualified: false, reason: "unmatched_harness" };
+  }
+  if (!Number.isSafeInteger(candidate.repeats) || candidate.repeats < ratchet.min_repeats) {
+    return { qualified: false, reason: "insufficient_repeats", details: [`Need repeats >= ${ratchet.min_repeats}.`] };
+  }
+
+  // 3. Evaluate ONLY eligible cold and end-to-end metrics (warm-cache headlines are ignored/disqualified).
+  const baseMs = candidate.baseline_ms || {};
+  const candMs = candidate.candidate_ms || {};
+  const primarySpeedups = {};
+  const regressed = [];
+  let maxPrimarySpeedup = 0;
+  let bestMetric = null;
+
+  for (const metric of ratchet.eligible_primary_metrics) {
+    const b = baseMs[metric];
+    const c = candMs[metric];
+    if (b === undefined && c === undefined) continue;
+    if (!_posNum(b) || !_posNum(c)) {
+      return { qualified: false, reason: "invalid_timing", details: [`Invalid timing for ${metric}`] };
+    }
+    const ratio = Number((b / c).toFixed(4));
+    primarySpeedups[metric] = ratio;
+    if (ratio < ratchet.max_primary_regression_floor) regressed.push({ metric, ratio });
+    if (ratio > maxPrimarySpeedup) {
+      maxPrimarySpeedup = ratio;
+      bestMetric = metric;
+    }
+  }
+
+  if (Object.keys(primarySpeedups).length === 0) {
+    return {
+      qualified: false,
+      reason: "no_eligible_cold_or_e2e_metrics",
+      details: ["Warm-cache-only metrics cannot qualify; supply cold oracle and/or end-to-end timings."],
+    };
+  }
+  if (regressed.length > 0) {
+    return { qualified: false, reason: "primary_metric_regression", primary_speedups: primarySpeedups, regressed };
+  }
+  if (maxPrimarySpeedup < ratchet.min_improvement_ratio) {
+    const warmOnly = (ratchet.disqualified_headline_metrics || []).some(
+      m => _posNum(baseMs[m]) && _posNum(candMs[m]) && baseMs[m] / candMs[m] >= ratchet.min_improvement_ratio
+    );
+    return {
+      qualified: false,
+      reason: warmOnly ? "warm_cache_only_disqualified" : "below_min_improvement_threshold",
+      min_required_ratio: ratchet.min_improvement_ratio,
+      max_primary_speedup: maxPrimarySpeedup,
+      primary_speedups: primarySpeedups,
+    };
+  }
+
+  return {
+    qualified: true,
+    baseline_id: ratchet.active_incumbent_id,
+    best_primary_metric: bestMetric,
+    max_primary_speedup: maxPrimarySpeedup,
+    primary_speedups: primarySpeedups,
+  };
+}
+
 function selftest(){
   let cases=0; for(const task of generate(42,16).concat(generate(19,16))){
     if(task.family==="kdv_jet"){let a=jetOracle(task.params);if(a!==jetClosed(task.params)||!check(task,{coefficient:String(a)}).pass||check(task,{coefficient:String(a+1n)}).pass)throw Error("jet disagreement");}
@@ -72,12 +222,72 @@ function selftest(){
   }
   const q={family:"omega_robust_allocation",params:{costs:[1,1],caps:[2,2],budget:2,payout:[[3,0],[0,4]]}};
   if(allocationOracle(q.params).worst!==3)throw Error("known allocation");
-  return {cases,known_allocation:true,wrong_answer_checks:true,public_dev_only:true};
+
+  // Track 3 reference & ratchet selftest
+  const ref = loadTransferReference();
+  const refVal = validateTransferReference(ref);
+  if (!refVal.ok) throw Error("transfer reference invalid: " + refVal.errors.join("; "));
+
+  const okSem = {
+    stagecraft_engine_pinned_unmodified: true,
+    exact_parity_pass: true,
+    trajectory_semantics_preserved: true,
+    caller_dict_mutations: 0,
+    sealed_confirm_reads: 0,
+    cache_mutation_proof: true,
+  };
+  const incMs = {
+    isolated_cold_ms: ref.reference_measurements.raw_ms.isolated_48_c11_cold_ms,
+    rlvr_unsat_cold_ms: ref.reference_measurements.raw_ms.rlvr_unsat_96_c11_cold_ms,
+    corpus_e2e_ms: ref.reference_measurements.raw_ms.corpus_gen_40_c11_total_ms,
+    trajectory_e2e_ms: ref.reference_measurements.raw_ms.trajectory_20_c11_total_ms,
+    isolated_warm_ms: ref.reference_measurements.raw_ms.isolated_48_c11_warm_ms,
+  };
+  // Reject retired GAC+MRV baseline gaming
+  const rRetired = qualifyTransfer({
+    baseline_id: "py_gac_mrv", same_harness_matched: true, repeats: 3, semantics: okSem,
+    baseline_ms: { isolated_cold_ms: 1239.956 }, candidate_ms: { isolated_cold_ms: 8.45 },
+  }, ref);
+  if (rRetired.qualified || rRetired.reason !== "retired_baseline_disqualified") throw Error("failed retired baseline rejection");
+  // Reject warm-cache-only gaming
+  const rWarm = qualifyTransfer({
+    baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
+    baseline_ms: incMs, candidate_ms: { ...incMs, isolated_warm_ms: incMs.isolated_warm_ms / 5 },
+  }, ref);
+  if (rWarm.qualified || rWarm.reason !== "warm_cache_only_disqualified") throw Error("failed warm-cache rejection");
+  // Reject parity/semantics violation even with 2x cold gain
+  const rBadSem = qualifyTransfer({
+    baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3,
+    semantics: { ...okSem, exact_parity_pass: false },
+    baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 2 },
+  }, ref);
+  if (rBadSem.qualified || rBadSem.reason !== "semantics_or_parity_failed") throw Error("failed parity rejection");
+  // Reject sub-10% noise
+  const rSmall = qualifyTransfer({
+    baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
+    baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 1.04 },
+  }, ref);
+  if (rSmall.qualified || rSmall.reason !== "below_min_improvement_threshold") throw Error("failed threshold rejection");
+  // Accept genuine >=10% cold gain over c11_scope_bt_85 with preserved semantics & non-regression
+  const rGood = qualifyTransfer({
+    baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
+    baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 1.25 },
+  }, ref);
+  if (!rGood.qualified || rGood.best_primary_metric !== "isolated_cold_ms") throw Error("failed genuine candidate acceptance");
+
+  return {
+    cases,
+    known_allocation: true,
+    wrong_answer_checks: true,
+    public_dev_only: true,
+    transfer_reference_id: ref.reference_id,
+    transfer_incumbent_id: ref.baseline_ratchet.active_incumbent_id,
+    transfer_ratchet_checks: true,
+  };
 }
-const api={generate,check,selftest,jetOracle,jetClosed,allocationOracle};
+const api={generate,check,selftest,jetOracle,jetClosed,allocationOracle,loadTransferReference,validateTransferReference,qualifyTransfer};
 if(typeof module!=="undefined")module.exports=api;
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module){
-  const fs=require("node:fs");
   const [cmd,a,b]=process.argv.slice(2);
   if(cmd==="selftest")console.log(JSON.stringify(selftest()));
   else if(cmd==="generate")console.log(JSON.stringify(generate(Number(a||42),Number(b||8)),null,2));
@@ -85,5 +295,14 @@ if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===mod
     const tasks=JSON.parse(fs.readFileSync(a,"utf8")), replies=JSON.parse(fs.readFileSync(b,"utf8"));
     const rows=tasks.map(t=>({id:t.id,family:t.family,...check(t,replies[t.id])}));
     console.log(JSON.stringify({total:rows.length,passed:rows.filter(r=>r.pass).length,rows},null,2));
-  } else { console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json");process.exitCode=2; }
+  } else if(cmd==="qualify-transfer"){
+    const cand=JSON.parse(fs.readFileSync(a,"utf8"));
+    const ref=loadTransferReference(b||DEFAULT_TRANSFER_REF_PATH);
+    const res=qualifyTransfer(cand,ref);
+    console.log(JSON.stringify(res,null,2));
+    if(!res.qualified)process.exitCode=1;
+  } else {
+    console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json | qualify-transfer CANDIDATE.json [REF.json]");
+    process.exitCode=2;
+  }
 }
