@@ -1,17 +1,171 @@
 "use strict";
-// RAManujan Bench v0.1: exact public development fixtures, witness checks, and Track 3 transfer qualification.
+// RAManujan Bench v0.1: exact public development fixtures, witness checks, Track 2 & Track 3 qualification.
 const fs = require("node:fs");
 const path = require("node:path");
 
 const DEFAULT_TRANSFER_REF_PATH = path.join(__dirname, "references", "stagecraft_c11_oracle_85.json");
+const DEFAULT_KDV10_CHALLENGE_PATH = path.join(__dirname, "challenges", "kdv_holonomy_10_successive_jumps.json");
 
 function rng(seed) {
   let s = BigInt.asUintN(32, BigInt(seed)) || 1n;
   return n => { s ^= s << 13n; s = BigInt.asUintN(32,s); s ^= s >> 17n; s ^= s << 5n; s = BigInt.asUintN(32,s); return Number(s % BigInt(n)); };
 }
+
+// ---------------------------------------------------------------------------
+// Exact BigInt rational & primitive integer polynomial arithmetic over Q[u]
+// ---------------------------------------------------------------------------
+function bigAbs(a) { return a < 0n ? -a : a; }
+function bigGcd(a, b) {
+  a = bigAbs(a); b = bigAbs(b);
+  while (b !== 0n) { const t = a % b; a = b; b = t; }
+  return a;
+}
+function rat(n, d = 1n) {
+  n = BigInt(n); d = BigInt(d);
+  if (d === 0n) throw Error("division by zero");
+  if (d < 0n) { n = -n; d = -d; }
+  if (n === 0n) return [0n, 1n];
+  const g = bigGcd(n, d);
+  return [n / g, d / g];
+}
+function ratAdd(a, b) { return rat(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
+function ratMul(a, b) { return rat(a[0] * b[0], a[1] * b[1]); }
+function ratPow(a, k) {
+  let r = [1n, 1n];
+  for (let i = 0; i < k; i++) r = ratMul(r, a);
+  return r;
+}
+
+function polyTrimZ(p) {
+  const out = p.slice();
+  while (out.length > 1 && out[out.length - 1] === 0n) out.pop();
+  return out;
+}
+function polyPrimZ(coeffsQ) {
+  let lcm = 1n;
+  for (const [, d] of coeffsQ) lcm = (lcm / bigGcd(lcm, d)) * d;
+  let ints = coeffsQ.map(([n, d]) => n * (lcm / d));
+  ints = polyTrimZ(ints);
+  let g = 0n;
+  for (const c of ints) if (c !== 0n) g = g === 0n ? bigAbs(c) : bigGcd(g, c);
+  if (g > 1n) ints = ints.map(c => c / g);
+  if (ints[ints.length - 1] < 0n) ints = ints.map(c => -c);
+  return ints;
+}
+function polyMulZ(a, b) {
+  const out = Array(a.length + b.length - 1).fill(0n);
+  for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) out[i + j] += a[i] * b[j];
+  return polyPrimZ(out.map(c => [c, 1n]));
+}
+function polyDerivZ(a) {
+  if (a.length <= 1) return [0n];
+  const out = [];
+  for (let i = 1; i < a.length; i++) out.push(a[i] * BigInt(i));
+  return polyPrimZ(out.map(c => [c, 1n]));
+}
+function polyRemZ(a, b) {
+  a = polyTrimZ(a); b = polyTrimZ(b);
+  if (b.length === 1 && b[0] === 0n) throw Error("zero polynomial divisor");
+  let rem = a.map(c => [c, 1n]);
+  const bLead = [b[b.length - 1], 1n];
+  while (rem.length >= b.length && !(rem.length === 1 && rem[0][0] === 0n)) {
+    const shift = rem.length - b.length;
+    const factor = rat(rem[rem.length - 1][0] * bLead[1], rem[rem.length - 1][1] * bLead[0]);
+    for (let i = 0; i < b.length; i++) {
+      const sub = ratMul(factor, [b[i], 1n]);
+      rem[shift + i] = ratAdd(rem[shift + i], [-sub[0], sub[1]]);
+    }
+    while (rem.length > 1 && rem[rem.length - 1][0] === 0n) rem.pop();
+  }
+  return polyPrimZ(rem);
+}
+function polyGcdZ(a, b) {
+  a = polyTrimZ(a); b = polyTrimZ(b);
+  while (!(b.length === 1 && b[0] === 0n)) {
+    const r = polyRemZ(a, b);
+    a = b;
+    b = r;
+  }
+  return polyPrimZ(a.map(c => [c, 1n]));
+}
+function polyMaxRootMult(p) {
+  p = polyTrimZ(p);
+  if (p.length <= 1) return 0;
+  if (p[0] === 0n) throw Error("unexpected zero root in normalized flag polynomial");
+  let g = p, mult = 0;
+  while (g.length > 1) {
+    mult++;
+    g = polyGcdZ(g, polyDerivZ(g));
+  }
+  return mult;
+}
+
+// ---------------------------------------------------------------------------
+// Cubic rotating-flag Wronskian pair oracle (KDV-HOLONOMY-09 -> #10)
+// ---------------------------------------------------------------------------
+function flagPolyQ(q, b, m) {
+  if (m === 0) return [[1n, 1n]];
+  const d = [[1n, 1n]];
+  for (let i = 1; i < m; i++) {
+    const num = BigInt(q + 3 * i) * BigInt(i - m) * BigInt(q + 3 * i - b);
+    const den = BigInt(i) * BigInt(3 * i - q - 3 * m) * BigInt(3 * i - b);
+    d.push(ratMul(d[i - 1], rat(num, den)));
+  }
+  const coeffs = Array.from({ length: m + 1 }, () => [0n, 1n]);
+  const totalMasks = 1 << m;
+  for (let mask = 0; mask < totalMasks; mask++) {
+    const idxs = [];
+    for (let i = 0; i < m; i++) if ((mask >> i) & 1) idxs.push(i);
+    let term = [1n, 1n];
+    for (const i of idxs) term = ratMul(term, d[i]);
+    for (let a = 0; a < idxs.length; a++) {
+      for (let c = a + 1; c < idxs.length; c++) {
+        const diff = BigInt(idxs[c] - idxs[a]);
+        const nine = 9n * diff * diff;
+        term = ratMul(term, rat(nine, nine - BigInt(q) * BigInt(q)));
+      }
+    }
+    coeffs[idxs.length] = ratAdd(coeffs[idxs.length], term);
+  }
+  return coeffs;
+}
+
+function flagJumpOracle({ q, b, m, omit_mode }) {
+  if (![q, b, m].every(Number.isSafeInteger) || q < 5 || q > 96 || q % 3 === 0 || m < 2 || m > 4) {
+    throw Error("invalid kdv_successive_jump parameters");
+  }
+  if (omit_mode !== "q_top" && omit_mode !== "b_top") throw Error("invalid omit_mode");
+  if (b < (omit_mode === "b_top" ? 4 : 1) || b > q + 2 || b % 3 !== (3 - (q % 3))) {
+    throw Error("invalid middle gap b for cubic flag");
+  }
+  const rawPlus = flagPolyQ(q, b, m);
+  const k0 = omit_mode === "q_top" ? q + 3 * (m - 1) : b - 3;
+  const mMinus = omit_mode === "q_top" ? m - 1 : m;
+  const bMinus = omit_mode === "q_top" ? b : b - 3;
+  const rawMinus = flagPolyQ(q, bMinus, mMinus);
+  const scale = rat(BigInt(k0 - q), BigInt(k0));
+  const scaledMinus = rawMinus.map((c, k) => ratMul(c, ratPow(scale, k)));
+
+  const fp = polyPrimZ(rawPlus);
+  const fm = polyPrimZ(scaledMinus);
+  const fprod = polyMulZ(fp, fm);
+  const max_mult_plus = polyMaxRootMult(fp);
+  const max_mult_minus = polyMaxRootMult(fm);
+  const max_joint_mult = polyMaxRootMult(fprod);
+
+  let verdict;
+  if (max_joint_mult <= 1) verdict = "no_supported_root";
+  else if (max_joint_mult <= 3) verdict = "single_jump_only";
+  else if (max_joint_mult === 4 && max_mult_plus === 2 && max_mult_minus === 2) verdict = "half_turn_obstructed_2_2";
+  else verdict = "successive_jump_candidate";
+
+  return { max_mult_plus, max_mult_minus, max_joint_mult, verdict };
+}
+
 function generate(seed=42, count=8) {
   if (!Number.isSafeInteger(seed)||!Number.isSafeInteger(count)||count<1||count>100) throw Error("bad seed/count");
   const draw=rng(seed), out=[];
+  const qPool = [7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29];
   for(let i=0;i<count;i++){
     const L=2+draw(9), a=1+draw(4), b=1+draw(4), q=1+draw(4), n=L+6+draw(27);
     const id="jet-"+seed+"-"+i;
@@ -22,6 +176,27 @@ function generate(seed=42, count=8) {
     const oid="alloc-"+seed+"-"+i;
     out.push({id:oid,family:"omega_robust_allocation",root_id:oid,params:{costs,caps,budget,payout},
       prompt:"Choose nonnegative integer counts x_i <= caps_i with total cost <= budget. Maximize min over the three rows of payout dot x. Return {counts:[...], worst: integer}. Any optimal witness is accepted."});
+
+    // Finite successive-jump rotating cubic flag surrogate (regular paths, non-exceptional)
+    const fq = qPool[draw(qPool.length)];
+    const fm = 2 + draw(3); // m in {2, 3, 4}
+    const omit_mode = draw(2) === 0 ? "q_top" : "b_top";
+    const resB = 3 - (fq % 3);
+    const validBs = [];
+    for (let candB = 4; candB <= fq + 2; candB++) if (candB % 3 === resB) validBs.push(candB);
+    // Mix resonant middle gaps (2b in {q+3, q+9, q+15}) with general valid gaps so all regimes occur
+    const resonantBs = validBs.filter(cb => 2 * cb === fq + 3 || 2 * cb === fq + 9 || 2 * cb === fq + 15);
+    const fb = (resonantBs.length > 0 && draw(2) === 0)
+      ? resonantBs[draw(resonantBs.length)]
+      : validBs[draw(validBs.length)];
+    const jid = "jump-" + seed + "-" + i;
+    out.push({
+      id: jid,
+      family: "kdv_successive_jump",
+      root_id: jid,
+      params: { q: fq, b: fb, m: fm, omit_mode },
+      prompt: "For the stripped D^3-invariant rotating cubic flag pair (I_+, I_-) with jump factor q, middle gap b, sheared-row count m, and omitted terminal row omit_mode in {q_top, b_top}, express both normalized Wronskians F_+(u), F_-(u) in the common scaled variable u = c*M_{00}(I_+)*X^{-q}. Compute exact nonzero-root multiplicities over C* and return {max_mult_plus, max_mult_minus, max_joint_mult, verdict} where verdict is one of no_supported_root | single_jump_only | half_turn_obstructed_2_2 | successive_jump_candidate. Regular paths only (no exceptional covers).",
+    });
   }
   return out;
 }
@@ -67,10 +242,113 @@ function check(task,reply){
     const w=Math.min(...payout.map(row=>row.reduce((s,p,i)=>s+p*x[i],0)));
     return {pass:w===reply.worst&&w===allocationOracle(task.params).worst};
   }
+  if(task.family==="kdv_successive_jump"){
+    const exp = flagJumpOracle(task.params);
+    const validVerdicts = ["no_supported_root", "single_jump_only", "half_turn_obstructed_2_2", "successive_jump_candidate"];
+    if (![reply.max_mult_plus, reply.max_mult_minus, reply.max_joint_mult].every(Number.isSafeInteger) || !validVerdicts.includes(reply.verdict)) {
+      return { pass: false, reason: "invalid successive-jump certificate" };
+    }
+    const ok = reply.max_mult_plus === exp.max_mult_plus &&
+      reply.max_mult_minus === exp.max_mult_minus &&
+      reply.max_joint_mult === exp.max_joint_mult &&
+      reply.verdict === exp.verdict;
+    return { pass: ok };
+  }
   return {pass:false,reason:"unknown family"};
 }
 
-// Track 3 implementation-transfer reference & incumbent ratchet qualification.
+// ---------------------------------------------------------------------------
+// Track 2 KdV-Holonomy-10 successive-jump challenge qualification
+// ---------------------------------------------------------------------------
+function loadSuccessiveJumpChallenge(challengePath = DEFAULT_KDV10_CHALLENGE_PATH) {
+  return JSON.parse(fs.readFileSync(challengePath, "utf8"));
+}
+
+function validateSuccessiveJumpChallenge(ch) {
+  const errs = [];
+  if (!ch || typeof ch !== "object") return { ok: false, errors: ["invalid challenge object"] };
+  const pred = ch.predecessor_pin || {};
+  if (pred.source_commit !== "d88672a241106d5b515856e76b1c4ba6cd9addde") errs.push("predecessor source_commit must be KDV-HOLONOMY-09 d88672a...");
+  if (!/^[0-9a-f]{40}$/.test(pred.rsitopology_banked_commit || "")) errs.push("missing/invalid rsitopology_banked_commit");
+  const bound = ch.verification_boundary || {};
+  if (bound.lean_audited_theorems_total !== 134 || bound.lean_audited_theorems_new !== 35) errs.push("lean theorem audit count must be 134 (35 new)");
+  if (bound.lean_audit_distinct_from_analytic_lifting !== true) errs.push("must keep 134-theorem Lean audit distinct from written analytic lifting proofs");
+  if (bound.resolution_depth_is_not_intrinsic_complexity !== true) errs.push("must preserve resolution-depth != intrinsic-complexity guardrail");
+  const scope = ch.scope || {};
+  if (scope.arc_class !== "regular_supported_multi_jump") errs.push("arc_class must be regular_supported_multi_jump");
+  if (!Array.isArray(scope.excluded_classes) || !scope.excluded_classes.includes("exceptional_cover")) errs.push("must exclude exceptional_cover");
+  for (const anchor of (ch.finite_anchor_cases || [])) {
+    const got = flagJumpOracle(anchor.params);
+    if (got.max_joint_mult !== anchor.expected.max_joint_mult || got.verdict !== anchor.expected.verdict) {
+      errs.push(`anchor mismatch on ${anchor.id}`);
+    }
+  }
+  return { ok: errs.length === 0, errors: errs };
+}
+
+function qualifySuccessiveJumpSubmission(sub, ch = loadSuccessiveJumpChallenge()) {
+  const chVal = validateSuccessiveJumpChallenge(ch);
+  if (!chVal.ok) return { qualified: false, reason: "invalid_challenge", details: chVal.errors };
+  if (!sub || typeof sub !== "object" || Array.isArray(sub)) return { qualified: false, reason: "invalid_submission" };
+
+  if (sub.predecessor_commit !== ch.predecessor_pin.source_commit) {
+    return { qualified: false, reason: "stale_predecessor_pin_use_09", expected: ch.predecessor_pin.source_commit };
+  }
+  if (sub.uses_exceptional_cover === true || sub.arc_class === "exceptional_cover" || sub.arc_class === "repeated_cancellation_cover") {
+    return { qualified: false, reason: "exceptional_cover_out_of_scope" };
+  }
+  if (sub.arc_class !== "regular_supported_multi_jump") {
+    return { qualified: false, reason: "invalid_arc_class" };
+  }
+  if (sub.resolution_kind === "counting_only" || sub.realizes_wronskian_flag !== true) {
+    return { qualified: false, reason: "counting_only_without_flag_realization" };
+  }
+  const bound = sub.boundary_attestation || {};
+  if (bound.lean_audit_distinct_from_analytic_lifting !== true || bound.claims_lean_derives_kp_pde === true) {
+    return { qualified: false, reason: "audit_analytic_boundary_violated" };
+  }
+
+  if (sub.resolution_kind === "finite_obstruction") {
+    if (!Array.isArray(sub.verified_cases) || sub.verified_cases.length === 0) {
+      return { qualified: false, reason: "missing_verified_cases" };
+    }
+    for (const c of sub.verified_cases) {
+      const got = flagJumpOracle(c);
+      if (got.verdict === "successive_jump_candidate") {
+        return { qualified: false, reason: "obstruction_contradicted_by_candidate", case: c, oracle: got };
+      }
+    }
+    return { qualified: true, resolution_kind: "finite_obstruction", checked_cases: sub.verified_cases.length };
+  }
+
+  if (sub.resolution_kind === "explicit_counterexample") {
+    const w = sub.counterexample || {};
+    if (w.kind === "rotating_flag_pair") {
+      const got = flagJumpOracle(w.params);
+      if (got.verdict !== "successive_jump_candidate") {
+        return { qualified: false, reason: "flag_pair_is_not_successive_jump_candidate", oracle: got };
+      }
+      return { qualified: true, resolution_kind: "explicit_counterexample", oracle: got };
+    }
+    if (w.kind === "rational_kp_datum") {
+      const ok = w.regular_disjoint_generic_divisors === true &&
+        w.hirota_pde_residual_exact_zero === true &&
+        Number.isSafeInteger(w.hole_order_d) && w.hole_order_d >= 1 &&
+        Number.isSafeInteger(w.supported_jumps_count) && w.supported_jumps_count >= 2 &&
+        Number.isSafeInteger(w.supported_jump_product) &&
+        w.supported_jump_product * w.supported_jump_product > 6 * (w.hole_order_d + 1);
+      if (!ok) return { qualified: false, reason: "kp_counterexample_fails_regular_or_sqrt6d_gate" };
+      return { qualified: true, resolution_kind: "explicit_counterexample", supported_jumps_count: w.supported_jumps_count };
+    }
+    return { qualified: false, reason: "unknown_counterexample_kind" };
+  }
+
+  return { qualified: false, reason: "unknown_resolution_kind" };
+}
+
+// ---------------------------------------------------------------------------
+// Track 3 implementation-transfer reference & incumbent ratchet qualification
+// ---------------------------------------------------------------------------
 function loadTransferReference(refPath = DEFAULT_TRANSFER_REF_PATH) {
   return JSON.parse(fs.readFileSync(refPath, "utf8"));
 }
@@ -125,7 +403,6 @@ function qualifyTransfer(candidate, ref = loadTransferReference()) {
   }
   const ratchet = ref.baseline_ratchet;
 
-  // 1. Exact correctness and preserved semantics MUST pass before speed is considered.
   const sem = candidate.semantics || {};
   const semFails = [];
   if (sem.stagecraft_engine_pinned_unmodified !== true) semFails.push("pinned_engine_modified");
@@ -136,7 +413,6 @@ function qualifyTransfer(candidate, ref = loadTransferReference()) {
   if (sem.cache_mutation_proof !== true) semFails.push("cache_not_mutation_proof");
   if (semFails.length > 0) return { qualified: false, reason: "semantics_or_parity_failed", details: semFails };
 
-  // 2. Enforce baseline ratchet: future candidates MUST beat active incumbent (c11_scope_bt_85), never retired baselines.
   if (ratchet.retired_baselines.includes(candidate.baseline_id)) {
     return {
       qualified: false,
@@ -158,7 +434,6 @@ function qualifyTransfer(candidate, ref = loadTransferReference()) {
     return { qualified: false, reason: "insufficient_repeats", details: [`Need repeats >= ${ratchet.min_repeats}.`] };
   }
 
-  // 3. Evaluate ONLY eligible cold and end-to-end metrics (warm-cache headlines are ignored/disqualified).
   const baseMs = candidate.baseline_ms || {};
   const candMs = candidate.candidate_ms || {};
   const primarySpeedups = {};
@@ -215,15 +490,75 @@ function qualifyTransfer(candidate, ref = loadTransferReference()) {
 }
 
 function selftest(){
-  let cases=0; for(const task of generate(42,16).concat(generate(19,16))){
-    if(task.family==="kdv_jet"){let a=jetOracle(task.params);if(a!==jetClosed(task.params)||!check(task,{coefficient:String(a)}).pass||check(task,{coefficient:String(a+1n)}).pass)throw Error("jet disagreement");}
-    else {let r=allocationOracle(task.params);if(!check(task,r).pass||check(task,{counts:r.counts,worst:r.worst+1}).pass||check(task,{counts:Array(task.params.costs.length).fill(99),worst:r.worst}).pass)throw Error("allocation disagreement");}
+  let cases=0;
+  const jumpVerdictsSeen = new Set();
+  for(const task of generate(42,16).concat(generate(19,16))){
+    if(task.family==="kdv_jet"){
+      let a=jetOracle(task.params);
+      if(a!==jetClosed(task.params)||!check(task,{coefficient:String(a)}).pass||check(task,{coefficient:String(a+1n)}).pass)throw Error("jet disagreement");
+    } else if (task.family === "omega_robust_allocation") {
+      let r=allocationOracle(task.params);
+      if(!check(task,r).pass||check(task,{counts:r.counts,worst:r.worst+1}).pass||check(task,{counts:Array(task.params.costs.length).fill(99),worst:r.worst}).pass)throw Error("allocation disagreement");
+    } else if (task.family === "kdv_successive_jump") {
+      const r = flagJumpOracle(task.params);
+      jumpVerdictsSeen.add(r.verdict);
+      if (!check(task, r).pass || check(task, { ...r, max_joint_mult: r.max_joint_mult + 1 }).pass) throw Error("successive jump disagreement");
+    } else {
+      throw Error("unexpected family " + task.family);
+    }
     cases++;
   }
   const q={family:"omega_robust_allocation",params:{costs:[1,1],caps:[2,2],budget:2,payout:[[3,0],[0,4]]}};
   if(allocationOracle(q.params).worst!==3)throw Error("known allocation");
 
-  // Track 3 reference & ratchet selftest
+  // Exact rotating-flag boundary anchors from KDV-HOLONOMY-09 (KPThreshold + SHEARS)
+  const aM2 = flagJumpOracle({ q: 7, b: 8, m: 2, omit_mode: "b_top" });
+  if (aM2.max_mult_plus !== 2 || aM2.max_mult_minus !== 2 || aM2.max_joint_mult !== 4 || aM2.verdict !== "half_turn_obstructed_2_2") {
+    throw Error("m=2 (2,2) half-turn anchor failed");
+  }
+  const aM3 = flagJumpOracle({ q: 13, b: 8, m: 3, omit_mode: "b_top" });
+  if (aM3.max_mult_plus !== 1 || aM3.max_joint_mult !== 1 || aM3.verdict !== "no_supported_root") {
+    throw Error("m=3 cubic discriminant anchor failed");
+  }
+  const aM4 = flagJumpOracle({ q: 11, b: 13, m: 4, omit_mode: "b_top" });
+  if (aM4.max_mult_plus !== 2 || aM4.max_mult_minus !== 2 || aM4.max_joint_mult !== 4 || aM4.verdict !== "half_turn_obstructed_2_2") {
+    throw Error("m=4 (2,2) half-turn anchor failed");
+  }
+  if (jumpVerdictsSeen.size < 3) throw Error("expected all 3 finite jump regimes in dev generator");
+
+  // Track 2 KdV-Holonomy-10 successive-jump challenge selftest
+  const ch = loadSuccessiveJumpChallenge();
+  const chVal = validateSuccessiveJumpChallenge(ch);
+  if (!chVal.ok) throw Error("kdv10 challenge invalid: " + chVal.errors.join("; "));
+  const okBound = { lean_audit_distinct_from_analytic_lifting: true, claims_lean_derives_kp_pde: false };
+  const sExcept = qualifySuccessiveJumpSubmission({
+    predecessor_commit: ch.predecessor_pin.source_commit,
+    arc_class: "exceptional_cover", uses_exceptional_cover: true,
+    resolution_kind: "explicit_counterexample", realizes_wronskian_flag: true, boundary_attestation: okBound,
+  }, ch);
+  if (sExcept.qualified || sExcept.reason !== "exceptional_cover_out_of_scope") throw Error("failed exceptional-cover rejection");
+  const sStale = qualifySuccessiveJumpSubmission({
+    predecessor_commit: "347914919fdb41df4728555ee88d570ddab860cc",
+    arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+    resolution_kind: "finite_obstruction", realizes_wronskian_flag: true, boundary_attestation: okBound,
+    verified_cases: [{ q: 11, b: 13, m: 4, omit_mode: "b_top" }],
+  }, ch);
+  if (sStale.qualified || sStale.reason !== "stale_predecessor_pin_use_09") throw Error("failed stale #07 pin rejection");
+  const sCount = qualifySuccessiveJumpSubmission({
+    predecessor_commit: ch.predecessor_pin.source_commit,
+    arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+    resolution_kind: "counting_only", realizes_wronskian_flag: false, boundary_attestation: okBound,
+  }, ch);
+  if (sCount.qualified || sCount.reason !== "counting_only_without_flag_realization") throw Error("failed counting-only rejection");
+  const sObs = qualifySuccessiveJumpSubmission({
+    predecessor_commit: ch.predecessor_pin.source_commit,
+    arc_class: "regular_supported_multi_jump", uses_exceptional_cover: false,
+    resolution_kind: "finite_obstruction", realizes_wronskian_flag: true, boundary_attestation: okBound,
+    verified_cases: [{ q: 7, b: 8, m: 2, omit_mode: "b_top" }, { q: 11, b: 13, m: 4, omit_mode: "b_top" }],
+  }, ch);
+  if (!sObs.qualified || sObs.checked_cases !== 2) throw Error("failed finite obstruction qualification");
+
+  // Track 3 Stagecraft #85 reference & ratchet selftest
   const ref = loadTransferReference();
   const refVal = validateTransferReference(ref);
   if (!refVal.ok) throw Error("transfer reference invalid: " + refVal.errors.join("; "));
@@ -243,32 +578,27 @@ function selftest(){
     trajectory_e2e_ms: ref.reference_measurements.raw_ms.trajectory_20_c11_total_ms,
     isolated_warm_ms: ref.reference_measurements.raw_ms.isolated_48_c11_warm_ms,
   };
-  // Reject retired GAC+MRV baseline gaming
   const rRetired = qualifyTransfer({
     baseline_id: "py_gac_mrv", same_harness_matched: true, repeats: 3, semantics: okSem,
     baseline_ms: { isolated_cold_ms: 1239.956 }, candidate_ms: { isolated_cold_ms: 8.45 },
   }, ref);
   if (rRetired.qualified || rRetired.reason !== "retired_baseline_disqualified") throw Error("failed retired baseline rejection");
-  // Reject warm-cache-only gaming
   const rWarm = qualifyTransfer({
     baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
     baseline_ms: incMs, candidate_ms: { ...incMs, isolated_warm_ms: incMs.isolated_warm_ms / 5 },
   }, ref);
   if (rWarm.qualified || rWarm.reason !== "warm_cache_only_disqualified") throw Error("failed warm-cache rejection");
-  // Reject parity/semantics violation even with 2x cold gain
   const rBadSem = qualifyTransfer({
     baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3,
     semantics: { ...okSem, exact_parity_pass: false },
     baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 2 },
   }, ref);
   if (rBadSem.qualified || rBadSem.reason !== "semantics_or_parity_failed") throw Error("failed parity rejection");
-  // Reject sub-10% noise
   const rSmall = qualifyTransfer({
     baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
     baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 1.04 },
   }, ref);
   if (rSmall.qualified || rSmall.reason !== "below_min_improvement_threshold") throw Error("failed threshold rejection");
-  // Accept genuine >=10% cold gain over c11_scope_bt_85 with preserved semantics & non-regression
   const rGood = qualifyTransfer({
     baseline_id: "c11_scope_bt_85", same_harness_matched: true, repeats: 3, semantics: okSem,
     baseline_ms: incMs, candidate_ms: { ...incMs, isolated_cold_ms: incMs.isolated_cold_ms / 1.25 },
@@ -280,12 +610,19 @@ function selftest(){
     known_allocation: true,
     wrong_answer_checks: true,
     public_dev_only: true,
+    kdv10_challenge_id: ch.challenge_id,
+    kdv10_predecessor_commit: ch.predecessor_pin.source_commit,
+    kdv10_successive_jump_checks: true,
     transfer_reference_id: ref.reference_id,
     transfer_incumbent_id: ref.baseline_ratchet.active_incumbent_id,
     transfer_ratchet_checks: true,
   };
 }
-const api={generate,check,selftest,jetOracle,jetClosed,allocationOracle,loadTransferReference,validateTransferReference,qualifyTransfer};
+const api={
+  generate, check, selftest, jetOracle, jetClosed, allocationOracle, flagJumpOracle,
+  loadSuccessiveJumpChallenge, validateSuccessiveJumpChallenge, qualifySuccessiveJumpSubmission,
+  loadTransferReference, validateTransferReference, qualifyTransfer,
+};
 if(typeof module!=="undefined")module.exports=api;
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module){
   const [cmd,a,b]=process.argv.slice(2);
@@ -301,8 +638,14 @@ if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===mod
     const res=qualifyTransfer(cand,ref);
     console.log(JSON.stringify(res,null,2));
     if(!res.qualified)process.exitCode=1;
+  } else if(cmd==="qualify-kdv10"){
+    const sub=JSON.parse(fs.readFileSync(a,"utf8"));
+    const ch=loadSuccessiveJumpChallenge(b||DEFAULT_KDV10_CHALLENGE_PATH);
+    const res=qualifySuccessiveJumpSubmission(sub,ch);
+    console.log(JSON.stringify(res,null,2));
+    if(!res.qualified)process.exitCode=1;
   } else {
-    console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json | qualify-transfer CANDIDATE.json [REF.json]");
+    console.error("usage: node ramanujan.cjs selftest | generate SEED COUNT | verify TASKS.json REPLIES.json | qualify-transfer CANDIDATE.json [REF.json] | qualify-kdv10 SUBMISSION.json [CHALLENGE.json]");
     process.exitCode=2;
   }
 }
