@@ -1,0 +1,2 @@
+/- UGCS-ENV-1370 daspartho_agency_bench: passthrough wrapper staged float state external score opaque kernel slow examples omitted. -/
+def pass_float (x : Float) : Float := x
